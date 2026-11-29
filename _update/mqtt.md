@@ -1,62 +1,4 @@
-# MQTT
 
-## 概要
-
-MQTT（Message Queuing Telemetry Transport）は、**Publish/Subscribe（出版/購読）型**の軽量なメッセージングプロトコルである。メッセージの送受信は、**ブローカ（Broker／サーバ）を介して**行われる。メッセージを送信するクライアント（パブリッシャ）と受信するクライアント（サブスクライバ）は直接通信せず、いずれもブローカに接続する。ブローカは、パブリッシャから受け取ったメッセージを、そのトピックを購読しているサブスクライバへ配送する役割を担う。
-
-もともとは帯域が狭く不安定な回線上のセンサー機器との通信を想定して設計され、現在はIoT分野のデファクトスタンダードとして広く使われている。OASISおよびISO/IEC 20922として標準化されており、主に使われるバージョンは3.1.1と5.0である。
-
-### 特徴
-
-| 項目 | 内容 |
-|------|------|
-| 通信モデル | Pub/Sub型（送信側と受信側が直接通信しない） |
-| トランスポート | TCP/IP上で動作（TLS・WebSocketも利用可）。QUIC上で動作させる拡張（MQTT over QUIC）もある |
-| ヘッダサイズ | 固定ヘッダは最小2バイトと非常に小さい |
-| 既定ポート | 1883（平文）、8883（TLS） |
-| 品質保証 | QoS 0/1/2の3段階から選択可能 |
-| 接続形態 | 常時接続（Keep Aliveで死活監視） |
-| 主な用途 | IoTセンサー、スマートホーム、車載、モバイルプッシュ通知 |
-
-### HTTPとの比較
-
-| 比較項目 | MQTT | HTTP |
-|----------|------|------|
-| 通信モデル | Pub/Sub（1対多が得意） | リクエスト/レスポンス（1対1） |
-| 通信の起点 | 双方向（ブローカ経由で push 可能） | クライアント起点のみ |
-| オーバーヘッド | 小さい | 大きい |
-| 接続 | 常時接続 | 都度接続（Keep-Aliveあり） |
-| 配信保証 | QoSで選択可能 | プロトコルとしては規定なし |
-| 向いている用途 | 低帯域・不安定回線・多数デバイス | Webアプリ・REST API |
-
-## 仕組み
-
-MQTTは、メッセージを仲介する**ブローカ（Broker）**を中心とした構成をとる。
-
-| 役割 | 説明 |
-|------|------|
-| パブリッシャ（Publisher） | トピックを指定してメッセージを送信するクライアント |
-| ブローカ（Broker） | メッセージを受け取り、該当トピックを購読しているクライアントへ配送するサーバ |
-| サブスクライバ（Subscriber） | 関心のあるトピックを購読し、メッセージを受信するクライアント |
-
-パブリッシャとサブスクライバは互いの存在を知らず、**トピック**（例: `home/livingroom/temperature`）のみで結び付く。そのため、送信側・受信側を独立して増減できる。
-
-### トピックとワイルドカード
-
-トピックは `/` 区切りの階層構造を持ち、購読時のみワイルドカードを使用できる。
-
-| ワイルドカード | 意味 | 購読例 | マッチするトピック例 |
-|----------------|------|--------|----------------------|
-| `+` | 1階層の任意の文字列 | `home/+/temperature` | `home/livingroom/temperature` |
-| `#` | 0階層以上の任意の文字列（末尾のみ） | `home/#` | `home/livingroom/temperature`、`home/kitchen/light/state` |
-
-### QoS（Quality of Service）
-
-| QoS | 名称 | 配信保証 | 主なパケット | 用途の例 |
-|-----|------|----------|--------------|----------|
-| 0 | At most once | 最大1回（欠落・再送なし） | PUBLISH | 頻繁に更新されるセンサー値 |
-| 1 | At least once | 最低1回（重複の可能性あり） | PUBLISH, PUBACK | 一般的な通知・制御 |
-| 2 | Exactly once | ちょうど1回 | PUBLISH, PUBREC, PUBREL, PUBCOMP | 課金・重複が許されない処理 |
 
 ### 主な制御パケット
 
@@ -136,92 +78,16 @@ sequenceDiagram
 | 13 | サブスクライバ | ブローカ | PUBACK（Packet ID） | ブローカの配送待ちキュー | 該当メッセージをキューから破棄し、配送完了とする |
 | 14 | パブリッシャ / サブスクライバ | ブローカ | DISCONNECT | ブローカのセッション管理領域 | Clean Sessionの場合はセッション情報を破棄し、TCP接続を閉じる |
 
-## 実装例（Python / paho-mqtt）
 
-ソースコード内のコメントは Markdown 記法で記述する。
-
-### パブリッシャ
-
-```python
-import paho.mqtt.client as mqtt
-
-# ## パブリッシャ
-# `greeting/hello` に `Hello World` を QoS1 で送信する。
-
-client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id="publisher-01")
-client.connect("localhost", 1883, keepalive=60)
-client.loop_start()
-
-# ### publish の引数
-#
-# | 引数 | 型 | 説明 |
-# |------|-----|------|
-# | `topic` | str | 送信先トピック |
-# | `payload` | str / bytes | メッセージ本体 |
-# | `qos` | int | 品質レベル（0 / 1 / 2） |
-# | `retain` | bool | Retain フラグ |
-info = client.publish("greeting/hello", "Hello World", qos=1)
-info.wait_for_publish()  # PUBACK を受信するまで待機
-
-client.loop_stop()
-client.disconnect()
-```
-
-### サブスクライバ
-
-```python
-import paho.mqtt.client as mqtt
-
-# ## コールバック
-#
-# | 引数 | 型 | 説明 |
-# |------|-----|------|
-# | `client` | Client | クライアントインスタンス |
-# | `userdata` | any | ユーザ定義データ |
-# | `msg` | MQTTMessage | 受信メッセージ（`topic` / `payload` / `qos` / `retain`） |
-def on_message(client, userdata, msg):
-    print(f"{msg.topic}: {msg.payload.decode()}")  # `Hello World` を出力
-
-client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id="subscriber-01")
-client.on_message = on_message
-client.connect("localhost", 1883, keepalive=60)
-client.subscribe("greeting/hello", qos=1)
-client.loop_forever()
-```
 
 ## MQTT over QUIC
 
-### 背景と課題
 
-MQTTは標準仕様上、**TCPのような信頼性のある順序保証付きのバイトストリーム**の上で動作することを前提としている。しかし、モバイル回線・車載・広域IoTなど、回線品質が不安定で、IPアドレスの変化（Wi-Fiとセルラーの切り替えなど）が頻繁に起きる環境では、TCPベースのMQTTに次のような課題がある。
 
-| 課題 | TCP（+TLS）上のMQTTでの問題 |
-|------|------------------------------|
-| 接続確立の遅さ | TCPの3-wayハンドシェイクの後にTLSハンドシェイク、さらにMQTTのCONNECT/CONNACKが必要で、往復回数（RTT）が多い |
-| Head-of-Line Blocking | 1つのTCP接続上のパケットロスが、同じ接続上の他のトピックのメッセージ配送もブロックする |
-| 回線切り替えへの弱さ | 接続が送信元IP/ポートに紐づくため、アドレスが変わると切断され、再接続が必要になる |
-| 再接続のコスト | 切断のたびにハンドシェイクをやり直す必要がある |
-
-### QUICとは
-
-QUIC（Quick UDP Internet Connections）は、**UDP上に実装されたトランスポートプロトコル**であり、HTTP/3の基盤としても使われている（RFC 9000）。TCPの信頼性・輻輳制御とTLS 1.3の暗号化を統合しつつ、ストリーム多重化などを提供する。
-
-| 比較項目 | TCP + TLS | QUIC |
-|----------|-----------|------|
-| 下位プロトコル | IP | UDP（上にQUICを実装） |
-| 暗号化 | TLSを別層として追加（任意） | TLS 1.3を内包（常に暗号化） |
-| ハンドシェイク | TCPとTLSで別々に実施 | トランスポートとTLSを統合して実施 |
-| 多重化 | 1接続1ストリーム | 1接続で複数の独立したストリーム |
-| Head-of-Line Blocking | 発生する | ストリーム間では発生しない |
-| 接続の識別 | 送信元/宛先のIP・ポートの組 | Connection IDで識別（アドレス変更に強い） |
-| 再接続の高速化 | TLSセッション再開など | 0-RTTで初回パケットからデータ送信可能 |
-| 実装場所 | OSカーネル | 主にユーザ空間（ライブラリ） |
 
 ### MQTT over QUICの概要
 
-MQTT over QUICは、MQTTのトランスポート層をTCPからQUICに置き換える方式である。MQTTのパケット形式やPub/Subの仕組み自体は変わらず、これらをQUICのストリーム上で運ぶ。
 
-EMQXでは、クライアントがQUIC接続を開始して**双方向ストリーム**を作成し、そのストリーム上でEMQXとクライアントがMQTTパケットをやり取りする。QUICのハンドシェイクに失敗した場合は、クライアントが**TCPへ自動的にフォールバック**する設計になっている。
 
 #### 接続確立の往復回数（理論値）
 

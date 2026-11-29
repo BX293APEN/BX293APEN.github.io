@@ -28,7 +28,7 @@
     </head>
     <body>
         <div id="header-contents"></div>
-        <div class ="container pt-3">
+        <div class ="ps-4 pt-4">
             <main>
                 <div class = "row g-5">
                     <div class ="col-md-8">
@@ -287,6 +287,31 @@ sudo systemctl restart emqx.service</code></pre>
                                 
                             </ul>
 
+                            <h3 class="pt-4 mt-4 border-bottom fw-bold" id="mqtt-qos">
+                                MQTT QoS (Quality of Service)
+                            </h3>
+                            <p>
+                                &emsp;アプリケーションメッセージの到達保証レベル(サービス品質)
+                            </p>
+                            <div id="md-mqtt-qos">
+
+| QoS | 名称 | 配信保証 | 主なパケット | 用途の例 |
+|-----|------|----------|--------------|----------|
+| 0 | At most once | 最大1回(欠落・再送なし) | PUBLISH | 頻繁に更新されるセンサー値 |
+| 1 | At least once | 最低1回(重複の可能性あり) | <ul><li>PUBLISH</li><li>PUBACK</li></ul> | 一般的な通知・制御 |
+| 2 | Exactly once | ちょうど1回 | <ul><li>PUBLISH</li><li>PUBREC</li><li>PUBREL</li><li>PUBCOMP</li></ul> | 課金・重複が許されない処理 |
+
+                            </div>
+
+                            <h3 class="pt-4 mt-4 border-bottom fw-bold" id="moq">
+                                MQTT over QUIC
+                            </h3>
+                            <p>
+                                &emsp;MQTT over QUICは、MQTTのトランスポート層をTCPからQUICに置き換える方式である。MQTTのパケット形式やPub/Subの仕組み自体は変わらず、これらをQUICのストリーム上で運ぶ
+                                &emsp;EMQXでは、クライアントがQUIC接続を開始して<b>双方向ストリーム</b>を作成し、そのストリーム上でEMQXとクライアントがMQTTパケットをやり取りする
+                            </p>
+                            
+
                         </article>
                     </div>
 
@@ -304,6 +329,15 @@ sudo systemctl restart emqx.service</code></pre>
                                     </li>
                                     <li>
                                         <a href="#mqtt-protocol">MQTT</a>
+                                    </li>
+                                    <li>
+                                        <a href="#mqtt-topic">MQTT トピック</a>
+                                    </li>
+                                    <li>
+                                        <a href="#mqtt-qos">MQTT QoS</a>
+                                    </li>
+                                    <li>
+                                        <a href="#moq">MQTT over QUIC</a>
                                     </li>
                                 </ol>
                             </div>
@@ -333,6 +367,27 @@ sudo systemctl restart emqx.service</code></pre>
             window.addEventListener("load", active_nav("tipsIndex"));
             new TipsView(tipsModel, "tips", "tips", ["cTip", "linuxTip", "dockerTip"]);
             new Pagination(8, serverModel.page, "pagination");
+
+            const mdLists = [
+                "md-mqtt-role",
+                "md-mqtt-qos",
+            ];
+
+            window.addEventListener(
+                "load", 
+                () => {
+                    for (const mdID of mdLists) {
+                        setTimeout(
+                            () => {
+                                new MarkDownMaker(
+                                    id              = mdID,
+                                )
+                            },
+                            300
+                        )
+                    }
+                }
+            )
         </script>
     </footer>
 </html>
