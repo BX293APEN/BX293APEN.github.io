@@ -303,14 +303,371 @@ sudo systemctl restart emqx.service</code></pre>
 
                             </div>
 
+                            <h3 class="pt-4 mt-4 border-bottom fw-bold" id="mqtt-packet">
+                                MQTTパケットの種類
+                            </h3>
+                            <div class="table-responsive">
+                                <table class="table table-bordered text-nowrap">
+                                    <thead>
+                                        <tr>
+                                            <th>パケット</th>
+                                            <th>パケットタイプ</th>
+                                            <th>送信者</th>
+                                            <th>受信者</th>
+                                            <th>送信物</th>
+                                            <th>説明</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>CONNECT</td>
+                                            <td>1</td>
+                                            <td>クライアント(Pub/Sub)</td>
+                                            <td>ブローカ</td>
+                                            <td><ul><li>ClientId</li><li>Keep Alive</li><li>Clean Session (5.0 では Clean Start)</li><li>Will (Topic / Message / QoS / Retain)</li><li>Username / Password</li></ul></td>
+                                            <td>接続要求</td>
+                                        </tr>
+                                        <tr>
+                                            <td>CONNACK</td>
+                                            <td>2</td>
+                                            <td>ブローカ</td>
+                                            <td>クライアント(Pub/Sub)</td>
+                                            <td><ul><li>Session Present</li><li>Return Code (5.0 では Reason Code)</li></ul></td>
+                                            <td>CONNECT に対する応答<br>接続の可否を通知する</td>
+                                        </tr>
+                                        <tr>
+                                            <td>PUBLISH</td>
+                                            <td>3</td>
+                                            <td colspan="2">双方向<br>(クライアント(Pub) → ブローカ → クライアント(Sub))</td>
+                                            <td><ul><li>Topic Name</li><li>Payload</li><li>QoS</li><li>Retain</li><li>DUP</li><li>Packet Identifier (QoS 1, 2 のみ)</li></ul></td>
+                                            <td>メッセージの送信(配信)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>PUBACK</td>
+                                            <td>4</td>
+                                            <td colspan="2">双方向</td>
+                                            <td><ul><li>Packet Identifier</li></ul></td>
+                                            <td>QoS 1 の PUBLISH に対する受信確認</td>
+                                        </tr>
+                                        <tr>
+                                            <td>PUBREC</td>
+                                            <td>5</td>
+                                            <td colspan="2">双方向</td>
+                                            <td><ul><li>Packet Identifier</li></ul></td>
+                                            <td>QoS 2 の PUBLISH に対する受信通知 (QoS 2 の 1 段階目)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>PUBREL</td>
+                                            <td>6</td>
+                                            <td colspan="2">双方向</td>
+                                            <td><ul><li>Packet Identifier</li></ul></td>
+                                            <td>PUBREC に対する応答<br>メッセージの解放通知 (QoS 2 の 2 段階目)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>PUBCOMP</td>
+                                            <td>7</td>
+                                            <td colspan="2">双方向</td>
+                                            <td><ul><li>Packet Identifier</li></ul></td>
+                                            <td>PUBREL に対する応答<br>QoS 2 の完了通知 (QoS 2 の 3 段階目)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>SUBSCRIBE</td>
+                                            <td>8</td>
+                                            <td>クライアント(Sub)</td>
+                                            <td>ブローカ</td>
+                                            <td><ul><li>Packet Identifier</li><li>Topic Filter</li><li>Requested QoS</li></ul></td>
+                                            <td>トピックの購読要求</td>
+                                        </tr>
+                                        <tr>
+                                            <td>SUBACK</td>
+                                            <td>9</td>
+                                            <td>ブローカ</td>
+                                            <td>クライアント(Sub)</td>
+                                            <td><ul><li>Packet Identifier</li><li>Return Code (許可された QoS / 失敗)</li></ul></td>
+                                            <td>SUBSCRIBE に対する応答</td>
+                                        </tr>
+                                        <tr>
+                                            <td>UNSUBSCRIBE</td>
+                                            <td>10</td>
+                                            <td>クライアント(Sub)</td>
+                                            <td>ブローカ</td>
+                                            <td><ul><li>Packet Identifier</li><li>Topic Filter</li></ul></td>
+                                            <td>トピックの購読解除要求</td>
+                                        </tr>
+                                        <tr>
+                                            <td>UNSUBACK</td>
+                                            <td>11</td>
+                                            <td>ブローカ</td>
+                                            <td>クライアント(Sub)</td>
+                                            <td><ul><li>Packet Identifier</li></ul></td>
+                                            <td>UNSUBSCRIBE に対する応答</td>
+                                        </tr>
+                                        <tr>
+                                            <td>PINGREQ</td>
+                                            <td>12</td>
+                                            <td>クライアント(Pub/Sub)</td>
+                                            <td>ブローカ</td>
+                                            <td><ul><li>なし</li></ul></td>
+                                            <td>生存確認要求<br>Keep Alive 期間内に他のパケットを送らない場合に送信する</td>
+                                        </tr>
+                                        <tr>
+                                            <td>PINGRESP</td>
+                                            <td>13</td>
+                                            <td>ブローカ</td>
+                                            <td>クライアント(Pub/Sub)</td>
+                                            <td><ul><li>なし</li></ul></td>
+                                            <td>PINGREQ に対する応答</td>
+                                        </tr>
+                                        <tr>
+                                            <td>DISCONNECT</td>
+                                            <td>14</td>
+                                            <td>クライアント(Pub/Sub)<br>(5.0 ではブローカも可)</td>
+                                            <td>ブローカ<br>(5.0 ではクライアントも可)</td>
+                                            <td><ul><li>なし (5.0 では Reason Code)</li></ul></td>
+                                            <td>正常な切断通知</td>
+                                        </tr>
+                                        <tr>
+                                            <td>AUTH ※5.0 のみ</td>
+                                            <td>15</td>
+                                            <td colspan="2">双方向</td>
+                                            <td><ul><li>Reason Code</li><li>Authentication Method</li><li>Authentication Data</li></ul></td>
+                                            <td>拡張認証(チャレンジ/レスポンス認証)のやり取り</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <h3 class="pt-4 mt-4 border-bottom fw-bold" id="mqtt-flag">
+                                MQTTフラグ
+                            </h3>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>フラグ</th>
+                                            <th>説明</th>
+                                            <th>値</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Retain (PUBLISH)</td>
+                                            <td>ブローカがトピックごとに最新メッセージ1件を保持し、新規購読者へ即座に配信する機能</td>
+                                            <td><ul><li>0b1 : 有効</li><li>0b0 : 無効</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td>DUP (PUBLISH)</td>
+                                            <td>再送されたパケットかどうかを示す<br>QoS 0 では常に 0b0</td>
+                                            <td><ul><li>0b1 : 再送</li><li>0b0 : 初回送信</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td>QoS (PUBLISH)</td>
+                                            <td>メッセージ配信の品質レベル (2 ビット)</td>
+                                            <td><ul><li>0b00 : QoS 0 (最大 1 回)</li><li>0b01 : QoS 1 (最低 1 回)</li><li>0b10 : QoS 2 (ちょうど 1 回)</li><li>0b11 : 不正</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Clean Session (CONNECT)</td>
+                                            <td>セッション状態(購読情報や未配信メッセージ)を破棄するかどうか<br>5.0 では Clean Start</td>
+                                            <td><ul><li>0b1 : 破棄して新規セッション開始</li><li>0b0 : 前回のセッションを再開</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Will Flag (CONNECT)</td>
+                                            <td>異常切断時にブローカが代理送信する Will メッセージを指定するかどうか</td>
+                                            <td><ul><li>0b1 : 指定する</li><li>0b0 : 指定しない</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Will QoS (CONNECT)</td>
+                                            <td>Will メッセージの QoS (2 ビット)<br>Will Flag が 0b0 のときは 0b00 にする</td>
+                                            <td><ul><li>0b00 : QoS 0</li><li>0b01 : QoS 1</li><li>0b10 : QoS 2</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Will Retain (CONNECT)</td>
+                                            <td>Will メッセージを Retain として保持するかどうか<br>Will Flag が 0b0 のときは 0b0 にする</td>
+                                            <td><ul><li>0b1 : 有効</li><li>0b0 : 無効</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Username Flag (CONNECT)</td>
+                                            <td>ペイロードに User Name が含まれるかどうか</td>
+                                            <td><ul><li>0b1 : 含む</li><li>0b0 : 含まない</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Password Flag (CONNECT)</td>
+                                            <td>ペイロードに Password が含まれるかどうか</td>
+                                            <td><ul><li>0b1 : 含む</li><li>0b0 : 含まない</li></ul></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Session Present (CONNACK)</td>
+                                            <td>ブローカが前回のセッション状態を保持しているかどうか</td>
+                                            <td><ul><li>0b1 : 保持している</li><li>0b0 : 保持していない</li></ul></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+
                             <h3 class="pt-4 mt-4 border-bottom fw-bold" id="moq">
                                 MQTT over QUIC
                             </h3>
                             <p>
-                                &emsp;MQTT over QUICは、MQTTのトランスポート層をTCPからQUICに置き換える方式である。MQTTのパケット形式やPub/Subの仕組み自体は変わらず、これらをQUICのストリーム上で運ぶ
+                                &emsp;MQTT over QUICは、MQTTのトランスポート層をTCPからQUICに置き換える方式である。MQTTのパケット形式やPub/Subの仕組み自体は変わらず、これらをQUICのストリーム上で運ぶ<br>
                                 &emsp;EMQXでは、クライアントがQUIC接続を開始して<b>双方向ストリーム</b>を作成し、そのストリーム上でEMQXとクライアントがMQTTパケットをやり取りする
                             </p>
                             
+                            <h3 class="pt-4 mt-4 border-bottom fw-bold" id="mqtt-seq">
+                                MQTT 処理手順
+                            </h3>
+                            <h4 class="pt-4 mt-4 fw-bold">
+                                QoS 0
+                            </h4>
+                            <div class="mermaid-source">
+sequenceDiagram
+    %%{
+        init: {
+            'theme':'base',
+            'themeVariables': { 
+                'fontFamily' : 'HGPGothicE, trebuchet ms, verdana, arial',
+                'primaryColor': '#EEE',
+                'primaryTextColor': '#000000',
+                'primaryBorderColor': '#000000',
+                'lineColor': '#000000',
+                'secondaryColor': '#EEE'
+            }
+        }
+    }%%
+    autonumber
+    participant Pub as パブリッシャ
+    participant Broker as ブローカ
+    participant Sub as サブスクライバ
+
+    %% **パブリッシャの接続**
+    rect rgba(100, 150, 255, 0.15)
+        Note over Pub,Broker: TCP / TLS / QUIC ハンドシェイク
+    end
+    Pub->>Broker: CONNECT
+    Broker->>Pub: CONNACK
+
+    %% **サブスクライバの接続と購読**
+    rect rgba(100, 150, 255, 0.15)
+        Note over Broker,Sub: TCP / TLS / QUIC ハンドシェイク
+    end
+    Sub->>Broker: CONNECT
+    Broker->>Sub: CONNACK
+    Sub->>Broker: SUBSCRIBE (QoS 0)
+    Broker->>Sub: SUBACK
+
+    %% **メッセージの配信 (QoS 0)**
+    Note over Pub,Sub: PUBLISH は接続したまま何度でも送れる
+    Pub->>Broker: PUBLISH (QoS 0)
+    Broker->>Broker: 購読者の検索
+    Broker->>Sub: PUBLISH (QoS 0)
+    Sub->>Sub: アプリケーションへ引き渡し
+
+    %% **切断**
+    Note over Pub,Sub: MQTT 接続を終了する処理
+    Pub->>Broker: DISCONNECT
+    Sub->>Broker: DISCONNECT
+                            </div>
+                            <div id="md-mqtt-qos0">
+
+| ステップ | 送信者 | 受信者 | 送信物 | 格納場所 | 受信後の処理 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | パブリッシャ | ブローカ | CONNECT<ul><li>ClientId</li><li>Keep Alive</li><li>Clean Start (0b1)</li><li>Session Expiry Interval (0)</li><li>Username / Password</li><li>Will (任意)</li></ul> | ブローカのセッション情報 | Username / Password で認証する<br>ClientId でセッションを新規作成する (Clean Start が 0b1 のため)<br>Keep Alive の監視を開始する |
+| 2 | ブローカ | パブリッシャ | CONNACK<ul><li>Session Present (0b0)</li><li>Reason Code (0x00 : 成功)</li></ul> | パブリッシャのコネクション状態 | Reason Code が 0x00 (成功) であることを確認する<br>PUBLISH を送信できる状態になる |
+| 3 | サブスクライバ | ブローカ | CONNECT<ul><li>ClientId</li><li>Keep Alive</li><li>Clean Start (0b1)</li><li>Session Expiry Interval (0)</li><li>Username / Password</li></ul> | ブローカのセッション情報 | Username / Password で認証する<br>ClientId でセッションを新規作成する (Clean Start が 0b1 のため)<br>Keep Alive の監視を開始する |
+| 4 | ブローカ | サブスクライバ | CONNACK<ul><li>Session Present (0b0)</li><li>Reason Code (0x00 : 成功)</li></ul> | サブスクライバのコネクション状態 | Reason Code が 0x00 (成功) であることを確認する<br>SUBSCRIBE を送信できる状態になる |
+| 5 | サブスクライバ | ブローカ | SUBSCRIBE<ul><li>Packet Identifier</li><li>Topic Filter</li><li>Subscription Options (Maximum QoS : QoS 0)</li></ul> | ブローカの購読テーブル | Topic Filter・ClientId・Subscription Options (Maximum QoS など) の対応を購読テーブルに登録する |
+| 6 | ブローカ | サブスクライバ | SUBACK<ul><li>Packet Identifier</li><li>Reason Code (0x00 : QoS 0 で購読許可)</li></ul> | サブスクライバの購読状態 | Packet Identifier から対応する SUBSCRIBE を特定する<br>Reason Code が 0x80 以上 (失敗) でないことを確認する<br>メッセージの受信待ちになる |
+| 7 | パブリッシャ | ブローカ | PUBLISH<ul><li>Topic Name</li><li>Payload</li><li>QoS (QoS 0)</li><li>Retain (0b0)</li><li>DUP (0b0)</li><li>Packet Identifier : なし (QoS 0 のため)</li></ul> | なし<br>(QoS 0 は再送用に保持しない) | ブローカは PUBLISH を受信する<br>応答 (PUBACK) は返さない |
+| 8 | ブローカ | 送信なし<br>(内部の処理) | なし | ブローカの購読テーブル<br>(参照のみ) | Topic Name に一致する Topic Filter を検索し、配信先のサブスクライバを決定する<br>配信 QoS は「パブリッシュ QoS と購読の Maximum QoS の小さい方」(QoS 0) になる<br>Retain が 0b1 の場合は保持メッセージも更新する (今回は 0b0 のため保持しない) |
+| 9 | ブローカ | サブスクライバ | PUBLISH<ul><li>Topic Name</li><li>Payload</li><li>QoS (QoS 0)</li><li>Retain (0b0)</li><li>DUP (0b0)</li><li>Packet Identifier : なし (QoS 0 のため)</li></ul> | なし<br>(QoS 0 は再送用に保持しない) | サブスクライバは PUBLISH を受信する<br>応答 (PUBACK) は返さない |
+| 10 | サブスクライバ | 送信なし<br>(内部の処理) | なし | サブスクライバのアプリケーションのメモリ | Topic Name と Payload をアプリケーション (コールバック) に引き渡す |
+| 11 | パブリッシャ | ブローカ | DISCONNECT<ul><li>Reason Code (0x00 : 正常切断)</li></ul> | ブローカのセッション情報 | Reason Code が 0x00 のため、Will が登録されている場合は送信せずに破棄する<br>Session Expiry Interval が 0 のためセッション情報を破棄し、コネクションを閉じる |
+| 12 | サブスクライバ | ブローカ | DISCONNECT<ul><li>Reason Code (0x00 : 正常切断)</li></ul> | ブローカのセッション情報 | Session Expiry Interval が 0 のため購読情報を含むセッション情報を破棄し、コネクションを閉じる |
+
+                            </div>
+
+
+                            <h4 class="pt-4 mt-4 fw-bold">
+                                QoS 1
+                            </h4>
+                            <div class="mermaid-source">
+sequenceDiagram
+    %%{
+        init: {
+            'theme':'base',
+            'themeVariables': { 
+                'fontFamily' : 'HGPGothicE, trebuchet ms, verdana, arial',
+                'primaryColor': '#EEE',
+                'primaryTextColor': '#000000',
+                'primaryBorderColor': '#000000',
+                'lineColor': '#000000',
+                'secondaryColor': '#EEE'
+            }
+        }
+    }%%
+    autonumber
+    participant Pub as パブリッシャ
+    participant Broker as ブローカ
+    participant Sub as サブスクライバ
+
+    %% **パブリッシャの接続**
+    rect rgba(100, 150, 255, 0.15)
+        Note over Pub,Broker: TCP / TLS / QUIC ハンドシェイク
+    end
+    Pub->>Broker: CONNECT
+    Broker->>Pub: CONNACK
+
+    %% **サブスクライバの接続と購読**
+    rect rgba(100, 150, 255, 0.15)
+        Note over Broker,Sub: TCP / TLS / QUIC ハンドシェイク
+    end
+    Sub->>Broker: CONNECT
+    Broker->>Sub: CONNACK
+    Sub->>Broker: SUBSCRIBE (QoS 1)
+    Broker->>Sub: SUBACK
+
+    %% **メッセージの配信 (QoS 1)**
+    Note over Pub,Sub: PUBLISH は接続したまま何度でも送れる
+    Pub->>Pub: 送信キューに保存
+    Pub->>Broker: PUBLISH (QoS 1)
+    Note over Pub,Broker: PUBACK が届かない場合は DUP=0b1 で PUBLISH を再送
+    Broker->>Broker: 購読者の検索と送信キューへの保存
+    Broker->>Pub: PUBACK
+    Pub->>Pub: 送信キューから削除
+    Broker->>Sub: PUBLISH (QoS 1)
+    Note over Broker,Sub: PUBACK が届かない場合は DUP=0b1 で PUBLISH を再送
+    Sub->>Sub: アプリケーションへ引き渡し
+    Sub->>Broker: PUBACK
+    Broker->>Broker: 送信キューから削除
+
+    %% **切断**
+    Note over Pub,Sub: MQTT 接続を終了する処理
+    Pub->>Broker: DISCONNECT
+    Sub->>Broker: DISCONNECT
+                            </div>
+                            <div id="md-mqtt-qos1">
+
+| ステップ | 送信者 | 受信者 | 送信物 | 格納場所 | 受信後の処理 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | パブリッシャ | ブローカ | CONNECT<ul><li>ClientId</li><li>Keep Alive</li><li>Clean Start (0b1)</li><li>Session Expiry Interval (0)</li><li>Username / Password</li><li>Will (任意)</li></ul> | ブローカのセッション情報 | Username / Password で認証する<br>ClientId でセッションを新規作成する (Clean Start が 0b1 のため)<br>Keep Alive の監視を開始する |
+| 2 | ブローカ | パブリッシャ | CONNACK<ul><li>Session Present (0b0)</li><li>Reason Code (0x00 : 成功)</li></ul> | パブリッシャのコネクション状態 | Reason Code が 0x00 (成功) であることを確認する<br>PUBLISH を送信できる状態になる |
+| 3 | サブスクライバ | ブローカ | CONNECT<ul><li>ClientId</li><li>Keep Alive</li><li>Clean Start (0b1)</li><li>Session Expiry Interval (0)</li><li>Username / Password</li></ul> | ブローカのセッション情報 | Username / Password で認証する<br>ClientId でセッションを新規作成する (Clean Start が 0b1 のため)<br>Keep Alive の監視を開始する |
+| 4 | ブローカ | サブスクライバ | CONNACK<ul><li>Session Present (0b0)</li><li>Reason Code (0x00 : 成功)</li></ul> | サブスクライバのコネクション状態 | Reason Code が 0x00 (成功) であることを確認する<br>SUBSCRIBE を送信できる状態になる |
+| 5 | サブスクライバ | ブローカ | SUBSCRIBE<ul><li>Packet Identifier</li><li>Topic Filter</li><li>Subscription Options (Maximum QoS : QoS 1)</li></ul> | ブローカの購読テーブル | Topic Filter・ClientId・Subscription Options (Maximum QoS など) の対応を購読テーブルに登録する |
+| 6 | ブローカ | サブスクライバ | SUBACK<ul><li>Packet Identifier</li><li>Reason Code (0x01 : QoS 1 で購読許可)</li></ul> | サブスクライバの購読状態 | Packet Identifier から対応する SUBSCRIBE を特定する<br>Reason Code が 0x80 以上 (失敗) でないことを確認する<br>メッセージの受信待ちになる |
+| 7 | パブリッシャ | 送信なし<br>(内部の処理) | なし | パブリッシャの送信キュー<br>(未確認メッセージ) | メッセージに Packet Identifier を割り当てて送信キューに保存する<br>PUBACK を受信するまで削除しない<br>一定時間内に PUBACK が届かない場合は、DUP を 0b1 にして再送する |
+| 8 | パブリッシャ | ブローカ | PUBLISH<ul><li>Topic Name</li><li>Payload</li><li>QoS (QoS 1)</li><li>Retain (0b0)</li><li>DUP (0b0)</li><li>Packet Identifier</li></ul> | ブローカのメッセージストア | ブローカは PUBLISH を受信し、メッセージと Packet Identifier を保存する |
+| 9 | ブローカ | 送信なし<br>(内部の処理) | なし | サブスクライバ宛ての送信キュー<br>(購読テーブルは参照のみ) | Topic Name に一致する Topic Filter を検索し、配信先のサブスクライバを決定する<br>配信 QoS は「パブリッシュ QoS と購読の Maximum QoS の小さい方」(QoS 1) になる<br>サブスクライバ宛ての Packet Identifier を割り当てて送信キューに保存する<br>PUBACK を受信するまで削除しない |
+| 10 | ブローカ | パブリッシャ | PUBACK<ul><li>Packet Identifier</li><li>Reason Code (0x00 : 成功)</li></ul> | なし | Packet Identifier から、送信キューの対応するメッセージを特定する<br>Reason Code が 0x80 未満 (エラーでない) ことを確認する |
+| 11 | パブリッシャ | 送信なし<br>(内部の処理) | なし | パブリッシャの送信キュー<br>(メッセージを削除) | 特定したメッセージを送信キューから削除する (パブリッシャ側の送信が完了する) |
+| 12 | ブローカ | サブスクライバ | PUBLISH<ul><li>Topic Name</li><li>Payload</li><li>QoS (QoS 1)</li><li>Retain (0b0)</li><li>DUP (0b0)</li><li>Packet Identifier (ブローカが割り当てた値)</li></ul> | サブスクライバの受信メッセージ情報 | サブスクライバは PUBLISH を受信し、Packet Identifier を記録する |
+| 13 | サブスクライバ | 送信なし<br>(内部の処理) | なし | サブスクライバのアプリケーションのメモリ | Topic Name と Payload をアプリケーション (コールバック) に引き渡す |
+| 14 | サブスクライバ | ブローカ | PUBACK<ul><li>Packet Identifier</li><li>Reason Code (0x00 : 成功)</li></ul> | なし | Packet Identifier から、送信キューの対応するメッセージを特定する<br>Reason Code が 0x80 未満 (エラーでない) ことを確認する |
+| 15 | ブローカ | 送信なし<br>(内部の処理) | なし | サブスクライバ宛ての送信キュー<br>(メッセージを削除) | 特定したメッセージを送信キューから削除する (配信が完了する) |
+| 16 | パブリッシャ | ブローカ | DISCONNECT<ul><li>Reason Code (0x00 : 正常切断)</li></ul> | ブローカのセッション情報 | Reason Code が 0x00 のため、Will が登録されている場合は送信せずに破棄する<br>Session Expiry Interval が 0 のためセッション情報を破棄し、コネクションを閉じる |
+| 17 | サブスクライバ | ブローカ | DISCONNECT<ul><li>Reason Code (0x00 : 正常切断)</li></ul> | ブローカのセッション情報 | Session Expiry Interval が 0 のため購読情報を含むセッション情報を破棄し、コネクションを閉じる |
+
+                            </div>
 
                         </article>
                     </div>
@@ -337,7 +694,16 @@ sudo systemctl restart emqx.service</code></pre>
                                         <a href="#mqtt-qos">MQTT QoS</a>
                                     </li>
                                     <li>
+                                        <a href="#mqtt-packet">MQTTパケットの種類</a>
+                                    </li>
+                                    <li>
+                                        <a href="#mqtt-flag">MQTTフラグ</a>
+                                    </li>
+                                    <li>
                                         <a href="#moq">MQTT over QUIC</a>
+                                    </li>
+                                    <li>
+                                        <a href="#mqtt-seq">MQTT 処理手順</a>
                                     </li>
                                 </ol>
                             </div>
@@ -359,6 +725,8 @@ sudo systemctl restart emqx.service</code></pre>
         <script src="/view/tips/tips.js"></script>
         <script src="/view/pagination.js"></script>
         <script src="/view/md.js"></script>
+        <script src="/view/mermaid.min.js"></script>
+        <script src="/view/createUML.js"></script>
         <script>
             hljs.highlightAll();
             embedded_html("/template/styleConfig.html", "styleList");
@@ -371,6 +739,8 @@ sudo systemctl restart emqx.service</code></pre>
             const mdLists = [
                 "md-mqtt-role",
                 "md-mqtt-qos",
+                "md-mqtt-qos0",
+                "md-mqtt-qos1"
             ];
 
             window.addEventListener(
@@ -388,6 +758,18 @@ sudo systemctl restart emqx.service</code></pre>
                     }
                 }
             )
+
+            window.addEventListener(
+                'load',
+                () => {
+                    setTimeout(
+                        () => {
+                            new MermaidUMLByClass({ className: "mermaid-source" });
+                        },
+                        300
+                    );
+                }
+            );
         </script>
     </footer>
 </html>
