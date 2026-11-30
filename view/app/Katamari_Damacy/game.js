@@ -88,6 +88,55 @@ class KatamariDamacy {
    * }
    * ```
    */
+    /**
+     * ### read_jsメソッド
+     *
+     * 外部のJSファイルを `<script>` タグとして読み込む。
+     * グローバル関数ではなくクラスのメソッドなので、他のスクリプトの関数名と衝突しない。
+     * 読み込み済みのファイルは `this.scriptPromises` に記録する。
+     *
+     * | 種別 | 名前 | 型 | デフォルト | 説明 |
+     * | --- | --- | --- | --- | --- |
+     * | 引数 | `file` | `string` | `"/view/control.js"` | 読み込むJSファイルのパス |
+     * | 戻り値 | - | `Promise<void>` | - | 読み込み完了で解決、失敗で拒否される |
+     *
+     * #### 重複読み込みの扱い
+     *
+     * | 状況 | 動作 |
+     * | --- | --- |
+     * | 同じ `file` が読み込み中・読み込み済み | 新たに `<script>` を作らず、同じPromiseを返す |
+     * | 読み込み失敗 | 記録を破棄するので、再度呼べば再試行できる |
+     *
+     * #### 使用例
+     *
+     * ```js
+     * this.read_js("/view/control.js").then(() => { ... });
+     * ```
+     *
+     * @param {string} [file="/view/control.js"] 読み込むJSファイルのパス
+     * @returns {Promise<void>} 読み込み完了で解決されるPromise
+     */
+    read_js(file = "/view/control.js") {
+        const cache = this.scriptPromises;
+
+        if (cache.has(file)) return cache.get(file);
+
+        const promise = new Promise((resolve, reject) => {
+            const script = document.createElement("script");
+            script.src = file;
+            script.async = true;
+            script.onload = () => resolve();
+            script.onerror = () => {
+                cache.delete(file);     // 失敗時は再試行できるようにする
+                script.remove();
+                reject(new Error(`${file} を読み込めませんでした`));
+            };
+            document.head.appendChild(script);
+        });
+        cache.set(file, promise);
+        return promise;
+    }
+
     constructor(
         htmlStructure,
         difficulty,
@@ -96,6 +145,9 @@ class KatamariDamacy {
         this.htmlStructure  = htmlStructure;
         this.difficulty     = difficulty;
         this.stages         = stages;
+        this.scriptPromises = new Map();                    // read_js の読み込み状況 (ファイルパス → Promise)
+        this.storage        = null;                         // control.js 読み込み後に LocalStorageControl が入る
+        this.init_storage();
         this.config =   {
             "features" : {
                 "pause"                     : true,
@@ -108,7 +160,8 @@ class KatamariDamacy {
                 "minimap"                   : true
             },
             "storage":{
-                "score"                     : "katamariHighScore"
+                "score"                     : "katamariHighScore",
+                "tutorial"                  : "katamariTutorialShown"
             },
             "sound" : {
                 "baseFreq"                  : 440,
@@ -325,17 +378,117 @@ class KatamariDamacy {
         osc.start();
         osc.stop(this.audioContext.currentTime + 0.5);
     }
+    /**
+     * ### init_storageメソッド
+     *
+     * `control.js` を読み込み、`LocalStorageControl` を `this.storage` に設定する。
+     * `await` は使わず、読み込み完了時に `then` で設定する。
+     *
+     * | 状況 | 動作 |
+     * | --- | --- |
+     * | HTMLで `control.js` を読み込み済み | 即座に `this.storage` を設定する |
+     * | 未読み込み | `this.read_js` で読み込み、完了後に `this.storage` を設定する |
+     * | 読み込み失敗 | `console.error` を出力し、`this.storage` は `null` のまま |
+     *
+     * | 種別 | 名前 | 型 | 説明 |
+     * | --- | --- | --- | --- |
+     * | 引数 | なし | - | - |
+     * | 戻り値 | - | `void` | なし |
+     */
+    init_storage() {
+        if (typeof LocalStorageControl !== "undefined") {
+            this.storage = new LocalStorageControl();
+            return;
+        }
+        this.read_js()
+            .then(() => { this.storage = new LocalStorageControl(); })
+            .catch((e) => console.error(e));
+    }
+    /**
+     * ### storage_readメソッド
+     *
+     * `this.storage` が未準備でも安全に読み込む。
+     *
+     * | 種別 | 名前 | 型 | 説明 |
+     * | --- | --- | --- | --- |
+     * | 引数 | `name` | `string` | 読み込むタグ名 |
+     * | 戻り値 | - | `string` \| `null` | 保存されている値。未準備・存在しない場合は `null` |
+     *
+     * @param {string} name 読み込むタグ名
+     * @returns {string|null} 保存されている値
+     */
+    storage_read(name) {
+        return this.storage ? this.storage.read(name) : null;
+    }
+    /**
+     * ### storage_writeメソッド
+     *
+     * `this.storage` が未準備でも安全に書き込む。
+     *
+     * | 種別 | 名前 | 型 | 説明 |
+     * | --- | --- | --- | --- |
+     * | 引数 | `name` | `string` | 書き込むタグ名 |
+     * | 引数 | `value` | `string` | 書き込む値 |
+     * | 戻り値 | - | `boolean` | 成功なら `true`。未準備・失敗なら `false` |
+     *
+     * @param {string} name 書き込むタグ名
+     * @param {string} value 書き込む値
+     * @returns {boolean} 書き込みに成功したか
+     */
+    storage_write(name, value) {
+        return this.storage ? this.storage.write(name, value) : false;
+    }
+    /**
+     * ### saveメソッド
+     *
+     * ハイスコアを超えていた場合のみ `LocalStorageControl` で保存する。
+     *
+     * | 種別 | 名前 | 型 | 説明 |
+     * | --- | --- | --- | --- |
+     * | 引数 | `score` | `number` | 今回のスコア |
+     * | 戻り値 | - | `boolean` | 新記録として保存できた場合 `true`、それ以外は `false` |
+     *
+     * @param {number} score 今回のスコア
+     * @returns {boolean} 新記録として保存できたか
+     */
     save(score) {
         if (!this.config["features"]["highScore"]) return false;
         if (score > this.get_score()) {
-            localStorage.setItem(this.config["storage"]["score"], score);
-            return true;
+            return this.storage_write(this.config["storage"]["score"], score);
         }
         return false;
     }
+    /**
+     * ### get_scoreメソッド
+     *
+     * `LocalStorageControl` からハイスコアを読み込む。
+     *
+     * | 種別 | 名前 | 型 | 説明 |
+     * | --- | --- | --- | --- |
+     * | 引数 | なし | - | - |
+     * | 戻り値 | - | `number` | ハイスコア。未保存・機能無効・数値でない場合は `0` |
+     *
+     * @returns {number} ハイスコア
+     */
     get_score() {
         if (!this.config["features"]["highScore"]) return 0;
-        return parseInt(localStorage.getItem(this.config["storage"]["score"]) || '0');
+        const value = parseInt(this.storage_read(this.config["storage"]["score"]) || '0', 10);
+        return Number.isNaN(value) ? 0 : value;
+    }
+    /**
+     * ### is_tutorial_shownメソッド
+     *
+     * チュートリアルを表示済みか `LocalStorageControl` で調べる。
+     *
+     * | 種別 | 名前 | 型 | 説明 |
+     * | --- | --- | --- | --- |
+     * | 引数 | なし | - | - |
+     * | 戻り値 | - | `boolean` | 表示済みなら `true` |
+     *
+     * @returns {boolean} 表示済みか
+     */
+    is_tutorial_shown() {
+        return this.storage_read(this.config["storage"]["tutorial"]) !== null;
     }
     display() {
         if (!this.config["features"]["highScore"]) return;
@@ -350,7 +503,7 @@ class KatamariDamacy {
         } 
         else {
             this.currentStage = this.stages["city"];
-            if (this.config["features"]["tutorial"] && !localStorage.getItem('katamariTutorialShown')) {
+            if (this.config["features"]["tutorial"] && !this.is_tutorial_shown()) {
                 document.getElementById(this.htmlStructure["tutorialID"]).style.display = 'flex';
             } 
             else {
@@ -361,7 +514,7 @@ class KatamariDamacy {
     select_stage(stage) {
         this.currentStage = this.stages[stage];
         document.getElementById('stageSelect').style.display = 'none';
-        if (this.config["features"]["tutorial"] && !localStorage.getItem('katamariTutorialShown')) {
+        if (this.config["features"]["tutorial"] && !this.is_tutorial_shown()) {
             document.getElementById(this.htmlStructure["tutorialID"]).style.display = 'flex';
         } 
         else {
@@ -370,7 +523,7 @@ class KatamariDamacy {
     }
     start_game() {
         if (this.config["features"]["tutorial"]) {
-            localStorage.setItem('katamariTutorialShown', 'true');
+            this.storage_write(this.config["storage"]["tutorial"], 'true');
         }
         this.gameState.gameTime = this.currentDifficulty["timeLimit"];
         this.gameState.goalCount = this.currentDifficulty["targetCount"];
