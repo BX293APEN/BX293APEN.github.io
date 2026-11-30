@@ -305,6 +305,73 @@ class LocalStorageControl {
     }
 }
 
+/**
+ * # DownloadFile
+ *
+ * ボタンのクリックでファイルをダウンロードさせるクラス。
+ *
+ * ## コンストラクタ引数
+ *
+ * | 引数 | 型 | 既定値 | 説明 |
+ * |------|----|--------|------|
+ * | `placeID` | `string` | (必須) | クリックを受けるボタンの ID |
+ * | `content` | `string \| (() => string)` | (必須) | ファイルの中身。関数ならクリックのたびに呼び出す |
+ * | `fileName` | `string` | (必須) | 保存するファイル名 |
+ * | `mimeType` | `string` | `"text/plain"` | MIME タイプ |
+ *
+ * ## メンバ変数
+ *
+ * | 名前 | 型 | 説明 |
+ * |------|----|------|
+ * | `btn` | `HTMLElement` | クリックを受けるボタン |
+ * | `content` | `string \| (() => string)` | ファイルの中身、またはそれを返す関数 |
+ * | `fileName` | `string` | 保存するファイル名 |
+ * | `mimeType` | `string` | MIME タイプ |
+ *
+ * ## メソッド
+ *
+ * | 名前 | 引数 | 戻り値 | 説明 |
+ * |------|------|--------|------|
+ * | `download()` | なし | `void` | `File` を作ってダウンロードする |
+ * | `static save(file)` | `File \| Blob` と `string`(任意) | `void` | 与えられた `File` / `Blob` をダウンロードさせる(PNG 保存でも使う) |
+ */
+class DownloadFile{
+    constructor (
+        placeID,
+        content,
+        fileName,
+        mimeType = "text/plain"
+    ){
+        this.btn      = document.getElementById(placeID);
+        this.content  = content;
+        this.fileName = fileName;
+        this.mimeType = mimeType;
+        this.btn.addEventListener(
+            "click", () => {
+                this.download();
+            }
+        );
+    }
+    download(){
+        // 関数なら、クリックした時点の内容を取得する
+        const body = typeof this.content === "function"
+            ? this.content()
+            : this.content;
+        const file = new File([body], this.fileName, { type: this.mimeType });
+        DownloadFile.save(file);
+    }
+    static save(file, fileName = file.name){
+        const url  = URL.createObjectURL(file);
+        const a    = document.createElement("a");
+        a.href     = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+}
+
 
 /* ========================================================================
  * エクスポート
@@ -325,17 +392,15 @@ if (typeof module !== "undefined" && module.exports) {
  * 【参考】このcontrol.jsを外部から読み込む場合の関数の書き方
  * ========================================================================
  *
- * ## read_js関数
+ * ## read_js (オブジェクト内ではメソッド化してthis.read_js()で読みこむこと推奨)
  *
  * | 種別 | 名前 | 型 | デフォルト | 説明 |
  * | --- | --- | --- | --- | --- |
  * | 引数 | `file` | `string` | `"control.js"` | 読み込むJSファイルのパス |
  * | 戻り値 | - | `Promise<void>` | - | 読み込み完了で解決、失敗で拒否される |
- *
- * ### 定義
- *
+
  * ```js
- * function read_js(file = "control.js") {
+ * read_js(file = "/view/control.js") {
  *     return new Promise((resolve, reject) => {
  *         const script = document.createElement("script");
  *         script.src = file;
@@ -345,12 +410,8 @@ if (typeof module !== "undefined" && module.exports) {
  *         document.head.appendChild(script);
  *     });
  * }
- * ```
- *
- * ### 使用例
- *
- * ```js
- *  function read_js(file = "/view/control.js") {
+
+ *  read_js(file = "/view/control.js") {
  *      return new Promise((resolve, reject) => {
  *          if (document.querySelector(`script[data-read-js="${file}"]`) && typeof LocalStorageControl !== "undefined") {
  *              resolve();

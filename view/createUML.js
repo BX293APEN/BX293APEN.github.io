@@ -1,69 +1,14 @@
 /**
- * # DownloadFile
+ * # 依存ファイル
  *
- * ボタンのクリックでファイルをダウンロードさせるクラス。
+ * `DownloadFile` は本ファイルでは定義せず、`control.js` から読み込む。
  *
- * ## コンストラクタ引数
+ * | クラス | 定義元 | 使用箇所 | 読み込み方 |
+ * |--------|--------|----------|------------|
+ * | `DownloadFile` | `control.js` | `MermaidUML`(SVG 保存・PNG 保存) | `MermaidUML.read_js()` が `<script>` を動的に追加して読み込む |
  *
- * | 引数 | 型 | 既定値 | 説明 |
- * |------|----|--------|------|
- * | `placeID` | `string` | (必須) | クリックを受けるボタンの ID |
- * | `content` | `string \| (() => string)` | (必須) | ファイルの中身。関数ならクリックのたびに呼び出す |
- * | `fileName` | `string` | (必須) | 保存するファイル名 |
- * | `mimeType` | `string` | `"text/plain"` | MIME タイプ |
- *
- * ## メンバ変数
- *
- * | 名前 | 型 | 説明 |
- * |------|----|------|
- * | `btn` | `HTMLElement` | クリックを受けるボタン |
- * | `content` | `string \| (() => string)` | ファイルの中身、またはそれを返す関数 |
- * | `fileName` | `string` | 保存するファイル名 |
- * | `mimeType` | `string` | MIME タイプ |
- *
- * ## メソッド
- *
- * | 名前 | 引数 | 戻り値 | 説明 |
- * |------|------|--------|------|
- * | `download()` | なし | `void` | `File` を作ってダウンロードする |
- * | `static save(file)` | `File \| Blob` と `string`(任意) | `void` | 与えられた `File` / `Blob` をダウンロードさせる(PNG 保存でも使う) |
+ * - `control.js` を HTML 側で先に `<script>` 読み込みしている場合は、再読み込みしない
  */
-class DownloadFile{
-    constructor (
-        placeID,
-        content,
-        fileName,
-        mimeType = "text/plain"
-    ){
-        this.btn      = document.getElementById(placeID);
-        this.content  = content;
-        this.fileName = fileName;
-        this.mimeType = mimeType;
-        this.btn.addEventListener(
-            "click", () => {
-                this.download();
-            }
-        );
-    }
-    download(){
-        // 関数なら、クリックした時点の内容を取得する
-        const body = typeof this.content === "function"
-            ? this.content()
-            : this.content;
-        const file = new File([body], this.fileName, { type: this.mimeType });
-        DownloadFile.save(file);
-    }
-    static save(file, fileName = file.name){
-        const url  = URL.createObjectURL(file);
-        const a    = document.createElement("a");
-        a.href     = url;
-        a.download = fileName;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-    }
-}
 
 
 /**
@@ -357,22 +302,26 @@ class UMLClickAction{
  * | `pngScale` | `number` | `2` | PNG の拡大率(大きいほど高解像度) |
  * | `pngBackground` | `string` | `"#ffffff"` | PNG の背景色。`"transparent"` で透過 |
  * | `click` | `object` | `{}` | `UMLClickAction` に渡す設定(`left` / `right` / `menuItems` / `notify`) |
+ * | `controlJs` | `string` | `"/view/control.js"` | `DownloadFile` を含む control.js のパス(`/` から始まる絶対パス、または HTML ページからの相対パス) |
  *
  * ## メンバ変数
  *
  * | 名前 | 型 | 説明 |
  * |------|----|------|
+ * | `static loading` | `{[file: string]: Promise<void>}` | 読み込み中の control.js の Promise(二重読み込み防止用) |
  * | `uml` | `HTMLElement` | UML の出力欄 |
  * | `src` | `HTMLElement` | Mermaid コードの入力欄 |
  * | `name` | `string` | 保存ファイル名(拡張子なし) |
  * | `pngScale` | `number` | PNG の拡大率 |
  * | `pngBackground` | `string` | PNG の背景色 |
  * | `clickAction` | `UMLClickAction` | クリック動作を担当するオブジェクト |
+ * | `ready` | `Promise<void>` | control.js の読み込みと SVG 保存ボタンの設定が終わると解決する(読み込みに失敗しても解決し、失敗はコンソールに出力) |
  *
  * ## メソッド
  *
  * | 名前 | 引数 | 戻り値 | 説明 |
  * |------|------|--------|------|
+ * | `read_js(file)` | `string`(既定値 `"/view/control.js"`) | `Promise<void>` | control.js を `<script>` で読み込む。`DownloadFile` が既にあれば何もしない |
  * | `draw()` | なし | `void` | 入力欄のコードで UML を描き直す |
  * | `key_press(pressKey)` | `KeyboardEvent` | `void` | Enter で `draw()` を呼ぶ |
  * | `get_svg_text()` | なし | `string` | 描画中の SVG をシリアライズした文字列 |
@@ -380,6 +329,9 @@ class UMLClickAction{
  *
  * ## 補足
  *
+ * - SVG・PNG の保存には `control.js` の `DownloadFile` を使う。
+ *   `controlJs` のパスが HTML ページから見て正しくないと、保存ボタンが動かない
+ * - SVG 保存ボタンは control.js の読み込み後に有効になる(読み込みは通常ごく短時間)
  * - PNG は SVG を `<canvas>` に描いて作る。ブラウザによっては、
  *   図のラベルが `foreignObject`(HTML ラベル)の場合に canvas が汚染され保存に失敗することがある。
  *   その場合はコンソールにエラーを出し、画面には「PNG の保存に失敗しました」と表示する
@@ -401,6 +353,8 @@ class UMLClickAction{
  * ```
  */
 class MermaidUML{
+    static loading = {};   // 読み込み中の control.js の Promise(ファイルごと)
+
     constructor (
         {
             umlPlace, 
@@ -410,7 +364,8 @@ class MermaidUML{
             pngDl,
             pngScale      = 2,
             pngBackground = "#ffffff",
-            click         = {}
+            click         = {},
+            controlJs     = "/view/control.js"
         }={}
     ){
         this.uml           = document.getElementById(umlPlace);
@@ -429,15 +384,23 @@ class MermaidUML{
         );
         this.draw();
 
-        // SVG 保存(dl 指定時のみ)
-        if (dl) {
-            new DownloadFile(
-                dl,
-                () => this.get_svg_text(),          // クリック時に最新の SVG を取得
-                `${this.name}.svg`,
-                "image/svg+xml;charset=utf-8"
-            );
-        }
+        // control.js の読み込み後に SVG 保存ボタンを設定する(dl 指定時のみ)
+        this.ready = this.read_js(controlJs).then(
+            () => {
+                if (dl) {
+                    new DownloadFile(
+                        dl,
+                        () => this.get_svg_text(),          // クリック時に最新の SVG を取得
+                        `${this.name}.svg`,
+                        "image/svg+xml;charset=utf-8"
+                    );
+                }
+            },
+            (err) => {
+                console.error("control.js の読み込みに失敗しました:", err);
+                UMLClickAction.toast("control.js を読み込めませんでした");
+            }
+        );
 
         // PNG 保存(pngDl 指定時のみ)
         const menuItems = [...(click.menuItems || [])];
@@ -462,6 +425,44 @@ class MermaidUML{
             }
         );
     }
+    /**
+     * control.js を `<script>` で読み込む。
+     *
+     * | 種別 | 名前 | 型 | 既定値 | 説明 |
+     * |------|------|----|--------|------|
+     * | 引数 | `file` | `string` | `"/view/control.js"` | 読み込む JS ファイルのパス |
+     * | 戻り値 | - | `Promise<void>` | - | 読み込み完了で解決、失敗で拒否される |
+     *
+     * - `DownloadFile` が既に使える場合(HTML 側で読み込み済みなど)は何もせず解決する
+     * - 読み込み中に再度呼ばれた場合は同じ `Promise` を返す
+     *   (`control.js` は `class` を宣言しているため、2 回読み込むと再宣言エラーになる)
+     * - 失敗した場合は `<script>` を取り除くので、再度呼べば読み込みをやり直せる
+     */
+    read_js(file = "/view/control.js"){
+        if (typeof DownloadFile !== "undefined") {
+            return Promise.resolve();
+        }
+        if (MermaidUML.loading[file]) {
+            return MermaidUML.loading[file];
+        }
+        const promise = new Promise((resolve, reject) => {
+            const script = document.createElement("script");
+            script.src            = file;
+            script.async          = true;
+            script.dataset.readJs = file;
+            script.onload  = () => resolve();
+            script.onerror = () => {
+                script.remove();
+                reject(new Error(`${file} を読み込めませんでした`));
+            };
+            document.head.appendChild(script);
+        });
+        MermaidUML.loading[file] = promise;
+        // 失敗したら再試行できるよう記録を消す
+        promise.catch(() => { delete MermaidUML.loading[file]; });
+        return promise;
+    }
+
     draw(){
         this.uml.removeAttribute('data-processed');
         this.uml.textContent = this.src.value;
@@ -501,6 +502,7 @@ class MermaidUML{
             return;
         }
         try {
+            await this.ready;   // DownloadFile(control.js)の読み込み完了を待つ
             // 図の大きさ(viewBox 優先、なければ表示サイズ)
             const vb   = svg.viewBox && svg.viewBox.baseVal;
             const rect = svg.getBoundingClientRect();
