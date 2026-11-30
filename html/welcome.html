@@ -133,6 +133,11 @@
                     )
                 }
             );
+
+            const query = new QueryControl().read();
+            console.log(`クエリ一覧 
+${JSON.stringify(query, null, 4)}`
+            );
             
         </script>
     </footer>
