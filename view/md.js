@@ -151,7 +151,7 @@ class MarkDownLoader extends MarkDownParent {
             }
         ).catch(
             error => console.error(
-                "読み込みに失敗:", 
+                "[Load] [Fail]", 
                 error
             )
         );
@@ -184,7 +184,7 @@ class MarkDownMaker extends MarkDownParent {
             }
         ).catch(
             error => console.error(
-                "読み込みに失敗:", 
+                "[Load] [Fail]", 
                 error
             )
         );

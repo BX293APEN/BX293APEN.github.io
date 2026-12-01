@@ -33,10 +33,10 @@ class AdCheck {
         const result        = await this.checkScriptLoad();
         if (!result) {
             this.adCheckFlag = false;
-            console.log("広告がブロックされています");
+            console.log("[AdCheck] [Block] 広告がブロックされています");
         } 
         else {
-            console.log("広告が正常に読み込まれました");
+            console.log("[AdCheck] [Load] 広告が正常に読み込まれました");
         }
     }
 

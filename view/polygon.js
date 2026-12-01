@@ -102,6 +102,6 @@ class Polygon {
     def_func(){
         this.n = this.initPolygon + ((this.n + 0.1 - this.initPolygon) % (50 - this.initPolygon))
         console.clear();
-        console.log(`${this.n}角形`)
+        console.log(`[polygon] ${this.n}角形`)
     }
 }

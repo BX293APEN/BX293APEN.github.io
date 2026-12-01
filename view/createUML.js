@@ -111,14 +111,14 @@ class UMLClickAction{
         // 途中で stopPropagation() されても受けられるよう、どちらもキャプチャ段階で受ける
         this.target.addEventListener("click", (e) => {
             const el = this.find(e);
-            if (this.debug) console.log("[UMLClickAction] click", e.target, "->", el);
+            if (this.debug) console.log("[UMLClickAction] [click]", e.target, "->", el);
             if (el) this.run(this.left, e, el);
         }, true);
         // 他のスクリプトが contextmenu を止めていても受けられるよう、キャプチャ段階で受ける
         this.target.addEventListener("contextmenu", (e) => {
             if (this.right === "none") return;   // 標準のメニューを残す
             const el = this.find(e);
-            if (this.debug) console.log("[UMLClickAction] contextmenu", e.target, "->", el);
+            if (this.debug) console.log("[UMLClickAction] [contextmenu]", e.target, "->", el);
             if (!el) return;                     // 対象外の場所では標準のメニューを残す
             e.preventDefault();
             this.run(this.right, e, el);
@@ -397,7 +397,7 @@ class MermaidUML{
                 }
             },
             (err) => {
-                console.error("control.js の読み込みに失敗しました:", err);
+                console.error(`[Load] [Fail] control.js`, err);
                 UMLClickAction.toast("control.js を読み込めませんでした");
             }
         );
@@ -541,7 +541,7 @@ class MermaidUML{
             });
             DownloadFile.save(blob, `${this.name}.png`);
         } catch (err) {
-            console.error("PNG の保存に失敗しました:", err);
+            console.error("[Save] [Fail] PNG", err);
             UMLClickAction.toast("PNG の保存に失敗しました");
         }
     }
@@ -664,7 +664,7 @@ class MermaidUMLByClass{
                 this.uniqueMarkers(el);
             } catch (err) {
                 // 失敗した要素は元の文字列に戻して続行
-                console.error("Mermaid の変換に失敗しました:", err, el);
+                console.error("[Mermaid] [Fail]", err, el);
                 el.classList.remove("mermaid");
                 el.textContent = source;
             }

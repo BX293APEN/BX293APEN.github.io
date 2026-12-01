@@ -326,7 +326,7 @@ class TexText2Math {
     draw() {
         this.#queue = this.#queue
             .then(() => this.#render())
-            .catch((err) => console.error("TexText2Math: 変換に失敗しました:", err));
+            .catch((err) => console.error("[TexText2Math] [Fail] 数式変換", err));
         return this.#queue;
     }
 

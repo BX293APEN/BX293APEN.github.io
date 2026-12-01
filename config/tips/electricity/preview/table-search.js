@@ -37,7 +37,12 @@
  */
 function createTableSearch(opts) {
     const app = document.getElementById(opts.appId);
-    if (!app) { console.warn('createTableSearch: #' + opts.appId + ' がありません'); return; }
+    if (!app) { 
+        console.warn(
+            `[createTableSearch] [NotFound] #${opts.appId}`
+        ); 
+        return; 
+    }
     const input = document.getElementById(opts.inputId);
     const count = document.getElementById(opts.countId);
     const clear = document.getElementById(opts.clearId);
