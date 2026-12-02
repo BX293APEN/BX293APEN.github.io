@@ -670,6 +670,38 @@ sequenceDiagram
                             </div>
 
                         </article>
+                        <article class="blog-post">
+                            <h2 class="pt-4 mt-4 border-bottom fw-bold" id="mqtt-broker">
+                                MQTTブローカ比較
+                            </h2>
+                            <div id="md-mqtt-broker">
+
+| 項目 | EMQX | Mosquitto | NanoMQ | HiveMQ CE | VerneMQ |
+| --- | --- | --- | --- | --- | --- |
+| 開発元 | EMQ Technologies | Eclipse Foundation | EMQ Technologies | HiveMQ | VerneMQ / Octavo Labs |
+| 実装言語 | Erlang | C | C | Java | Erlang/OTP |
+| ライセンス | BSL 1.1(5.9〜)/ 5.8 以前は Apache 2.0 | EPL 2.0 / EDL 1.0 | MIT | Apache 2.0 | Apache 2.0 |
+| 最新版(参照時点) | Enterprise 6.2.0 / 6.3.0 | 2.1.3(2026-02) | 0.24.13(2026-04) | 2026.5 | 2.0.0(2024-04) |
+| 主な用途 | 大規模クラウド | 小規模・組込・学習 | エッジ・組込 | 企業内 | 大規模(OSS クラスタ) |
+| MQTT 5.0 | 対応 | 対応 | 対応(バージョン依存、要確認) | 対応 | 対応 |
+| クラスタリング | 対応(5.9〜は要ライセンス) | 標準では非対応 | 非対応(エッジ用途) | CE は非対応(Enterprise で対応) | 対応 |
+| QUIC リスナー(サーバ) | **対応** | 確認できず | 確認できず | 確認できず | 確認できず |
+| QUIC ブリッジ(クライアント) | 対応(EMQX Edge 経由) | 確認できず | 対応(ビルド時に有効化) | 確認できず | 確認できず |
+| 追加プロトコル | MQTT-SN / CoAP / LwM2M | なし(標準) | ZMQ / DDS 等ゲートウェイ | なし | なし |
+| ルールエンジン / データ連携 | 充実 | 限定的 | あり(軽量) | Extension SDK | プラグイン |
+| 管理 UI | Dashboard あり | 標準なし | 限定的 | 限定的(CE) | 限定的 |
+| 想定規模 | 数千万接続級(公称) | 数万接続程度まで | 数十万接続級(公称) | 中〜大規模 | 数百万接続級(公称) |
+| 導入の容易さ | 中(クラスタ構成は学習コストあり) | 高(単一バイナリ) | 高(軽量) | 中(JVM 必要) | 中 |
+| リソース消費 | 中〜大 | 小 | 極小 | 大(JVM) | 中 |
+| 公式パッケージの対象 | 主要 Linux の amd64 / arm64 | 多くのディストリビューションに収録 | 公式バイナリあり(QUIC 付きは非配布) | JVM があれば動作 | 主要 Linux 向け |
+| 非主流環境での扱い | ソースビルドが必要になりやすい | C なので移植しやすい | C なので移植しやすい | JVM 依存で比較的容易 | Erlang 環境が必要 |
+| 商用サポート | あり | 限定的 | あり(EMQ) | あり | あり(Octavo Labs) |
+| OSS として自由に使えるか | 5.9 以降は制限あり(BSL) | 自由 | 自由 | 自由(機能制限あり) | 自由 |
+| 開発の活発さ | 高 | 高 | 高 | 高 | 低め(最新リリースが 2024 年) |
+
+
+                            </div>
+                        </article>
                     </div>
 
 
@@ -704,6 +736,9 @@ sequenceDiagram
                                     </li>
                                     <li>
                                         <a href="#mqtt-seq">MQTT 処理手順</a>
+                                    </li>
+                                    <li>
+                                        <a href="#mqtt-broker">MQTTブローカ比較</a>
                                     </li>
                                 </ol>
                             </div>
@@ -740,7 +775,8 @@ sequenceDiagram
                 "md-mqtt-role",
                 "md-mqtt-qos",
                 "md-mqtt-qos0",
-                "md-mqtt-qos1"
+                "md-mqtt-qos1",
+                "md-mqtt-broker",
             ];
 
             window.addEventListener(
