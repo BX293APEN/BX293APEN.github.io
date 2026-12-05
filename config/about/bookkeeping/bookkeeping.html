@@ -52,7 +52,7 @@
             <div>
                 <button type="button" class="btn btn-sm btn-outline-primary" data-tag="計算式あり">
                     計算式あり 
-                    <span class="badge text-bg-light">140</span>
+                    <span class="badge text-bg-light">142</span>
                 </button>
                 <button type="button" class="btn btn-sm btn-outline-primary" data-tag="仕訳あり">
                     仕訳あり 
@@ -1280,10 +1280,10 @@
                     <td><span class="text-body-tertiary">—</span></td>
                     <td>補助記入帳</td>
                 </tr>
-                <tr data-tags="帳簿と記帳|帳簿">
-                    <th scope="row" class="name">商品有高帳<br>(しょうひんありだかちょう)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="帳簿と記帳">帳簿と記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="帳簿">帳簿</button></div></th>
+                <tr data-tags="帳簿と記帳|帳簿|計算式あり">
+                    <th scope="row" class="name">商品有高帳<br>(しょうひんありだかちょう)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="帳簿と記帳">帳簿と記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="帳簿">帳簿</button><button type="button" class="tag badge text-bg-secondary" data-tag="計算式あり">計算式あり</button></div></th>
                     <td>商品の受け入れや払い出しの都度、商品の種類ごとに、<ul><li>数量</li><li>単価</li><li>金額</li></ul>を記録して、<b>原価で</b>商品の増減及び、残高の管理を行う補助元帳</td>
-                    <td><span class="text-body-tertiary">—</span></td>
+                    <td><div class="boki-formula">\[\begin{flalign}& 移動平均単価 = \dfrac{仕入前の在庫金額 + 仕入(受入)金額}{仕入前の在庫数量 + 仕入(受入)数量} &\end{flalign}\]</div><div class="boki-formula">\[\begin{flalign}& 先入先出単価 = \dfrac{仕入原価}{仕入数量} &\end{flalign}\]</div></td>
                     <td><ul><li>補助元帳</li><li>払出単価は先入先出法か移動平均法で計算</li></ul></td>
                 </tr>
                 <tr data-tags="帳簿と記帳|帳簿">
@@ -1622,16 +1622,16 @@
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="取引の処理|商品売買(三分法)">
-                    <th scope="row" class="name">先入先出法<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="商品売買(三分法)">商品売買(三分法)</button></div></th>
+                <tr data-tags="取引の処理|商品売買(三分法)|計算式あり">
+                    <th scope="row" class="name">先入先出法(FIFO)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="商品売買(三分法)">商品売買(三分法)</button><button type="button" class="tag badge text-bg-secondary" data-tag="計算式あり">計算式あり</button></div></th>
                     <td>先に仕入れたものから先に払い出したと考える方法</td>
-                    <td><span class="text-body-tertiary">—</span></td>
+                    <td><div class="boki-formula">\[\begin{flalign}& 先入先出単価 = \dfrac{払出原価}{払出数量} &\end{flalign}\]</div></td>
                     <td>商品有高帳で使用</td>
                 </tr>
                 <tr data-tags="取引の処理|商品売買(三分法)|計算式あり">
                     <th scope="row" class="name">移動平均法<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="商品売買(三分法)">商品売買(三分法)</button><button type="button" class="tag badge text-bg-secondary" data-tag="計算式あり">計算式あり</button></div></th>
                     <td>仕入のたびに平均単価を計算する方法</td>
-                    <td><div class="boki-formula">\[\begin{flalign}& 移動平均単価 = \dfrac{払出前の在庫金額 + 受入金額}{払出前の在庫数量 + 受入数量} &\end{flalign}\]</div></td>
+                    <td><div class="boki-formula">\[\begin{flalign}& 移動平均単価 = \dfrac{仕入前の在庫金額 + 仕入(受入)金額}{仕入前の在庫数量 + 仕入(受入)数量} &\end{flalign}\]</div></td>
                     <td>商品有高帳で使用</td>
                 </tr>
                 <tr data-tags="取引の処理|商品売買(三分法)">
