@@ -18,8 +18,8 @@
                     <button type="button" class="btn btn-sm btn-outline-primary" data-tag="基本用語">基本用語 <span class="badge text-bg-light">27</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="5つの要素と増減ルール">5つの要素と増減ルール <span class="badge text-bg-light">13</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="借方">借方 <span class="badge text-bg-light">5</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="貸方">貸方 <span class="badge text-bg-light">5</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="取引の8要素">取引の8要素 <span class="badge text-bg-light">8</span></button>
                 </div>
                 <div class="pb-4">
-                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="勘定科目">勘定科目 <span class="badge text-bg-light">115</span></button><br>
-                    <button type="button" class="btn btn-sm btn-outline-primary" data-tag="資産 (Assets)の勘定">資産 (Assets)の勘定 <span class="badge text-bg-light">40</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="負債 (Liabilities)の勘定">負債 (Liabilities)の勘定 <span class="badge text-bg-light">22</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="純資産 (Net Assets)の勘定">純資産 (Net Assets)の勘定 <span class="badge text-bg-light">10</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="収益の勘定">収益の勘定 <span class="badge text-bg-light">9</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="費用の勘定">費用の勘定 <span class="badge text-bg-light">32</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="その他の勘定">その他の勘定 <span class="badge text-bg-light">2</span></button>
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="勘定科目">勘定科目 <span class="badge text-bg-light">117</span></button><br>
+                    <button type="button" class="btn btn-sm btn-outline-primary" data-tag="資産 (Assets)の勘定">資産 (Assets)の勘定 <span class="badge text-bg-light">40</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="負債 (Liabilities)の勘定">負債 (Liabilities)の勘定 <span class="badge text-bg-light">24</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="純資産 (Net Assets)の勘定">純資産 (Net Assets)の勘定 <span class="badge text-bg-light">10</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="収益の勘定">収益の勘定 <span class="badge text-bg-light">9</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="費用の勘定">費用の勘定 <span class="badge text-bg-light">32</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="その他の勘定">その他の勘定 <span class="badge text-bg-light">2</span></button>
                 </div>
                 <div class="pb-4">
                     <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="帳簿と記帳">帳簿と記帳 <span class="badge text-bg-light">55</span></button><br>
@@ -52,7 +52,7 @@
             <div>
                 <button type="button" class="btn btn-sm btn-outline-primary" data-tag="計算式あり">
                     計算式あり 
-                    <span class="badge text-bg-light">142</span>
+                    <span class="badge text-bg-light">144</span>
                 </button>
                 <button type="button" class="btn btn-sm btn-outline-primary" data-tag="仕訳あり">
                     仕訳あり 
@@ -758,9 +758,21 @@
                 </tr>
                 <tr data-tags="勘定科目|負債 (Liabilities)の勘定">
                     <th scope="row" class="name">借入金<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="勘定科目">勘定科目</button><button type="button" class="tag badge text-bg-secondary" data-tag="負債 (Liabilities)の勘定">負債 (Liabilities)の勘定</button></div></th>
-                    <td>他人から金銭を借りた義務</td>
+                    <td>借金のこと<br>他人から金銭を借りた義務</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="勘定科目|負債 (Liabilities)の勘定|計算式あり">
+                    <th scope="row" class="name">リコースローン<br>(遡及型ローン)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="勘定科目">勘定科目</button><button type="button" class="tag badge text-bg-secondary" data-tag="負債 (Liabilities)の勘定">負債 (Liabilities)の勘定</button><button type="button" class="tag badge text-bg-secondary" data-tag="計算式あり">計算式あり</button></div></th>
+                    <td>返済不能時、担保を売却しても借金が残った場合、個人の他の財産(給与・預金など)からも返済する義務があるローン</td>
+                    <td><div class="boki-formula">\[\begin{flalign}& 返済義務額 ＝ 借入残高 &\end{flalign}\]</div><br>※担保売却後も残債があれば全額支払う</td>
+                    <td>日本の一般的な住宅ローンや事業融資のほとんどがこれにあたる<br>金利は低め</td>
+                </tr>
+                <tr data-tags="勘定科目|負債 (Liabilities)の勘定|計算式あり">
+                    <th scope="row" class="name">ノンリコースローン<br>(非遡及型ローン)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="勘定科目">勘定科目</button><button type="button" class="tag badge text-bg-secondary" data-tag="負債 (Liabilities)の勘定">負債 (Liabilities)の勘定</button><button type="button" class="tag badge text-bg-secondary" data-tag="計算式あり">計算式あり</button></div></th>
+                    <td>返済不能時、対象の担保資産を手放せば、それ以上の返済義務(責任) を負わないローン</td>
+                    <td><div class="boki-formula">\[\begin{flalign}& 最大返済義務額 ＝ 担保資産の価値 &\end{flalign}\]</div><br><div class="boki-formula">\[\begin{flalign}& 残債 > 担保価値 &\end{flalign}\]</div> でも差額は免除</td>
+                    <td>不動産投資や大型プロジェクト融資などで使われる<br>貸し手のリスクが高いため金利は高め</td>
                 </tr>
                 <tr data-tags="勘定科目|負債 (Liabilities)の勘定">
                     <th scope="row" class="name">役員借入金<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="勘定科目">勘定科目</button><button type="button" class="tag badge text-bg-secondary" data-tag="負債 (Liabilities)の勘定">負債 (Liabilities)の勘定</button></div></th>

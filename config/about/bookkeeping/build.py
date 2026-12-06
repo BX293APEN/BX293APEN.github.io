@@ -99,7 +99,7 @@ class BookkeepingMD2HTML:
     FRAG_CLASS = "boki-nested"                                  # 差し込む HTML を包む `<div>` のクラス名
     CLASS_SEP = " > "               # 経路の表示用の区切り(エラーメッセージ用)
     # 簿記の内容ではない情報(何級か・出題区分表・試験年度・未確認の印)。残っているとエラーにする
-    CLEAN_NG = re.compile(r"区分表(?!示)|未確認|標準勘定科目表|20\d\d年|範囲外|[1-3１-３]級|出題|※|\d章を")
+    CLEAN_NG = re.compile(r"区分表(?!示)|未確認|標準勘定科目表|20\d\d年|範囲外|[1-3１-３]級|出題|\d章を")
 
     def __init__(
         self,
