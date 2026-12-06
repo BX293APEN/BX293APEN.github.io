@@ -19,7 +19,9 @@ class NetConnectionSrc2HTML:
     | メソッド | 役割 |
     |---|---|
     | `__init__` | パスの解決・テンプレートの読み込み |
-    | `load_words` | OSI層・接続方式・確認用ページの定義を読み込む |
+    | `load_words` | OSI層・OSI層の説明・接続方式・確認用ページの定義を読み込む |
+    | `layer_tag` | 層の番号からOSI層タグの文字列を作る |
+    | `title_attr` | OSI層タグの `title` 属性(層の説明)を返す |
     | `osi_of` | 「動作するOSI層」セルから、層の集合と接続方式の元表記を取り出す |
     | `conns_of` | 接続方式の元表記を、接続方式タグに変換する |
     | `parse` | 元の表を機器ごとのまとまりに分解する |
@@ -163,11 +165,13 @@ class NetConnectionSrc2HTML:
 
     def load_words(self):
         """
-        ## OSI層・接続方式・確認用ページの定義を読み込む
+        ## OSI層・OSI層の説明・接続方式・確認用ページの定義を読み込む
 
         | 設定する属性 | 型 | 説明 |
         |---|---|---|
         | `self.layers` | `dict[int, str]` | 層の番号 → 層の名前 |
+        | `self.layer_desc` | `dict[int, str]` | 層の番号 → 層の説明(ツールチップに出す) |
+        | `self.layer_title` | `dict[str, str]` | OSI層タグ名 → ツールチップの文字列(改行区切り) |
         | `self.conn_names` | `list[str]` | 上部に出す「接続方式」のタグ名(表示順) |
         | `self.conn_map` | `dict[str, list[str]]` | 元の表記(「動作するOSI層」列の2行目) → 付与する接続方式タグ |
         | `self.prev` | `str` | 確認用ページのひな形(`__CSS__` `__JS__` `__FRAGMENT__` を置換する) |
@@ -187,6 +191,27 @@ class NetConnectionSrc2HTML:
             6: "プレゼンテーション層",
             7: "アプリケーション層",
         }
+
+        # ## OSI層の説明(ツールチップ用)
+        #
+        # OSI層タグ(上部のボタン・表中のタグ)にマウスを載せると表示する。
+        # 出典はいずれも ISO/IEC 7498-1(OSI基本参照モデル)。
+        #
+        # | 要素 | 型 | 説明 |
+        # |---|---|---|
+        # | キー | `int` | 層の番号(1〜7)。`LAYERS` のキーと一致させる |
+        # | 値 | `str` | 層の役割の説明(出典付き) |
+        LAYER_DESC = {
+            1: "伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)",
+            2: "隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)",
+            3: "端末間の経路選択と中継 (ISO/IEC 7498-1)",
+            4: "端末間のデータ転送の信頼性確保 (ISO/IEC 7498-1)",
+            5: "通信の確立・維持・同期などの対話管理 (ISO/IEC 7498-1)",
+            6: "データの表現形式の変換 (ISO/IEC 7498-1)",
+            7: "アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)",
+        }
+        assert LAYER_DESC.keys() == LAYERS.keys(), \
+            "LAYERS と LAYER_DESC の層が一致しません"
 
         # ## 接続方式タグの表示順
         CONN_NAMES = [
@@ -238,6 +263,10 @@ __FRAGMENT__
 </html>
 """
         self.layers, self.conn_names, self.conn_map, self.prev = LAYERS, CONN_NAMES, CONN_MAP, PREVIEW
+        self.layer_desc = LAYER_DESC
+        self.layer_title = {
+            f"第{n}層 {name}": f"【第{n}層 {name}】\n{LAYER_DESC[n]}" for n, name in LAYERS.items()
+        }
 
     # 「第3層」「第3〜7層」を見つける正規表現。`〜` は全角の波ダッシュ
     LAYER_RE = re.compile(r"第(\d)(?:〜(\d))?層")
@@ -255,6 +284,23 @@ __FRAGMENT__
         | タグ | `str` | 例: `第7層 アプリケーション層` |
         """
         return f"第{n}層 {self.layers[n]}"
+
+    def title_attr(self, tag):
+        """
+        ## タグの `title` 属性を返す
+
+        OSI層タグには層の説明を付ける。接続方式タグには付けない。
+
+        | 引数 | 型 | 説明 |
+        |---|---|---|
+        | `tag` | `str` | タグ名 |
+
+        | 戻り値 | 型 | 説明 |
+        |---|---|---|
+        | 属性 | `str` | ` title="…"`(先頭に空白付き)。説明がなければ空文字列。改行は `&#10;` にして、ツールチップで改行されるようにする |
+        """
+        text = self.layer_title.get(tag)
+        return f' title="{html.escape(text).replace(chr(10), "&#10;")}"' if text else ""
 
     def osi_of(self, td):
         """
@@ -392,11 +438,11 @@ __FRAGMENT__
 
         | 戻り値 | 型 | 説明 |
         |---|---|---|
-        | HTML | `str` | `<button class="tag badge …" data-tag="…">…</button>` |
+        | HTML | `str` | `<button class="tag badge …" data-tag="…" title="…">…</button>`(`title` はOSI層タグのみ) |
         """
         esc = html.escape
         return (f'<button type="button" class="tag badge text-bg-{color}" '
-                f'data-tag="{esc(tag)}">{esc(tag)}</button>')
+                f'data-tag="{esc(tag)}"{self.title_attr(tag)}>{esc(tag)}</button>')
 
     def tbody_html(self, g):
         """
@@ -478,12 +524,12 @@ __FRAGMENT__
 
         | 戻り値 | 型 | 説明 |
         |---|---|---|
-        | HTML | `str` | ボタンの並び |
+        | HTML | `str` | ボタンの並び。`self.layer_title` に説明があるタグ(OSI層)には `title` 属性を付ける |
         """
         esc = html.escape
         btns = "".join(
             f"""\
-<button type="button" class="btn btn-sm btn-outline-primary" data-tag="{esc(n)}">
+<button type="button" class="btn btn-sm btn-outline-primary" data-tag="{esc(n)}"{self.title_attr(n)}>
                     {esc(n)} 
                     <span class="badge text-bg-light">{count[n]}</span>
                 </button>

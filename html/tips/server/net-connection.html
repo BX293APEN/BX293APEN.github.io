@@ -13,31 +13,31 @@
         <div class="pt-3 d-flex flex-wrap gap-1 align-items-center mb-1">
             <div class="me-1">OSI層</div>
             <div>
-                <button type="button" class="btn btn-sm btn-outline-primary" data-tag="第1層 物理層">
+                <button type="button" class="btn btn-sm btn-outline-primary" data-tag="第1層 物理層" title="【第1層 物理層】&#10;伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)">
                     第1層 物理層 
                     <span class="badge text-bg-light">24</span>
                 </button>
-                <button type="button" class="btn btn-sm btn-outline-primary" data-tag="第2層 データリンク層">
+                <button type="button" class="btn btn-sm btn-outline-primary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】&#10;隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)">
                     第2層 データリンク層 
                     <span class="badge text-bg-light">17</span>
                 </button>
-                <button type="button" class="btn btn-sm btn-outline-primary" data-tag="第3層 ネットワーク層">
+                <button type="button" class="btn btn-sm btn-outline-primary" data-tag="第3層 ネットワーク層" title="【第3層 ネットワーク層】&#10;端末間の経路選択と中継 (ISO/IEC 7498-1)">
                     第3層 ネットワーク層 
                     <span class="badge text-bg-light">11</span>
                 </button>
-                <button type="button" class="btn btn-sm btn-outline-primary" data-tag="第4層 トランスポート層">
+                <button type="button" class="btn btn-sm btn-outline-primary" data-tag="第4層 トランスポート層" title="【第4層 トランスポート層】&#10;端末間のデータ転送の信頼性確保 (ISO/IEC 7498-1)">
                     第4層 トランスポート層 
                     <span class="badge text-bg-light">6</span>
                 </button>
-                <button type="button" class="btn btn-sm btn-outline-primary" data-tag="第5層 セッション層">
+                <button type="button" class="btn btn-sm btn-outline-primary" data-tag="第5層 セッション層" title="【第5層 セッション層】&#10;通信の確立・維持・同期などの対話管理 (ISO/IEC 7498-1)">
                     第5層 セッション層 
                     <span class="badge text-bg-light">4</span>
                 </button>
-                <button type="button" class="btn btn-sm btn-outline-primary" data-tag="第6層 プレゼンテーション層">
+                <button type="button" class="btn btn-sm btn-outline-primary" data-tag="第6層 プレゼンテーション層" title="【第6層 プレゼンテーション層】&#10;データの表現形式の変換 (ISO/IEC 7498-1)">
                     第6層 プレゼンテーション層 
                     <span class="badge text-bg-light">4</span>
                 </button>
-                <button type="button" class="btn btn-sm btn-outline-primary" data-tag="第7層 アプリケーション層">
+                <button type="button" class="btn btn-sm btn-outline-primary" data-tag="第7層 アプリケーション層" title="【第7層 アプリケーション層】&#10;アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)">
                     第7層 アプリケーション層 
                     <span class="badge text-bg-light">11</span>
                 </button>
@@ -111,7 +111,8 @@
 <th class="name" scope="rowgroup">
                                                     WAF<br/>
                                                     (Web Application Firewall)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" type="button">第7層 アプリケーション層</button></div></th>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" title="【第7層 アプリケーション層】
+アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)" type="button">第7層 アプリケーション層</button></div></th>
 
 <td class="text-nowrap">
                                                     Webアプリケーションへの攻撃を<br/>
@@ -128,10 +129,12 @@
             </tbody>
             <tbody data-tags="第7層 アプリケーション層">
                 <tr>
-<th class="name" rowspan="2" scope="rowgroup">プロキシサーバ<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" type="button">第7層 アプリケーション層</button></div></th>
+<th class="name" rowspan="2" scope="rowgroup">プロキシサーバ<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" title="【第7層 アプリケーション層】
+アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)" type="button">第7層 アプリケーション層</button></div></th>
 
 <td rowspan="2">クライアントに代わって外部との通信を中継</td>
-<td>フォワードプロキシ<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" type="button">第7層 アプリケーション層</button></div></td>
+<td>フォワードプロキシ<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" title="【第7層 アプリケーション層】
+アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)" type="button">第7層 アプリケーション層</button></div></td>
 <td>
 <ul>
 <li>代理する通信 : 社内端末 → インターネット</li>
@@ -141,7 +144,8 @@
 </td>
 </tr>
                 <tr>
-<td>リバースプロキシ<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" type="button">第7層 アプリケーション層</button></div></td>
+<td>リバースプロキシ<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" title="【第7層 アプリケーション層】
+アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)" type="button">第7層 アプリケーション層</button></div></td>
 <td>
 <ul>
 <li>代理する通信 : 外部 → 社内サーバ</li>
@@ -153,7 +157,8 @@
             </tbody>
             <tbody data-tags="第7層 アプリケーション層">
                 <tr>
-<th class="name" scope="rowgroup">VPN装置<br/>(SSL-VPN)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" type="button">第7層 アプリケーション層</button></div></th>
+<th class="name" scope="rowgroup">VPN装置<br/>(SSL-VPN)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" title="【第7層 アプリケーション層】
+アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)" type="button">第7層 アプリケーション層</button></div></th>
 
 <td>TLS-VPN(SSL-VPN)の終端点となり、リモート端末からのHTTPS通信を受けて社内ネットワークへ接続させる装置</td>
 <td>-</td>
@@ -171,7 +176,9 @@
 <th class="name" rowspan="2" scope="rowgroup">
                                                     ロードバランサ<br/>
                                                     (負荷分散装置 LB)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" type="button">第4層 トランスポート層</button><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" type="button">第7層 アプリケーション層</button></div></th>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" title="【第4層 トランスポート層】
+端末間のデータ転送の信頼性確保 (ISO/IEC 7498-1)" type="button">第4層 トランスポート層</button><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" title="【第7層 アプリケーション層】
+アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)" type="button">第7層 アプリケーション層</button></div></th>
 
 <td rowspan="2">
 <ul>
@@ -179,7 +186,8 @@
 <li>可用性向上や特定サーバへの負荷集中防止の目的で利用</li>
 </ul>
 </td>
-<td>L7ロードバランサ<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" type="button">第7層 アプリケーション層</button></div></td>
+<td>L7ロードバランサ<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" title="【第7層 アプリケーション層】
+アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)" type="button">第7層 アプリケーション層</button></div></td>
 <td>
 <ul>
 <li>振り分けの判断材料 : HTTPヘッダやURLなどの内容</li>
@@ -188,7 +196,8 @@
 </tr>
                 <tr>
 
-<td>L4ロードバランサ<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" type="button">第4層 トランスポート層</button></div></td>
+<td>L4ロードバランサ<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" title="【第4層 トランスポート層】
+端末間のデータ転送の信頼性確保 (ISO/IEC 7498-1)" type="button">第4層 トランスポート層</button></div></td>
 <td>
 <ul>
 <li>振り分けの判断材料 : IPアドレス・ポート番号</li>
@@ -198,7 +207,11 @@
             </tbody>
             <tbody data-tags="第4層 トランスポート層|第5層 セッション層|第6層 プレゼンテーション層|第7層 アプリケーション層">
                 <tr>
-<th class="name" scope="rowgroup">ゲートウェイ<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" type="button">第4層 トランスポート層</button><button class="tag badge text-bg-secondary" data-tag="第5層 セッション層" type="button">第5層 セッション層</button><button class="tag badge text-bg-secondary" data-tag="第6層 プレゼンテーション層" type="button">第6層 プレゼンテーション層</button><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" type="button">第7層 アプリケーション層</button></div></th>
+<th class="name" scope="rowgroup">ゲートウェイ<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" title="【第4層 トランスポート層】
+端末間のデータ転送の信頼性確保 (ISO/IEC 7498-1)" type="button">第4層 トランスポート層</button><button class="tag badge text-bg-secondary" data-tag="第5層 セッション層" title="【第5層 セッション層】
+通信の確立・維持・同期などの対話管理 (ISO/IEC 7498-1)" type="button">第5層 セッション層</button><button class="tag badge text-bg-secondary" data-tag="第6層 プレゼンテーション層" title="【第6層 プレゼンテーション層】
+データの表現形式の変換 (ISO/IEC 7498-1)" type="button">第6層 プレゼンテーション層</button><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" title="【第7層 アプリケーション層】
+アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)" type="button">第7層 アプリケーション層</button></div></th>
 
 <td>プロトコルが異なるネットワーク同士を変換して中継</td>
 <td>-</td>
@@ -212,7 +225,12 @@
             </tbody>
             <tbody data-tags="第3層 ネットワーク層|第4層 トランスポート層|第5層 セッション層|第6層 プレゼンテーション層|第7層 アプリケーション層">
                 <tr>
-<th class="name" rowspan="6" scope="rowgroup">ファイアウォール<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" type="button">第4層 トランスポート層</button><button class="tag badge text-bg-secondary" data-tag="第5層 セッション層" type="button">第5層 セッション層</button><button class="tag badge text-bg-secondary" data-tag="第6層 プレゼンテーション層" type="button">第6層 プレゼンテーション層</button><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" type="button">第7層 アプリケーション層</button></div></th>
+<th class="name" rowspan="6" scope="rowgroup">ファイアウォール<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" title="【第3層 ネットワーク層】
+端末間の経路選択と中継 (ISO/IEC 7498-1)" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" title="【第4層 トランスポート層】
+端末間のデータ転送の信頼性確保 (ISO/IEC 7498-1)" type="button">第4層 トランスポート層</button><button class="tag badge text-bg-secondary" data-tag="第5層 セッション層" title="【第5層 セッション層】
+通信の確立・維持・同期などの対話管理 (ISO/IEC 7498-1)" type="button">第5層 セッション層</button><button class="tag badge text-bg-secondary" data-tag="第6層 プレゼンテーション層" title="【第6層 プレゼンテーション層】
+データの表現形式の変換 (ISO/IEC 7498-1)" type="button">第6層 プレゼンテーション層</button><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" title="【第7層 アプリケーション層】
+アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)" type="button">第7層 アプリケーション層</button></div></th>
 
 <td rowspan="6">
 <ul>
@@ -223,7 +241,8 @@
 <td>
                                                     アプリケーションゲートウェイ型<br/>
                                                     (プロキシ型)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" type="button">第7層 アプリケーション層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" title="【第7層 アプリケーション層】
+アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)" type="button">第7層 アプリケーション層</button></div></td>
 <td>
 <ul>
 <li>アプリケーション (HTTP・FTP・SMTPなど) ごとのプロキシが通信を終端し、代理で外部と通信する</li>
@@ -235,7 +254,12 @@
 </tr>
                 <tr>
 
-<td>次世代ファイアウォール<br/>(NGFW)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" type="button">第4層 トランスポート層</button><button class="tag badge text-bg-secondary" data-tag="第5層 セッション層" type="button">第5層 セッション層</button><button class="tag badge text-bg-secondary" data-tag="第6層 プレゼンテーション層" type="button">第6層 プレゼンテーション層</button><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" type="button">第7層 アプリケーション層</button></div></td>
+<td>次世代ファイアウォール<br/>(NGFW)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" title="【第3層 ネットワーク層】
+端末間の経路選択と中継 (ISO/IEC 7498-1)" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" title="【第4層 トランスポート層】
+端末間のデータ転送の信頼性確保 (ISO/IEC 7498-1)" type="button">第4層 トランスポート層</button><button class="tag badge text-bg-secondary" data-tag="第5層 セッション層" title="【第5層 セッション層】
+通信の確立・維持・同期などの対話管理 (ISO/IEC 7498-1)" type="button">第5層 セッション層</button><button class="tag badge text-bg-secondary" data-tag="第6層 プレゼンテーション層" title="【第6層 プレゼンテーション層】
+データの表現形式の変換 (ISO/IEC 7498-1)" type="button">第6層 プレゼンテーション層</button><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" title="【第7層 アプリケーション層】
+アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)" type="button">第7層 アプリケーション層</button></div></td>
 <td>
 <ul>
 <li>ポート番号ではなく、通信するアプリケーションそのものを識別して制御できる</li>
@@ -245,7 +269,9 @@
 </tr>
                 <tr>
 
-<td>サーキットレベルゲートウェイ型<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" type="button">第4層 トランスポート層</button><button class="tag badge text-bg-secondary" data-tag="第5層 セッション層" type="button">第5層 セッション層</button></div></td>
+<td>サーキットレベルゲートウェイ型<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" title="【第4層 トランスポート層】
+端末間のデータ転送の信頼性確保 (ISO/IEC 7498-1)" type="button">第4層 トランスポート層</button><button class="tag badge text-bg-secondary" data-tag="第5層 セッション層" title="【第5層 セッション層】
+通信の確立・維持・同期などの対話管理 (ISO/IEC 7498-1)" type="button">第5層 セッション層</button></div></td>
 <td>
 <ul>
 <li>クライアントとサーバの間のTCPセッションを2本に分けて中継し、内部と外部の直接接続を遮断する</li>
@@ -256,7 +282,9 @@
 </tr>
                 <tr>
 
-<td>パケットフィルタリング型<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" type="button">第4層 トランスポート層</button></div></td>
+<td>パケットフィルタリング型<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" title="【第3層 ネットワーク層】
+端末間の経路選択と中継 (ISO/IEC 7498-1)" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" title="【第4層 トランスポート層】
+端末間のデータ転送の信頼性確保 (ISO/IEC 7498-1)" type="button">第4層 トランスポート層</button></div></td>
 <td>
 <ul>
 <li>アクセス制御リスト (ACL) に基づき、送信元/宛先IPアドレス・ポート番号・プロトコルでパケットごとに許可・拒否を判断する</li>
@@ -269,7 +297,9 @@
 </tr>
                 <tr>
 
-<td>ダイナミックパケットフィルタリング型<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" type="button">第4層 トランスポート層</button></div></td>
+<td>ダイナミックパケットフィルタリング型<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" title="【第3層 ネットワーク層】
+端末間の経路選択と中継 (ISO/IEC 7498-1)" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" title="【第4層 トランスポート層】
+端末間のデータ転送の信頼性確保 (ISO/IEC 7498-1)" type="button">第4層 トランスポート層</button></div></td>
 <td>
 <ul>
 <li>パケットフィルタリングを拡張し、通信の開始時にルールを確認して、戻りの通信に必要なポートを動的に開放する</li>
@@ -284,7 +314,9 @@
 <td>
                                                     ステートフルパケットフィルタリング型<br/>
                                                     (ステートフルインスペクション型)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" type="button">第4層 トランスポート層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" title="【第3層 ネットワーク層】
+端末間の経路選択と中継 (ISO/IEC 7498-1)" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" title="【第4層 トランスポート層】
+端末間のデータ転送の信頼性確保 (ISO/IEC 7498-1)" type="button">第4層 トランスポート層</button></div></td>
 <td>
 <ul>
 <li>セッション管理テーブルで通信の状態 (TCPの接続確立・終了など) を追跡し、正規のセッションに属するパケットだけを許可する</li>
@@ -298,7 +330,9 @@
             </tbody>
             <tbody data-tags="第3層 ネットワーク層|第7層 アプリケーション層">
                 <tr>
-<th class="name" rowspan="2" scope="rowgroup">IDS/IPS<br/>(Intrusion Detection System /<br/>Intrusion Prevention System)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" type="button">第7層 アプリケーション層</button></div></th>
+<th class="name" rowspan="2" scope="rowgroup">IDS/IPS<br/>(Intrusion Detection System /<br/>Intrusion Prevention System)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" title="【第3層 ネットワーク層】
+端末間の経路選択と中継 (ISO/IEC 7498-1)" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" title="【第7層 アプリケーション層】
+アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)" type="button">第7層 アプリケーション層</button></div></th>
 
 <td rowspan="2">
                                                     通信やホストの挙動を監視し、不正アクセスや攻撃を検知(IDS)・遮断(IPS)する
@@ -308,7 +342,8 @@
 <li>検知方式として、既知の攻撃パターンと照合するシグネチャ型と、通常と異なる挙動を検知するアノマリ型がある</li>
 </ul>
 </td>
-<td>アプリケーション層まで解析する製品<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" type="button">第7層 アプリケーション層</button></div></td>
+<td>アプリケーション層まで解析する製品<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" title="【第7層 アプリケーション層】
+アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)" type="button">第7層 アプリケーション層</button></div></td>
 <td>
 <ul>
 <li>アプリケーションプロトコルの内容(ペイロード)まで検査し、シグネチャと照合する</li>
@@ -318,7 +353,8 @@
 </tr>
                 <tr>
 
-<td>ネットワーク層(IPヘッダ等)の解析が中心の製品<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" type="button">第3層 ネットワーク層</button></div></td>
+<td>ネットワーク層(IPヘッダ等)の解析が中心の製品<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" title="【第3層 ネットワーク層】
+端末間の経路選択と中継 (ISO/IEC 7498-1)" type="button">第3層 ネットワーク層</button></div></td>
 <td>
 <ul>
 <li>IPアドレスやパケットの異常(ポートスキャン・DoS攻撃など)の検知が中心</li>
@@ -328,7 +364,9 @@
             </tbody>
             <tbody data-tags="第3層 ネットワーク層|第7層 アプリケーション層">
                 <tr>
-<th class="name" rowspan="2" scope="rowgroup">UTM<br/>(Unified Threat Management)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" type="button">第7層 アプリケーション層</button></div></th>
+<th class="name" rowspan="2" scope="rowgroup">UTM<br/>(Unified Threat Management)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" title="【第3層 ネットワーク層】
+端末間の経路選択と中継 (ISO/IEC 7498-1)" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" title="【第7層 アプリケーション層】
+アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)" type="button">第7層 アプリケーション層</button></div></th>
 
 <td rowspan="2">
                                                     ファイアウォール・IPS・アンチウイルス・URLフィルタリングなど、複数のセキュリティ機能を1台に統合して一元管理する装置
@@ -337,7 +375,8 @@
 <li>1台に機能が集中するため、障害時の影響や処理負荷が課題になる</li>
 </ul>
 </td>
-<td>アプリケーション層まで検査する機能<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" type="button">第7層 アプリケーション層</button></div></td>
+<td>アプリケーション層まで検査する機能<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" title="【第7層 アプリケーション層】
+アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)" type="button">第7層 アプリケーション層</button></div></td>
 <td>
 <ul>
 <li>IPS・アンチウイルス・URLフィルタリングなど</li>
@@ -346,7 +385,8 @@
 </tr>
                 <tr>
 
-<td>ネットワーク層の機能<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" type="button">第3層 ネットワーク層</button></div></td>
+<td>ネットワーク層の機能<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" title="【第3層 ネットワーク層】
+端末間の経路選択と中継 (ISO/IEC 7498-1)" type="button">第3層 ネットワーク層</button></div></td>
 <td>
 <ul>
 <li>パケットフィルタリング・VPNなど</li>
@@ -359,7 +399,13 @@
 <th class="name" rowspan="2" scope="rowgroup">
                                                     プロトコルアナライザ<br/>
                                                     (パケットアナライザ / パケットキャプチャ)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" type="button">第4層 トランスポート層</button><button class="tag badge text-bg-secondary" data-tag="第5層 セッション層" type="button">第5層 セッション層</button><button class="tag badge text-bg-secondary" data-tag="第6層 プレゼンテーション層" type="button">第6層 プレゼンテーション層</button><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" type="button">第7層 アプリケーション層</button></div></th>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" title="【第3層 ネットワーク層】
+端末間の経路選択と中継 (ISO/IEC 7498-1)" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" title="【第4層 トランスポート層】
+端末間のデータ転送の信頼性確保 (ISO/IEC 7498-1)" type="button">第4層 トランスポート層</button><button class="tag badge text-bg-secondary" data-tag="第5層 セッション層" title="【第5層 セッション層】
+通信の確立・維持・同期などの対話管理 (ISO/IEC 7498-1)" type="button">第5層 セッション層</button><button class="tag badge text-bg-secondary" data-tag="第6層 プレゼンテーション層" title="【第6層 プレゼンテーション層】
+データの表現形式の変換 (ISO/IEC 7498-1)" type="button">第6層 プレゼンテーション層</button><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" title="【第7層 アプリケーション層】
+アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)" type="button">第7層 アプリケーション層</button></div></th>
 
 <td rowspan="2">
                                                     ネットワーク上を流れるパケット (フレーム) をキャプチャし、各層のプロトコルごとに解読・表示して通信内容を分析するツール・装置
@@ -372,7 +418,13 @@
 <li>IDS/IPSが自動で検知・遮断するのに対し、人が通信内容を詳しく解析するために使う</li>
 </ul>
 </td>
-<td>ソフトウェア型<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" type="button">第4層 トランスポート層</button><button class="tag badge text-bg-secondary" data-tag="第5層 セッション層" type="button">第5層 セッション層</button><button class="tag badge text-bg-secondary" data-tag="第6層 プレゼンテーション層" type="button">第6層 プレゼンテーション層</button><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" type="button">第7層 アプリケーション層</button></div></td>
+<td>ソフトウェア型<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" title="【第3層 ネットワーク層】
+端末間の経路選択と中継 (ISO/IEC 7498-1)" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" title="【第4層 トランスポート層】
+端末間のデータ転送の信頼性確保 (ISO/IEC 7498-1)" type="button">第4層 トランスポート層</button><button class="tag badge text-bg-secondary" data-tag="第5層 セッション層" title="【第5層 セッション層】
+通信の確立・維持・同期などの対話管理 (ISO/IEC 7498-1)" type="button">第5層 セッション層</button><button class="tag badge text-bg-secondary" data-tag="第6層 プレゼンテーション層" title="【第6層 プレゼンテーション層】
+データの表現形式の変換 (ISO/IEC 7498-1)" type="button">第6層 プレゼンテーション層</button><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" title="【第7層 アプリケーション層】
+アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)" type="button">第7層 アプリケーション層</button></div></td>
 <td>
 <ul>
 <li>PCにインストールして使う (例 : Wireshark、tcpdump)</li>
@@ -383,7 +435,13 @@
 </td>
 </tr>
                 <tr>
-<td>ハードウェア型 (専用機)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" type="button">第4層 トランスポート層</button><button class="tag badge text-bg-secondary" data-tag="第5層 セッション層" type="button">第5層 セッション層</button><button class="tag badge text-bg-secondary" data-tag="第6層 プレゼンテーション層" type="button">第6層 プレゼンテーション層</button><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" type="button">第7層 アプリケーション層</button></div></td>
+<td>ハードウェア型 (専用機)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" title="【第3層 ネットワーク層】
+端末間の経路選択と中継 (ISO/IEC 7498-1)" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" title="【第4層 トランスポート層】
+端末間のデータ転送の信頼性確保 (ISO/IEC 7498-1)" type="button">第4層 トランスポート層</button><button class="tag badge text-bg-secondary" data-tag="第5層 セッション層" title="【第5層 セッション層】
+通信の確立・維持・同期などの対話管理 (ISO/IEC 7498-1)" type="button">第5層 セッション層</button><button class="tag badge text-bg-secondary" data-tag="第6層 プレゼンテーション層" title="【第6層 プレゼンテーション層】
+データの表現形式の変換 (ISO/IEC 7498-1)" type="button">第6層 プレゼンテーション層</button><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" title="【第7層 アプリケーション層】
+アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)" type="button">第7層 アプリケーション層</button></div></td>
 <td>
 <ul>
 <li>キャプチャ専用の機器で、高速回線でも取りこぼしにくい</li>
@@ -398,7 +456,10 @@
 <th class="name" rowspan="5" scope="rowgroup">
                                                     VPN<br/>
                                                     (Virtual Private Network)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" type="button">第7層 アプリケーション層</button><button class="tag badge text-bg-success" data-tag="インターネット回線(共用)" type="button">インターネット回線(共用)</button></div></th>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" title="【第3層 ネットワーク層】
+端末間の経路選択と中継 (ISO/IEC 7498-1)" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" title="【第7層 アプリケーション層】
+アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)" type="button">第7層 アプリケーション層</button><button class="tag badge text-bg-success" data-tag="インターネット回線(共用)" type="button">インターネット回線(共用)</button></div></th>
 
 <td rowspan="5">
 <ul>
@@ -410,7 +471,8 @@
 <td>
                                                     TLS<br/>
                                                     (TLS-VPN / SSL-VPN)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" type="button">第7層 アプリケーション層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" title="【第7層 アプリケーション層】
+アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)" type="button">第7層 アプリケーション層</button></div></td>
 <td>
 <ul>
 <li>アプリケーション層(第7層)で動作し、Webブラウザ等からHTTPS (TCP/443) でアクセスするリモートアクセス型VPN (VPN装置(SSL-VPN))</li>
@@ -437,7 +499,8 @@
 <td>
                                                     ポートフォワーディング方式<br/>
                                                     (TLS-VPNの実装方式)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" type="button">第7層 アプリケーション層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" title="【第7層 アプリケーション層】
+アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)" type="button">第7層 アプリケーション層</button></div></td>
 <td>
 <ul>
 <li>特定のTCPポート宛の通信をブラウザ経由でトンネリングする方式</li>
@@ -450,7 +513,8 @@
 <td>
                                                     リバースプロキシ方式<br/>
                                                     (TLS-VPNの実装方式)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" type="button">第7層 アプリケーション層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" title="【第7層 アプリケーション層】
+アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)" type="button">第7層 アプリケーション層</button></div></td>
 <td>
 <ul>
 <li>パケットのカプセル化を行わない点が他の2方式と異なる</li>
@@ -461,7 +525,8 @@
 </tr>
                 <tr>
 
-<td>IPsec (ESP / AH)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" type="button">第3層 ネットワーク層</button></div></td>
+<td>IPsec (ESP / AH)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" title="【第3層 ネットワーク層】
+端末間の経路選択と中継 (ISO/IEC 7498-1)" type="button">第3層 ネットワーク層</button></div></td>
 <td>
 <ul>
 <li>IPsec VPN : ネットワーク層(第3層)でIPsec (ESP/AH) を用いて通信を暗号化・認証する方式 (VPN装置(IPsec-VPN))</li>
@@ -476,7 +541,8 @@
 <td>
                                                     レイヤ2フォワーディング方式<br/>
                                                     (TLS-VPNの実装方式)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button></div></td>
 <td>
 <ul>
 <li>データリンク層のフレームをそのままトンネリングし、あたかも社内LANに接続しているかのような通信を実現</li>
@@ -491,10 +557,16 @@
 <th class="name" scope="rowgroup">
                                                     SDN<br/>
                                                     (Software Defined Networking)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" type="button">第4層 トランスポート層</button></div></th>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" title="【第3層 ネットワーク層】
+端末間の経路選択と中継 (ISO/IEC 7498-1)" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" title="【第4層 トランスポート層】
+端末間のデータ転送の信頼性確保 (ISO/IEC 7498-1)" type="button">第4層 トランスポート層</button></div></th>
 
 <td>ネットワーク機器の制御機能をソフトウェアで集中管理し、ネットワーク全体を柔軟に制御・構成変更する技術・考え方</td>
-<td>OpenFlow<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" type="button">第4層 トランスポート層</button></div></td>
+<td>OpenFlow<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" title="【第3層 ネットワーク層】
+端末間の経路選択と中継 (ISO/IEC 7498-1)" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" title="【第4層 トランスポート層】
+端末間のデータ転送の信頼性確保 (ISO/IEC 7498-1)" type="button">第4層 トランスポート層</button></div></td>
 <td>
 <ul>
 <li>機器の<strong>コントロールプレーン</strong> (経路などの制御) と<strong>データプレーン</strong> (パケットの転送) を分離する</li>
@@ -514,10 +586,22 @@
 <th class="name" scope="rowgroup">
                                                     NFV<br/>
                                                     (Network Functions Virtualisation)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" type="button">第4層 トランスポート層</button><button class="tag badge text-bg-secondary" data-tag="第5層 セッション層" type="button">第5層 セッション層</button><button class="tag badge text-bg-secondary" data-tag="第6層 プレゼンテーション層" type="button">第6層 プレゼンテーション層</button><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" type="button">第7層 アプリケーション層</button></div></th>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" title="【第3層 ネットワーク層】
+端末間の経路選択と中継 (ISO/IEC 7498-1)" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" title="【第4層 トランスポート層】
+端末間のデータ転送の信頼性確保 (ISO/IEC 7498-1)" type="button">第4層 トランスポート層</button><button class="tag badge text-bg-secondary" data-tag="第5層 セッション層" title="【第5層 セッション層】
+通信の確立・維持・同期などの対話管理 (ISO/IEC 7498-1)" type="button">第5層 セッション層</button><button class="tag badge text-bg-secondary" data-tag="第6層 プレゼンテーション層" title="【第6層 プレゼンテーション層】
+データの表現形式の変換 (ISO/IEC 7498-1)" type="button">第6層 プレゼンテーション層</button><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" title="【第7層 アプリケーション層】
+アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)" type="button">第7層 アプリケーション層</button></div></th>
 
 <td>ルータ・ファイアウォール・ロードバランサなどのネットワーク機能を、専用ハードウェアではなく汎用サーバ上の仮想マシンやコンテナ上のソフトウェアとして実現する技術</td>
-<td>ETSI NFV (NFVアーキテクチャ)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" type="button">第4層 トランスポート層</button><button class="tag badge text-bg-secondary" data-tag="第5層 セッション層" type="button">第5層 セッション層</button><button class="tag badge text-bg-secondary" data-tag="第6層 プレゼンテーション層" type="button">第6層 プレゼンテーション層</button><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" type="button">第7層 アプリケーション層</button></div></td>
+<td>ETSI NFV (NFVアーキテクチャ)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" title="【第3層 ネットワーク層】
+端末間の経路選択と中継 (ISO/IEC 7498-1)" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-secondary" data-tag="第4層 トランスポート層" title="【第4層 トランスポート層】
+端末間のデータ転送の信頼性確保 (ISO/IEC 7498-1)" type="button">第4層 トランスポート層</button><button class="tag badge text-bg-secondary" data-tag="第5層 セッション層" title="【第5層 セッション層】
+通信の確立・維持・同期などの対話管理 (ISO/IEC 7498-1)" type="button">第5層 セッション層</button><button class="tag badge text-bg-secondary" data-tag="第6層 プレゼンテーション層" title="【第6層 プレゼンテーション層】
+データの表現形式の変換 (ISO/IEC 7498-1)" type="button">第6層 プレゼンテーション層</button><button class="tag badge text-bg-secondary" data-tag="第7層 アプリケーション層" title="【第7層 アプリケーション層】
+アプリケーションが通信サービスを利用するための機能 (ISO/IEC 7498-1)" type="button">第7層 アプリケーション層</button></div></td>
 <td>
 <ul>
 <li>
@@ -547,7 +631,9 @@
             </tbody>
             <tbody data-tags="第2層 データリンク層|第3層 ネットワーク層">
                 <tr>
-<th class="name" scope="rowgroup">ルータ<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" type="button">第3層 ネットワーク層</button></div></th>
+<th class="name" scope="rowgroup">ルータ<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" title="【第3層 ネットワーク層】
+端末間の経路選択と中継 (ISO/IEC 7498-1)" type="button">第3層 ネットワーク層</button></div></th>
 
 <td>異なるネットワーク間のパケット中継</td>
 <td>-</td>
@@ -563,7 +649,8 @@
             </tbody>
             <tbody data-tags="第3層 ネットワーク層">
                 <tr>
-<th class="name" scope="rowgroup">VPN装置<br/>(IPsec-VPN)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" type="button">第3層 ネットワーク層</button></div></th>
+<th class="name" scope="rowgroup">VPN装置<br/>(IPsec-VPN)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" title="【第3層 ネットワーク層】
+端末間の経路選択と中継 (ISO/IEC 7498-1)" type="button">第3層 ネットワーク層</button></div></th>
 
 <td>IPsecの終端点となり、拠点間の通信を暗号化・認証してトンネルを構築する装置</td>
 <td>-</td>
@@ -579,10 +666,12 @@
             </tbody>
             <tbody data-tags="第3層 ネットワーク層|光ファイバ|通信事業者網">
                 <tr>
-<th class="name" scope="rowgroup">IP-VPN<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-success" data-tag="光ファイバ" type="button">光ファイバ</button><button class="tag badge text-bg-success" data-tag="通信事業者網" type="button">通信事業者網</button></div></th>
+<th class="name" scope="rowgroup">IP-VPN<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" title="【第3層 ネットワーク層】
+端末間の経路選択と中継 (ISO/IEC 7498-1)" type="button">第3層 ネットワーク層</button><button class="tag badge text-bg-success" data-tag="光ファイバ" type="button">光ファイバ</button><button class="tag badge text-bg-success" data-tag="通信事業者網" type="button">通信事業者網</button></div></th>
 
 <td>通信事業者のIP網を利用した閉域網サービス</td>
-<td>MPLS<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" type="button">第3層 ネットワーク層</button></div></td>
+<td>MPLS<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" title="【第3層 ネットワーク層】
+端末間の経路選択と中継 (ISO/IEC 7498-1)" type="button">第3層 ネットワーク層</button></div></td>
 <td>
 <ul>
 <li>MPLSラベルにより経路制御・帯域確保を実現</li>
@@ -596,7 +685,9 @@
 <th class="name" scope="rowgroup">
                                                     L3SW<br/>
                                                     (レイヤ3スイッチ)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" type="button">第3層 ネットワーク層</button></div></th>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button><button class="tag badge text-bg-secondary" data-tag="第3層 ネットワーク層" title="【第3層 ネットワーク層】
+端末間の経路選択と中継 (ISO/IEC 7498-1)" type="button">第3層 ネットワーク層</button></div></th>
 
 <td>ルーティング機能を内蔵したスイッチ</td>
 <td>-</td>
@@ -615,7 +706,8 @@
 <th class="name" rowspan="3" scope="rowgroup">
                                                     L2SW<br/>
                                                     (レイヤ2スイッチ / スイッチングハブ)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button></div></th>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button></div></th>
 
 <td rowspan="3">
 <ul>
@@ -630,7 +722,8 @@
 <li>フレーム転送方式により、種類が分けられる</li>
 </ul>
 </td>
-<td class="text-nowrap">ストアアンドフォワード<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button></div></td>
+<td class="text-nowrap">ストアアンドフォワード<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button></div></td>
 <td>
 <ul>
 <li>
@@ -648,7 +741,8 @@
 </td>
 </tr>
                 <tr>
-<td>カットアンドスルー方式<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button></div></td>
+<td>カットアンドスルー方式<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button></div></td>
 <td>
 <ul>
 <li>
@@ -665,7 +759,8 @@
 </td>
 </tr>
                 <tr>
-<td>フラグメントフリー方式<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button></div></td>
+<td>フラグメントフリー方式<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button></div></td>
 <td>
 <ul>
 <li>
@@ -685,7 +780,8 @@
             </tbody>
             <tbody data-tags="第2層 データリンク層">
                 <tr>
-<th class="name" scope="rowgroup">ブリッジ<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button></div></th>
+<th class="name" scope="rowgroup">ブリッジ<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button></div></th>
 
 <td>2つのセグメントをMACアドレスで中継・分割</td>
 <td>-</td>
@@ -703,7 +799,8 @@
 <th class="name" scope="rowgroup">
                                                     無線LANアクセスポイント<br/>
                                                     (AP)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button></div></th>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button></div></th>
 
 <td>無線端末を有線LANに接続する中継機器</td>
 <td>-</td>
@@ -721,7 +818,8 @@
 <th class="name" scope="rowgroup">
                                                     ミラーポート<br/>
                                                     (SPANポート)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button></div></th>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button></div></th>
 
 <td>スイッチが特定ポートの通信を別のポートへコピーして、監視機器に送る機能</td>
 <td>-</td>
@@ -741,7 +839,8 @@
 <th class="name" scope="rowgroup">
                                                     リンクアグリゲーション<br/>
                                                     (Link Aggregation)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button><button class="tag badge text-bg-success" data-tag="LANケーブル" type="button">LANケーブル</button><button class="tag badge text-bg-success" data-tag="ツイストペアケーブル" type="button">ツイストペアケーブル</button><button class="tag badge text-bg-success" data-tag="光ファイバ" type="button">光ファイバ</button></div></th>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button><button class="tag badge text-bg-success" data-tag="LANケーブル" type="button">LANケーブル</button><button class="tag badge text-bg-success" data-tag="ツイストペアケーブル" type="button">ツイストペアケーブル</button><button class="tag badge text-bg-success" data-tag="光ファイバ" type="button">光ファイバ</button></div></th>
 
 <td>
 <ul>
@@ -753,7 +852,8 @@
 <td>
                                                     IEEE 802.1AX<br/>
                                                     (旧 IEEE 802.3ad)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button></div></td>
 <td>
 <ul>
 <li>
@@ -795,10 +895,12 @@
             </tbody>
             <tbody data-tags="第2層 データリンク層|光ファイバ|銅線">
                 <tr>
-<th class="name" scope="rowgroup">フレームリレー<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button><button class="tag badge text-bg-success" data-tag="光ファイバ" type="button">光ファイバ</button><button class="tag badge text-bg-success" data-tag="銅線" type="button">銅線</button></div></th>
+<th class="name" scope="rowgroup">フレームリレー<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button><button class="tag badge text-bg-success" data-tag="光ファイバ" type="button">光ファイバ</button><button class="tag badge text-bg-success" data-tag="銅線" type="button">銅線</button></div></th>
 
 <td>パケット交換技術の一種</td>
-<td>ITU-T勧告<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button></div></td>
+<td>ITU-T勧告<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button></div></td>
 <td>
 <ul>
 <li>可変長フレーム単位で伝送</li>
@@ -812,7 +914,8 @@
 <th class="name" rowspan="5" scope="rowgroup">
                                                     VLAN<br/>
                                                     (Virtual LAN)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button><button class="tag badge text-bg-success" data-tag="LANケーブル" type="button">LANケーブル</button><button class="tag badge text-bg-success" data-tag="光ファイバ" type="button">光ファイバ</button></div></th>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button><button class="tag badge text-bg-success" data-tag="LANケーブル" type="button">LANケーブル</button><button class="tag badge text-bg-success" data-tag="光ファイバ" type="button">光ファイバ</button></div></th>
 
 <td rowspan="5">
                                                     物理的な配線とは無関係に、スイッチ上で論理的にLANを分割する技術
@@ -822,7 +925,8 @@
 <li>端末をどの基準でVLANに所属させるかにより、右記の方式に分類される</li>
 </ul>
 </td>
-<td>ポートベースVLAN<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button></div></td>
+<td>ポートベースVLAN<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button></div></td>
 <td>
 <ul>
 <li>スイッチの物理ポート単位でVLANを割り当てる方式(静的VLAN)</li>
@@ -833,7 +937,8 @@
 </td>
 </tr>
                 <tr>
-<td>アドレスベースVLAN<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button></div></td>
+<td>アドレスベースVLAN<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button></div></td>
 <td>
 <ul>
 <li>端末のMACアドレスやIPアドレスに基づいてVLANを割り当てる方式(動的VLAN)</li>
@@ -844,7 +949,8 @@
 </td>
 </tr>
                 <tr>
-<td>ポリシーベースVLAN<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button></div></td>
+<td>ポリシーベースVLAN<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button></div></td>
 <td>
 <ul>
 <li>あらかじめ定めたポリシー(規則)に基づいてVLANを割り当てる方式</li>
@@ -861,7 +967,8 @@
 </td>
 </tr>
                 <tr>
-<td>タグVLAN(IEEE 802.1Q)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button></div></td>
+<td>タグVLAN(IEEE 802.1Q)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button></div></td>
 <td>
 <ul>
 <li>IEEE 802.1Qで規定された方式</li>
@@ -876,7 +983,8 @@
 <td>
                                                     VXLAN(RFC 7348)<br/>
                                                     (Virtual eXtensible LAN)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button></div></td>
 <td>
 <ul>
 <li>IPネットワーク上にL2セグメントをトンネリングするための技術(オーバーレイ技術)</li>
@@ -890,10 +998,12 @@
             </tbody>
             <tbody data-tags="第2層 データリンク層|光ファイバ">
                 <tr>
-<th class="name" scope="rowgroup">ATM<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button><button class="tag badge text-bg-success" data-tag="光ファイバ" type="button">光ファイバ</button></div></th>
+<th class="name" scope="rowgroup">ATM<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button><button class="tag badge text-bg-success" data-tag="光ファイバ" type="button">光ファイバ</button></div></th>
 
 <td>Asynchronous Transfer Mode : 固定長セルで交換・伝送する方式</td>
-<td>ITU-T勧告<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button></div></td>
+<td>ITU-T勧告<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button></div></td>
 <td>
 <ul>
 <li>53バイト固定長セルで高速・低遅延伝送</li>
@@ -903,10 +1013,12 @@
             </tbody>
             <tbody data-tags="第2層 データリンク層|光ファイバ">
                 <tr>
-<th class="name" scope="rowgroup">広域イーサネット<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button><button class="tag badge text-bg-success" data-tag="光ファイバ" type="button">光ファイバ</button></div></th>
+<th class="name" scope="rowgroup">広域イーサネット<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button><button class="tag badge text-bg-success" data-tag="光ファイバ" type="button">光ファイバ</button></div></th>
 
 <td>通信事業者網上でイーサネットフレームを転送するサービス</td>
-<td>イーサネット(レイヤ2)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button></div></td>
+<td>イーサネット(レイヤ2)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button></div></td>
 <td>
 <ul>
 <li>拠点間をLANの延長として接続可能</li>
@@ -920,7 +1032,9 @@
                                                     NIC<br/>
                                                     (Network Interface Card /<br/>
                                                     ネットワークインターフェースカード)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button></div></th>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button></div></th>
 
 <td rowspan="3">
                                                     コンピュータやネットワーク機器をネットワークに接続し、通信媒体上の信号とフレームを相互に変換するインターフェース
@@ -932,7 +1046,9 @@
 <li>受信したフレームをどこまでOSに渡すかによって、動作モードが分かれる</li>
 </ul>
 </td>
-<td>通常モード<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button></div></td>
+<td>通常モード<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button></div></td>
 <td>
 <ul>
 <li>自分宛 (自NICのMACアドレス)・ブロードキャスト・参加中のマルチキャスト宛のフレームだけをOSに渡す</li>
@@ -945,7 +1061,9 @@
 <td>
                                                     プロミスキャスモード<br/>
                                                     (Promiscuous Mode)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button></div></td>
 <td>
 <ul>
 <li>宛先MACアドレスに関係なく、NICが受信した全てのフレームをOSに渡す</li>
@@ -961,7 +1079,9 @@
 <td>
                                                     モニタモード<br/>
                                                     (Monitor Mode / 無線LAN)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button></div></td>
 <td>
 <ul>
 <li>無線LANのNICで、アクセスポイントに接続 (アソシエーション) せずに、同じチャネル上の全てのIEEE 802.11フレームを受信する</li>
@@ -974,7 +1094,9 @@
             </tbody>
             <tbody data-tags="第1層 物理層|第2層 データリンク層">
                 <tr>
-<th class="name" scope="rowgroup">ネットワークタップ<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" type="button">第2層 データリンク層</button></div></th>
+<th class="name" scope="rowgroup">ネットワークタップ<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button><button class="tag badge text-bg-secondary" data-tag="第2層 データリンク層" title="【第2層 データリンク層】
+隣接ノード間のデータ転送と誤り制御 (ISO/IEC 7498-1)" type="button">第2層 データリンク層</button></div></th>
 
 <td>通信を分岐・複製して監視用に取り出す専用機器</td>
 <td>-</td>
@@ -994,7 +1116,8 @@
 <th class="name" rowspan="2" scope="rowgroup">
                                                     波長分割多重装置<br/>
                                                     (WDM装置)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></th>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></th>
 
 <td rowspan="2">
                                                     複数の光信号を異なる波長で多重化して1本の光ファイバで伝送
@@ -1004,7 +1127,8 @@
 <li>広域網 (バックボーン) やデータセンター間接続などで利用される</li>
 </ul>
 </td>
-<td>CWDM (粗波長分割多重)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+<td>CWDM (粗波長分割多重)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>波長間隔 : 広い</li>
@@ -1015,7 +1139,8 @@
 </td>
 </tr>
                 <tr>
-<td>DWDM (高密度波長分割多重)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+<td>DWDM (高密度波長分割多重)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>波長間隔 : 狭い</li>
@@ -1032,7 +1157,8 @@
                                                     リピータ<br/>
                                                     リピータハブ<br/>
                                                     (通称 : バカハブ)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></th>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></th>
 
 <td>受信した電気信号を増幅・整形して全ポートに再送信</td>
 <td>-</td>
@@ -1048,10 +1174,12 @@
             </tbody>
             <tbody data-tags="第1層 物理層">
                 <tr>
-<th class="name" rowspan="2" scope="rowgroup">モデム / ONU<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></th>
+<th class="name" rowspan="2" scope="rowgroup">モデム / ONU<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></th>
 
 <td rowspan="2">通信回線上の信号と、端末側の信号を相互に変換する装置</td>
-<td>モデム<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+<td>モデム<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>Modulator / Demodulator : デジタル信号とアナログ信号を相互に変換(変調・復調)する</li>
@@ -1060,7 +1188,8 @@
 </td>
 </tr>
                 <tr>
-<td>ONU<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+<td>ONU<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>Optical Network Unit : 光信号と電気信号を相互に変換する加入者側の装置</li>
@@ -1074,7 +1203,8 @@
 <th class="name" rowspan="9" scope="rowgroup">
                                                     有線LAN<br/>
                                                     (イーサネット)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="LANケーブル" type="button">LANケーブル</button><button class="tag badge text-bg-success" data-tag="ツイストペアケーブル" type="button">ツイストペアケーブル</button></div></th>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="LANケーブル" type="button">LANケーブル</button><button class="tag badge text-bg-success" data-tag="ツイストペアケーブル" type="button">ツイストペアケーブル</button></div></th>
 
 <td rowspan="9">
                                                     構内で使用する有線LAN規格 (IEEE 802.3)<br/>ケーブルのカテゴリにより、対応できる速度と伝送距離が決まる
@@ -1235,7 +1365,8 @@
                                                     CAT5<br/>
                                                     100BASE-TX<br/>
                                                     (IEEE 802.3u)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>最大伝送速度 : 100Mbps</li>
@@ -1248,7 +1379,8 @@
                                                     CAT5e<br/>
                                                     1000BASE-T<br/>
                                                     (IEEE 802.3ab)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>最大伝送速度 : 1Gbps</li>
@@ -1262,7 +1394,8 @@
                                                     CAT5e<br/>
                                                     2.5GBASE-T<br/>
                                                     (IEEE 802.3bz)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>最大伝送速度 : 2.5Gbps</li>
@@ -1276,7 +1409,8 @@
                                                     CAT6<br/>
                                                     10GBASE-T<br/>
                                                     (IEEE 802.3an)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>最大伝送速度 : 10Gbps</li>
@@ -1289,7 +1423,8 @@
                                                     CAT6<br/>
                                                     5GBASE-T<br/>
                                                     (IEEE 802.3bz)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>最大伝送速度 : 5Gbps</li>
@@ -1303,7 +1438,8 @@
                                                     CAT6A<br/>
                                                     10GBASE-T<br/>
                                                     (IEEE 802.3an)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>最大伝送速度 : 10Gbps</li>
@@ -1316,7 +1452,8 @@
                                                     CAT7 / CAT7A (STPのみ)<br/>
                                                     10GBASE-T<br/>
                                                     (IEEE 802.3an)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>最大伝送速度 : 10Gbps</li>
@@ -1329,7 +1466,8 @@
                                                     CAT8 (STPのみ)<br/>
                                                     25GBASE-T<br/>
                                                     (IEEE 802.3bq)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>最大伝送速度 : 25Gbps</li>
@@ -1342,7 +1480,8 @@
                                                     CAT8 (STPのみ)<br/>
                                                     40GBASE-T<br/>
                                                     (IEEE 802.3bq)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>最大伝送速度 : 40Gbps</li>
@@ -1353,7 +1492,8 @@
             </tbody>
             <tbody data-tags="第1層 物理層|電波">
                 <tr>
-<th class="name" rowspan="9" scope="rowgroup">無線LAN(Wi-Fi)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="電波" type="button">電波</button></div></th>
+<th class="name" rowspan="9" scope="rowgroup">無線LAN(Wi-Fi)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="電波" type="button">電波</button></div></th>
 
 <td rowspan="9">
                                                     構内で使用する無線LAN規格 (IEEE 802.11)
@@ -1527,7 +1667,8 @@
 </tbody>
 </table>
 </td>
-<td>IEEE 802.11a<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+<td>IEEE 802.11a<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>使用周波数帯 : 5GHz</li>
@@ -1539,7 +1680,8 @@
 </td>
 </tr>
                 <tr>
-<td>IEEE 802.11b<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+<td>IEEE 802.11b<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>使用周波数帯 : 2.4GHz</li>
@@ -1558,7 +1700,8 @@
 </td>
 </tr>
                 <tr>
-<td>IEEE 802.11g<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+<td>IEEE 802.11g<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>使用周波数帯 : 2.4GHz</li>
@@ -1585,7 +1728,8 @@
 <td>
                                                     Wi-Fi 4<br/>
                                                     IEEE 802.11n
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>
@@ -1612,7 +1756,8 @@
 <td>
                                                     Wi-Fi 5<br/>
                                                     IEEE 802.11ac
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>使用周波数帯 : 5GHz</li>
@@ -1633,7 +1778,8 @@
 <td>
                                                     Wi-Fi 6<br/>
                                                     IEEE 802.11ax
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>
@@ -1666,7 +1812,8 @@
 <td>
                                                     Wi-Fi 6E<br/>
                                                     IEEE 802.11ax
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>
@@ -1700,7 +1847,8 @@
 <td>
                                                     Wi-Fi 7<br/>
                                                     IEEE 802.11be
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>
@@ -1735,7 +1883,8 @@
                                                     Wi-Fi 8<br/>
                                                     IEEE 802.11bn<br/>
                                                     (策定中)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>
@@ -1756,10 +1905,12 @@
             </tbody>
             <tbody data-tags="第1層 物理層|電波">
                 <tr>
-<th class="name" scope="rowgroup">公衆無線LAN<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="電波" type="button">電波</button></div></th>
+<th class="name" scope="rowgroup">公衆無線LAN<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="電波" type="button">電波</button></div></th>
 
 <td>駅・店舗等で提供される無線LANサービス</td>
-<td>IEEE 802.11<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+<td>IEEE 802.11<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>不特定多数の利用者が接続</li>
@@ -1770,13 +1921,15 @@
             </tbody>
             <tbody data-tags="第1層 物理層|電波">
                 <tr>
-<th class="name" rowspan="3" scope="rowgroup">近距離無線通信<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="電波" type="button">電波</button></div></th>
+<th class="name" rowspan="3" scope="rowgroup">近距離無線通信<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="電波" type="button">電波</button></div></th>
 
 <td rowspan="3">低速・低消費電力のPAN(Personal Area Network)規格</td>
 <td>
                                                     IEEE 802.15.4<br/>
                                                     (Zigbee)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>センサネットワークやIoT機器で利用</li>
@@ -1789,7 +1942,8 @@
 <td>
                                                     IEEE 802.15.1<br/>
                                                     (Bluetooth)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>2.4GHz帯(ISMバンド)を使用し、周波数ホッピング方式で干渉を軽減する(無線LANの2.4GHz帯と同じ周波数帯を使うため、電波干渉に注意)</li>
@@ -1805,7 +1959,8 @@
 <td>
                                                     ISO/IEC 18092<br/>
                                                     (NFC : Near Field Communication)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>13.56MHz帯を使用し、通信距離は約10cm以内</li>
@@ -1817,10 +1972,12 @@
             </tbody>
             <tbody data-tags="第1層 物理層|電波">
                 <tr>
-<th class="name" scope="rowgroup">WiMAX<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="電波" type="button">電波</button></div></th>
+<th class="name" scope="rowgroup">WiMAX<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="電波" type="button">電波</button></div></th>
 
 <td>広帯域無線アクセス規格</td>
-<td>IEEE 802.16<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+<td>IEEE 802.16<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>広いエリアをカバーする無線通信</li>
@@ -1830,10 +1987,12 @@
             </tbody>
             <tbody data-tags="第1層 物理層|電波">
                 <tr>
-<th class="name" scope="rowgroup">モバイル回線<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="電波" type="button">電波</button></div></th>
+<th class="name" scope="rowgroup">モバイル回線<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="電波" type="button">電波</button></div></th>
 
 <td>携帯電話網を利用したデータ通信</td>
-<td>3G / 4G(LTE) / 5G 等<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+<td>3G / 4G(LTE) / 5G 等<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>広域をカバーし移動中も利用可能</li>
@@ -1846,13 +2005,15 @@
 <th class="name" rowspan="3" scope="rowgroup">
                                                     LPWA<br/>
                                                     (Low Power Wide Area)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="電波" type="button">電波</button></div></th>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="電波" type="button">電波</button></div></th>
 
 <td rowspan="3">低消費電力で広域(数km〜数十km)をカバーする無線通信の総称<br/>少量のデータを低速で送るIoT向け</td>
 <td>
                                                     LoRaWAN<br/>
                                                     (LoRa Alliance)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>LoRa : 物理層の変調方式(チャープスペクトラム拡散)、LoRaWAN : その上位のMAC層プロトコル</li>
@@ -1867,7 +2028,8 @@
 <td>
                                                     Wi-SUN<br/>
                                                     (IEEE 802.15.4gベース)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>サブGHz帯(日本では920MHz帯)を使用</li>
@@ -1880,7 +2042,8 @@
 <td>
                                                     NB-IoT / LTE-M<br/>
                                                     (3GPP)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>携帯電話網(免許帯)を利用するセルラー系のLPWA</li>
@@ -1893,10 +2056,12 @@
             </tbody>
             <tbody data-tags="第1層 物理層|電波">
                 <tr>
-<th class="name" rowspan="2" scope="rowgroup">衛星通信<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="電波" type="button">電波</button></div></th>
+<th class="name" rowspan="2" scope="rowgroup">衛星通信<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="電波" type="button">電波</button></div></th>
 
 <td rowspan="2">通信衛星を経由して地上局・端末間で通信する方式<br/>地上回線を敷設できない場所でも利用可能</td>
-<td>静止軌道衛星(GEO)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+<td>静止軌道衛星(GEO)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>高度約36,000kmの静止軌道上にあり、1機で広い範囲をカバーできる</li>
@@ -1906,7 +2071,8 @@
 </td>
 </tr>
                 <tr>
-<td>低軌道衛星(LEO)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+<td>低軌道衛星(LEO)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>高度数百km〜約2,000kmを周回する多数の衛星を連携させる(コンステレーション)</li>
@@ -1919,10 +2085,12 @@
             </tbody>
             <tbody data-tags="第1層 物理層|銅線|メタリック">
                 <tr>
-<th class="name" scope="rowgroup">電話回線<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="銅線" type="button">銅線</button><button class="tag badge text-bg-success" data-tag="メタリック" type="button">メタリック</button></div></th>
+<th class="name" scope="rowgroup">電話回線<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="銅線" type="button">銅線</button><button class="tag badge text-bg-success" data-tag="メタリック" type="button">メタリック</button></div></th>
 
 <td>音声伝送用に設計された回線</td>
-<td>アナログ電話網(PSTN)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+<td>アナログ電話網(PSTN)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>モデムを用いることでデータ通信にも流用可能</li>
@@ -1932,10 +2100,12 @@
             </tbody>
             <tbody data-tags="第1層 物理層|銅線|電話回線">
                 <tr>
-<th class="name" scope="rowgroup">ISDN<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="銅線" type="button">銅線</button><button class="tag badge text-bg-success" data-tag="電話回線" type="button">電話回線</button></div></th>
+<th class="name" scope="rowgroup">ISDN<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="銅線" type="button">銅線</button><button class="tag badge text-bg-success" data-tag="電話回線" type="button">電話回線</button></div></th>
 
 <td>Integrated Services Digital Network : 音声・データ等をデジタル化して1本の回線で扱う通信網</td>
-<td>ITU-T勧告(Iシリーズ)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+<td>ITU-T勧告(Iシリーズ)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>基本インタフェースは2B+D(Bチャネル64kbps×2 + Dチャネル16kbps)</li>
@@ -1947,7 +2117,8 @@
             </tbody>
             <tbody data-tags="第1層 物理層|銅線|電話回線">
                 <tr>
-<th class="name" scope="rowgroup">ADSL<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="銅線" type="button">銅線</button><button class="tag badge text-bg-success" data-tag="電話回線" type="button">電話回線</button></div></th>
+<th class="name" scope="rowgroup">ADSL<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="銅線" type="button">銅線</button><button class="tag badge text-bg-success" data-tag="電話回線" type="button">電話回線</button></div></th>
 
 <td>
                                                     Asymmetric Digital Subscriber Line<br/>
@@ -1963,10 +2134,12 @@
             </tbody>
             <tbody data-tags="第1層 物理層|銅線|電話回線">
                 <tr>
-<th class="name" scope="rowgroup">VDSL<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="銅線" type="button">銅線</button><button class="tag badge text-bg-success" data-tag="電話回線" type="button">電話回線</button></div></th>
+<th class="name" scope="rowgroup">VDSL<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="銅線" type="button">銅線</button><button class="tag badge text-bg-success" data-tag="電話回線" type="button">電話回線</button></div></th>
 
 <td>Very high-speed Digital Subscriber Line : 既存の電話回線を利用した、ADSLより高速なブロードバンド接続</td>
-<td>ITU-T勧告 G.993.x<br/>(VDSL2 : G.993.2)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+<td>ITU-T勧告 G.993.x<br/>(VDSL2 : G.993.2)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>ADSLより高い周波数帯を使うため高速だが、距離が長くなると速度が低下する(数百m〜1km程度)</li>
@@ -1978,10 +2151,12 @@
             </tbody>
             <tbody data-tags="第1層 物理層|光ファイバ|同軸ケーブル">
                 <tr>
-<th class="name" scope="rowgroup">CATV<br/>(ケーブルテレビ回線)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="光ファイバ" type="button">光ファイバ</button><button class="tag badge text-bg-success" data-tag="同軸ケーブル" type="button">同軸ケーブル</button></div></th>
+<th class="name" scope="rowgroup">CATV<br/>(ケーブルテレビ回線)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="光ファイバ" type="button">光ファイバ</button><button class="tag badge text-bg-success" data-tag="同軸ケーブル" type="button">同軸ケーブル</button></div></th>
 
 <td>ケーブルテレビの回線を利用したインターネット接続サービス</td>
-<td>DOCSIS<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+<td>DOCSIS<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>ケーブルモデムを用いて接続する</li>
@@ -1994,10 +2169,12 @@
             </tbody>
             <tbody data-tags="第1層 物理層|電力線|屋内配線">
                 <tr>
-<th class="name" scope="rowgroup">PLC<br/>(電力線通信 : Power Line Communication)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="電力線" type="button">電力線</button><button class="tag badge text-bg-success" data-tag="屋内配線" type="button">屋内配線</button></div></th>
+<th class="name" scope="rowgroup">PLC<br/>(電力線通信 : Power Line Communication)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="電力線" type="button">電力線</button><button class="tag badge text-bg-success" data-tag="屋内配線" type="button">屋内配線</button></div></th>
 
 <td>電力線(コンセント)を通信回線として利用する技術</td>
-<td>IEEE 1901<br/>(HD-PLC / HomePlug AV 等)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+<td>IEEE 1901<br/>(HD-PLC / HomePlug AV 等)<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>コンセント間で通信でき、新たな配線工事が不要</li>
@@ -2009,7 +2186,8 @@
             </tbody>
             <tbody data-tags="第1層 物理層|光ファイバ|銅線">
                 <tr>
-<th class="name" scope="rowgroup">専用回線<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="光ファイバ" type="button">光ファイバ</button><button class="tag badge text-bg-success" data-tag="銅線" type="button">銅線</button></div></th>
+<th class="name" scope="rowgroup">専用回線<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="光ファイバ" type="button">光ファイバ</button><button class="tag badge text-bg-success" data-tag="銅線" type="button">銅線</button></div></th>
 
 <td>2地点間を1対1で接続する回線</td>
 <td>-</td>
@@ -2023,7 +2201,8 @@
             </tbody>
             <tbody data-tags="第1層 物理層|LANケーブル|ツイストペアケーブル">
                 <tr>
-<th class="name" rowspan="3" scope="rowgroup">PoE<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="LANケーブル" type="button">LANケーブル</button><button class="tag badge text-bg-success" data-tag="ツイストペアケーブル" type="button">ツイストペアケーブル</button></div></th>
+<th class="name" rowspan="3" scope="rowgroup">PoE<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="LANケーブル" type="button">LANケーブル</button><button class="tag badge text-bg-success" data-tag="ツイストペアケーブル" type="button">ツイストペアケーブル</button></div></th>
 
 <td rowspan="3">
                                                     Power over Ethernet<br/>
@@ -2036,7 +2215,8 @@
 <td>
                                                     PoE<br/>
                                                     (IEEE 802.3af)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>最大給電電力 : 15.4W</li>
@@ -2047,7 +2227,8 @@
 <td>
                                                     PoE+<br/>
                                                     (IEEE 802.3at)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>最大給電電力 : 30W</li>
@@ -2058,7 +2239,8 @@
 <td>
                                                     PoE++<br/>
                                                     (IEEE 802.3bt)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>最大給電電力 : 60W / 90W</li>
@@ -2068,10 +2250,12 @@
             </tbody>
             <tbody data-tags="第1層 物理層|光ファイバ">
                 <tr>
-<th class="name" scope="rowgroup">SONET・SDH<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="光ファイバ" type="button">光ファイバ</button></div></th>
+<th class="name" scope="rowgroup">SONET・SDH<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="光ファイバ" type="button">光ファイバ</button></div></th>
 
 <td>光伝送のための多重化規格</td>
-<td>ITU-T勧告<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+<td>ITU-T勧告<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>北米 : SONET、国際標準 : SDH</li>
@@ -2081,7 +2265,8 @@
             </tbody>
             <tbody data-tags="第1層 物理層|光ファイバ">
                 <tr>
-<th class="name" scope="rowgroup">FTTH<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="光ファイバ" type="button">光ファイバ</button></div></th>
+<th class="name" scope="rowgroup">FTTH<div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="光ファイバ" type="button">光ファイバ</button></div></th>
 
 <td>
                                                     Fiber To The Home<br/>
@@ -2100,7 +2285,8 @@
 <th class="name" rowspan="3" scope="rowgroup">
                                                     PON<br/>
                                                     (Passive Optical Network)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="光ファイバ" type="button">光ファイバ</button></div></th>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button><button class="tag badge text-bg-success" data-tag="光ファイバ" type="button">光ファイバ</button></div></th>
 
 <td rowspan="3">
                                                     FTTHの方式の1つ<br/>光スプリッタ(受動素子)で1本の光ファイバを分岐し、複数の加入者で共有する
@@ -2113,7 +2299,8 @@
 <td>
                                                     GE-PON<br/>
                                                     (IEEE 802.3ah)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>上り・下りとも最大1Gbps</li>
@@ -2125,7 +2312,8 @@
 <td>
                                                     G-PON<br/>
                                                     (ITU-T G.984)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>下り最大約2.4Gbps、上り最大約1.2Gbps</li>
@@ -2136,7 +2324,8 @@
 <td>
                                                     10G-EPON (IEEE 802.3av)<br/>
                                                     XG-PON (ITU-T G.987)
-                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" type="button">第1層 物理層</button></div></td>
+                                                <div class="tags"><button class="tag badge text-bg-secondary" data-tag="第1層 物理層" title="【第1層 物理層】
+伝送媒体上でビット列を転送するための電気的・機械的条件 (ISO/IEC 7498-1)" type="button">第1層 物理層</button></div></td>
 <td>
 <ul>
 <li>GE-PON / G-PONの後継となる、10Gbps級の高速規格</li>
