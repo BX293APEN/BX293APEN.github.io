@@ -98,40 +98,30 @@ class CryptMd2HTML:
     #
     # | キー | 見出し | 絞り込みの意味 |
     # |---|---|---|
-    # | `field` | 分野 | md の `### 見出し` |
-    # | `kind` | 分類 | md の「分類」列の先頭の1行(表の列としては出さず、タグだけで表す)。表記ゆれは `KIND_ALIAS` で統一し、分野と同じになるものは付けない |
+    # | `field` | 分野 | md の `### 見出し`(`署名` `鍵共有` `共通鍵` `暗号モード` `MAC(メッセージ認証符号)` `ハッシュ関数`) |
+    # | `kind` | 分類 | md の「分類」列。`,` 区切りの1つ1つがそのままタグになる(表の列としては出さず、タグだけで表す) |
     # | `cryptrec` | CRYPTREC種別 | 上の `CRYPTREC` |
     # | `qr` | 量子耐性 | 上の `QR_MARK` など |
     # | `pfs` | PFS | 上の `PFS_MARK`(鍵共有だけ) |
     GROUPS = (("field", "分野"), ("kind", "分類"), ("cryptrec", "CRYPTREC種別"), ("qr", "量子耐性"), ("pfs", "PFS"))
 
-    # ## 分類のタグの統一
+    # ## 分類のタグ
     #
-    # 元の md の「分類」列には、同じ意味なのに表記が違うもの(`AEAD` と `認証付き暗号` など)や、
-    # 分野の見出しと同じ意味のもの(分野 `ハッシュ関数` と分類 `ハッシュ関数` など)がある。
-    # md は書き換えず、タグにするときに次の2段で整える。
+    # 分野は md の見出しが表すので、「分類」列には見出しだけでは表せない分類を、タグ名を `,` で区切って書く。
+    # スクリプトは分類を加工せず、書かれたとおりにタグにする(表記ゆれの統一や、分野との重複の除去はしない)。
     #
-    # | 段 | 内容 |
+    # | 「分類」列の書き方 | タグ |
     # |---|---|
-    # | 1 | `KIND_ALIAS` で表記ゆれを統一する(先頭1行を、左の表記から右の表記に置き換える) |
-    # | 2 | 統一後の分類が、その行の分野と同じなら分類のタグは付けない(分野のタグと重複するため) |
+    # | `ブロック暗号` | `ブロック暗号` |
+    # | `量子鍵配送(QKD),ワンタイムパッド暗号` | `量子鍵配送(QKD)` と `ワンタイムパッド暗号`(2つ) |
+    # | `-` | (なし。分野と同じ意味の分類は `-` にする) |
     #
-    # | 元の分類 | 統一後 | 理由 |
+    # | 定数 | 型 | 説明 |
     # |---|---|---|
-    # | `AEAD` `認証付き暗号` | `認証付き暗号モード(AEAD)` | 同じもの(分野をまたいで絞り込める) |
-    # | `MAC(ブロック暗号ベース)` | `MAC` | ブロック暗号ベースかどうかは概要で分かる |
-    # | `暗号利用モード` | `暗号モード`(→ 分野と同じなので付けない) | 分野 `暗号モード` と同じ意味 |
-    # | `ハッシュ関数` | (分野と同じなので付けない) | 分野 `ハッシュ関数` と同じ |
-    # | `暗号化` | `公開鍵暗号` | 何を暗号化するのか分からない名前だったため(RSA-OAEP など、公開鍵での暗号化) |
-    # | `署名` | `電子署名` | `MAC` など他の認証と区別しやすくする |
-    KIND_ALIAS = {
-        "AEAD": "認証付き暗号モード(AEAD)",
-        "認証付き暗号": "認証付き暗号モード(AEAD)",
-        "MAC(ブロック暗号ベース)": "MAC",
-        "暗号利用モード": "暗号モード",
-        "暗号化": "公開鍵暗号",
-        "署名": "電子署名",
-    }
+    # | `KIND_SEP` | `str` | 分類のタグの区切り文字 |
+    # | `KIND_NONE` | `str` | 「分類なし」を表す文字 |
+    KIND_SEP = ","
+    KIND_NONE = "-"
 
     # ## ボタンの並び順
     #
@@ -300,22 +290,28 @@ __FRAGMENT__
 
         | 戻り値 | 型 | 説明 |
         |---|---|---|
-        | タグの辞書 | `dict[str, str]` | `GROUPS` のキー → タグ名(分類が分野と同じ行は `kind` を含まない) |
+        | タグの辞書 | `dict[str, list[str]]` | `GROUPS` のキー → タグ名のリスト(下の表) |
+
+        | キー | リストの中身 |
+        |---|---|
+        | `field` | 見出し1つ |
+        | `kind` | 「分類」列を `KIND_SEP` で分けたもの(`KIND_NONE` と空は除く。無ければ空) |
+        | `cryptrec` | 1つ |
+        | `qr` | 1つ |
+        | `pfs` | PFS の項目がある行だけ1つ(無ければ空) |
         """
         cr = self._first(cells[2])
-        kind = self._first(cells[1])
-        kind = self.KIND_ALIAS.get(kind, kind)
+        kinds = [k.strip() for k in cells[1].split(self.KIND_SEP)]
         tags = {
-            "field": section,
-            "kind": kind,
-            "cryptrec": next((t for p, t in self.CRYPTREC if cr.startswith(p)), "リスト外・対象外"),
-            "qr": self._qr_tag(cells),
+            "field": [section],
+            "kind": [k for k in kinds if k and k != self.KIND_NONE],
+            "cryptrec": [next((t for p, t in self.CRYPTREC if cr.startswith(p)), "リスト外・対象外")],
+            "qr": [self._qr_tag(cells)],
+            "pfs": [],
         }
-        if tags["kind"] == section:                       # 分類が分野と同じなら、分類のタグは付けない
-            del tags["kind"]
         m = re.search(r"<b>PFS</b><br>([○✖])", cells[7])
         if m:
-            tags["pfs"] = self.PFS_MARK[m.group(1)]
+            tags["pfs"].append(self.PFS_MARK[m.group(1)])
         return tags
 
     def _qr_tag(self, cells):
@@ -337,7 +333,7 @@ __FRAGMENT__
             return self.QR_QUANTUM
         return self.QR_MARK.get(mark, self.QR_NONE)
 
-    def _qr_split(self, tags, cells):
+    def _qr_split(self, cells):
         """
         ## 「量子耐性」列の補足を、CRYPTREC種別に移すものと備考に移すものに分ける
 
@@ -345,7 +341,6 @@ __FRAGMENT__
 
         | 引数 | 型 | 説明 |
         |---|---|---|
-        | `tags` | `dict[str, str]` | `tags_of` の結果 |
         | `cells` | `list[str]` | 8セル |
 
         | 戻り値 | 型 | 説明 |
@@ -360,7 +355,7 @@ __FRAGMENT__
         | `○<br>192bit以上` など(上以外の2行目以降) | 備考(`<b>量子耐性</b><br>…`) |
         | 名称と同じ行数の記号の並び(`△<br>✖<br>△`) | 備考。名称の各行に対応づけて `名称 : 記号` |
         """
-        if tags["qr"] == self.QR_QUANTUM:
+        if self._qr_tag(cells) == self.QR_QUANTUM:
             return "", ""
         lines, names = cells[3].split("<br>"), cells[0].split("<br>")
         if len(lines) > 1 and len(lines) == len(names) and all(len(l) == 1 for l in lines):
@@ -376,7 +371,7 @@ __FRAGMENT__
 
         | 引数 | 型 | 説明 |
         |---|---|---|
-        | `tags` | `dict[str, str]` | `tags_of` の結果 |
+        | `tags` | `dict[str, list[str]]` | `tags_of` の結果 |
         | `cells` | `list[str]` | 8セル(中身は md のまま HTML として出す) |
 
         | 戻り値 | 型 | 説明 |
@@ -387,14 +382,15 @@ __FRAGMENT__
         |---|---|
         | 1 | `<th class="name">`(左に固定)。名称の下にタグのバッジを並べる |
         | 2〜5 | `<td>`(概要・CRYPTREC種別・基盤・鍵長)。概要には備考を続けて入れ、備考の項目(`オプション` など。`PFS` はタグにするので出さない)ごとに `<div class="note">` で囲んで前に空行分の余白を付ける |
-        | (出さない) | 分類(`cells[1]`)・量子耐性(`cells[3]`)。タグ(`kind` `qr`)で表すため、列としては出さない。量子耐性の補足だけ備考に足す(`_qr_note`) |
+        | (出さない) | 分類(`cells[1]`)・量子耐性(`cells[3]`)。タグ(`kind` `qr`)で表すため、列としては出さない。量子耐性の補足だけ備考に足す(`_qr_split`) |
         """
         esc = html.escape
+        names = [t for ts in tags.values() for t in ts]        # 全グループのタグを、グループの順に1列にする
         badges = "".join(
             f'<button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="{esc(t)}">{esc(t)}</button>'
-            for t in tags.values()
+            for t in names
         )
-        cryptrec, note = self._qr_split(tags, cells)
+        cryptrec, note = self._qr_split(cells)
         if cryptrec:
             cells = [*cells[:2], cryptrec if cells[2] == "-" else f"{cells[2]}<br>{cryptrec}", *cells[3:]]
         if note:
@@ -403,7 +399,7 @@ __FRAGMENT__
         items = [i for i in items if not i.startswith("<b>PFS</b>")]              # PFS はタグで表すので項目としては出さない
         overview = cells[6] + "".join(f'<div class="note">{i}</div>' for i in items)   # 項目の前に空行(余白)を入れて概要と区別する
         out = [
-            f'        <tr data-tags="{esc(self.TAG_SEP.join(tags.values()))}">',
+            f'        <tr data-tags="{esc(self.TAG_SEP.join(names))}">',
             f'            <th scope="row" class="name">{cells[0]}<div class="tags">{badges}</div></th>',
             *(f"            <td>{c}</td>" for c in (overview, cells[2], cells[4], cells[5])),
             "        </tr>",
@@ -456,8 +452,9 @@ __FRAGMENT__
         for title, items in self.parse():
             for cells in items:
                 tags = self.tags_of(title, cells)
-                for k, t in tags.items():
-                    used[k][t] = used[k].get(t, 0) + 1
+                for k, ts in tags.items():
+                    for t in ts:
+                        used[k][t] = used[k].get(t, 0) + 1
                 rows.append(self.row_html(tags, cells))
         self.rows = len(rows)
         return (self._fill(self.template)
