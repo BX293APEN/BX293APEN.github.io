@@ -15,8 +15,8 @@
             <div>
                 <button type="button" class="btn btn-sm btn-outline-secondary" data-tag="署名">署名 <span class="badge text-bg-light">9</span></button>
                 <button type="button" class="btn btn-sm btn-outline-secondary" data-tag="鍵共有">鍵共有 <span class="badge text-bg-light">24</span></button>
-                <button type="button" class="btn btn-sm btn-outline-secondary" data-tag="共通鍵">共通鍵 <span class="badge text-bg-light">11</span></button>
-                <button type="button" class="btn btn-sm btn-outline-secondary" data-tag="暗号モード">暗号モード <span class="badge text-bg-light">10</span></button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-tag="共通鍵">共通鍵 <span class="badge text-bg-light">13</span></button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-tag="暗号モード">暗号モード <span class="badge text-bg-light">8</span></button>
                 <button type="button" class="btn btn-sm btn-outline-secondary" data-tag="MAC(メッセージ認証符号)">MAC(メッセージ認証符号) <span class="badge text-bg-light">5</span></button>
                 <button type="button" class="btn btn-sm btn-outline-secondary" data-tag="ハッシュ関数">ハッシュ関数 <span class="badge text-bg-light">11</span></button>
             </div>
@@ -39,11 +39,11 @@
                 <button type="button" class="btn btn-sm btn-outline-secondary" data-tag="量子鍵配送(QKD)">量子鍵配送(QKD) <span class="badge text-bg-light">12</span></button>
                 <button type="button" class="btn btn-sm btn-outline-secondary" data-tag="ワンタイムパッド暗号">ワンタイムパッド暗号 <span class="badge text-bg-light">2</span></button>
                 <button type="button" class="btn btn-sm btn-outline-secondary" data-tag="ブロック暗号">ブロック暗号 <span class="badge text-bg-light">7</span></button>
-                <button type="button" class="btn btn-sm btn-outline-secondary" data-tag="ストリーム暗号">ストリーム暗号 <span class="badge text-bg-light">4</span></button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-tag="ストリーム暗号">ストリーム暗号 <span class="badge text-bg-light">6</span></button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-tag="認証付き暗号(AEAD)">認証付き暗号(AEAD) <span class="badge text-bg-light">4</span></button>
                 <button type="button" class="btn btn-sm btn-outline-secondary" data-tag="ブロックモード">ブロックモード <span class="badge text-bg-light">2</span></button>
                 <button type="button" class="btn btn-sm btn-outline-secondary" data-tag="ストリームモード">ストリームモード <span class="badge text-bg-light">3</span></button>
                 <button type="button" class="btn btn-sm btn-outline-secondary" data-tag="ストレージ暗号化">ストレージ暗号化 <span class="badge text-bg-light">1</span></button>
-                <button type="button" class="btn btn-sm btn-outline-secondary" data-tag="認証付き暗号(AEAD)">認証付き暗号(AEAD) <span class="badge text-bg-light">4</span></button>
                 <button type="button" class="btn btn-sm btn-outline-secondary" data-tag="ハッシュ関数ベース">ハッシュ関数ベース <span class="badge text-bg-light">1</span></button>
                 <button type="button" class="btn btn-sm btn-outline-secondary" data-tag="ブロック暗号ベース">ブロック暗号ベース <span class="badge text-bg-light">3</span></button>
                 <button type="button" class="btn btn-sm btn-outline-secondary" data-tag="エンティティ認証">エンティティ認証 <span class="badge text-bg-light">1</span></button>
@@ -338,6 +338,13 @@
             <td>-</td>
             <td>128bit</td>
         </tr>
+        <tr data-tags="共通鍵|ストリーム暗号|認証付き暗号(AEAD)|電子政府推奨暗号リスト|量子耐性○(PQC)">
+            <th scope="row" class="name">ChaCha20-Poly1305<div class="tags"><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="共通鍵">共通鍵</button><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="ストリーム暗号">ストリーム暗号</button><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="認証付き暗号(AEAD)">認証付き暗号(AEAD)</button><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="電子政府推奨暗号リスト">電子政府推奨暗号リスト</button><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="量子耐性○(PQC)">量子耐性○(PQC)</button></div></th>
+            <td><ul><li>ストリーム暗号ChaCha20による暗号化</li><li>Poly1305による認証タグ生成</li></ul>を組み合わせる</td>
+            <td>電子政府推奨暗号<br>(PQCリスト : Category 5)</td>
+            <td>-</td>
+            <td>256bit<br>(ChaCha20の鍵長)</td>
+        </tr>
         <tr data-tags="共通鍵|ブロック暗号|推奨候補暗号リスト|量子耐性△">
             <th scope="row" class="name">CLEFIA<div class="tags"><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="共通鍵">共通鍵</button><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="ブロック暗号">ブロック暗号</button><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="推奨候補暗号リスト">推奨候補暗号リスト</button><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="量子耐性△">量子耐性△</button></div></th>
             <td>4分岐の一般化Feistel構造を採用した128bitブロック暗号</td>
@@ -379,6 +386,13 @@
             <td>推奨候補暗号</td>
             <td>-</td>
             <td>128bit</td>
+        </tr>
+        <tr data-tags="共通鍵|ストリーム暗号|認証付き暗号(AEAD)|推奨候補暗号リスト|量子耐性△">
+            <th scope="row" class="name">MULTI-S01<div class="tags"><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="共通鍵">共通鍵</button><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="ストリーム暗号">ストリーム暗号</button><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="認証付き暗号(AEAD)">認証付き暗号(AEAD)</button><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="推奨候補暗号リスト">推奨候補暗号リスト</button><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="量子耐性△">量子耐性△</button></div></th>
+            <td>ストリーム暗号MUGIをベースにしたメッセージ認証付き暗号</td>
+            <td>推奨候補暗号</td>
+            <td>-</td>
+            <td>128bit<br>(MUGIの鍵長)</td>
         </tr>
         <tr data-tags="共通鍵|ブロック暗号|運用監視暗号リスト|量子耐性×">
             <th scope="row" class="name">3-key Triple DES<div class="tags"><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="共通鍵">共通鍵</button><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="ブロック暗号">ブロック暗号</button><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="運用監視暗号リスト">運用監視暗号リスト</button><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="量子耐性×">量子耐性×</button></div></th>
@@ -449,20 +463,6 @@
             <td>電子政府推奨暗号</td>
             <td>-</td>
             <td>-</td>
-        </tr>
-        <tr data-tags="暗号モード|認証付き暗号(AEAD)|電子政府推奨暗号リスト|量子耐性○(PQC)">
-            <th scope="row" class="name">ChaCha20-Poly1305<div class="tags"><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="暗号モード">暗号モード</button><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="認証付き暗号(AEAD)">認証付き暗号(AEAD)</button><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="電子政府推奨暗号リスト">電子政府推奨暗号リスト</button><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="量子耐性○(PQC)">量子耐性○(PQC)</button></div></th>
-            <td><ul><li>ストリーム暗号ChaCha20による暗号化</li><li>Poly1305による認証タグ生成</li></ul>を組み合わせる</td>
-            <td>電子政府推奨暗号<br>(PQCリスト : Category 5)</td>
-            <td>-</td>
-            <td>256bit<br>(ChaCha20の鍵長)</td>
-        </tr>
-        <tr data-tags="暗号モード|認証付き暗号(AEAD)|推奨候補暗号リスト|量子耐性△">
-            <th scope="row" class="name">MULTI-S01<div class="tags"><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="暗号モード">暗号モード</button><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="認証付き暗号(AEAD)">認証付き暗号(AEAD)</button><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="推奨候補暗号リスト">推奨候補暗号リスト</button><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="量子耐性△">量子耐性△</button></div></th>
-            <td>ストリーム暗号MUGIをベースにしたメッセージ認証付き暗号</td>
-            <td>推奨候補暗号</td>
-            <td>-</td>
-            <td>128bit<br>(MUGIの鍵長)</td>
         </tr>
         <tr data-tags="MAC(メッセージ認証符号)|ハッシュ関数ベース|電子政府推奨暗号リスト|量子耐性○(PQC)">
             <th scope="row" class="name">HMAC<div class="tags"><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="MAC(メッセージ認証符号)">MAC(メッセージ認証符号)</button><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="ハッシュ関数ベース">ハッシュ関数ベース</button><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="電子政府推奨暗号リスト">電子政府推奨暗号リスト</button><button type="button" class="tag badge rounded-pill text-bg-secondary" data-tag="量子耐性○(PQC)">量子耐性○(PQC)</button></div></th>
