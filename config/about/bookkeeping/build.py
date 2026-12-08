@@ -13,9 +13,10 @@ class BookkeepingMD2HTML:
     | `__init__` | パスの解決・テンプレートの読み込み |
     | `plain` | HTML タグを除いた検索用の文字列にする |
     | `split_cells` | 表の1行を、セルのリストに分ける(`\\\\|` は区切りにしない) |
-    | `parse` | Markdown を、見出し(大分類・分類)つきの行データに変換する |
-    | `class_tree` | 全行の経路から、大分類ごとの分類の一覧(木)を作り、タグ名の衝突を調べる |
-    | `tags_of` | 行ごとにタグを決める(見出しの経路 + `タグ` 列) |
+    | `parse` | Markdown を、見出し(大分類・分類・小分類…)つきの行データに変換する |
+    | `mark_term` | 用語セルの先頭の印(`#`)を外し、その用語をタグ(用語タグ)として登録する |
+    | `class_tree` | 見出しと用語タグの経路から、分類の木(入れ子)を作り、タグ名の衝突を調べる |
+    | `tags_of` | 行ごとにタグを決める(見出しの経路 + 自身の用語タグ + `タグ` 列) |
     | `check_clean` | 級・出題区分など、簿記の内容ではない情報が残っていないか確認する |
     | `check_tags` | 特徴タグが、他の列の内容と食い違っていないか確認する(食い違いは警告) |
     | `md_inline` | セル内に残った Markdown の強調(`**…**`)を `<strong>` にする |
@@ -23,7 +24,7 @@ class BookkeepingMD2HTML:
     | `inject` | 断片を、指示された行・列のセルにネストして入れ込む |
     | `row_html` | 1行分の `<tr>` を作る |
     | `group` | 上部のタグボタン群(特徴)を作る |
-    | `class_group` | 上部の分類ボタン群を、大分類ごとのブロックにして作る |
+    | `class_group` | 上部の分類ボタン群を、木の形(入れ子・インデント)にして作る |
     | `build` | HTML 全体を組み立てて文字列で返す |
     | `save_html` | HTML の断片を書き出す |
     | `save_css` | CSS を書き出す |
@@ -37,12 +38,14 @@ class BookkeepingMD2HTML:
     |---|---|---|
     | `## 大分類` | 大分類の見出し | 分類タグ(大分類)になる |
     | `### 分類` | 分類の見出し(省略可。省略したときは大分類だけが分類になる) | 分類タグになる |
+    | `#### 小分類` | 分類の下の見出し。`######` まで同じ書き方で深くできる。1つ上の階層の見出しを飛ばすとエラー | 分類タグになる(木の中で、1つ上の分類の下に入る) |
+    | `#用語` | 表の `用語` 列の先頭に `#` を付けた行(例: `#現金出納帳`) | その用語が、見出しと同じようにタグ(用語タグ)になる |
     | 表 | `用語 \\| 説明 \\| 計算式 \\| 備考 \\| タグ` の5列。見出し行・区切り行は読み飛ばす | 1つの表にまとめる |
     | `# …` | 表記ルールなど、表のない説明 | 変換しない(表を置くとエラー) |
 
     | 列 | 内容 | 変換後 |
     |---|---|---|
-    | 1 用語 | 名前 | 固定列。名前の下にタグ(バッジ)を並べる |
+    | 1 用語 | 名前(用語タグにするときは先頭に `#`。表示では外す) | 固定列。名前の下にタグ(バッジ)を並べる |
     | 2 説明 | HTML | そのまま |
     | 3 計算式 | `<div class="boki-formula">\\\\[…\\\\]</div>`(TeX) | そのまま(数式の描画は貼り付け先の MathJax が行う) |
     | 4 備考 | HTML | そのまま |
@@ -52,20 +55,24 @@ class BookkeepingMD2HTML:
 
     | 系統 | 内容 |
     |---|---|
-    | 分類 | 見出しの経路(`大分類 > 分類`)の全要素 + `タグ` 列に書いた見出し名(その大分類も加わる)。大分類を選ぶと、その下の分類の行もすべて残る |
+    | 分類 | 見出しの経路(`大分類 > 分類 > 小分類 …`)の全要素 + 自分が用語タグならその名前 + `タグ` 列に書いた見出し名(経路の全要素が加わる)・用語タグ(その用語の所属する分類と用語名が加わる)。上の階層を選ぶと、その下の行もすべて残る |
     | 特徴 | `タグ` 列に書いた特徴タグ(`FEATURE` に定義したもの) |
 
-    `タグ` 列に書けるのは、次のどちらかだけ。
+    `タグ` 列に書けるのは、次のいずれかだけ。
 
     | 書くもの | 使いどころ |
     |---|---|
-    | 見出しの名前(`###` の名前。`###` がなければ `##` の名前) | 同じ用語が別の見出しの下にも属するとき。重複する行は1行にまとめ、行は最初に出てくる見出しの下に置く |
+    | 見出しの名前(`#` を除く、どの階層の見出しでもよい) | 同じ用語が別の見出しの下にも属するとき。重複する行は1行にまとめ、行は最初に出てくる見出しの下に置く |
+    | 用語タグ(`#` を付けた用語の名前) | 勘定科目の `現金` から `現金出納帳` へ、というように、別の分類にある用語へ関連づけるとき。その用語の所属する分類(`補助簿` `補助記入帳`)も付くので、そこから遡れる |
     | 特徴タグ(`FEATURE`) | `計算式あり` `仕訳あり` `評価勘定` など、見出しからは決まらない性質 |
 
     | 決まり | 内容 |
     |---|---|
-    | 名前の重複 | 同じ名前を、別の大分類の下や、特徴のタグ名と重ねるとエラー |
-    | 未定義のタグ | `タグ` 列に、見出しにも `FEATURE` にもない名前があるとエラー(誤字の検出) |
+    | 名前の重複 | 同じ名前を、別の見出しの下(別の大分類を含む)・特徴のタグ名・見出しと用語タグの間で重ねるとエラー |
+    | 未定義のタグ | `タグ` 列に、見出し・用語タグ・`FEATURE` のどれにもない名前があるとエラー(誤字の検出) |
+    | 見出しの飛ばし | `###` なしの `####` など、1つ上の階層がない見出しはエラー |
+    | 用語タグの名前 | `#` の次から、最初の `<br>` または `(` の前まで(例: `#売掛金元帳(得意先元帳)` は `売掛金元帳`)。同じ名前を2行に付けるとエラー |
+    | 用語タグの遡り | `タグ` 列に書いた用語タグには、その用語の分類が付く。大分類は付かない(`TERM_UP_TOP`) |
     | 特徴タグの食い違い | `計算式あり` `仕訳あり` が、計算式列・`(借)` の有無と合わないと警告(`check_tags`) |
     | 表が見出しの外 | `##` より前に表があるとエラー |
     | 余分な情報 | 級・年度・区分表・未確認などが残っているとエラー(`CLEAN_NG`) |
@@ -98,6 +105,18 @@ class BookkeepingMD2HTML:
     FRAG_AT = ("end", "start")                                  # 差し込む位置(既存の内容の後ろ・前)
     FRAG_CLASS = "boki-nested"                                  # 差し込む HTML を包む `<div>` のクラス名
     CLASS_SEP = " > "               # 経路の表示用の区切り(エラーメッセージ用)
+    # ## 見出しと用語タグの設定
+    #
+    # | 定数 | 値 | 内容 |
+    # |---|---|---|
+    # | `HEAD` | 正規表現 | Markdown の見出し行。`#` から `######` まで(`##` が大分類、`###` 以降が分類・小分類…) |
+    # | `TERM_MARK` | `"#"` | 用語セルの先頭に付けると、その用語がタグ(用語タグ)になる印。例: `#現金出納帳` |
+    # | `TERM_END` | 正規表現 | 用語タグ名の終わり。印の次から、最初の `<br>` または `(` `（` の前までが名前 |
+    # | `TERM_UP_TOP` | `False` | `タグ` 列に用語タグを書いた行に、その用語の大分類も付けるか。`False` なら付けない(`帳簿` を選んだとき、勘定科目などの行が混ざらないため)。`True` なら付く |
+    HEAD = re.compile(r"(#{1,6})\s+(.+?)\s*$")
+    TERM_MARK = "#"
+    TERM_END = re.compile(r"<br\s*/?>|[(（]")
+    TERM_UP_TOP = False
     # 簿記の内容ではない情報(何級か・出題区分表・試験年度・未確認の印)。残っているとエラーにする
     CLEAN_NG = re.compile(r"区分表(?!示)|未確認|標準勘定科目表|20\d\d年|範囲外|[1-3１-３]級|出題|\d章を")
 
@@ -135,8 +154,11 @@ class BookkeepingMD2HTML:
         self.out_css = os.path.join(out_dir, self.CSS)
         self.out_js = os.path.join(out_dir, self.JS)
         self.rows = 0
-        self.heads = []       # 見出しの経路(表のない見出しも含む)の出現順のリスト(`parse` が設定)
-        self.owner = {}       # 分類タグ名 → 大分類名(`class_tree` が設定)
+        self.heads = []       # 見出しと用語タグの経路(表のない見出しも含む)の出現順のリスト(`parse` が設定)
+        self.head_names = set()   # 見出しの名前(用語タグを除く)(`parse` が設定)
+        self.terms = {}       # 用語タグ名 → 宣言した行番号(`parse` が設定)
+        self.own = {}         # 用語タグを宣言した行の行番号 → 用語タグ名(`parse` が設定)
+        self.path_of = {}     # タグ名(見出し・用語タグ) → 大分類からの経路(`class_tree` が設定)
         self.warnings = []    # 警告のリスト(`build` が設定。`save_html` が表示)
         self.nested = 0       # セルに入れ込んだ断片の数(`inject` が設定)
         self.load_words()
@@ -308,133 +330,201 @@ if (typeof createTableSearch === 'undefined') {
         """
         ## Markdown を、見出しつきの行データにする
 
-        `#` `##` `###` の見出しで、いまの大分類・分類を追う。`#` は表記ルールなどの説明で、
-        大分類・分類を空にする。見出し行(3・4列目が `計算式` `備考` の行。1列目は `用語` でなくてもよい)と区切り行(`| ---`)は読み飛ばす。
+        `#` から `######` までの見出しで、いまの見出しの経路(大分類・分類・小分類…)を追う。
+        `#` は表記ルールなどの説明で、経路を空にする。見出し行(3・4列目が `計算式` `備考` の行。1列目は `用語` でなくてもよい)と区切り行(`| ---`)は読み飛ばす。
 
         表のない見出し(`### 財務三表の基本構造` のように、見出しだけで中身が空のもの)も、
         分類タグとして使えるよう、見出しの経路を `self.heads` に出現順で記録する。
+        用語セルの先頭に `#` を付けた行は、その用語の経路(見出しの経路 + 用語名)も、同じ `self.heads` に出現順で記録する(`mark_term` を参照)。
 
         | 戻り値 | 型 | 説明 |
         |---|---|---|
-        | 行リスト | `list[tuple[int, list[str], list[str]]]` | (Markdown の行番号, 5セル, 経路 `[大分類]` または `[大分類, 分類]`) |
+        | 行リスト | `list[tuple[int, list[str], list[str]]]` | (Markdown の行番号, 5セル, 経路 `[大分類]` `[大分類, 分類]` `[大分類, 分類, 小分類]` …) |
 
         | 設定する属性 | 型 | 説明 |
         |---|---|---|
-        | `self.heads` | `list[list[str]]` | 見出しの経路(`[大分類]` または `[大分類, 分類]`)。表の有無にかかわらず、出現順に並べる |
+        | `self.heads` | `list[list[str]]` | 見出しと用語タグの経路。表の有無にかかわらず、出現順に並べる。用語タグの経路は、末尾が用語名 |
+        | `self.head_names` | `set[str]` | 見出しの名前(用語タグを除く)。見出しと用語タグの同名を調べるのに使う |
+        | `self.terms` | `dict[str, int]` | 用語タグの名前 → 宣言した Markdown の行番号 |
+        | `self.own` | `dict[int, str]` | 用語タグを宣言した行の、Markdown の行番号 → その用語タグの名前 |
 
         | 例外 | 条件 |
         |---|---|
         | `ValueError` | `##` より前、または `#` の下に表がある |
+        | `ValueError` | 1つ上の階層の見出しがない(`###` なしの `####` など) |
         | `AssertionError` | 表の列数が5でない |
         """
-        rows, top, sub = [], None, None
-        self.heads = []
+        rows, stack = [], []   # stack = いまの見出しの経路
+        self.heads, self.head_names, self.terms, self.own = [], set(), {}, {}
         with open(self.src, encoding="utf-8") as f:
             lines = f.read().splitlines()
         for no, ln in enumerate(lines, 1):
-            m = re.match(r"(#{1,3})\s+(.+?)\s*$", ln)
+            m = self.HEAD.match(ln)
             if m:
                 depth, title = len(m.group(1)), m.group(2)
                 if depth == 1:
-                    top = sub = None
-                elif depth == 2:
-                    top, sub = title, None
-                    self.heads.append([top])          # 表がなくても、大分類をタグにする
-                else:
-                    if top is None:
-                        raise ValueError(f"{no}行目: 「{title}」の前に大分類(##)がありません")
-                    sub = title
-                    self.heads.append([top, sub])     # 表がなくても、分類をタグにする
+                    stack = []
+                    continue
+                if len(stack) < depth - 2:
+                    raise ValueError(
+                        f"{no}行目: 「{title}」の前に、1つ上の階層の見出し({'#' * (depth - 1)})がありません")
+                stack = stack[:depth - 2] + [title]
+                self.heads.append(list(stack))      # 表がなくても、見出しをタグにする
+                self.head_names.add(title)
                 continue
             if ln.startswith("|") and not re.match(r"\|\s*-{3}", ln) and self.split_cells(ln)[2:4] != ["計算式", "備考"]:
-                if top is None:
+                if not stack:
                     raise ValueError(f"{no}行目: 表が大分類(##)の外にあります")
                 cells = self.split_cells(ln)
                 assert len(cells) == self.COLS, (no, len(cells), ln[:60])
-                rows.append((no, cells, [top] + ([sub] if sub else [])))
+                rows.append((no, self.mark_term(no, cells, stack), list(stack)))
         return rows
+
+    def mark_term(self, no, cells, path):
+        """
+        ## 用語セルの先頭の印(`#`)を外し、その用語をタグとして登録する
+
+        印のない行は、何もせずそのまま返す。
+
+        | 規則 | 内容 |
+        |---|---|
+        | 印 | 用語セルの先頭の `TERM_MARK`(`#`) |
+        | タグ名 | 印の次から、最初の `<br>` または `(` `（` の前まで(HTML タグ・前後の空白は除く)。例: `#売掛金元帳(得意先元帳)` は `売掛金元帳` |
+        | 表示 | 印だけ外して、セルの残りはそのまま使う |
+        | 木での位置 | その行の見出しの経路の下(`self.heads` に `path + [名前]` を加える) |
+
+        | 引数 | 型 | 説明 |
+        |---|---|---|
+        | `no` | `int` | Markdown の行番号(エラーメッセージ・`self.own` 用) |
+        | `cells` | `list[str]` | 5セル |
+        | `path` | `list[str]` | その行の見出しの経路 |
+
+        | 戻り値 | 型 | 説明 |
+        |---|---|---|
+        | セルのリスト | `list[str]` | 印を外した5セル(印がなければ、渡したものと同じ) |
+
+        | 設定する属性 | 型 | 説明 |
+        |---|---|---|
+        | `self.terms` | `dict[str, int]` | タグ名 → 行番号を加える |
+        | `self.own` | `dict[int, str]` | 行番号 → タグ名を加える |
+        | `self.heads` | `list[list[str]]` | `path + [タグ名]` を加える |
+
+        | 例外 | 条件 |
+        |---|---|
+        | `ValueError` | 印の後ろに用語がない、または同じタグ名が別の行にもある |
+        """
+        if not cells[0].startswith(self.TERM_MARK):
+            return cells
+        body = cells[0][len(self.TERM_MARK):].lstrip()
+        name = self.plain(self.TERM_END.split(body, 1)[0])
+        if not name:
+            raise ValueError(f"bookkeeping.md {no}行目: 用語タグの印({self.TERM_MARK})の後ろに、用語がありません")
+        if name in self.terms:
+            raise ValueError(f"用語タグ {name!r} が、bookkeeping.md {self.terms[name]}行目と {no}行目の両方にあります")
+        self.terms[name], self.own[no] = no, name
+        self.heads.append(path + [name])
+        return [body] + cells[1:]
 
     def class_tree(self, all_paths):
         """
-        ## 見出しと全行の経路から、大分類ごとの分類の一覧(木)を作る
+        ## 見出しと用語タグの経路から、分類の木(入れ子)を作る
 
-        表のない見出しも木に入れる(`build` が `self.heads` を先に渡す)。
+        表のない見出しも木に入れる(`build` が `self.heads` を渡す)。
+        用語タグは、その用語の見出しの経路の下に入る。
         同じ名前が、次のように重なっているとエラーにする。
         1件だけでも上部のボタンに出すため、件数による足切りはしない。
 
         | 重なり | 理由 |
         |---|---|
-        | 別の大分類の下に同じ名前の分類がある | 1つのタグが2か所に出て、どちらか分からなくなる |
-        | 大分類と、別の大分類の下の分類が同じ名前 | 同上 |
+        | 別の見出し(別の大分類を含む)の下に、同じ名前の分類がある | 1つのタグが2か所に出て、どちらか分からなくなる |
+        | 大分類と、別の見出しの下の分類が同じ名前 | 同上 |
+        | 見出しと用語タグが同じ名前 | 見出しの分類なのか、用語への関連なのか、分からなくなる |
         | 特徴のタグ名と同じ | 系統をまたいで同じタグ名になる |
+
+        同じ見出しが同じ経路で2回出てくるのは、重なりとしない。
 
         | 引数 | 型 | 説明 |
         |---|---|---|
-        | `all_paths` | `list[list[str]]` | 見出しの経路(`self.heads`)に続けて、行ごとの経路(`parse` の結果)を並べたもの |
+        | `all_paths` | `list[list[str]]` | 見出しと用語タグの経路(`self.heads`)。出現順 |
 
         | 戻り値 | 型 | 説明 |
         |---|---|---|
-        | 木 | `dict[str, list[str]]` | 大分類名 → その下の分類名。どちらも初めて出てきた順 |
+        | 木 | `dict[str, dict]` | 名前 → その下の木(入れ子)。最上位が大分類で、末端は空の `dict`。すべて初めて出てきた順 |
 
         | 設定する属性 | 型 | 説明 |
         |---|---|---|
-        | `self.owner` | `dict[str, str]` | 分類タグ名(大分類・分類) → その大分類名。`tags_of` が `タグ` 列の見出し名を引くのに使う |
+        | `self.path_of` | `dict[str, list[str]]` | タグ名(見出し・用語タグ) → 大分類からそのタグまでの経路。`tags_of` が `タグ` 列の名前を引くのに使う |
 
         | 例外 | 条件 |
         |---|---|
         | `ValueError` | 上の表の重なりがある |
         """
-        tree, owner = {}, {}
+        tree, parent, path_of = {}, {}, {}
+        where = lambda p: "大分類" if p is None else f"{p!r} の下"
         for path in all_paths:
-            top = path[0]
-            tree.setdefault(top, [])
-            for t in path:
-                if owner.setdefault(t, top) != top:
-                    raise ValueError(f"分類タグ {t!r} が、{owner[t]!r} と {top!r} の両方に使われています")
-            tree[top] += [t for t in path[1:] if t not in tree[top]]
-        clash = sorted(set(owner) & set(self.feature))
+            node = tree
+            for i, t in enumerate(path):
+                up = path[i - 1] if i else None
+                if parent.setdefault(t, up) != up:
+                    raise ValueError(f"分類タグ {t!r} が、{where(parent[t])} と {where(up)} の両方に使われています")
+                node = node.setdefault(t, {})
+                path_of.setdefault(t, path[:i + 1])
+        both = sorted(set(self.terms) & self.head_names)
+        if both:
+            raise ValueError(f"用語タグが、見出しと同じ名前になっています: {both}")
+        clash = sorted(set(path_of) & set(self.feature))
         if clash:
             raise ValueError(f"分類タグが、特徴のタグ名と重なっています: {clash}")
-        self.owner = owner
+        self.path_of = path_of
         return tree
 
     def tags_of(self, no, cells, path):
         """
         ## 行のタグを系統ごとに返す
 
-        見出しの経路に、`タグ` 列(コンマ区切り)のタグを加える。`タグ` 列の名前は、次のように振り分ける。
+        見出しの経路に、自分自身の用語タグと、`タグ` 列(コンマ区切り)のタグを加える。`タグ` 列の名前は、次のように振り分ける。
 
-        | `タグ` 列の名前 | 振り分け先 | 備考 |
+        | `タグ` 列の名前 | 振り分け先 | 加わるタグ |
         |---|---|---|
-        | 見出しの名前(`self.owner` にある) | 分類 | その大分類も加える(先に並べる)。自分の経路にあるものは重ねない |
+        | 用語タグ(`self.terms` にある) | 分類 | その用語の所属する分類(大分類は `TERM_UP_TOP` が `True` のときだけ)と、用語タグ。例: `現金出納帳` なら `補助簿` `補助記入帳` `現金出納帳` |
+        | 見出しの名前(`self.path_of` にある) | 分類 | 大分類からその見出しまでの経路の全要素 |
         | `self.feature` にある名前 | 特徴 | `self.feature` の順に並べる |
-        | どちらでもない | (エラー) | 誤字を見つけるため |
+        | どれでもない | (エラー) | 誤字を見つけるため |
+
+        分類には、自分の経路にあるものを重ねない。自分自身が用語タグの行(`self.own` にある行)には、その用語タグも付く。
 
         | 引数 | 型 | 説明 |
         |---|---|---|
-        | `no` | `int` | Markdown の行番号(エラーメッセージ用) |
+        | `no` | `int` | Markdown の行番号(エラーメッセージ・`self.own` 用) |
         | `cells` | `list[str]` | 5セル |
-        | `path` | `list[str]` | その行の経路(`[大分類]` または `[大分類, 分類]`) |
+        | `path` | `list[str]` | その行の見出しの経路(`[大分類]` `[大分類, 分類]` `[大分類, 分類, 小分類]` …) |
 
         | 戻り値 | 型 | 説明 |
         |---|---|---|
-        | タプル | `tuple[list, list]` | `self.groups` の順(分類・特徴)のタグ。分類は経路の全要素 + `タグ` 列の見出し名 |
+        | タプル | `tuple[list, list]` | `self.groups` の順(分類・特徴)のタグ。分類は経路の全要素 + 自身の用語タグ + `タグ` 列から加わるタグ |
 
         | 例外 | 条件 |
         |---|---|
-        | `ValueError` | `タグ` 列に、見出しにも `self.feature` にもない名前がある |
+        | `ValueError` | `タグ` 列に、見出し・用語タグ・`self.feature` のどれにもない名前がある |
         """
         names = [t.strip() for t in cells[4].split(",") if t.strip() not in ("", "-")]
         cls, feats = list(path), []
+        add = lambda xs: cls.extend(x for x in xs if x not in cls)
+        if no in self.own:
+            add([self.own[no]])
         for t in dict.fromkeys(names):  # 同じ名前の重複は除く(書いた順は保つ)
-            if t in self.owner:
-                cls += [x for x in (self.owner[t], t) if x not in cls]
+            if t in self.terms:
+                up = self.path_of[t][:-1]
+                add((up if self.TERM_UP_TOP else up[1:]) + [t])
+            elif t in self.path_of:
+                add(self.path_of[t])
             elif t in self.feature:
                 feats.append(t)
             else:
                 raise ValueError(
                     f"{self.plain(cells[0])}(bookkeeping.md {no}行目): "
-                    f"タグ {t!r} は、見出しの名前にも特徴のタグ名({', '.join(self.feature)})にもありません")
+                    f"タグ {t!r} は、見出しの名前にも、用語タグ(用語の先頭に {self.TERM_MARK})にも、"
+                    f"特徴のタグ名({', '.join(self.feature)})にもありません")
         return cls, sorted(feats, key=self.feature.index)
 
     def check_clean(self, no, cells):
@@ -600,6 +690,11 @@ if (typeof createTableSearch === 'undefined') {
         | `cells` | `list[str]` | 元のセル(先頭の4セルを使う。`タグ` 列は `tags` に反映済み) |
         | `tags` | `list[str]` | この行のタグ(分類+特徴) |
 
+        | バッジの色 | 対象 |
+        |---|---|
+        | `text-bg-success`(緑) | 用語タグ(`self.terms` にある名前) |
+        | `text-bg-secondary`(灰) | それ以外(見出しの分類・特徴) |
+
         | 戻り値 | 型 | 説明 |
         |---|---|---|
         | HTML | `str` | `<tr>…</tr>` |
@@ -608,7 +703,7 @@ if (typeof createTableSearch === 'undefined') {
         fix = lambda s: s if s not in ("-", "") else '<span class="text-body-tertiary">—</span>'
         cell = lambda s: f"<td>{fix(self.md_inline(s))}</td>"
         badges = "".join(
-            f'<button type="button" class="tag badge text-bg-secondary" data-tag="{esc(t)}">{esc(t)}</button>'
+            f'<button type="button" class="tag badge text-bg-{"success" if t in self.terms else "secondary"}" data-tag="{esc(t)}">{esc(t)}</button>'
             for t in tags)
         return (
             f"""\
@@ -658,16 +753,22 @@ if (typeof createTableSearch === 'undefined') {
 
     def class_group(self, title, tree, count):
         """
-        ## 上部の分類ボタン群を、大分類ごとのブロックにして作る
+        ## 上部の分類ボタン群を、木の形(入れ子・インデント)にして作る
 
         系統名を1行目に置き、その下に大分類ごとのブロック(`pb-4`)を縦に並べる。
-        ブロックの中は、1行目が大分類のボタン(太字)、改行して2行目に、その下の分類のボタンを並べる。
-        大分類を選ぶと、その下の分類の行もすべて残る(経路の全要素がタグのため)。
+        ブロックの中は、1行目が大分類のボタン(太字)、その下に、1段(`ps-3`)ずつ字下げして、下の階層を並べる。
+        子が続けて末端(下の階層がない)のときは、横に並べて1行にする。下の階層があるものは、そのボタンの下に字下げして続ける。
+        大分類・分類を選ぶと、その下の行もすべて残る(経路の全要素がタグのため)。
+
+        | ボタンの色 | 対象 |
+        |---|---|
+        | `btn-outline-primary`(青) | 見出しの分類 |
+        | `btn-outline-success`(緑) | 用語タグ(`self.terms` にある名前)。行のバッジと同じ色 |
 
         | 引数 | 型 | 説明 |
         |---|---|---|
         | `title` | `str` | 系統名(分類) |
-        | `tree` | `dict[str, list[str]]` | 大分類名 → その下の分類名(`class_tree` の結果) |
+        | `tree` | `dict[str, dict]` | 分類の木(`class_tree` の結果) |
         | `count` | `dict[str, int]` | タグ名 → 該当件数(表のない見出しで、どの行も使っていないタグは `0` 件として表示する) |
 
         | 戻り値 | 型 | 説明 |
@@ -675,18 +776,39 @@ if (typeof createTableSearch === 'undefined') {
         | HTML | `str` | 系統名 + 大分類ごとのブロック。木が空なら空文字列 |
         """
         esc = html.escape
-        btn = lambda t, extra="": (
-            f'<button type="button" class="btn btn-sm btn-outline-primary{extra}" data-tag="{esc(t)}">'
-            f'{esc(t)} <span class="badge text-bg-light">{count.get(t, 0)}</span></button>'
-        )
+
+        def btn(t, top=False):
+            kind = "success" if t in self.terms else "primary"
+            return (
+                f'<button type="button" class="btn btn-sm btn-outline-{kind}{" fw-bold" if top else ""}" data-tag="{esc(t)}">'
+                f'{esc(t)} <span class="badge text-bg-light">{count.get(t, 0)}</span></button>'
+            )
+
+        def line(btns):
+            return f'<div class="d-flex flex-wrap gap-1 pb-1">{" ".join(btns)}</div>'
+
+        def children(sub):
+            out, leaves = [], []
+            for t, s in sub.items():
+                if not s:                      # 末端は、続くものと1行にまとめる
+                    leaves.append(btn(t))
+                    continue
+                if leaves:
+                    out.append(line(leaves))
+                    leaves = []
+                out.append(f'<div>{btn(t)}\n{children(s)}</div>')
+            if leaves:
+                out.append(line(leaves))
+            return f'<div class="ps-3 pt-1">{"".join(out)}</div>' if out else ""
+
         blocks = "".join(
             f"""\
                 <div class="pb-4">
-                    {btn(top, " fw-bold")}{"<br>" if subs else ""}
-                    {" ".join(btn(t) for t in subs)}
+                    {btn(top, True)}
+                    {children(sub)}
                 </div>
 """
-            for top, subs in tree.items())
+            for top, sub in tree.items())
         if not blocks:
             return ""
         return (
@@ -708,11 +830,11 @@ if (typeof createTableSearch === 'undefined') {
         |---|---|---|
         | HTML | `str` | テンプレートの `__ROWS__` と `__FILTERS__` を置換したもの(改行は CRLF にそろえる) |
 
-        行数は `self.rows` に、タグごとの件数は `self.count` に、分類の木は `self.tree` に、
+        行数は `self.rows` に、タグごとの件数は `self.count` に、分類の木(入れ子)は `self.tree` に、
         警告は `self.warnings` に入る。
         """
         rows = self.parse()
-        tree = self.class_tree(self.heads + [p for _, _, p in rows])  # 表のない見出しもタグにする
+        tree = self.class_tree(self.heads)  # 表のない見出し・用語タグもタグにする
         tags, self.warnings = [], []
         for no, c, path in rows:
             self.check_clean(no, c)
