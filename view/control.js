@@ -1,7 +1,7 @@
 /**
  * # control.js
  *
- * Cookie / URLクエリ / ローカルストレージ を簡単に操作するためのクラス集。
+ * Cookie / URLクエリ / ローカルストレージ / セッションストレージ を簡単に操作するためのクラス集。
  *
  * ## 収録クラス
  *
@@ -10,6 +10,7 @@
  * | `CookieControl` | Cookieの読み込み・書き込み |
  * | `QueryControl` | URLクエリの読み込み・GET更新・POST更新 |
  * | `LocalStorageControl` | ローカルストレージの読み込み・書き込み |
+ * | `SessionStorageControl` | セッションストレージの読み込み・書き込み |
  *
  * ## 注意
  *
@@ -305,6 +306,68 @@ class LocalStorageControl {
     }
 }
 
+/* ========================================================================
+ * SessionStorageControl
+ * ====================================================================== */
+
+/**
+ * ## SessionStorageControl
+ *
+ * セッションストレージ (`window.sessionStorage`) を操作するクラス。
+ *
+ * ### LocalStorageControlとの違い
+ *
+ * | 項目 | `LocalStorageControl` | `SessionStorageControl` |
+ * | --- | --- | --- |
+ * | 保存先 | `window.localStorage` | `window.sessionStorage` |
+ * | 保持期間 | 明示的に削除するまで残る | タブ (ブラウジングコンテキスト) を閉じると消える |
+ * | 共有範囲 | 同一オリジンの全タブで共有 | 同一オリジンでもタブごとに独立 |
+ */
+class SessionStorageControl {
+    /**
+     * ### readメソッド
+     *
+     * | 種別 | 名前 | 型 | 説明 |
+     * | --- | --- | --- | --- |
+     * | 引数 | `name` | `string` | 読み込むセッションストレージのタグ名 |
+     * | 戻り値 | - | `string` \| `null` | 保存されている値。存在しない・利用不可の場合は `null` |
+     *
+     * @param {string} name 読み込むセッションストレージのタグ名
+     * @returns {string|null} 保存されている値
+     */
+    read(name) {
+        try {
+            return window.sessionStorage.getItem(name);
+        } catch (e) {
+            return null; // プライベートモード等で利用不可の場合
+        }
+    }
+
+    /**
+     * ### writeメソッド
+     *
+     * セッションストレージを更新する。存在しなければ新規作成する。
+     *
+     * | 種別 | 名前 | 型 | 説明 |
+     * | --- | --- | --- | --- |
+     * | 引数 | `name` | `string` | 更新・新規作成するセッションストレージのタグ名 |
+     * | 引数 | `value` | `string` | 書き込む値 (文字列以外は文字列に変換される) |
+     * | 戻り値 | - | `boolean` | 成功なら `true`、容量超過・利用不可なら `false` |
+     *
+     * @param {string} name 更新・新規作成するセッションストレージのタグ名
+     * @param {string} value 書き込む値
+     * @returns {boolean} 書き込みに成功したか
+     */
+    write(name, value) {
+        try {
+            window.sessionStorage.setItem(name, String(value));
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+}
+
 /**
  * # DownloadFile
  *
@@ -381,9 +444,15 @@ if (typeof window !== "undefined") {
     window.CookieControl = CookieControl;
     window.QueryControl = QueryControl;
     window.LocalStorageControl = LocalStorageControl;
+    window.SessionStorageControl = SessionStorageControl;
 }
 if (typeof module !== "undefined" && module.exports) {
-    module.exports = { CookieControl, QueryControl, LocalStorageControl };
+    module.exports = {
+        CookieControl,
+        QueryControl,
+        LocalStorageControl,
+        SessionStorageControl,
+    };
 }
 
 

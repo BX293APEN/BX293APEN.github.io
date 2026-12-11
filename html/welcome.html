@@ -68,15 +68,27 @@
             embedded_html("/template/footer.html", "footer-contents");
             window.addEventListener("load", active_nav("about"));
 
+
+            const query = new QueryControl().read();
+            console.log(`クエリ一覧 
+${JSON.stringify(query, null, 4)}`
+            );
+
+            const maxN   = 50;
+            const p      = Number(query.p);
+            const hasP   = query.p !== undefined && Number.isFinite(p) && p > 0 && p < maxN;
+                    
             const polyParent = document.getElementById("top");
             let poly = new Polygon(
                 {
-                    place       : "cv", 
-                    n           : 2.5, 
-                    time        : 20,
-                    width       : window.innerWidth, 
-                    height      : window.innerHeight
-                } 
+                    place                : "cv",
+                    n                    : hasP ? p : 2.5,
+                    maxPolygon           : maxN,
+                    time                 : 20,
+                    width                : window.innerWidth,
+                    height               : window.innerHeight,
+                    retainStateSessonEnd : !hasP   // pがあるときはURLの指定を優先
+                }
             );
 
             window.addEventListener(
@@ -134,10 +146,6 @@
                 }
             );
 
-            const query = new QueryControl().read();
-            console.log(`クエリ一覧 
-${JSON.stringify(query, null, 4)}`
-            );
             
         </script>
     </footer>
