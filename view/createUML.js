@@ -1,13 +1,14 @@
 /**
  * # 依存ファイル
  *
- * `DownloadFile` は本ファイルでは定義せず、`control.js` から読み込む。
+ * `DownloadFile` と `mermaid` は本ファイルでは定義せず、それぞれ `control.js`・`mermaid.min.js` から読み込む。
  *
- * | クラス | 定義元 | 使用箇所 | 読み込み方 |
- * |--------|--------|----------|------------|
- * | `DownloadFile` | `control.js` | `MermaidUML`(SVG 保存・PNG 保存) | `MermaidUML.read_js()` が `<script>` を動的に追加して読み込む |
+ * | 名前 | 定義元 | 使用箇所 | 読み込み方 |
+ * |------|--------|----------|------------|
+ * | `DownloadFile` | `/view/control.js` | `MermaidUML`(SVG 保存・PNG 保存) | `MermaidUML.read_js()` が `<script>` を動的に追加して読み込む |
+ * | `mermaid` | `/view/mermaid.min.js` | `MermaidUML`・`MermaidUMLByClass`(UML の描画) | 各クラスの `read_js()` が `<script>` を動的に追加して読み込む |
  *
- * - `control.js` を HTML 側で先に `<script>` 読み込みしている場合は、再読み込みしない
+ * - `control.js`・`mermaid.min.js` を HTML 側で先に `<script>` 読み込みしている場合は、再読み込みしない
  */
 
 
@@ -303,12 +304,13 @@ class UMLClickAction{
  * | `pngBackground` | `string` | `"#ffffff"` | PNG の背景色。`"transparent"` で透過 |
  * | `click` | `object` | `{}` | `UMLClickAction` に渡す設定(`left` / `right` / `menuItems` / `notify`) |
  * | `controlJs` | `string` | `"/view/control.js"` | `DownloadFile` を含む control.js のパス(`/` から始まる絶対パス、または HTML ページからの相対パス) |
+ * | `mermaidJs` | `string` | `"/view/mermaid.min.js"` | `mermaid` を含む mermaid.min.js のパス(`controlJs` と同じ指定方法) |
  *
  * ## メンバ変数
  *
  * | 名前 | 型 | 説明 |
  * |------|----|------|
- * | `static loading` | `{[file: string]: Promise<void>}` | 読み込み中の control.js の Promise(二重読み込み防止用) |
+ * | `static loading` | `{[file: string]: Promise<void>}` | 読み込み中の JS ファイル(control.js・mermaid.min.js)の Promise(二重読み込み防止用。`MermaidUMLByClass` と共用) |
  * | `uml` | `HTMLElement` | UML の出力欄 |
  * | `src` | `HTMLElement` | Mermaid コードの入力欄 |
  * | `name` | `string` | 保存ファイル名(拡張子なし) |
@@ -316,13 +318,14 @@ class UMLClickAction{
  * | `pngBackground` | `string` | PNG の背景色 |
  * | `clickAction` | `UMLClickAction` | クリック動作を担当するオブジェクト |
  * | `ready` | `Promise<void>` | control.js の読み込みと SVG 保存ボタンの設定が終わると解決する(読み込みに失敗しても解決し、失敗はコンソールに出力) |
+ * | `mermaidReady` | `Promise<void>` | mermaid.min.js の読み込みと `mermaid.initialize()` が終わると解決する(読み込みに失敗しても解決し、失敗はコンソールに出力) |
  *
  * ## メソッド
  *
  * | 名前 | 引数 | 戻り値 | 説明 |
  * |------|------|--------|------|
- * | `read_js(file)` | `string`(既定値 `"/view/control.js"`) | `Promise<void>` | control.js を `<script>` で読み込む。`DownloadFile` が既にあれば何もしない |
- * | `draw()` | なし | `void` | 入力欄のコードで UML を描き直す |
+ * | `read_js(file, isLoaded)` | `string`(既定値 `"/view/control.js"`), `() => boolean`(既定値は `DownloadFile` が使えるかの判定) | `Promise<void>` | JS ファイルを `<script>` で読み込む。`isLoaded()` が `true` なら何もしない |
+ * | `draw()` | なし | `Promise<void>` | mermaid.min.js の読み込みを待ってから、入力欄のコードで UML を描き直す |
  * | `key_press(pressKey)` | `KeyboardEvent` | `void` | Enter で `draw()` を呼ぶ |
  * | `get_svg_text()` | なし | `string` | 描画中の SVG をシリアライズした文字列 |
  * | `save_png()` | なし | `Promise<void>` | 描画中の SVG を PNG に変換して保存する |
@@ -331,6 +334,10 @@ class UMLClickAction{
  *
  * - SVG・PNG の保存には `control.js` の `DownloadFile` を使う。
  *   `controlJs` のパスが HTML ページから見て正しくないと、保存ボタンが動かない
+ * - UML の描画には `mermaid.min.js` の `mermaid` を使う。コンストラクタが読み込むので、HTML 側で `<script>` 読み込みする必要はない。
+ *   `mermaidJs` のパスが正しくないと、UML が描画されない(コンソールにエラーを出し、画面には「mermaid.min.js を読み込めませんでした」と表示する)
+ * - 描画は `mermaid.min.js` の読み込み完了後に行うため、コンストラクタの直後には図が出ていない。
+ *   描画完了を待ちたい場合は `await uml.draw()` する
  * - SVG 保存ボタンは control.js の読み込み後に有効になる(読み込みは通常ごく短時間)
  * - PNG は SVG を `<canvas>` に描いて作る。ブラウザによっては、
  *   図のラベルが `foreignObject`(HTML ラベル)の場合に canvas が汚染され保存に失敗することがある。
@@ -353,7 +360,7 @@ class UMLClickAction{
  * ```
  */
 class MermaidUML{
-    static loading = {};   // 読み込み中の control.js の Promise(ファイルごと)
+    static loading = {};   // 読み込み中の JS ファイルの Promise(ファイルごと)
 
     constructor (
         {
@@ -365,7 +372,8 @@ class MermaidUML{
             pngScale      = 2,
             pngBackground = "#ffffff",
             click         = {},
-            controlJs     = "/view/control.js"
+            controlJs     = "/view/control.js",
+            mermaidJs     = "/view/mermaid.min.js"
         }={}
     ){
         this.uml           = document.getElementById(umlPlace);
@@ -377,9 +385,19 @@ class MermaidUML{
             'keydown', 
             this.key_press.bind(this)
         );
-        mermaid.initialize(
-            {
-                startOnLoad     : true,
+
+        // mermaid.min.js の読み込み後に初期化する(読み込み前の draw() は、ここの完了を待つ)
+        this.mermaidReady = this.read_js(mermaidJs, () => typeof mermaid !== "undefined").then(
+            () => {
+                mermaid.initialize(
+                    {
+                        startOnLoad     : true,
+                    }
+                );
+            },
+            (err) => {
+                console.error(`[Load] [Fail] mermaid.min.js`, err);
+                UMLClickAction.toast("mermaid.min.js を読み込めませんでした");
             }
         );
         this.draw();
@@ -426,20 +444,21 @@ class MermaidUML{
         );
     }
     /**
-     * control.js を `<script>` で読み込む。
+     * JS ファイルを `<script>` で読み込む(既定では control.js)。
      *
      * | 種別 | 名前 | 型 | 既定値 | 説明 |
      * |------|------|----|--------|------|
      * | 引数 | `file` | `string` | `"/view/control.js"` | 読み込む JS ファイルのパス |
+     * | 引数 | `isLoaded` | `() => boolean` | `() => typeof DownloadFile !== "undefined"` | 読み込み済みかを返す関数。`true` なら何もしない |
      * | 戻り値 | - | `Promise<void>` | - | 読み込み完了で解決、失敗で拒否される |
      *
-     * - `DownloadFile` が既に使える場合(HTML 側で読み込み済みなど)は何もせず解決する
+     * - `isLoaded()` が `true` の場合(HTML 側で読み込み済みなど)は何もせず解決する
      * - 読み込み中に再度呼ばれた場合は同じ `Promise` を返す
      *   (`control.js` は `class` を宣言しているため、2 回読み込むと再宣言エラーになる)
      * - 失敗した場合は `<script>` を取り除くので、再度呼べば読み込みをやり直せる
      */
-    read_js(file = "/view/control.js"){
-        if (typeof DownloadFile !== "undefined") {
+    read_js(file = "/view/control.js", isLoaded = () => typeof DownloadFile !== "undefined"){
+        if (isLoaded()) {
             return Promise.resolve();
         }
         if (MermaidUML.loading[file]) {
@@ -463,7 +482,9 @@ class MermaidUML{
         return promise;
     }
 
-    draw(){
+    async draw(){
+        await this.mermaidReady;                       // mermaid.min.js の読み込み完了を待つ
+        if (typeof mermaid === "undefined") return;    // 読み込みに失敗している
         this.uml.removeAttribute('data-processed');
         this.uml.textContent = this.src.value;
         mermaid.init();
@@ -564,6 +585,7 @@ class MermaidUML{
  * | `className` | `string` | `"mermaid-src"` | 変換対象の class 名(`.` は付けない) |
  * | `root` | `ParentNode` | `document` | 検索範囲 |
  * | `click` | `object` | `{}` | `UMLClickAction` に渡す設定(`left` / `right` / `menuItems` / `notify`) |
+ * | `mermaidJs` | `string` | `"/view/mermaid.min.js"` | `mermaid` を含む mermaid.min.js のパス(`/` から始まる絶対パス、または HTML ページからの相対パス) |
  *
  * ## メンバ変数
  *
@@ -574,17 +596,23 @@ class MermaidUML{
  * | `click` | `object` | `UMLClickAction` に渡す設定 |
  * | `nodes` | `HTMLElement[]` | 変換対象の要素一覧 |
  * | `clickAction` | `UMLClickAction` | クリック動作を担当するオブジェクト(`root` 全体で 1 つ。イベント委譲) |
+ * | `mermaidReady` | `Promise<void>` | mermaid.min.js の読み込みと `mermaid.initialize()` が終わると解決する(読み込みに失敗しても解決し、失敗はコンソールに出力) |
  *
  * ## メソッド
  *
  * | 名前 | 引数 | 戻り値 | 説明 |
  * |------|------|--------|------|
- * | `draw()` | なし | `Promise<void>` | 対象要素を順に UML へ変換する |
+ * | `read_js(file, isLoaded)` | `string`(既定値 `"/view/mermaid.min.js"`), `() => boolean`(既定値は `mermaid` が使えるかの判定) | `Promise<void>` | JS ファイルを `<script>` で読み込む。`MermaidUML.read_js()` と同じ処理(読み込み中の記録 `MermaidUML.loading` も共用) |
+ * | `draw()` | なし | `Promise<void>` | mermaid.min.js の読み込みを待ってから、対象要素を順に UML へ変換する |
  * | `redraw()` | なし | `Promise<void>` | 要素を再検索し、保存済みソースから描き直す |
  * | `uniqueMarkers(el)` | `HTMLElement` | `void` | 描いた図の矢印の先端(`<marker>`)の ID を、図ごとに重複しないよう付け替える |
  *
  * ## 補足
  *
+ * - UML の描画には `mermaid.min.js` の `mermaid` を使う。コンストラクタが読み込むので、HTML 側で `<script>` 読み込みする必要はない。
+ *   `mermaidJs` のパスが正しくないと、UML が描画されない(コンソールにエラーを出し、画面には「mermaid.min.js を読み込めませんでした」と表示する)
+ * - 描画は `mermaid.min.js` の読み込み完了後に行うため、コンストラクタの直後には図が出ていない。
+ *   描画完了を待ちたい場合は `await uml.redraw()` する(読み込みを待ってから描き直す)
  * - 元の文字列は `data-mermaid-src` 属性に保存される(コピーされるのもこの文字列)。
  *   クリックは `root` で一括して受け、クリック位置から `.className` の要素を探すので、
  *   要素が複製・作り直されたり、後から追加されたりしても効く
@@ -616,16 +644,27 @@ class MermaidUMLByClass{
         {
             className = "mermaid-src",
             root      = document,
-            click     = {}
+            click     = {},
+            mermaidJs = "/view/mermaid.min.js"
         } = {}
     ){
         this.className = className;
         this.root      = root;
         this.click     = click;
         this.nodes     = [];
-        mermaid.initialize(
-            {
-                startOnLoad : false,
+
+        // mermaid.min.js の読み込み後に初期化する(読み込み前の draw() は、ここの完了を待つ)
+        this.mermaidReady = this.read_js(mermaidJs).then(
+            () => {
+                mermaid.initialize(
+                    {
+                        startOnLoad : false,
+                    }
+                );
+            },
+            (err) => {
+                console.error(`[Load] [Fail] mermaid.min.js`, err);
+                UMLClickAction.toast("mermaid.min.js を読み込めませんでした");
             }
         );
 
@@ -641,7 +680,26 @@ class MermaidUMLByClass{
         this.draw();
     }
 
+    /**
+     * mermaid.min.js を `<script>` で読み込む。
+     * `MermaidUML.read_js()` と同じ処理を呼び、読み込み中の記録(`MermaidUML.loading`)を共用する。
+     *
+     * | 種別 | 名前 | 型 | 既定値 | 説明 |
+     * |------|------|----|--------|------|
+     * | 引数 | `file` | `string` | `"/view/mermaid.min.js"` | 読み込む JS ファイルのパス |
+     * | 引数 | `isLoaded` | `() => boolean` | `() => typeof mermaid !== "undefined"` | 読み込み済みかを返す関数。`true` なら何もしない |
+     * | 戻り値 | - | `Promise<void>` | - | 読み込み完了で解決、失敗で拒否される |
+     *
+     * - `mermaid` が既に使える場合(HTML 側で読み込み済みなど)は何もせず解決する
+     * - `MermaidUML` と同時に使っても、同じファイルは 1 回しか読み込まない
+     */
+    read_js(file = "/view/mermaid.min.js", isLoaded = () => typeof mermaid !== "undefined"){
+        return MermaidUML.prototype.read_js.call(this, file, isLoaded);
+    }
+
     async draw(){
+        await this.mermaidReady;                       // mermaid.min.js の読み込み完了を待つ
+        if (typeof mermaid === "undefined") return;    // 読み込みに失敗している
         this.nodes = Array.from(
             this.root.querySelectorAll(`.${this.className}`)
         );

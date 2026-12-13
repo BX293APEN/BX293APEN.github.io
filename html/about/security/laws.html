@@ -1,0 +1,218 @@
+<div id="laws-app" class="py-3">
+    <div class="row g-2 mb-2">
+        <div class="col-md-6">
+            <input id="laws-q" type="search" class="form-control" placeholder="キーワード検索(大文字・小文字・全角半角を区別しません / 空白区切りでAND)">
+        </div>
+        <div class="col-md-6 d-flex align-items-center gap-2">
+            <span id="laws-count" class="small text-body-secondary"></span>
+            <button id="laws-clear" type="button" class="btn btn-sm btn-outline-secondary">絞り込みを解除</button>
+        </div>
+    </div>
+
+    <div class="mb-2 pb-4">
+        
+        <div class="pt-3">
+            <div class="me-1">分類</div>
+            <div>
+                <div class="pb-4">
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="個人情報保護関連法規">個人情報保護関連法規 <span class="badge text-bg-light">4</span></button>
+                    
+                </div>
+                <div class="pb-4">
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="労働関連法規">労働関連法規 <span class="badge text-bg-light">2</span></button>
+                    
+                </div>
+                <div class="pb-4">
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="サイバーセキュリティ・コンピュータ犯罪関連法規">サイバーセキュリティ・コンピュータ犯罪関連法規 <span class="badge text-bg-light">8</span></button>
+                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="不正アクセス禁止法">不正アクセス禁止法 <span class="badge text-bg-light">1</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="刑法(コンピュータ犯罪)">刑法(コンピュータ犯罪) <span class="badge text-bg-light">5</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="基本法・人材育成">基本法・人材育成 <span class="badge text-bg-light">2</span></button></div></div>
+                </div>
+                <div class="pb-4">
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="情報通信・電子取引関連法規">情報通信・電子取引関連法規 <span class="badge text-bg-light">4</span></button>
+                    
+                </div>
+                <div class="pb-4">
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="知的財産権関連法規">知的財産権関連法規 <span class="badge text-bg-light">7</span></button>
+                    
+                </div>
+                <div class="pb-4">
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="取引・企業活動関連法規">取引・企業活動関連法規 <span class="badge text-bg-light">7</span></button>
+                    
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <div class="scroller">
+        <table class="table-nostriped">
+            <thead>
+                <tr class="r1">
+                    <th class="name">法律・罪名等</th>
+                    <th>内容</th><th>用語</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-tags="個人情報保護関連法規">
+                    <th scope="row" class="name">個人情報保護関連法規<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="個人情報保護関連法規">個人情報保護関連法規</button></div></th>
+                    <td>個人情報保護法など、個人情報の適正な取扱いを定める法令の総称</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="個人情報保護関連法規">
+                    <th scope="row" class="name">個人情報の保護に関する法律 <br>(個人情報保護法)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="個人情報保護関連法規">個人情報保護関連法規</button></div></th>
+                    <td>個人情報を取り扱う事業者が守るべき義務 (取得・利用・保管・第三者提供等のルール) を定めた法律<br>要配慮個人情報や匿名加工情報の扱い、個人情報保護委員会による監督等を規定している</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="個人情報保護関連法規">
+                    <th scope="row" class="name">行政手続における特定の個人を<br>識別するための番号の<br>利用等に関する法律 <br>(マイナンバー法)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="個人情報保護関連法規">個人情報保護関連法規</button></div></th>
+                    <td>マイナンバー (個人番号) の利用範囲や、<br>特定個人情報の適正な取扱いに関するルールを定めた法律<br>個人情報保護法よりも厳格な保護措置 (特定個人情報保護評価等) が求められる</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="個人情報保護関連法規">
+                    <th scope="row" class="name">GDPR <br>(General Data <br> Protection Regulation)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="個人情報保護関連法規">個人情報保護関連法規</button></div></th>
+                    <td>EU (欧州連合) における個人データ保護に関する規則<br>EU域内に拠点がない事業者でも、EU域内の個人にモノ・サービスを提供する場合等に<br>域外適用されることがあり、日本企業も対応を求められる場合がある</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="労働関連法規">
+                    <th scope="row" class="name">労働関連法規<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="労働関連法規">労働関連法規</button></div></th>
+                    <td>労働基準法・労働契約法など、労働条件・雇用関係を規律する法令の総称</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="労働関連法規">
+                    <th scope="row" class="name">労働者派遣法 <br>(労働者派遣事業の<br>適正な運営の確保及び<br>派遣労働者の保護等に関する法律)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="労働関連法規">労働関連法規</button></div></th>
+                    <td>労働者派遣事業の適正な運営を確保し、派遣労働者を保護するための法律<br>システム開発における「派遣」と「請負 (業務委託) 」の区分 (偽装請負の禁止) が問われる<br><b>労働者派遣</b><br><div class="mermaid-source">%%{init: {'theme':'base', 'themeVariables': {'fontFamily':'HGPGothicE, trebuchet ms, verdana, arial', 'primaryColor':'#EEE', 'primaryTextColor':'#000000', 'primaryBorderColor':'#000000', 'lineColor':'#000000', 'secondaryColor':'#EEE'}}}%%graph LR; A["派遣元<br/>(雇用主)"] -- "労働者派遣契約" --> B["派遣先"]; A -- "雇用契約" --> C["労働者"]; B -. "指揮命令" .-> C</div><b>請負契約</b><br><div class="mermaid-source">%%{init: {'theme':'base', 'themeVariables': {'fontFamily':'HGPGothicE, trebuchet ms, verdana, arial', 'primaryColor':'#EEE', 'primaryTextColor':'#000000', 'primaryBorderColor':'#000000', 'lineColor':'#000000', 'secondaryColor':'#EEE'}}}%%graph LR; D["注文者"] -- "請負契約" --> E["請負人 (受注者)<br/>(雇用主)"]; E -- "雇用契約" --> F["労働者"]; E -. "指揮命令" .-> F</div><b>偽装請負</b><br><div class="mermaid-source">%%{init: {'theme':'base', 'themeVariables': {'fontFamily':'HGPGothicE, trebuchet ms, verdana, arial', 'primaryColor':'#EEE', 'primaryTextColor':'#000000', 'primaryBorderColor':'#000000', 'lineColor':'#000000', 'secondaryColor':'#EEE'}}}%%graph LR; D["注文者"] -- "請負契約" --> E["請負人 (受注者)"]; E -- "雇用契約" --> F["労働者"]; D -. "直接指揮命令<br/>(偽装請負・違法)" .-> F</div></td>
+                    <td><b>労働者派遣</b><br>派遣元が雇用する労働者を、派遣先の指揮命令を受けて働かせること<br><br><b>請負契約</b><br>当事者の一方が仕事の完成を約し、相手方がその結果に対して報酬を支払う契約 (民法第632条)<br>成果物の完成責任があり、契約不適合責任を負う<br><br><b>指揮命令権・命令権</b><br>労働者に対し、業務の遂行方法・時間配分・場所等を具体的に指示する権限<br>派遣では派遣先、請負では請負人 (受注者) が持つ<br><br><b>偽装請負</b><br>請負契約の形式でありながら、注文者が請負労働者に直接指揮命令を行う状態<br>労働者派遣法違反となる</td>
+                </tr>
+                <tr data-tags="サイバーセキュリティ・コンピュータ犯罪関連法規|不正アクセス禁止法">
+                    <th scope="row" class="name">不正アクセス禁止法<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="サイバーセキュリティ・コンピュータ犯罪関連法規">サイバーセキュリティ・コンピュータ犯罪関連法規</button><button type="button" class="tag badge text-bg-secondary" data-tag="不正アクセス禁止法">不正アクセス禁止法</button></div></th>
+                    <td>正式名称は「不正アクセス行為の禁止等に関する法律」<br>他人のID・パスワードを不正に利用してコンピュータへアクセスする行為等を禁止し、<br>不正アクセスの防止と電気通信に関する秩序の維持を図る法律</td>
+                    <td><b>不正アクセス行為</b><br>不正アクセス禁止法で定義される行為<br>他人の識別符号 (ID・パスワード等) を無断で入力してアクセス制御機能を回避する行為や、<br>セキュリティホールを突いてアクセス制御機能を無効化する行為など<br><br><b>不正アクセス行為を助長する行為</b><br>不正アクセス行為に利用されると知りながら、他人の識別符号 (ID・パスワード等) を<br>正当な理由なく第三者に提供する行為<br>不正アクセス禁止法で禁止されている</td>
+                </tr>
+                <tr data-tags="サイバーセキュリティ・コンピュータ犯罪関連法規|刑法(コンピュータ犯罪)">
+                    <th scope="row" class="name">電子計算機損壊等業務妨害罪<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="サイバーセキュリティ・コンピュータ犯罪関連法規">サイバーセキュリティ・コンピュータ犯罪関連法規</button><button type="button" class="tag badge text-bg-secondary" data-tag="刑法(コンピュータ犯罪)">刑法(コンピュータ犯罪)</button></div></th>
+                    <td>刑法第234条の2<br>コンピュータや電磁的記録を破壊・改ざんする、または虚偽の情報・不正な指令を与える等して、<br>コンピュータに使用目的に沿わない動作をさせ、業務を妨害する罪</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="サイバーセキュリティ・コンピュータ犯罪関連法規|刑法(コンピュータ犯罪)">
+                    <th scope="row" class="name">電子計算機使用詐欺罪<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="サイバーセキュリティ・コンピュータ犯罪関連法規">サイバーセキュリティ・コンピュータ犯罪関連法規</button><button type="button" class="tag badge text-bg-secondary" data-tag="刑法(コンピュータ犯罪)">刑法(コンピュータ犯罪)</button></div></th>
+                    <td>刑法第246条の2<br>虚偽の情報や不正な指令をコンピュータに与えて財産上不正の利益を得る (または他人に得させる) 罪<br>例：他人の口座に無断で不正な振込データを入力する行為</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="サイバーセキュリティ・コンピュータ犯罪関連法規|刑法(コンピュータ犯罪)">
+                    <th scope="row" class="name">電磁的記録不正作出及び供用罪<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="サイバーセキュリティ・コンピュータ犯罪関連法規">サイバーセキュリティ・コンピュータ犯罪関連法規</button><button type="button" class="tag badge text-bg-secondary" data-tag="刑法(コンピュータ犯罪)">刑法(コンピュータ犯罪)</button></div></th>
+                    <td>刑法第161条の2<br>権利や義務、事実証明に関する電磁的記録を不正に作成し、それを使用 (供用) する罪</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="サイバーセキュリティ・コンピュータ犯罪関連法規|刑法(コンピュータ犯罪)">
+                    <th scope="row" class="name">支払い用カード<br>電磁的記録不正作出等罪<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="サイバーセキュリティ・コンピュータ犯罪関連法規">サイバーセキュリティ・コンピュータ犯罪関連法規</button><button type="button" class="tag badge text-bg-secondary" data-tag="刑法(コンピュータ犯罪)">刑法(コンピュータ犯罪)</button></div></th>
+                    <td>刑法第163条の2～163条の5<br>クレジットカードやキャッシュカード等の電磁的記録 (磁気ストライプ・ICチップの情報) を<br>不正に作成・譲渡・所持・輸入する行為を処罰する罪 (いわゆるスキミング対策)</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="サイバーセキュリティ・コンピュータ犯罪関連法規|刑法(コンピュータ犯罪)">
+                    <th scope="row" class="name">不正指令電磁的記録に関する罪<br>(ウイルス作成罪)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="サイバーセキュリティ・コンピュータ犯罪関連法規">サイバーセキュリティ・コンピュータ犯罪関連法規</button><button type="button" class="tag badge text-bg-secondary" data-tag="刑法(コンピュータ犯罪)">刑法(コンピュータ犯罪)</button></div></th>
+                    <td>刑法第168条の2・第168条の3<br>正当な理由なく、コンピュータウイルス (不正な指令を与えるプログラム) を<br>作成・提供・供用・取得・保管する行為を処罰する罪</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="サイバーセキュリティ・コンピュータ犯罪関連法規|基本法・人材育成">
+                    <th scope="row" class="name">サイバーセキュリティ基本法<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="サイバーセキュリティ・コンピュータ犯罪関連法規">サイバーセキュリティ・コンピュータ犯罪関連法規</button><button type="button" class="tag badge text-bg-secondary" data-tag="基本法・人材育成">基本法・人材育成</button></div></th>
+                    <td>サイバーセキュリティに関する施策の基本理念や、国・地方公共団体・重要インフラ事業者等の<br>責務を定めた法律<br>内閣にサイバーセキュリティ戦略本部を設置する根拠法でもある</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="サイバーセキュリティ・コンピュータ犯罪関連法規|基本法・人材育成">
+                    <th scope="row" class="name">情報処理の促進に関する法律 <br>(情報処理促進法)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="サイバーセキュリティ・コンピュータ犯罪関連法規">サイバーセキュリティ・コンピュータ犯罪関連法規</button><button type="button" class="tag badge text-bg-secondary" data-tag="基本法・人材育成">基本法・人材育成</button></div></th>
+                    <td>情報処理技術者試験や情報処理安全確保支援士制度の根拠となる法律<br>IT人材の育成やIPA (情報処理推進機構) の設置等について定めている</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="情報通信・電子取引関連法規">
+                    <th scope="row" class="name">電子署名及び認証業務に関する法律<br>(電子署名法)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="情報通信・電子取引関連法規">情報通信・電子取引関連法規</button></div></th>
+                    <td>電子署名が一定の要件を満たす場合に、手書きの署名や押印と同等の<br>法的効力 (真正な成立の推定) を持つことを定めた法律<br>認証業務の認定制度についても規定している</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="情報通信・電子取引関連法規">
+                    <th scope="row" class="name">特定電子メールの送信の<br>適正化等に関する法律 <br>(特定電子メール法)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="情報通信・電子取引関連法規">情報通信・電子取引関連法規</button></div></th>
+                    <td>広告・宣伝を目的とする電子メール (迷惑メール) の送信を規制する法律<br>原則として事前に同意した者以外への送信を禁止するオプトイン方式を採用している</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="情報通信・電子取引関連法規">
+                    <th scope="row" class="name">プロバイダ責任制限法 <br>(特定電気通信役務提供者の<br>損害賠償責任の制限及び<br>発信者情報の開示に関する法律)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="情報通信・電子取引関連法規">情報通信・電子取引関連法規</button></div></th>
+                    <td>インターネット上の権利侵害情報 (誹謗中傷等) について、プロバイダ等の<br>損害賠償責任の範囲や、発信者情報開示請求の手続きを定めた法律</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="情報通信・電子取引関連法規">
+                    <th scope="row" class="name">電気通信事業法<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="情報通信・電子取引関連法規">情報通信・電子取引関連法規</button></div></th>
+                    <td>電気通信事業の適正な運営を確保し、電気通信サービスの利用者の利益を保護するための法律<br>「通信の秘密」の保護 (検閲の禁止・秘密の侵害の禁止) を規定しており、<br>通信ログの取扱いやDPI (ディープパケットインスペクション) 等で論点となる</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="知的財産権関連法規">
+                    <th scope="row" class="name">知的財産権関連法規<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="知的財産権関連法規">知的財産権関連法規</button></div></th>
+                    <td>著作権法・特許法・不正競争防止法など、知的財産の保護に関する法令の総称<ul><li>産業財産権：特許権・実用新案権・意匠権・商標権 (特許庁に出願・登録)</li><li>著作権：創作と同時に発生 (登録不要、無方式主義)</li><li>その他：不正競争防止法 (営業秘密等)</li></ul><table><thead><tr><th>権利</th><th>保護対象</th><th>存続期間</th></tr></thead><tbody><tr><td>特許権</td><td>発明</td><td>出願から20年</td></tr><tr><td>実用新案権</td><td>考案 (物品の形状・構造・組み合わせ)</td><td>出願から10年</td></tr><tr><td>意匠権</td><td>意匠 (物品等のデザイン)</td><td>出願から25年</td></tr><tr><td>商標権</td><td>商標 (商品・役務の識別標識)</td><td>登録から10年 (更新可)</td></tr></tbody></table></td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="知的財産権関連法規">
+                    <th scope="row" class="name">著作権法<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="知的財産権関連法規">知的財産権関連法規</button></div></th>
+                    <td>著作物 (プログラムを含む) の著作者の権利を保護する法律<br>ソフトウェアの複製・改変やリバースエンジニアリング等に関わる<br><table><thead><tr><th>権利</th><th>内容</th><th>譲渡</th></tr></thead><tbody><tr><td>著作権 (財産権)</td><td>複製権・翻案権・公衆送信権など<br>システム開発では原則として<b>ベンダー側</b>に帰属</td><td>可能<br>契約で委託者へ譲渡できる</td></tr><tr><td>著作者人格権</td><td>公表権・氏名表示権・同一性保持権</td><td>不可 (一身専属)<br>ただし不行使特約は可能</td></tr><tr><td>著作隣接権</td><td>実演家・レコード製作者・放送事業者・有線放送事業者の権利</td><td>可能 (一部を除く)</td></tr></tbody></table><ol><li>請負で作成したプログラムの著作権は、原則として作成者 (ベンダー) に帰属する</li><li>委託者に移すには、契約で著作権の譲渡を明記する</li><li>翻案権 (第27条)・二次的著作物の利用権 (第28条) は、明記しないと譲渡人に留保されたものと推定される</li><li>納品後の改変に備え、著作者人格権の不行使特約を結ぶことが多い</li></ol></td>
+                    <td><b>著作権 (財産権)</b><br>著作物の利用を独占する財産的な権利 (複製権・翻案権・公衆送信権等)<br>システム開発では、請負で作成したプログラムの著作権は原則として<b>ベンダー側</b>に帰属する<br><br><b>著作者人格権</b><br>著作者の人格的利益を守る権利 (公表権・氏名表示権・同一性保持権)<br>譲渡不可 (一身専属)<br><br><b>著作隣接権</b><br>著作物を公衆に伝達する者に与えられる権利<br>実演家・レコード製作者・放送事業者・有線放送事業者が対象</td>
+                </tr>
+                <tr data-tags="知的財産権関連法規">
+                    <th scope="row" class="name">特許法<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="知的財産権関連法規">知的財産権関連法規</button></div></th>
+                    <td>発明の<b>保護</b>及び<b>利用</b>を図ることにより、発明を奨励し、もつて<b>産業の発達</b>に寄与することを目的とする法律<br>ソフトウェア関連発明 (ビジネスモデル特許等) も対象となり得る<br><b>従業者の発明の区分</b><br><table><thead><tr><th>発明の区分</th><th>従業者 (発明者)</th><th>業務範囲</th><th>職務</th></tr></thead><tbody><tr><td>自由発明</td><td>属する</td><td>属さない</td><td>属さない</td></tr><tr><td>業務発明</td><td>属する</td><td>属する</td><td>属さない</td></tr><tr><td>職務発明</td><td>属する</td><td>属する</td><td>属する</td></tr></tbody></table></td>
+                    <td><b>発明</b><br><b>自然法則を利用</b>した<b>技術的思想</b>の<b>創作</b>のうち<b>高度</b>のもの (第2条第1項)<br><br><b>権利主体</b><br>特許を受ける権利を持つことができる者<ul><li>自然人：生身の人間 (個人)</li><li>法人：法律上、権利義務の主体となる団体<br>発明をするのは自然人のみで、法人は権利を承継して取得する</li><li>外国人：条約・相互主義等の範囲で権利を享有できる</li></ul><br><br><b>従業者</b><br>使用者等に雇用されている者 (法人の役員・公務員を含む)<br><br><b>業務範囲</b><br>使用者等が事業として行っている範囲<br><br><b>職務</b><br>従業者が使用者等から担当を命じられている任務 (現在又は過去のもの)<br><br><b>職務発明</b><br>従業者の発明のうち、使用者等の<b>業務範囲</b>に属し、かつ従業者の<b>職務</b>に属するもの<br>使用者は通常実施権を持ち、契約・勤務規則であらかじめ承継を定められる<br><br><b>業務発明</b><br>使用者等の業務範囲には属するが、従業者の職務には属さない発明<br>あらかじめ使用者に承継させる契約等は無効<br><br><b>自由発明</b><br>使用者等の業務範囲に属さない発明<br>従業者が自由に権利を扱える<br>あらかじめ使用者に承継させる契約等は無効</td>
+                </tr>
+                <tr data-tags="知的財産権関連法規">
+                    <th scope="row" class="name">実用新案法<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="知的財産権関連法規">知的財産権関連法規</button></div></th>
+                    <td><b>物品の形状、構造又は組み合わせ</b>に係る<b>考案</b>の保護及び利用を図ることにより、その考案を奨励し、もつて産業の発達に寄与することを目的とする法律<br>特許法と異なり「高度」であることは要件でなく、無審査で登録される</td>
+                    <td><b>考案</b><br>小発明 (<b>高度</b>でないもの)<br><b>自然法則を利用</b>した<b>技術的思想の創作</b></td>
+                </tr>
+                <tr data-tags="知的財産権関連法規">
+                    <th scope="row" class="name">意匠法<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="知的財産権関連法規">知的財産権関連法規</button></div></th>
+                    <td><b>意匠</b>の保護及び利用を図ることにより、意匠の創作を奨励し、もつて産業の発達に寄与することを目的とする法律</td>
+                    <td><b>意匠</b><br>物品 (その部分を含む)・建築物・画像の形状、模様、色彩等で、視覚を通じて美感を起こさせるもの</td>
+                </tr>
+                <tr data-tags="知的財産権関連法規">
+                    <th scope="row" class="name">商標法<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="知的財産権関連法規">知的財産権関連法規</button></div></th>
+                    <td><b>商標</b>を保護することにより、商標を使用する者の業務上の信用維持を図り、もつて産業の発達に寄与し、あわせて<b>需要者の利益</b>を保護することを目的とする法律</td>
+                    <td><b>商標</b><br>事業者が自己の商品・役務を他人のものと区別するために使用する文字・図形・記号・立体的形状・色彩・音等</td>
+                </tr>
+                <tr data-tags="知的財産権関連法規">
+                    <th scope="row" class="name">不正競争防止法<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="知的財産権関連法規">知的財産権関連法規</button></div></th>
+                    <td>営業秘密の不正取得・使用・開示や、コピー商品の販売等の不正競争行為を規制し、<br>事業者間の公正な競争を確保するための法律<br>技術的制限手段 (アクセス制御) の回避行為等も規制対象となる</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="取引・企業活動関連法規">
+                    <th scope="row" class="name">独占禁止法 <br>(私的独占の禁止及び<br>公正取引の確保に関する法律)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="取引・企業活動関連法規">取引・企業活動関連法規</button></div></th>
+                    <td>事業者間の公正かつ自由な競争を促進し、消費者の利益を確保するための法律<ul><li>私的独占の禁止</li><li>不当な取引制限 (カルテル・入札談合) の禁止</li><li>不公正な取引方法の禁止</li></ul>システム開発では、優越的地位の濫用 (一方的な代金減額・仕様変更の押し付け等) が論点となる</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="取引・企業活動関連法規">
+                    <th scope="row" class="name">下請代金支払遅延等防止法 <br>(下請法)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="取引・企業活動関連法規">取引・企業活動関連法規</button></div></th>
+                    <td>親事業者が下請事業者に対して行う代金の支払遅延や減額等の<br>不当な行為を規制し、下請事業者の利益を保護するための法律<br>システム開発の委託取引にも適用され得る</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="取引・企業活動関連法規">
+                    <th scope="row" class="name">資金決済に関する法律 <br>(資金決済法)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="取引・企業活動関連法規">取引・企業活動関連法規</button></div></th>
+                    <td>前払式支払手段 (電子マネー等) や資金移動業、暗号資産 (仮想通貨) 交換業等について<br>規律を定めた法律</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="取引・企業活動関連法規">
+                    <th scope="row" class="name">会社法<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="取引・企業活動関連法規">取引・企業活動関連法規</button></div></th>
+                    <td>株式会社の設立・組織・運営等を定める法律<br>大会社等に対して内部統制システム (業務の適正を確保する体制) の整備を義務付けており、<br>情報セキュリティ管理体制の根拠の一つとなる</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="取引・企業活動関連法規">
+                    <th scope="row" class="name">金融商品取引法<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="取引・企業活動関連法規">取引・企業活動関連法規</button></div></th>
+                    <td>有価証券の発行・売買等を公正にし、投資者を保護するための法律<br>上場企業に内部統制報告制度 (J-SOX) を義務付けており、IT統制 (ITGC等) の評価が求められる</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="取引・企業活動関連法規">
+                    <th scope="row" class="name">J-SOX法(金融商品取引法)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="取引・企業活動関連法規">取引・企業活動関連法規</button></div></th>
+                    <td>日本版SOX法<br>上場企業に財務報告に係る内部統制の評価・報告を義務付ける制度</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="取引・企業活動関連法規">
+                    <th scope="row" class="name">製造物責任法 <br>(PL法)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="取引・企業活動関連法規">取引・企業活動関連法規</button></div></th>
+                    <td>製造物の<b>欠陥</b>により人の生命・身体・財産に被害が生じた場合の、製造業者等の損害賠償責任を定めた法律<ul><li>過失の有無を問わない<b>無過失責任</b>である</li><li>被害者は、欠陥・損害・因果関係を立証すればよい</li><li>対象の「製造物」は有体物であり、ソフトウェア単体は原則として対象外<br>ただし組込みソフトウェアの不具合が機器の欠陥となる場合はあり得る</li></ul></td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
