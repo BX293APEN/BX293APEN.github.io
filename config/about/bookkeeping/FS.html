@@ -1,5 +1,5 @@
 <!--
-# FS.html(財務諸表の見本)
+# FS.html(財務諸表などの表の見本)
 
 `build.py` が読み込み、指示コメント(`into: …`)ごとに、`bookkeeping.md` の表のセルへネストして入れ込む。
 各指示コメントから次の指示コメントまでが、1つの断片になる。
@@ -337,4 +337,24 @@
     </li>
 </ol>
 
-
+<!-- into: 電子記録債権; col: 説明 -->
+<table class="table table-bordered mb-5 text-nowrap">
+    <caption class="caption-top fw-bold">
+        <div class="text-center">手形債権と電子記録債権の比較</div>
+    </caption>
+    <colgroup>
+        <col style="width:24%"><col style="width:38%"><col style="width:38%">
+    </colgroup>
+    <thead>
+        <tr><th>項目</th><th>手形債権</th><th>電子記録債権</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>事務手続き</td><td>多い</td><td>少ない</td></tr>
+        <tr><td>郵送コスト</td><td>要</td><td>不要</td></tr>
+        <tr><td>印紙税</td><td>要</td><td>無</td></tr>
+        <tr><td>紛失リスク</td><td>有<br>適切な保管が必要</td><td>有(誤削除 マルウェア感染等)<br>要バックアップ</td></tr>
+        <tr><td>取立手続き</td><td>要</td><td>不要</td></tr>
+        <tr><td>分割譲渡(割引)</td><td>不可</td><td>可</td></tr>
+        <tr><td>発生(譲渡)手数料</td><td>-</td><td>要</td></tr>
+    </tbody>
+</table>

@@ -71,7 +71,7 @@
                 </button>
                 <button type="button" class="btn btn-sm btn-outline-primary" data-tag="表あり">
                     表あり 
-                    <span class="badge text-bg-light">10</span>
+                    <span class="badge text-bg-light">11</span>
                 </button>
                 
             </div>
@@ -565,9 +565,29 @@
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="勘定科目|資産 (Assets)の勘定">
-                    <th scope="row" class="name">電子記録債権<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="勘定科目">勘定科目</button><button type="button" class="tag badge text-bg-secondary" data-tag="資産 (Assets)の勘定">資産 (Assets)の勘定</button></div></th>
-                    <td>電子債権記録機関に記録された債権</td>
+                <tr data-tags="勘定科目|資産 (Assets)の勘定|表あり">
+                    <th scope="row" class="name">電子記録債権<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="勘定科目">勘定科目</button><button type="button" class="tag badge text-bg-secondary" data-tag="資産 (Assets)の勘定">資産 (Assets)の勘定</button><button type="button" class="tag badge text-bg-secondary" data-tag="表あり">表あり</button></div></th>
+                    <td>電子債権記録機関に記録された債権
+<div class="boki-nested"><table class="table table-bordered mb-5 text-nowrap">
+    <caption class="caption-top fw-bold">
+        <div class="text-center">手形債権と電子記録債権の比較</div>
+    </caption>
+    <colgroup>
+        <col style="width:24%"><col style="width:38%"><col style="width:38%">
+    </colgroup>
+    <thead>
+        <tr><th>項目</th><th>手形債権</th><th>電子記録債権</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>事務手続き</td><td>多い</td><td>少ない</td></tr>
+        <tr><td>郵送コスト</td><td>要</td><td>不要</td></tr>
+        <tr><td>印紙税</td><td>要</td><td>無</td></tr>
+        <tr><td>紛失リスク</td><td>有<br>適切な保管が必要</td><td>有(誤削除 マルウェア感染等)<br>要バックアップ</td></tr>
+        <tr><td>取立手続き</td><td>要</td><td>不要</td></tr>
+        <tr><td>分割譲渡(割引)</td><td>不可</td><td>可</td></tr>
+        <tr><td>発生(譲渡)手数料</td><td>-</td><td>要</td></tr>
+    </tbody>
+</table></div></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
