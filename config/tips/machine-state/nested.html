@@ -1,0 +1,121 @@
+<!-- into: ps aux; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>STAT</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>R</code></td><td>実行中 / 実行待ち</td></tr>
+        <tr><td><code>S</code></td><td>スリープ中(割り込み可能)</td></tr>
+        <tr><td><code>D</code></td><td>スリープ中(割り込み不可、主に I/O 待ち)</td></tr>
+        <tr><td><code>T</code></td><td>停止中</td></tr>
+        <tr><td><code>Z</code></td><td>ゾンビ</td></tr>
+        <tr><td><code>s</code></td><td>セッションリーダー(先頭の文字のあとに付く)</td></tr>
+        <tr><td><code>l</code></td><td>マルチスレッド(先頭の文字のあとに付く)</td></tr>
+        <tr><td><code>+</code></td><td>フォアグラウンドプロセスグループ(先頭の文字のあとに付く)</td></tr>
+    </tbody>
+</table>
+
+<!-- into: top; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>キー(<code>top</code> の起動中に押す)</th><th>動作</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>P</code></td><td>CPU使用率順でソート</td></tr>
+        <tr><td><code>M</code></td><td>メモリ使用率順でソート</td></tr>
+        <tr><td><code>T</code></td><td>実行時間順でソート</td></tr>
+        <tr><td><code>1</code></td><td>CPUコアごとの使用率を表示 / 非表示</td></tr>
+        <tr><td><code>H</code></td><td>スレッド表示の切り替え</td></tr>
+        <tr><td><code>c</code></td><td>コマンドのフルパス表示の切り替え</td></tr>
+        <tr><td><code>k</code></td><td>プロセスにシグナルを送信(kill)</td></tr>
+        <tr><td><code>q</code></td><td>終了</td></tr>
+    </tbody>
+</table>
+
+<!-- into: top -b -n 1 | head -n 3 | tail -n 1; col: 説明 -->
+出力例<br>
+<pre><code class="language-bash">%Cpu(s):  0.0 us, 25.0 sy,  0.0 ni, 75.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st</code></pre>
+
+<!-- into: top -b -n 1 | head -n 3 | tail -n 1; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>項目</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>us</code></td><td>ユーザー空間の使用率</td></tr>
+        <tr><td><code>sy</code></td><td>カーネル空間の使用率</td></tr>
+        <tr><td><code>ni</code></td><td>nice値変更プロセスの使用率</td></tr>
+        <tr><td><code>id</code></td><td>アイドル</td></tr>
+        <tr><td><code>wa</code></td><td>I/O待ち</td></tr>
+        <tr><td><code>hi</code></td><td>ハード割り込み</td></tr>
+        <tr><td><code>si</code></td><td>ソフト割り込み</td></tr>
+        <tr><td><code>st</code></td><td>仮想環境でホストに奪われた時間</td></tr>
+    </tbody>
+</table>
+
+<!-- into: /sys/class/hwmon/hwmon0; col: 説明 -->
+出力例<br>
+<pre><code class="language-bash">device      temp1_crit_alarm  temp2_crit_alarm  temp3_crit_alarm  temp4_crit_alarm  temp5_crit_alarm
+name        temp1_input       temp2_input       temp3_input       temp4_input       temp5_input
+power       temp1_label       temp2_label       temp3_label       temp4_label       temp5_label
+subsystem   temp1_max         temp2_max         temp3_max         temp4_max         temp5_max
+temp1_crit  temp2_crit        temp3_crit        temp4_crit        temp5_crit        uevent</code></pre>
+
+<!-- into: /sys/class/hwmon/hwmon0; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>ファイル</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>name</code></td><td>センサ(ドライバ)の名前</td></tr>
+        <tr><td><code>tempN_input</code></td><td>現在の温度(1/1000 ℃ 単位&lt;br&gt;<code>N</code> は <code>1</code>〜<code>5</code>)</td></tr>
+        <tr><td><code>tempN_label</code></td><td>センサのラベル(<code>Package id 0</code>・<code>Core 0</code> など)</td></tr>
+        <tr><td><code>tempN_max</code></td><td>高温の警告しきい値</td></tr>
+        <tr><td><code>tempN_crit</code></td><td>危険温度のしきい値</td></tr>
+        <tr><td><code>tempN_crit_alarm</code></td><td><code>tempN_crit</code> を超えたかどうか(超えると <code>1</code>)</td></tr>
+        <tr><td><code>device</code></td><td>接続先デバイスへのリンク</td></tr>
+        <tr><td><code>subsystem</code></td><td>サブシステムへのリンク</td></tr>
+        <tr><td><code>power</code></td><td>電源管理の設定フォルダ</td></tr>
+        <tr><td><code>uevent</code></td><td>デバイスのイベント情報</td></tr>
+    </tbody>
+</table>
+
+<!-- into: /sys/class/net/[インターフェース名]/statistics; col: 説明 -->
+出力例<br>
+<pre><code class="language-bash">collisions     rx_crc_errors   rx_frame_errors   rx_over_errors     tx_carrier_errors  tx_fifo_errors
+multicast      rx_dropped      rx_length_errors  rx_packets         tx_compressed      tx_heartbeat_errors
+rx_bytes       rx_errors       rx_missed_errors  tx_aborted_errors  tx_dropped         tx_packets
+rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors          tx_window_errors</code></pre>
+
+<!-- into: /sys/class/net/[インターフェース名]/statistics; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>ファイル</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>rx_packets</code></td><td>受信したパケット数</td></tr>
+        <tr><td><code>rx_bytes</code></td><td>受信したバイト数</td></tr>
+        <tr><td><code>rx_errors</code></td><td>受信エラーの総数</td></tr>
+        <tr><td><code>rx_dropped</code></td><td>受信後、上位に渡さず破棄したパケット数</td></tr>
+        <tr><td><code>rx_length_errors</code></td><td>パケット長の異常</td></tr>
+        <tr><td><code>rx_over_errors</code></td><td>受信バッファのあふれ</td></tr>
+        <tr><td><code>rx_crc_errors</code></td><td>CRCエラー</td></tr>
+        <tr><td><code>rx_frame_errors</code></td><td>フレームのアライメントエラー</td></tr>
+        <tr><td><code>rx_fifo_errors</code></td><td>受信 FIFO のあふれ</td></tr>
+        <tr><td><code>rx_missed_errors</code></td><td>受信バッファ不足による取りこぼし</td></tr>
+        <tr><td><code>rx_compressed</code></td><td>受信した圧縮パケット数</td></tr>
+        <tr><td><code>rx_nohandler</code></td><td>処理するハンドラがなく、破棄した受信パケット数</td></tr>
+        <tr><td><code>tx_packets</code></td><td>送信したパケット数</td></tr>
+        <tr><td><code>tx_bytes</code></td><td>送信したバイト数</td></tr>
+        <tr><td><code>tx_errors</code></td><td>送信エラーの総数</td></tr>
+        <tr><td><code>tx_dropped</code></td><td>送信できずに破棄したパケット数</td></tr>
+        <tr><td><code>tx_aborted_errors</code></td><td>送信の中止</td></tr>
+        <tr><td><code>tx_carrier_errors</code></td><td>キャリア(リンク)の喪失</td></tr>
+        <tr><td><code>tx_fifo_errors</code></td><td>送信 FIFO のエラー</td></tr>
+        <tr><td><code>tx_heartbeat_errors</code></td><td>ハートビートのエラー</td></tr>
+        <tr><td><code>tx_window_errors</code></td><td>ウィンドウのエラー(レイトコリジョンなど)</td></tr>
+        <tr><td><code>tx_compressed</code></td><td>送信した圧縮パケット数</td></tr>
+        <tr><td><code>multicast</code></td><td>受信したマルチキャストパケット数</td></tr>
+        <tr><td><code>collisions</code></td><td>衝突の回数(半二重の場合)</td></tr>
+    </tbody>
+</table>

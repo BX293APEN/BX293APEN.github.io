@@ -1,0 +1,476 @@
+<div id="machine-state-app" class="py-3">
+    <div class="row g-2 mb-2">
+        <div class="col-md-6">
+            <input id="machine-state-q" type="search" class="form-control" placeholder="キーワード検索(大文字・小文字・全角半角を区別しません / 空白区切りでAND)">
+        </div>
+        <div class="col-md-6 d-flex align-items-center gap-2">
+            <span id="machine-state-count" class="small text-body-secondary"></span>
+            <button id="machine-state-clear" type="button" class="btn btn-sm btn-outline-secondary">絞り込みを解除</button>
+        </div>
+    </div>
+
+    <div class="mb-2 pb-4">
+        
+        <div class="pt-3">
+            <div class="me-1">分類</div>
+            <div>
+                <div class="pb-4">
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="システム">システム <span class="badge text-bg-light">9</span></button>
+                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="概要">概要 <span class="badge text-bg-light">7</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="OS・カーネル">OS・カーネル <span class="badge text-bg-light">2</span></button></div></div>
+                </div>
+                <div class="pb-4">
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="CPU">CPU <span class="badge text-bg-light">12</span></button>
+                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="CPU情報">CPU情報 <span class="badge text-bg-light">3</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="周波数">周波数 <span class="badge text-bg-light">4</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="温度">温度 <span class="badge text-bg-light">3</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="負荷">負荷 <span class="badge text-bg-light">2</span></button></div></div>
+                </div>
+                <div class="pb-4">
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="メモリ">メモリ <span class="badge text-bg-light">2</span></button>
+                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="メモリ・スワップ">メモリ・スワップ <span class="badge text-bg-light">2</span></button></div></div>
+                </div>
+                <div class="pb-4">
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="ストレージ">ストレージ <span class="badge text-bg-light">3</span></button>
+                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="ディスク">ディスク <span class="badge text-bg-light">3</span></button></div></div>
+                </div>
+                <div class="pb-4">
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="ネットワーク">ネットワーク <span class="badge text-bg-light">21</span></button>
+                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="インターフェース">インターフェース <span class="badge text-bg-light">8</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="ソケット">ソケット <span class="badge text-bg-light">5</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="Wi-Fi">Wi-Fi <span class="badge text-bg-light">6</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="カーネル統計">カーネル統計 <span class="badge text-bg-light">2</span></button></div></div>
+                </div>
+                <div class="pb-4">
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="プロセス">プロセス <span class="badge text-bg-light">18</span></button>
+                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="ps">ps <span class="badge text-bg-light">8</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="top">top <span class="badge text-bg-light">10</span></button></div></div>
+                </div>
+            </div>
+        </div>
+        <div class="pt-3 d-flex flex-wrap gap-1 align-items-center mb-1">
+            <div class="me-1">特徴</div>
+            <div>
+                <button type="button" class="btn btn-sm btn-outline-primary" data-tag="Windows用">
+                    Windows用 
+                    <span class="badge text-bg-light">1</span>
+                </button>
+                
+            </div>
+        </div>
+        
+    </div>
+
+    <div class="scroller">
+        <table class="table-nostriped">
+            <thead>
+                <tr class="r1">
+                    <th class="name">ターミナル</th>
+                    <th>説明</th><th>備考</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-tags="システム|概要">
+                    <th scope="row" class="name"><pre><code class="language-bash">arch</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="システム">システム</button><button type="button" class="tag badge text-bg-secondary" data-tag="概要">概要</button></div></th>
+                    <td>CPUのアーキテクチャ(<code>x86_64</code>・<code>aarch64</code> など)を表示する</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="システム|概要">
+                    <th scope="row" class="name"><pre><code class="language-bash">busybox ls</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="システム">システム</button><button type="button" class="tag badge text-bg-secondary" data-tag="概要">概要</button></div></th>
+                    <td>BusyBox の <code>ls</code> を実行する<br>BusyBox が入っているかの確認にも使える</td>
+                    <td>組み込み機器・最小構成の環境向け</td>
+                </tr>
+                <tr data-tags="システム|概要">
+                    <th scope="row" class="name"><pre><code class="language-bash">lsusb</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="システム">システム</button><button type="button" class="tag badge text-bg-secondary" data-tag="概要">概要</button></div></th>
+                    <td>接続中の USB デバイスを一覧表示する</td>
+                    <td><code>usbutils</code> パッケージが必要</td>
+                </tr>
+                <tr data-tags="システム|概要">
+                    <th scope="row" class="name"><pre><code class="language-bash">lspci</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="システム">システム</button><button type="button" class="tag badge text-bg-secondary" data-tag="概要">概要</button></div></th>
+                    <td>PCI デバイス(GPU・NIC など)を一覧表示する</td>
+                    <td><code>pciutils</code> パッケージが必要</td>
+                </tr>
+                <tr data-tags="システム|OS・カーネル">
+                    <th scope="row" class="name"><pre><code class="language-bash">lsb_release -a</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="システム">システム</button><button type="button" class="tag badge text-bg-secondary" data-tag="OS・カーネル">OS・カーネル</button></div></th>
+                    <td>OSの確認(ディストリビューション名・バージョン)</td>
+                    <td>入っていない環境では <code>cat /etc/os-release</code> で代用できる</td>
+                </tr>
+                <tr data-tags="システム|OS・カーネル">
+                    <th scope="row" class="name"><pre><code class="language-bash">uname -r</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="システム">システム</button><button type="button" class="tag badge text-bg-secondary" data-tag="OS・カーネル">OS・カーネル</button></div></th>
+                    <td>カーネルバージョンの確認</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="CPU|CPU情報|システム|概要">
+                    <th scope="row" class="name"><pre><code class="language-bash">lscpu</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="CPU情報">CPU情報</button><button type="button" class="tag badge text-bg-secondary" data-tag="システム">システム</button><button type="button" class="tag badge text-bg-secondary" data-tag="概要">概要</button></div></th>
+                    <td>CPUの構成(モデル名・コア数・キャッシュなど)を表示する</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="CPU|CPU情報">
+                    <th scope="row" class="name"><pre><code class="language-bash">cat /proc/cpuinfo</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="CPU情報">CPU情報</button></div></th>
+                    <td>CPUの情報(論理コアごと)</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="CPU|CPU情報">
+                    <th scope="row" class="name"><pre><code class="language-bash">awk -F: '/model name/ {print $2; exit}' /proc/cpuinfo | sed 's/^ //'</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="CPU情報">CPU情報</button></div></th>
+                    <td>CPU名取得(最初のコアの <code>model name</code> だけを取り出し、先頭の空白を除く)</td>
+                    <td><code>aarch64</code> などでは <code>model name</code> 行がなく、出力が空になることがある</td>
+                </tr>
+                <tr data-tags="CPU|周波数">
+                    <th scope="row" class="name"><pre><code class="language-bash">awk '{print $1/1000000}' /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="周波数">周波数</button></div></th>
+                    <td>コア0のCPU周波数取得 [GHz](ファイルの値は kHz)</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="CPU|周波数">
+                    <th scope="row" class="name"><pre><code class="language-bash">echo "scale=2; $(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq) / 1000000" | bc -l</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="周波数">周波数</button></div></th>
+                    <td>コア0のCPU周波数取得 [GHz](小数点以下2桁)</td>
+                    <td><code>bc</code> が必要</td>
+                </tr>
+                <tr data-tags="CPU|周波数">
+                    <th scope="row" class="name"><pre><code class="language-bash">awk '{sum+=$1; n++} END {if(n&gt;0) print sum/n/1000000}' /sys/devices/system/cpu/cpu*/cpufreq/scaling_cur_freq</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="周波数">周波数</button></div></th>
+                    <td>全コアのCPU平均周波数 [GHz]</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="CPU|周波数|Windows用">
+                    <th scope="row" class="name"><pre><code class="language-bash">Get-CimInstance Win32_Processor | Select-Object -ExpandProperty CurrentClockSpeed</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="周波数">周波数</button><button type="button" class="tag badge text-bg-secondary" data-tag="Windows用">Windows用</button></div></th>
+                    <td>現在のCPU周波数 [MHz]</td>
+                    <td>PowerShell で実行</td>
+                </tr>
+                <tr data-tags="CPU|温度">
+                    <th scope="row" class="name"><pre><code class="language-bash">awk '{printf "%.2f\n", $1/1000}' /sys/class/hwmon/hwmon0/temp*_input</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="温度">温度</button></div></th>
+                    <td>CPUのコア温度一覧取得 [℃](ファイルの値は 1/1000 ℃)</td>
+                    <td>※ hwmon0にデータがある場合</td>
+                </tr>
+                <tr data-tags="CPU|温度">
+                    <th scope="row" class="name"><pre><code class="language-bash">awk '{printf "%.2f\n", $1/1000}' /sys/class/hwmon/hwmon0/temp1_input</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="温度">温度</button></div></th>
+                    <td>Core1の温度取得 [℃]</td>
+                    <td>※ hwmon0にデータがある場合<br>どのセンサかは <code>temp1_label</code> で確認する</td>
+                </tr>
+                <tr data-tags="CPU|温度">
+                    <th scope="row" class="name"><pre><code class="language-bash">/sys/class/hwmon/hwmon0</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="温度">温度</button></div></th>
+                    <td>温度センサの情報が入ったフォルダ
+<div class="machine-state-nested">出力例<br>
+<pre><code class="language-bash">device      temp1_crit_alarm  temp2_crit_alarm  temp3_crit_alarm  temp4_crit_alarm  temp5_crit_alarm
+name        temp1_input       temp2_input       temp3_input       temp4_input       temp5_input
+power       temp1_label       temp2_label       temp3_label       temp4_label       temp5_label
+subsystem   temp1_max         temp2_max         temp3_max         temp4_max         temp5_max
+temp1_crit  temp2_crit        temp3_crit        temp4_crit        temp5_crit        uevent</code></pre></div></td>
+                    <td>※ hwmon0にデータがある場合<br>番号は環境で異なる(<code>cat /sys/class/hwmon/hwmon*/name</code> で種類を確認)
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>ファイル</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>name</code></td><td>センサ(ドライバ)の名前</td></tr>
+        <tr><td><code>tempN_input</code></td><td>現在の温度(1/1000 ℃ 単位&lt;br&gt;<code>N</code> は <code>1</code>〜<code>5</code>)</td></tr>
+        <tr><td><code>tempN_label</code></td><td>センサのラベル(<code>Package id 0</code>・<code>Core 0</code> など)</td></tr>
+        <tr><td><code>tempN_max</code></td><td>高温の警告しきい値</td></tr>
+        <tr><td><code>tempN_crit</code></td><td>危険温度のしきい値</td></tr>
+        <tr><td><code>tempN_crit_alarm</code></td><td><code>tempN_crit</code> を超えたかどうか(超えると <code>1</code>)</td></tr>
+        <tr><td><code>device</code></td><td>接続先デバイスへのリンク</td></tr>
+        <tr><td><code>subsystem</code></td><td>サブシステムへのリンク</td></tr>
+        <tr><td><code>power</code></td><td>電源管理の設定フォルダ</td></tr>
+        <tr><td><code>uevent</code></td><td>デバイスのイベント情報</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="CPU|負荷">
+                    <th scope="row" class="name"><pre><code class="language-bash">cat /proc/loadavg</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="負荷">負荷</button></div></th>
+                    <td>CPU負荷(1・5・15分の平均負荷、実行中/全プロセス数、最後に作られた PID)</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="メモリ|メモリ・スワップ">
+                    <th scope="row" class="name"><pre><code class="language-bash">free -h</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="メモリ">メモリ</button><button type="button" class="tag badge text-bg-secondary" data-tag="メモリ・スワップ">メモリ・スワップ</button></div></th>
+                    <td>メモリ使用量の確認</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="メモリ|メモリ・スワップ">
+                    <th scope="row" class="name"><pre><code class="language-bash">swapon --show</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="メモリ">メモリ</button><button type="button" class="tag badge text-bg-secondary" data-tag="メモリ・スワップ">メモリ・スワップ</button></div></th>
+                    <td>スワップの使用状況</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="ストレージ|ディスク">
+                    <th scope="row" class="name"><pre><code class="language-bash">df -h</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ストレージ">ストレージ</button><button type="button" class="tag badge text-bg-secondary" data-tag="ディスク">ディスク</button></div></th>
+                    <td>ディスク容量の確認</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="ストレージ|ディスク|システム|概要">
+                    <th scope="row" class="name"><pre><code class="language-bash">lsblk</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ストレージ">ストレージ</button><button type="button" class="tag badge text-bg-secondary" data-tag="ディスク">ディスク</button><button type="button" class="tag badge text-bg-secondary" data-tag="システム">システム</button><button type="button" class="tag badge text-bg-secondary" data-tag="概要">概要</button></div></th>
+                    <td>ディスク・パーティション構成を一覧表示</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="ストレージ|ディスク">
+                    <th scope="row" class="name"><pre><code class="language-bash">lsblk -po NAME,SIZE,LABEL,MOUNTPOINT | head -n1 &amp;&amp; lsblk -po NAME,SIZE,LABEL,MOUNTPOINT,UUID,FSTYPE | grep -E '^(/dev/sd|/dev/nvme)|^├─|^└─'</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ストレージ">ストレージ</button><button type="button" class="tag badge text-bg-secondary" data-tag="ディスク">ディスク</button></div></th>
+                    <td>見出し行と、ディスク・パーティションの行だけを表示(UUID・ファイルシステムの種類つき)</td>
+                    <td><code>/dev/sd</code> と <code>/dev/nvme</code> だけが対象で、<code>/dev/mmcblk</code> などは出ない<br>見出し行には <code>UUID</code>・<code>FSTYPE</code> が含まれない</td>
+                </tr>
+                <tr data-tags="ネットワーク|インターフェース|システム|概要">
+                    <th scope="row" class="name"><pre><code class="language-bash">ip a</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="インターフェース">インターフェース</button><button type="button" class="tag badge text-bg-secondary" data-tag="システム">システム</button><button type="button" class="tag badge text-bg-secondary" data-tag="概要">概要</button></div></th>
+                    <td>全インターフェースのアドレス・状態</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="ネットワーク|インターフェース">
+                    <th scope="row" class="name"><pre><code class="language-bash">ip link show</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="インターフェース">インターフェース</button></div></th>
+                    <td>インターフェースの状態確認</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="ネットワーク|インターフェース">
+                    <th scope="row" class="name"><pre><code class="language-bash">ip r</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="インターフェース">インターフェース</button></div></th>
+                    <td>ルーティングテーブル</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="ネットワーク|インターフェース">
+                    <th scope="row" class="name"><pre><code class="language-bash">ip -s link</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="インターフェース">インターフェース</button></div></th>
+                    <td>パケット統計(RX/TX の bytes・packets・errors・dropped・carrier・collsns)</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="ネットワーク|インターフェース">
+                    <th scope="row" class="name"><pre><code class="language-bash">ethtool -S [ethインターフェース名]</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="インターフェース">インターフェース</button></div></th>
+                    <td>NICの詳細統計</td>
+                    <td>ドライバが対応している場合のみ</td>
+                </tr>
+                <tr data-tags="ネットワーク|インターフェース">
+                    <th scope="row" class="name"><pre><code class="language-bash">cat /proc/net/dev</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="インターフェース">インターフェース</button></div></th>
+                    <td>各ネットワークインターフェースの統計</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="ネットワーク|インターフェース">
+                    <th scope="row" class="name"><pre><code class="language-bash">cat /proc/net/arp</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="インターフェース">インターフェース</button></div></th>
+                    <td>ARPテーブル</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="ネットワーク|インターフェース">
+                    <th scope="row" class="name"><pre><code class="language-bash">/sys/class/net/[インターフェース名]/statistics</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="インターフェース">インターフェース</button></div></th>
+                    <td>[インターフェース名]の統計情報が入ったフォルダ
+<div class="machine-state-nested">出力例<br>
+<pre><code class="language-bash">collisions     rx_crc_errors   rx_frame_errors   rx_over_errors     tx_carrier_errors  tx_fifo_errors
+multicast      rx_dropped      rx_length_errors  rx_packets         tx_compressed      tx_heartbeat_errors
+rx_bytes       rx_errors       rx_missed_errors  tx_aborted_errors  tx_dropped         tx_packets
+rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors          tx_window_errors</code></pre></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>ファイル</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>rx_packets</code></td><td>受信したパケット数</td></tr>
+        <tr><td><code>rx_bytes</code></td><td>受信したバイト数</td></tr>
+        <tr><td><code>rx_errors</code></td><td>受信エラーの総数</td></tr>
+        <tr><td><code>rx_dropped</code></td><td>受信後、上位に渡さず破棄したパケット数</td></tr>
+        <tr><td><code>rx_length_errors</code></td><td>パケット長の異常</td></tr>
+        <tr><td><code>rx_over_errors</code></td><td>受信バッファのあふれ</td></tr>
+        <tr><td><code>rx_crc_errors</code></td><td>CRCエラー</td></tr>
+        <tr><td><code>rx_frame_errors</code></td><td>フレームのアライメントエラー</td></tr>
+        <tr><td><code>rx_fifo_errors</code></td><td>受信 FIFO のあふれ</td></tr>
+        <tr><td><code>rx_missed_errors</code></td><td>受信バッファ不足による取りこぼし</td></tr>
+        <tr><td><code>rx_compressed</code></td><td>受信した圧縮パケット数</td></tr>
+        <tr><td><code>rx_nohandler</code></td><td>処理するハンドラがなく、破棄した受信パケット数</td></tr>
+        <tr><td><code>tx_packets</code></td><td>送信したパケット数</td></tr>
+        <tr><td><code>tx_bytes</code></td><td>送信したバイト数</td></tr>
+        <tr><td><code>tx_errors</code></td><td>送信エラーの総数</td></tr>
+        <tr><td><code>tx_dropped</code></td><td>送信できずに破棄したパケット数</td></tr>
+        <tr><td><code>tx_aborted_errors</code></td><td>送信の中止</td></tr>
+        <tr><td><code>tx_carrier_errors</code></td><td>キャリア(リンク)の喪失</td></tr>
+        <tr><td><code>tx_fifo_errors</code></td><td>送信 FIFO のエラー</td></tr>
+        <tr><td><code>tx_heartbeat_errors</code></td><td>ハートビートのエラー</td></tr>
+        <tr><td><code>tx_window_errors</code></td><td>ウィンドウのエラー(レイトコリジョンなど)</td></tr>
+        <tr><td><code>tx_compressed</code></td><td>送信した圧縮パケット数</td></tr>
+        <tr><td><code>multicast</code></td><td>受信したマルチキャストパケット数</td></tr>
+        <tr><td><code>collisions</code></td><td>衝突の回数(半二重の場合)</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="ネットワーク|ソケット">
+                    <th scope="row" class="name"><pre><code class="language-bash">ss -s</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="ソケット">ソケット</button></div></th>
+                    <td>ソケット統計</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="ネットワーク|ソケット">
+                    <th scope="row" class="name"><pre><code class="language-bash">ss -tupn | grep [ポート番号]</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="ソケット">ソケット</button></div></th>
+                    <td>自端末の指定ポートの状態を調べる</td>
+                    <td><code>-p</code> のプロセス名は、root でないと他のユーザーのものが出ない</td>
+                </tr>
+                <tr data-tags="ネットワーク|ソケット">
+                    <th scope="row" class="name"><pre><code class="language-bash">ss -tulpn | grep [ポート番号]</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="ソケット">ソケット</button></div></th>
+                    <td>自端末の指定ポートが LISTEN しているか調べる</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="ネットワーク|ソケット">
+                    <th scope="row" class="name"><pre><code class="language-bash">ss -tulpn | awk '/LISTEN/ {print $5}' | awk -F: '{print $NF}' | sort -nu</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="ソケット">ソケット</button></div></th>
+                    <td>LISTEN 中のポート番号の一覧(重複なし・昇順)</td>
+                    <td>UDP は <code>LISTEN</code> ではなく <code>UNCONN</code> と表示されるため含まれない</td>
+                </tr>
+                <tr data-tags="ネットワーク|ソケット">
+                    <th scope="row" class="name"><pre><code class="language-bash">cat /proc/net/nf_conntrack</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="ソケット">ソケット</button></div></th>
+                    <td>追跡中のコネクションの一覧(行数がコネクション数)</td>
+                    <td><code>nf_conntrack</code> モジュールが読み込まれている場合のみ</td>
+                </tr>
+                <tr data-tags="ネットワーク|Wi-Fi">
+                    <th scope="row" class="name"><pre><code class="language-bash">iw dev</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="Wi-Fi">Wi-Fi</button></div></th>
+                    <td>Wi-Fiインターフェース一覧</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="ネットワーク|Wi-Fi">
+                    <th scope="row" class="name"><pre><code class="language-bash">iw dev [Wi-Fiインターフェース名] link</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="Wi-Fi">Wi-Fi</button></div></th>
+                    <td>接続状態(RSSI、ビットレート)</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="ネットワーク|Wi-Fi">
+                    <th scope="row" class="name"><pre><code class="language-bash">iw dev [Wi-Fiインターフェース名] station dump</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="Wi-Fi">Wi-Fi</button></div></th>
+                    <td>接続中クライアントの詳細(MCS、RSSI、リトライ率)</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="ネットワーク|Wi-Fi">
+                    <th scope="row" class="name"><pre><code class="language-bash">iw [Wi-Fiインターフェース名] survey dump</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="Wi-Fi">Wi-Fi</button></div></th>
+                    <td>チャネルの混雑状況(busy time / noise)</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="ネットワーク|Wi-Fi">
+                    <th scope="row" class="name"><pre><code class="language-bash">iw reg get</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="Wi-Fi">Wi-Fi</button></div></th>
+                    <td>電波地域確認</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="ネットワーク|Wi-Fi">
+                    <th scope="row" class="name"><pre><code class="language-bash">cat /proc/net/wireless</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="Wi-Fi">Wi-Fi</button></div></th>
+                    <td>Wi-Fiの品質情報</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="ネットワーク|カーネル統計">
+                    <th scope="row" class="name"><pre><code class="language-bash">tc -s qdisc</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="カーネル統計">カーネル統計</button></div></th>
+                    <td>キュー制御(遅延・ドロップ)</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="ネットワーク|カーネル統計">
+                    <th scope="row" class="name"><pre><code class="language-bash">cat /proc/net/softnet_stat</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="カーネル統計">カーネル統計</button></div></th>
+                    <td>カーネルのパケット処理統計</td>
+                    <td>CPUごとに1行、値は16進数</td>
+                </tr>
+                <tr data-tags="プロセス|ps">
+                    <th scope="row" class="name"><pre><code class="language-bash">ps aux</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="ps">ps</button></div></th>
+                    <td>全プロセスの一覧</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>STAT</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>R</code></td><td>実行中 / 実行待ち</td></tr>
+        <tr><td><code>S</code></td><td>スリープ中(割り込み可能)</td></tr>
+        <tr><td><code>D</code></td><td>スリープ中(割り込み不可、主に I/O 待ち)</td></tr>
+        <tr><td><code>T</code></td><td>停止中</td></tr>
+        <tr><td><code>Z</code></td><td>ゾンビ</td></tr>
+        <tr><td><code>s</code></td><td>セッションリーダー(先頭の文字のあとに付く)</td></tr>
+        <tr><td><code>l</code></td><td>マルチスレッド(先頭の文字のあとに付く)</td></tr>
+        <tr><td><code>+</code></td><td>フォアグラウンドプロセスグループ(先頭の文字のあとに付く)</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="プロセス|ps">
+                    <th scope="row" class="name"><pre><code class="language-bash">ps aux --sort=-%cpu | head -n 11</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="ps">ps</button></div></th>
+                    <td>CPU使用率の高い上位10プロセス</td>
+                    <td>1行目が見出しなので <code>11</code></td>
+                </tr>
+                <tr data-tags="プロセス|ps">
+                    <th scope="row" class="name"><pre><code class="language-bash">ps aux --sort=-%mem | head -n 11</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="ps">ps</button></div></th>
+                    <td>メモリ使用率の高い上位10プロセス</td>
+                    <td>1行目が見出しなので <code>11</code></td>
+                </tr>
+                <tr data-tags="プロセス|ps">
+                    <th scope="row" class="name"><pre><code class="language-bash">ps -eo pid,ppid,user,%cpu,%mem,stat,etime,cmd --sort=-%cpu | head -n 11</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="ps">ps</button></div></th>
+                    <td>表示項目を指定して上位10プロセスを表示</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="プロセス|ps">
+                    <th scope="row" class="name"><pre><code class="language-bash">ps -ef --forest</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="ps">ps</button></div></th>
+                    <td>プロセスツリー表示</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="プロセス|ps">
+                    <th scope="row" class="name"><pre><code class="language-bash">ps -p [PID] -o pid,ppid,%cpu,%mem,etime,cmd</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="ps">ps</button></div></th>
+                    <td>指定PIDの詳細</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="プロセス|ps">
+                    <th scope="row" class="name"><pre><code class="language-bash">ps -eo stat,pid,ppid,cmd | awk '$1 ~ /^Z/'</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="ps">ps</button></div></th>
+                    <td>ゾンビプロセスの検索</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="プロセス|ps">
+                    <th scope="row" class="name"><pre><code class="language-bash">ps -eLf | wc -l</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="ps">ps</button></div></th>
+                    <td>スレッド総数</td>
+                    <td>見出し行を含むので、実際は1少ない</td>
+                </tr>
+                <tr data-tags="プロセス|top">
+                    <th scope="row" class="name"><pre><code class="language-bash">top</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="top">top</button></div></th>
+                    <td>リアルタイムでプロセス・リソースを監視</td>
+                    <td><code>q</code> で終了
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>キー(<code>top</code> の起動中に押す)</th><th>動作</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>P</code></td><td>CPU使用率順でソート</td></tr>
+        <tr><td><code>M</code></td><td>メモリ使用率順でソート</td></tr>
+        <tr><td><code>T</code></td><td>実行時間順でソート</td></tr>
+        <tr><td><code>1</code></td><td>CPUコアごとの使用率を表示 / 非表示</td></tr>
+        <tr><td><code>H</code></td><td>スレッド表示の切り替え</td></tr>
+        <tr><td><code>c</code></td><td>コマンドのフルパス表示の切り替え</td></tr>
+        <tr><td><code>k</code></td><td>プロセスにシグナルを送信(kill)</td></tr>
+        <tr><td><code>q</code></td><td>終了</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="プロセス|top">
+                    <th scope="row" class="name"><pre><code class="language-bash">top -d [秒]</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="top">top</button></div></th>
+                    <td>[秒]間隔でプロセス・リソースを監視</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="プロセス|top">
+                    <th scope="row" class="name"><pre><code class="language-bash">top -d 1</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="top">top</button></div></th>
+                    <td>更新間隔を1秒に変更</td>
+                    <td>上の <code>-d [秒]</code> の例</td>
+                </tr>
+                <tr data-tags="プロセス|top">
+                    <th scope="row" class="name"><pre><code class="language-bash">top -b -n 1</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="top">top</button></div></th>
+                    <td>バッチモード(非対話)で1回だけ出力</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="プロセス|top">
+                    <th scope="row" class="name"><pre><code class="language-bash">top -o [フィールド]</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="top">top</button></div></th>
+                    <td>[フィールド]でソートして起動</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="プロセス|top">
+                    <th scope="row" class="name"><pre><code class="language-bash">top -o %MEM</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="top">top</button></div></th>
+                    <td>メモリ使用率順でソートして起動</td>
+                    <td>上の <code>-o [フィールド]</code> の例</td>
+                </tr>
+                <tr data-tags="プロセス|top">
+                    <th scope="row" class="name"><pre><code class="language-bash">top -u [ユーザー名]</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="top">top</button></div></th>
+                    <td>指定ユーザーのプロセスのみ表示</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="プロセス|top">
+                    <th scope="row" class="name"><pre><code class="language-bash">top -p [PID]</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="top">top</button></div></th>
+                    <td>指定PIDのみ監視</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="プロセス|top">
+                    <th scope="row" class="name"><pre><code class="language-bash">top -H -p [PID]</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="top">top</button></div></th>
+                    <td>指定PIDのスレッド単位で表示</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="プロセス|top|CPU|負荷">
+                    <th scope="row" class="name"><pre><code class="language-bash">top -b -n 1 | head -n 3 | tail -n 1</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="top">top</button><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="負荷">負荷</button></div></th>
+                    <td><code>%Cpu</code> の行だけを取り出す
+<div class="machine-state-nested">出力例<br>
+<pre><code class="language-bash">%Cpu(s):  0.0 us, 25.0 sy,  0.0 ni, 75.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st</code></pre></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>項目</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>us</code></td><td>ユーザー空間の使用率</td></tr>
+        <tr><td><code>sy</code></td><td>カーネル空間の使用率</td></tr>
+        <tr><td><code>ni</code></td><td>nice値変更プロセスの使用率</td></tr>
+        <tr><td><code>id</code></td><td>アイドル</td></tr>
+        <tr><td><code>wa</code></td><td>I/O待ち</td></tr>
+        <tr><td><code>hi</code></td><td>ハード割り込み</td></tr>
+        <tr><td><code>si</code></td><td>ソフト割り込み</td></tr>
+        <tr><td><code>st</code></td><td>仮想環境でホストに奪われた時間</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
