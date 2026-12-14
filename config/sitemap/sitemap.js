@@ -189,7 +189,7 @@ let sitemap = [
     },
     {
         "href" : "/html/tips/server/vnc.html",
-        "word" : ["vnc"]
+        "word" : ["vnc", "rdp", "sunshine", "moonlight"]
     },
     {
         "href" : "/html/tips/server/iperf3.html",

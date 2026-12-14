@@ -271,4 +271,9 @@
         "href" : "/html/tips/datasheet/electrician.html",
         "word" : ["electrician", "electricity", "第二種電気工事士"]
     }
+    ,
+    {
+        "href" : "/html/tips/server/vnc.html",
+        "word" : ["vnc", "rdp", "sunshine", "moonlight"]
+    }
 ]
