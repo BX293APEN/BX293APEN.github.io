@@ -8,8 +8,10 @@
         <tr><td><code>sleep 10 &amp; echo done</code></td><td>待たずに、すぐ <code>echo</code> を実行する</td></tr>
         <tr><td><code>sleep 10 &amp; wait</code></td><td>バックグラウンドの終了を待つ</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: &; col: 備考 -->
 <table>
     <thead>
@@ -24,8 +26,10 @@
         <tr><td><code>$!</code></td><td>最後にバックグラウンドで起動したプロセスの PID</td></tr>
         <tr><td><code>nohup コマンド &amp;</code></td><td>ログアウトしても止まらないように、バックグラウンドで実行する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: &&; col: 使用例 -->
 <table>
     <thead>
@@ -36,8 +40,10 @@
         <tr><td><code>grep -q root /etc/passwd &amp;&amp; echo found</code></td><td><code>root</code> が見つかったときだけ、<code>found</code> を表示する</td></tr>
         <tr><td><code>cat /proc/loadavg &amp;&amp; uname -r</code></td><td>1つ目が成功したら、2つ目も実行する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: &&; col: 備考 -->
 <table>
     <thead>
@@ -49,8 +55,10 @@
         <tr><td><code>A &amp;&amp; B || C</code></td><td>A と B が成功したら終わり<br>A が失敗したとき(B が失敗したときも)C を実行する</td></tr>
         <tr><td><code>$?</code></td><td>直前のコマンドの終了ステータス(<code>0</code> が成功、それ以外が失敗)</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: |; col: 使用例 -->
 <table>
     <thead>
@@ -61,8 +69,10 @@
         <tr><td><code>ps aux --sort=-%cpu | head -n 11</code></td><td>CPU使用率の高い上位10プロセスを表示する</td></tr>
         <tr><td><code>ss -tulpn | awk '/LISTEN/ {print $5}' | sort -nu</code></td><td>3つのコマンドをつなぐ</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: |; col: 備考 -->
 <table>
     <thead>
@@ -74,8 +84,10 @@
         <tr><td><code>A 2&gt;&amp;1 | B</code></td><td>A の標準エラー出力も、標準出力にまとめて B に渡す</td></tr>
         <tr><td><code>A |&amp; B</code></td><td><code>2&gt;&amp;1 |</code> の短い書き方(bash)</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: ||; col: 使用例 -->
 <table>
     <thead>
@@ -86,8 +98,10 @@
         <tr><td><code>[ -d /sys/class/hwmon/hwmon0 ] || echo "hwmon0 なし"</code></td><td>フォルダがなければ、メッセージを表示する</td></tr>
         <tr><td><code>grep -q root /etc/passwd || echo none</code></td><td>見つからなかったときだけ、<code>none</code> を表示する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: ||; col: 備考 -->
 <table>
     <thead>
@@ -98,8 +112,10 @@
         <tr><td><code>A || B || C</code></td><td>左から順に、成功するまで試す</td></tr>
         <tr><td><code>A &amp;&amp; B || C</code></td><td>A が成功したら B、失敗したら C(B が失敗したときも C が実行される)</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: >; col: 使用例 -->
 <table>
     <thead>
@@ -111,8 +127,10 @@
         <tr><td><code>ls /nonexistent 2&gt; err.txt</code></td><td>エラーの出力だけを、ファイルに保存する</td></tr>
         <tr><td><code>ps aux &gt; /dev/null 2&gt;&amp;1</code></td><td>出力もエラーも、捨てる</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: >; col: 備考 -->
 <table>
     <thead>
@@ -125,8 +143,10 @@
         <tr><td><code>A &gt; /dev/null</code></td><td>標準出力を捨てる(<code>/dev/null</code> は、書き込んだものが消える特別なファイル)</td></tr>
         <tr><td><code>A &lt; [ファイル]</code></td><td>ファイルの内容を、入力として渡す(出力の向きを変える <code>&gt;</code> の逆)</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: >>; col: 使用例 -->
 <table>
     <thead>
@@ -137,8 +157,10 @@
         <tr><td><code>cat /proc/loadavg &gt;&gt; load.log</code></td><td>実行のたびに、負荷を1行ずつ記録する</td></tr>
         <tr><td><code>ls /nonexistent 2&gt;&gt; err.log</code></td><td>エラーの出力を、追記する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: >>; col: 備考 -->
 <table>
     <thead>
@@ -149,8 +171,10 @@
         <tr><td><code>A 2&gt;&gt; [ファイル]</code></td><td>標準エラー出力を、ファイルの末尾に追記する</td></tr>
         <tr><td><code>A &gt;&gt; [ファイル] 2&gt;&amp;1</code></td><td>標準出力と標準エラー出力を、どちらも追記する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: awk; col: 使用例 -->
 <table>
     <thead>
@@ -161,8 +185,10 @@
         <tr><td><code>awk -F: '{print $1}' /etc/passwd</code></td><td><code>:</code> 区切りの1番目(ユーザー名)を表示</td></tr>
         <tr><td><code>awk '{sum+=$1} END {print sum}' [ファイル]</code></td><td>1番目のフィールドの合計を表示</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: awk; col: 備考 -->
 <table>
     <thead>
@@ -177,8 +203,10 @@
         <tr><td><code>NR</code></td><td>いま処理している行の番号</td></tr>
         <tr><td><code>BEGIN {…}</code> / <code>END {…}</code></td><td>最初の前 / 最後の後に1回だけ実行する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: cat; col: 使用例 -->
 <table>
     <thead>
@@ -189,8 +217,10 @@
         <tr><td><code>cat -n [ファイル]</code></td><td>行番号つきで表示</td></tr>
         <tr><td><code>cat [ファイル1] [ファイル2]</code></td><td>2つのファイルをつなげて表示</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: cat; col: 備考 -->
 <table>
     <thead>
@@ -202,8 +232,84 @@
         <tr><td><code>-s</code></td><td>連続した空行を1つにまとめる</td></tr>
         <tr><td><code>-A</code></td><td>改行・タブなどの見えない文字も表示する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
+<!-- into: dos2unix; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>dos2unix [ファイル]</code></td><td>ファイルの改行を、CRLF から LF に変換(ファイルを直接書き換える)</td></tr>
+        <tr><td><code>dos2unix -n [元のファイル] [新しいファイル]</code></td><td>元のファイルは残して、変換結果を別のファイルに出す</td></tr>
+        <tr><td><code>dos2unix -k [ファイル]</code></td><td>更新日時を変えずに変換する</td></tr>
+        <tr><td><code>unix2dos [ファイル]</code></td><td>逆に、LF から CRLF に変換する</td></tr>
+        <tr><td><code>file [ファイル]</code></td><td>改行コードの確認(<code>with CRLF line terminators</code> と出れば CRLF)</td></tr>
+        <tr><td><code>sed -i 's/\r$//' [ファイル]</code></td><td><code>dos2unix</code> が入っていない環境での代用(CRLF → LF)</td></tr>
+        <tr><td><code>sed -i 's/$/\r/' [ファイル]</code></td><td><code>unix2dos</code> が入っていない環境での代用(LF → CRLF)<br>すでに CRLF のファイルに実行すると <code>\r</code> が重なるので、先に <code>file</code> で確認する</td></tr>
+    </tbody>
+</table>
+
+<!-- into: dos2unix; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-n [元] [先]</code></td><td>新しいファイルに出力する(元のファイルは変わらない)</td></tr>
+        <tr><td><code>-k</code></td><td>更新日時を保つ</td></tr>
+        <tr><td><code>-b</code></td><td>変換前のファイルを、<code>.bak</code> として残す</td></tr>
+        <tr><td><code>-q</code></td><td>メッセージを表示しない</td></tr>
+        <tr><td><code>-f</code></td><td>バイナリファイルと判断されても、強制的に変換する</td></tr>
+    </tbody>
+</table>
+
+<!-- into: find; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>find . -name '*.log'</code></td><td>カレント以下から、<code>.log</code> で終わる名前のファイルを探す</td></tr>
+        <tr><td><code>find . -iname '*.jpg'</code></td><td>大文字・小文字を区別せずに探す</td></tr>
+        <tr><td><code>find /var/log -type f -size +100M</code></td><td>100MB より大きいファイルを探す</td></tr>
+        <tr><td><code>find . -type f -mtime -1</code></td><td>24時間以内に更新されたファイルを探す</td></tr>
+        <tr><td><code>find . -type f -mtime +7</code></td><td>更新から8日以上たったファイルを探す</td></tr>
+        <tr><td><code>find . -maxdepth 1 -type d</code></td><td>直下のフォルダだけを探す(中までは潜らない)</td></tr>
+        <tr><td><code>find . -type f -empty</code></td><td>空のファイルを探す</td></tr>
+        <tr><td><code>find / -name '[名前]' 2&gt;/dev/null</code></td><td>権限のないフォルダのエラーを隠して探す</td></tr>
+        <tr><td><code>find . -type f -exec grep -l '[文字列]' {} +</code></td><td>見つかったファイルに <code>grep</code> をかけ、含むものを表示する</td></tr>
+        <tr><td><code>find . -name '*.tmp' -delete</code></td><td>見つかったファイルを削除する(先に <code>-delete</code> なしで確認する)</td></tr>
+        <tr><td><code>find . -type f -print0 | xargs -0 wc -l</code></td><td>名前に空白があっても安全に、<code>xargs</code> へ渡す</td></tr>
+    </tbody>
+</table>
+
+<!-- into: find; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>[フォルダ]</code></td><td>探し始める場所(最初に書く)。<code>.</code> は今のフォルダ</td></tr>
+        <tr><td><code>-name '[パターン]'</code></td><td>名前で探す(<code>*</code> などを使うときは、<code>'…'</code> で囲む)</td></tr>
+        <tr><td><code>-iname '[パターン]'</code></td><td>大文字・小文字を区別せずに、名前で探す</td></tr>
+        <tr><td><code>-type f</code></td><td>種類で絞る(<code>f</code>: ファイル、<code>d</code>: フォルダ、<code>l</code>: シンボリックリンク)</td></tr>
+        <tr><td><code>-size +[サイズ]</code></td><td>サイズで絞る(<code>+</code>: より大きい、<code>-</code>: より小さい。単位は <code>k</code> <code>M</code> <code>G</code>)</td></tr>
+        <tr><td><code>-mtime -[日数]</code></td><td>更新日時で絞る(<code>-1</code>: 24時間以内、<code>+7</code>: 8日以上前)<br>分単位は <code>-mmin</code></td></tr>
+        <tr><td><code>-maxdepth [数]</code></td><td>潜るフォルダの深さの上限(ほかの条件より前に書く)</td></tr>
+        <tr><td><code>-empty</code></td><td>空のファイル・フォルダだけ</td></tr>
+        <tr><td><code>-user [ユーザー名]</code></td><td>持ち主で絞る</td></tr>
+        <tr><td><code>-not [条件]</code></td><td>条件に合わないものだけ(<code>!</code> も同じ)</td></tr>
+        <tr><td><code>-o</code></td><td>または(OR)。条件を複数書くと、何もなければ AND になる<br>例: <code>\( -name '*.jpg' -o -name '*.png' \)</code></td></tr>
+        <tr><td><code>-exec [コマンド] {} \;</code></td><td>見つけたものごとに、コマンドを実行する(<code>{}</code> が見つけたファイル名)</td></tr>
+        <tr><td><code>-exec [コマンド] {} +</code></td><td>見つけたものをまとめて、コマンドに渡す(速い)</td></tr>
+        <tr><td><code>-delete</code></td><td>見つけたものを削除する<br>元に戻せないので、先に <code>-delete</code> なしで一覧を確認する</td></tr>
+        <tr><td><code>-print0</code></td><td>名前を <code>\0</code> 区切りで出す(<code>xargs -0</code> と組み合わせる)</td></tr>
+    </tbody>
+</table>
+
 <!-- into: grep; col: 使用例 -->
 <table>
     <thead>
@@ -214,8 +320,10 @@
         <tr><td><code>grep -E 'a|b' [ファイル]</code></td><td><code>a</code> または <code>b</code> を含む行を表示</td></tr>
         <tr><td><code>grep -c [文字列] [ファイル]</code></td><td>一致した行の数を表示</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: grep; col: 備考 -->
 <table>
     <thead>
@@ -231,8 +339,10 @@
         <tr><td><code>-F</code></td><td>正規表現ではなく、文字列そのものとして探す</td></tr>
         <tr><td><code>-r</code></td><td>フォルダの中のファイルも、すべて探す</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: head; col: 使用例 -->
 <table>
     <thead>
@@ -242,8 +352,10 @@
         <tr><td><code>head -n 5 [ファイル]</code></td><td>先頭の5行を表示</td></tr>
         <tr><td><code>head -n 1 [ファイル]</code></td><td>先頭の1行(見出し行など)を表示</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: head; col: 備考 -->
 <table>
     <thead>
@@ -254,8 +366,53 @@
         <tr><td><code>-n -[行数]</code></td><td>最後の指定した行数を除いて表示する</td></tr>
         <tr><td><code>-c [バイト数]</code></td><td>先頭から指定したバイト数だけ表示する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
+<!-- into: iconv; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>iconv -f SHIFT_JIS -t UTF-8 [元のファイル] &gt; [新しいファイル]</code></td><td>Shift_JIS のファイルを、UTF-8 に変換して別のファイルに保存</td></tr>
+        <tr><td><code>iconv -f CP932 -t UTF-8 -o [新しいファイル] [元のファイル]</code></td><td>Windows の日本語ファイルを、UTF-8 に変換(<code>-o</code> で出力先を指定)</td></tr>
+        <tr><td><code>iconv -f UTF-8 -t CP932 [ファイル]</code></td><td>UTF-8 から Windows 向けの Shift_JIS 系に変換</td></tr>
+        <tr><td><code>iconv -f UTF-8 -t UTF-8 -c [ファイル]</code></td><td>不正なバイトを捨てて、正しい UTF-8 だけにする</td></tr>
+        <tr><td><code>iconv -l | grep -i jis</code></td><td>使える文字コードの名前を探す</td></tr>
+        <tr><td><code>file -i [ファイル]</code></td><td>文字コードの見当をつける(例: <code>charset=iso-8859-1</code>)</td></tr>
+    </tbody>
+</table>
+
+<!-- into: iconv; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-f [文字コード]</code></td><td>元の文字コード(<code>--from-code</code>)</td></tr>
+        <tr><td><code>-t [文字コード]</code></td><td>変換後の文字コード(<code>--to-code</code>)</td></tr>
+        <tr><td><code>-o [ファイル]</code></td><td>結果を書き出すファイル(省略すると、標準出力)</td></tr>
+        <tr><td><code>-l</code></td><td>使える文字コードの一覧を表示する</td></tr>
+        <tr><td><code>-c</code></td><td>変換できない文字を、エラーにせず捨てる</td></tr>
+        <tr><td><code>-t [文字コード]//TRANSLIT</code></td><td>変換できない文字を、近い文字に置き換える(例: <code>ASCII//TRANSLIT</code>)</td></tr>
+    </tbody>
+</table>
+
+<!-- into: iconv; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>文字コードの名前</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>UTF-8</code></td><td>Linux で標準的な文字コード</td></tr>
+        <tr><td><code>CP932</code></td><td>Windows の日本語(Shift_JIS の Microsoft 拡張。<code>①</code> や <code>㈱</code> などを含む)</td></tr>
+        <tr><td><code>SHIFT_JIS</code></td><td>標準の Shift_JIS(Windows のファイルは、<code>CP932</code> を使うほうが文字化けしにくい)</td></tr>
+        <tr><td><code>EUC-JP</code></td><td>日本語の古い UNIX 系で使われた文字コード</td></tr>
+    </tbody>
+</table>
+
 <!-- into: less; col: 使用例 -->
 <table>
     <thead>
@@ -267,8 +424,10 @@
         <tr><td><code>ps aux | less</code></td><td>コマンドの出力を1画面ずつ表示</td></tr>
         <tr><td><code>less +F [ファイル]</code></td><td>追記を監視して表示し続ける</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: less; col: 備考 -->
 <table>
     <thead>
@@ -283,8 +442,10 @@
         <tr><td><code>+/[文字列]</code></td><td>最初に見つかった文字列の位置から表示する</td></tr>
         <tr><td><code>+F</code></td><td>ファイルの追記を監視して表示し続ける<br><br><code>tail -f</code> と同じ<br><code>Ctrl+C</code> で止まり、<code>F</code> で再開する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: less; col: 備考 -->
 <table>
     <thead>
@@ -300,8 +461,10 @@
         <tr><td><code>n</code> / <code>N</code></td><td>次 / 前の検索結果へ移動する</td></tr>
         <tr><td><code>q</code></td><td>終了</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: ls; col: 使用例 -->
 <table>
     <thead>
@@ -310,10 +473,13 @@
     <tbody>
         <tr><td><code>ls -l [フォルダ]</code></td><td>詳細つきで一覧を表示</td></tr>
         <tr><td><code>ls -lah [フォルダ]</code></td><td>隠しファイルも含め、読みやすい単位で表示</td></tr>
+        <tr><td><code>ls -A [フォルダ]</code></td><td><code>.</code> と <code>..</code> を除いて、隠しファイルも表示</td></tr>
         <tr><td><code>ls /sys/class/net</code></td><td>ネットワークインターフェースの一覧</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: ls; col: 備考 -->
 <table>
     <thead>
@@ -321,15 +487,18 @@
     </thead>
     <tbody>
         <tr><td><code>-l</code></td><td>詳細(権限・サイズ・更新日時)を表示する</td></tr>
-        <tr><td><code>-a</code></td><td><code>.</code> で始まる隠しファイルも表示する</td></tr>
+        <tr><td><code>-a</code></td><td><code>.</code> で始まる隠しファイルも表示する(<code>.</code>(今のフォルダ)と <code>..</code>(親フォルダ)も含む)</td></tr>
+        <tr><td><code>-A</code></td><td>隠しファイルも表示する(<code>-a</code> から、<code>.</code> と <code>..</code> を除いたもの)</td></tr>
         <tr><td><code>-h</code></td><td>サイズを読みやすい単位で表示する(<code>-l</code> と組み合わせる)</td></tr>
         <tr><td><code>-t</code></td><td>更新日時の新しい順に並べる</td></tr>
         <tr><td><code>-S</code></td><td>サイズの大きい順に並べる</td></tr>
         <tr><td><code>-R</code></td><td>フォルダの中も、すべて表示する</td></tr>
         <tr><td><code>-1</code></td><td>1行に1つずつ表示する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: sed; col: 使用例 -->
 <table>
     <thead>
@@ -340,8 +509,10 @@
         <tr><td><code>sed -n '1,3p' [ファイル]</code></td><td>1〜3行目だけ表示</td></tr>
         <tr><td><code>sed 's/a/b/g' [ファイル]</code></td><td><code>a</code> をすべて <code>b</code> に置き換える</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: sed; col: 備考 -->
 <table>
     <thead>
@@ -354,8 +525,10 @@
         <tr><td><code>-E</code></td><td>拡張正規表現を使う</td></tr>
         <tr><td><code>-i</code></td><td>ファイルを直接書き換える</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: sort; col: 使用例 -->
 <table>
     <thead>
@@ -366,8 +539,10 @@
         <tr><td><code>sort -nu [ファイル]</code></td><td>数値の昇順に並べ、重複を除く</td></tr>
         <tr><td><code>sort -k2 -nr [ファイル]</code></td><td>2番目のフィールドの、数値の降順に並べる</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: sort; col: 備考 -->
 <table>
     <thead>
@@ -381,8 +556,10 @@
         <tr><td><code>-t [区切り文字]</code></td><td>フィールドの区切りを指定する</td></tr>
         <tr><td><code>-h</code></td><td><code>1K</code>・<code>2G</code> のような、読みやすい単位の数値として比べる</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: tail; col: 使用例 -->
 <table>
     <thead>
@@ -393,8 +570,10 @@
         <tr><td><code>tail -n +2 [ファイル]</code></td><td>2行目から最後まで表示(見出し行を除く)</td></tr>
         <tr><td><code>tail -f [ファイル]</code></td><td>追記を監視して表示し続ける</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: tail; col: 備考 -->
 <table>
     <thead>
@@ -406,8 +585,10 @@
         <tr><td><code>-f</code></td><td>ファイルの追記を監視して、表示し続ける(<code>Ctrl+C</code> で終了)</td></tr>
         <tr><td><code>-c [バイト数]</code></td><td>末尾から指定したバイト数だけ表示する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: wc; col: 使用例 -->
 <table>
     <thead>
@@ -417,8 +598,10 @@
         <tr><td><code>wc -l [ファイル]</code></td><td>行数を数える</td></tr>
         <tr><td><code>ps -eLf | wc -l</code></td><td>コマンドの出力の行数を数える</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: wc; col: 備考 -->
 <table>
     <thead>
@@ -430,8 +613,10 @@
         <tr><td><code>-c</code></td><td>バイト数</td></tr>
         <tr><td><code>-m</code></td><td>文字数</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: bc; col: 使用例 -->
 <table>
     <thead>
@@ -441,8 +626,10 @@
         <tr><td><code>echo "scale=2; 10 / 3" | bc</code></td><td>小数点以下2桁で割り算する</td></tr>
         <tr><td><code>echo "1 / 3" | bc -l</code></td><td>標準数学ライブラリで割り算する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: bc; col: 備考 -->
 <table>
     <thead>
@@ -453,8 +640,10 @@
         <tr><td><code>-q</code></td><td>起動時のメッセージを表示しない</td></tr>
         <tr><td><code>scale=[桁数]</code></td><td>小数点以下の桁数を指定する(式の中に書く)</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: echo; col: 使用例 -->
 <table>
     <thead>
@@ -464,8 +653,10 @@
         <tr><td><code>echo "text"</code></td><td>文字列を表示</td></tr>
         <tr><td><code>echo -e "a\nb"</code></td><td>改行を含む文字列を表示</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: echo; col: 備考 -->
 <table>
     <thead>
@@ -475,8 +666,10 @@
         <tr><td><code>-n</code></td><td>最後に改行を付けない</td></tr>
         <tr><td><code>-e</code></td><td><code>\n</code>・<code>\t</code> などのエスケープを解釈する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: if; col: 使用例 -->
 <table>
     <thead>
@@ -487,8 +680,10 @@
         <tr><td><code>if [ "$a" -gt 5 ]; then echo big; else echo small; fi</code></td><td>数値を比べて、表示を変える</td></tr>
         <tr><td><code>if grep -q root /etc/passwd; then echo found; fi</code></td><td>コマンドが成功したら(見つかったら)実行する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: if; col: 備考 -->
 <table>
     <thead>
@@ -502,8 +697,10 @@
         <tr><td><code>[[ "$a" == *.txt ]]</code></td><td>パターンに一致する(bash)</td></tr>
         <tr><td><code>[[ "$a" =~ [正規表現] ]]</code></td><td>正規表現に一致する(bash)</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: if; col: 備考 -->
 <table>
     <thead>
@@ -518,8 +715,10 @@
         <tr><td><code>[ "$a" -ge "$b" ]</code></td><td><code>$a</code> が以上(greater or equal)</td></tr>
         <tr><td><code>(( a &gt; b ))</code></td><td>算術式で比べる(bash)</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: if; col: 備考 -->
 <table>
     <thead>
@@ -533,8 +732,10 @@
         <tr><td><code>[ -s [パス] ]</code></td><td>サイズが0ではない</td></tr>
         <tr><td><code>[ -r [パス] ]</code> / <code>-w</code> / <code>-x</code></td><td>読める / 書ける / 実行できる</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: if; col: 備考 -->
 <table>
     <thead>
@@ -546,8 +747,10 @@
         <tr><td><code>[ 条件1 ] || [ 条件2 ]</code></td><td>どちらかが真</td></tr>
         <tr><td><code>if [コマンド]; then</code></td><td>コマンドが成功した(終了ステータスが <code>0</code>)</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: while; col: 使用例 -->
 <table>
     <thead>
@@ -558,8 +761,10 @@
         <tr><td><code>while read -r line; do echo "$line"; done &lt; [ファイル]</code></td><td>ファイルを1行ずつ読んで処理する</td></tr>
         <tr><td><code>while true; do cat /proc/loadavg; sleep 1; done</code></td><td>1秒ごとに、負荷を表示し続ける</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: while; col: 備考 -->
 <table>
     <thead>
@@ -573,8 +778,10 @@
         <tr><td><code>! [コマンド]</code></td><td>コマンドが失敗する間</td></tr>
         <tr><td><code>until [条件]</code>(<code>while</code> の代わり)</td><td>条件が偽の間(<code>until [ 条件 ]; do …; done</code>)</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: while; col: 備考 -->
 <table>
     <thead>
@@ -584,8 +791,10 @@
         <tr><td><code>break</code></td><td>ループを抜ける</td></tr>
         <tr><td><code>continue</code></td><td>残りの処理を飛ばして、次の周に進む</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: for; col: 使用例 -->
 <table>
     <thead>
@@ -597,8 +806,10 @@
         <tr><td><code>for f in /sys/devices/system/cpu/cpu*/cpufreq/scaling_cur_freq; do cat "$f"; done</code></td><td>全コアの周波数を、1つずつ表示する</td></tr>
         <tr><td><code>for ((i=0; i&lt;3; i++)); do echo "$i"; done</code></td><td>C言語のような書き方で、0〜2を表示する(bash)</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: for; col: 備考 -->
 <table>
     <thead>
@@ -612,8 +823,10 @@
         <tr><td><code>$(コマンド)</code></td><td>コマンドの出力を、空白で区切った単語</td></tr>
         <tr><td><code>"$@"</code></td><td>スクリプトに渡された引数すべて</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: for; col: 備考 -->
 <table>
     <thead>
@@ -622,8 +835,10 @@
     <tbody>
         <tr><td><code>for ((i=0; i&lt;5; i++))</code></td><td>初期化; 継続の条件; 更新(bash)</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: for; col: 備考 -->
 <table>
     <thead>
@@ -633,8 +848,10 @@
         <tr><td><code>break</code></td><td>ループを抜ける</td></tr>
         <tr><td><code>continue</code></td><td>残りの処理を飛ばして、次の周に進む</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: busybox; col: 使用例 -->
 <table>
     <thead>
@@ -644,8 +861,10 @@
         <tr><td><code>busybox ls</code></td><td>BusyBox の <code>ls</code> を実行する(入っているかの確認にも使える)</td></tr>
         <tr><td><code>busybox --list</code></td><td>使えるコマンドの一覧</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: busybox; col: 備考 -->
 <table>
     <thead>
@@ -656,8 +875,10 @@
         <tr><td><code>--list</code></td><td>BusyBox に入っているコマンドの一覧を表示する</td></tr>
         <tr><td><code>--help</code></td><td>使い方を表示する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: lsusb; col: 使用例 -->
 <table>
     <thead>
@@ -668,8 +889,10 @@
         <tr><td><code>lsusb -t</code></td><td>接続関係のツリー</td></tr>
         <tr><td><code>lsusb -d 1d6b:0002</code></td><td>ID が <code>1d6b:0002</code> のデバイスだけ表示</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: lsusb; col: 備考 -->
 <table>
     <thead>
@@ -681,8 +904,10 @@
         <tr><td><code>-d [ベンダーID]:[プロダクトID]</code></td><td>IDで絞り込む</td></tr>
         <tr><td><code>-s [バス番号]:[デバイス番号]</code></td><td>バス・デバイス番号で絞り込む</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: lspci; col: 使用例 -->
 <table>
     <thead>
@@ -693,8 +918,10 @@
         <tr><td><code>lspci -k</code></td><td>各デバイスが使っているドライバも表示</td></tr>
         <tr><td><code>lspci -nn</code></td><td>ID つきで表示</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: lspci; col: 備考 -->
 <table>
     <thead>
@@ -707,8 +934,10 @@
         <tr><td><code>-t</code></td><td>接続関係をツリーで表示する</td></tr>
         <tr><td><code>-s [スロット]</code></td><td>指定したスロット(例: <code>00:02.0</code>)だけ表示する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: lsb_release; col: 使用例 -->
 <table>
     <thead>
@@ -718,8 +947,10 @@
         <tr><td><code>lsb_release -a</code></td><td>ディストリビューション名・バージョンなどすべて</td></tr>
         <tr><td><code>lsb_release -rs</code></td><td>リリース番号だけ</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: lsb_release; col: 備考 -->
 <table>
     <thead>
@@ -733,8 +964,10 @@
         <tr><td><code>-c</code></td><td>コードネームを表示する</td></tr>
         <tr><td><code>-s</code></td><td>見出しを付けず、値だけを表示する(<code>-d</code> <code>-r</code> などと組み合わせる)</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: uname; col: 使用例 -->
 <table>
     <thead>
@@ -745,8 +978,10 @@
         <tr><td><code>uname -a</code></td><td>すべての情報</td></tr>
         <tr><td><code>uname -m</code></td><td>アーキテクチャの確認</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: uname; col: 備考 -->
 <table>
     <thead>
@@ -761,8 +996,10 @@
         <tr><td><code>-v</code></td><td>カーネルのビルド情報</td></tr>
         <tr><td><code>-o</code></td><td>OS名</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: lscpu; col: 使用例 -->
 <table>
     <thead>
@@ -773,8 +1010,10 @@
         <tr><td><code>lscpu -e</code></td><td>論理CPUごとの一覧</td></tr>
         <tr><td><code>lscpu -J</code></td><td>JSON形式で出力</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: lscpu; col: 備考 -->
 <table>
     <thead>
@@ -785,8 +1024,10 @@
         <tr><td><code>-p</code></td><td>コメント付きの CSV 形式で表示する(スクリプト向け)</td></tr>
         <tr><td><code>-J</code></td><td>JSON 形式で表示する(新しい <code>util-linux</code> のみ)</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: cat /proc/cpuinfo; col: 備考 -->
 <table>
     <thead>
@@ -802,8 +1043,10 @@
         <tr><td><code>cpu cores</code></td><td>1パッケージあたりの物理コア数</td></tr>
         <tr><td><code>flags</code></td><td>対応している機能の一覧</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: awk -F: '/model name/ {print $2; exit}' /proc/cpuinfo | sed 's/^ //'; col: 備考 -->
 <table>
     <thead>
@@ -815,8 +1058,10 @@
         <tr><td><code>{print $2; exit}</code></td><td>2番目のフィールド(<code>:</code> の右側)を出力して終了する(最初のコアだけ取り出す)</td></tr>
         <tr><td><code>sed 's/^ //'</code></td><td>行頭の空白1つを削除する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: awk '{print $1/1000000}' /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq; col: 備考 -->
 <table>
     <thead>
@@ -826,8 +1071,10 @@
         <tr><td><code>{print $1/1000000}</code></td><td>1番目のフィールド(kHz)を 1000000 で割って、GHz にして出力する</td></tr>
         <tr><td><code>/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq</code></td><td>コア0の現在の周波数が入ったファイル</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: echo "scale=2; $(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq) / 1000000" | bc -l; col: 備考 -->
 <table>
     <thead>
@@ -839,8 +1086,10 @@
         <tr><td><code>/ 1000000</code></td><td>1000000 で割って GHz にする</td></tr>
         <tr><td><code>echo "…" | bc -l</code></td><td>式を <code>bc</code> に渡して計算する(<code>-l</code> は小数を扱える標準数学ライブラリ)</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: awk '{sum+=$1; n++} END {if(n>0) print sum/n/1000000}' /sys/devices/system/cpu/cpu*/cpufreq/scaling_cur_freq; col: 備考 -->
 <table>
     <thead>
@@ -851,8 +1100,10 @@
         <tr><td><code>END {if(n&gt;0) print sum/n/1000000}</code></td><td>全部読み終えたあと、平均を GHz にして出力する(0件のときは出力しない)</td></tr>
         <tr><td><code>cpu*</code></td><td>すべてのコア(<code>cpu0</code> <code>cpu1</code> …)のファイルを対象にする</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: awk '{printf "%.2f\n", $1/1000}' /sys/class/hwmon/hwmon0/temp*_input; col: 備考 -->
 <table>
     <thead>
@@ -863,8 +1114,10 @@
         <tr><td><code>$1/1000</code></td><td>1/1000 ℃ の値を ℃ にする</td></tr>
         <tr><td><code>temp*_input</code></td><td>すべての温度センサの現在値のファイル</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: awk '{printf "%.2f\n", $1/1000}' /sys/class/hwmon/hwmon0/temp1_input; col: 備考 -->
 <table>
     <thead>
@@ -874,16 +1127,20 @@
         <tr><td><code>temp1_input</code></td><td>1番目の温度センサの現在値のファイル(1/1000 ℃ 単位)</td></tr>
         <tr><td><code>temp1_label</code></td><td>1番目のセンサの名前(<code>cat</code> で確認する)</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: ls /sys/class/hwmon/hwmon0; col: 説明 -->
 出力例<br>
 <pre><code class="language-bash">device      temp1_crit_alarm  temp2_crit_alarm  temp3_crit_alarm  temp4_crit_alarm  temp5_crit_alarm
 name        temp1_input       temp2_input       temp3_input       temp4_input       temp5_input
 power       temp1_label       temp2_label       temp3_label       temp4_label       temp5_label
 subsystem   temp1_max         temp2_max         temp3_max         temp4_max         temp5_max
-temp1_crit  temp2_crit        temp3_crit        temp4_crit        temp5_crit        uevent</code></pre>
-
+temp1_crit  temp2_crit        temp3_crit        temp4_crit        temp5_crit        uevent</code></pre>
+
+
+
 <!-- into: ls /sys/class/hwmon/hwmon0; col: 備考 -->
 <table>
     <thead>
@@ -901,8 +1158,10 @@ temp1_crit  temp2_crit        temp3_crit        temp4_crit        temp5_crit    
         <tr><td><code>power</code></td><td>電源管理の設定フォルダ</td></tr>
         <tr><td><code>uevent</code></td><td>デバイスのイベント情報</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: cat /proc/loadavg; col: 備考 -->
 <table>
     <thead>
@@ -913,8 +1172,10 @@ temp1_crit  temp2_crit        temp3_crit        temp4_crit        temp5_crit    
         <tr><td>4つ目(<code>1/234</code>)</td><td>実行中(実行待ち)のプロセス数 / 全プロセス数</td></tr>
         <tr><td>5つ目</td><td>最後に作られたプロセスの PID</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: free; col: 使用例 -->
 <table>
     <thead>
@@ -925,8 +1186,10 @@ temp1_crit  temp2_crit        temp3_crit        temp4_crit        temp5_crit    
         <tr><td><code>free -h -s 1</code></td><td>1秒ごとに更新して表示</td></tr>
         <tr><td><code>free -m</code></td><td>MiB 単位で表示</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: free; col: 備考 -->
 <table>
     <thead>
@@ -940,8 +1203,10 @@ temp1_crit  temp2_crit        temp3_crit        temp4_crit        temp5_crit    
         <tr><td><code>-t</code></td><td>合計の行を追加する</td></tr>
         <tr><td><code>-w</code></td><td><code>buffers</code> と <code>cache</code> を分けて表示する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: swapon; col: 備考 -->
 <table>
     <thead>
@@ -952,8 +1217,10 @@ temp1_crit  temp2_crit        temp3_crit        temp4_crit        temp5_crit    
         <tr><td><code>--bytes</code></td><td>サイズをバイト単位で表示する</td></tr>
         <tr><td><code>--noheadings</code></td><td>見出し行を付けずに表示する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: df; col: 使用例 -->
 <table>
     <thead>
@@ -965,8 +1232,10 @@ temp1_crit  temp2_crit        temp3_crit        temp4_crit        temp5_crit    
         <tr><td><code>df -h /</code></td><td>ルートがあるファイルシステムだけ表示</td></tr>
         <tr><td><code>df -i</code></td><td>inode の使用状況</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: df; col: 備考 -->
 <table>
     <thead>
@@ -980,8 +1249,10 @@ temp1_crit  temp2_crit        temp3_crit        temp4_crit        temp5_crit    
         <tr><td><code>--total</code></td><td>合計の行を追加する</td></tr>
         <tr><td><code>[パス]</code></td><td>そのパスがあるファイルシステムだけ表示する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: lsblk; col: 使用例 -->
 <table>
     <thead>
@@ -993,8 +1264,10 @@ temp1_crit  temp2_crit        temp3_crit        temp4_crit        temp5_crit    
         <tr><td><code>lsblk -d</code></td><td>ディスクだけ表示</td></tr>
         <tr><td><code>lsblk -po NAME,SIZE,LABEL,MOUNTPOINT</code></td><td>フルパスで、指定した列だけ表示</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: lsblk; col: 備考 -->
 <table>
     <thead>
@@ -1008,8 +1281,10 @@ temp1_crit  temp2_crit        temp3_crit        temp4_crit        temp5_crit    
         <tr><td><code>-d</code></td><td>ディスクだけ表示する(パーティションは除く)</td></tr>
         <tr><td><code>-a</code></td><td>空のデバイスも表示する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: lsblk -po NAME,SIZE,LABEL,MOUNTPOINT | head -n1 && lsblk -po NAME,SIZE,LABEL,MOUNTPOINT,UUID,FSTYPE | grep -E '^(/dev/sd|/dev/nvme)|^├─|^└─'; col: 備考 -->
 <table>
     <thead>
@@ -1021,8 +1296,10 @@ temp1_crit  temp2_crit        temp3_crit        temp4_crit        temp5_crit    
         <tr><td><code>lsblk -po …,UUID,FSTYPE</code></td><td><code>UUID</code>・<code>FSTYPE</code> の列も加えて表示する</td></tr>
         <tr><td><code>grep -E '^(/dev/sd|/dev/nvme)|^├─|^└─'</code></td><td>ディスク(<code>/dev/sd…</code>・<code>/dev/nvme…</code>)と、パーティション(<code>├─</code>・<code>└─</code>)の行だけを残す</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: ip; col: 使用例 -->
 <table>
     <thead>
@@ -1035,8 +1312,10 @@ temp1_crit  temp2_crit        temp3_crit        temp4_crit        temp5_crit    
         <tr><td><code>ip -s link</code></td><td>パケット統計(RX/TX の bytes・packets・errors・dropped・carrier・collsns)</td></tr>
         <tr><td><code>ip -br a</code></td><td>アドレスを1行ずつの簡易表示</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: ip; col: 備考 -->
 <table>
     <thead>
@@ -1050,8 +1329,10 @@ temp1_crit  temp2_crit        temp3_crit        temp4_crit        temp5_crit    
         <tr><td><code>-br</code></td><td>1インターフェース1行の簡易表示にする(<code>ip -br a</code> のように使う)</td></tr>
         <tr><td><code>-c</code></td><td>色をつけて表示する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: ethtool; col: 使用例 -->
 <table>
     <thead>
@@ -1062,8 +1343,10 @@ temp1_crit  temp2_crit        temp3_crit        temp4_crit        temp5_crit    
         <tr><td><code>ethtool [ethインターフェース名]</code></td><td>リンク速度・リンクの状態</td></tr>
         <tr><td><code>ethtool -i [ethインターフェース名]</code></td><td>ドライバの情報</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: ethtool; col: 備考 -->
 <table>
     <thead>
@@ -1075,8 +1358,10 @@ temp1_crit  temp2_crit        temp3_crit        temp4_crit        temp5_crit    
         <tr><td><code>-k</code></td><td>オフロード機能の設定を表示する</td></tr>
         <tr><td>(オプションなし)</td><td>リンクの状態・速度・デュプレックスなどを表示する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: cat /proc/net/dev; col: 備考 -->
 <table>
     <thead>
@@ -1093,8 +1378,10 @@ temp1_crit  temp2_crit        temp3_crit        temp4_crit        temp5_crit    
         <tr><td><code>colls</code></td><td>衝突の数(Transmit のみ)</td></tr>
         <tr><td><code>carrier</code></td><td>キャリア(リンク)の喪失(Transmit のみ)</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: cat /proc/net/arp; col: 備考 -->
 <table>
     <thead>
@@ -1108,15 +1395,19 @@ temp1_crit  temp2_crit        temp3_crit        temp4_crit        temp5_crit    
         <tr><td><code>Mask</code></td><td>マスク</td></tr>
         <tr><td><code>Device</code></td><td>使っているインターフェース</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: ls /sys/class/net/[インターフェース名]/statistics; col: 説明 -->
 出力例<br>
 <pre><code class="language-bash">collisions     rx_crc_errors   rx_frame_errors   rx_over_errors     tx_carrier_errors  tx_fifo_errors
 multicast      rx_dropped      rx_length_errors  rx_packets         tx_compressed      tx_heartbeat_errors
 rx_bytes       rx_errors       rx_missed_errors  tx_aborted_errors  tx_dropped         tx_packets
-rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors          tx_window_errors</code></pre>
-
+rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors          tx_window_errors</code></pre>
+
+
+
 <!-- into: ls /sys/class/net/[インターフェース名]/statistics; col: 備考 -->
 <table>
     <thead>
@@ -1148,8 +1439,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>multicast</code></td><td>受信したマルチキャストパケット数</td></tr>
         <tr><td><code>collisions</code></td><td>衝突の回数(半二重の場合)</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: ss; col: 使用例 -->
 <table>
     <thead>
@@ -1160,8 +1453,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>ss -tulpn</code></td><td>待ち受け中の TCP・UDP のポートと、使っているプロセス</td></tr>
         <tr><td><code>ss -tn</code></td><td>接続中の TCP 接続(数値表示)</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: ss; col: 備考 -->
 <table>
     <thead>
@@ -1176,8 +1471,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>-p</code></td><td>ソケットを使っているプロセスを表示する</td></tr>
         <tr><td><code>-4</code> / <code>-6</code></td><td>IPv4 / IPv6 だけ表示する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: ss -tupn | grep [ポート番号]; col: 備考 -->
 <table>
     <thead>
@@ -1187,8 +1484,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>ss -tupn</code></td><td>TCP(<code>-t</code>)・UDP(<code>-u</code>)のソケットを、プロセス名つき(<code>-p</code>)・数値表示(<code>-n</code>)で表示する</td></tr>
         <tr><td><code>grep [ポート番号]</code></td><td>指定したポート番号を含む行だけを残す</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: ss -tulpn | grep [ポート番号]; col: 備考 -->
 <table>
     <thead>
@@ -1198,8 +1497,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>ss -tulpn</code></td><td>待ち受け中(<code>-l</code>)の TCP・UDP のソケットを、プロセス名つき・数値表示で表示する</td></tr>
         <tr><td><code>grep [ポート番号]</code></td><td>指定したポート番号を含む行だけを残す</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: ss -tulpn | awk '/LISTEN/ {print $5}' | awk -F: '{print $NF}' | sort -nu; col: 備考 -->
 <table>
     <thead>
@@ -1210,8 +1511,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>awk -F: '{print $NF}'</code></td><td><code>:</code> 区切りの最後のフィールド(ポート番号)を取り出す</td></tr>
         <tr><td><code>sort -nu</code></td><td>数値(<code>-n</code>)の昇順に並べ、重複(<code>-u</code>)を除く</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: iw; col: 使用例 -->
 <table>
     <thead>
@@ -1224,8 +1527,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>iw [Wi-Fiインターフェース名] survey dump</code></td><td>チャネルの混雑状況(busy time / noise)</td></tr>
         <tr><td><code>iw reg get</code></td><td>電波地域確認</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: iw; col: 備考 -->
 <table>
     <thead>
@@ -1238,8 +1543,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>[Wi-Fiインターフェース名] survey dump</code></td><td>チャネルごとの調査結果(使用時間・ノイズ)を表示する</td></tr>
         <tr><td><code>reg get</code></td><td>設定されている電波の地域(規制ドメイン)を表示する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: cat /proc/net/wireless; col: 備考 -->
 <table>
     <thead>
@@ -1255,8 +1562,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>misc</code></td><td>そのほかの理由で破棄したパケット数</td></tr>
         <tr><td><code>beacon</code></td><td>取りこぼしたビーコンの数</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: tc; col: 使用例 -->
 <table>
     <thead>
@@ -1266,8 +1575,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>tc -s qdisc</code></td><td>キュー制御(遅延・ドロップ)</td></tr>
         <tr><td><code>tc -s qdisc show dev [インターフェース名]</code></td><td>指定したインターフェースだけ</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: tc; col: 備考 -->
 <table>
     <thead>
@@ -1279,8 +1590,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>qdisc</code></td><td>キューイング規律(送信の待ち行列の制御)を対象にする</td></tr>
         <tr><td><code>show dev [インターフェース名]</code></td><td>指定したインターフェースだけ表示する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: cat /proc/net/softnet_stat; col: 備考 -->
 <table>
     <thead>
@@ -1291,8 +1604,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td>2つ目</td><td>バックログがあふれて破棄したパケット数</td></tr>
         <tr><td>3つ目</td><td>処理時間が足りず、途中で打ち切った回数</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: ps; col: 使用例 -->
 <table>
     <thead>
@@ -1304,8 +1619,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>ps -p [PID] -o pid,ppid,%cpu,%mem,etime,cmd</code></td><td>指定PIDの詳細</td></tr>
         <tr><td><code>ps -eo pid,ppid,user,%cpu,%mem,stat,etime,cmd --sort=-%cpu</code></td><td>表示項目を指定して、CPU使用率の高い順に並べる</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: ps; col: 備考 -->
 <table>
     <thead>
@@ -1321,8 +1638,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>-p [PID]</code></td><td>指定した PID のプロセスだけ表示する</td></tr>
         <tr><td><code>-L</code></td><td>スレッドごとに表示する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: ps; col: 備考 -->
 <table>
     <thead>
@@ -1338,8 +1657,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>l</code></td><td>マルチスレッド(先頭の文字のあとに付く)</td></tr>
         <tr><td><code>+</code></td><td>フォアグラウンドプロセスグループ(先頭の文字のあとに付く)</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: ps aux --sort=-%cpu | head -n 11; col: 備考 -->
 <table>
     <thead>
@@ -1349,8 +1670,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>ps aux --sort=-%cpu</code></td><td>全プロセスを、CPU使用率の高い順に並べる</td></tr>
         <tr><td><code>head -n 11</code></td><td>先頭の11行(見出し + 上位10プロセス)だけを残す</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: ps aux --sort=-%mem | head -n 11; col: 備考 -->
 <table>
     <thead>
@@ -1360,8 +1683,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>ps aux --sort=-%mem</code></td><td>全プロセスを、メモリ使用率の高い順に並べる</td></tr>
         <tr><td><code>head -n 11</code></td><td>先頭の11行(見出し + 上位10プロセス)だけを残す</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: ps -eo pid,ppid,user,%cpu,%mem,stat,etime,cmd --sort=-%cpu | head -n 11; col: 備考 -->
 <table>
     <thead>
@@ -1372,8 +1697,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>--sort=-%cpu</code></td><td>CPU使用率の高い順に並べる</td></tr>
         <tr><td><code>head -n 11</code></td><td>先頭の11行(見出し + 上位10プロセス)だけを残す</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: ps -eo stat,pid,ppid,cmd | awk '$1 ~ /^Z/'; col: 備考 -->
 <table>
     <thead>
@@ -1383,8 +1710,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>ps -eo stat,pid,ppid,cmd</code></td><td>全プロセスの、状態・PID・親PID・コマンドを表示する</td></tr>
         <tr><td><code>awk '$1 ~ /^Z/'</code></td><td>1番目のフィールド(状態)が <code>Z</code> で始まる行(ゾンビ)だけを残す</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: ps -eLf | wc -l; col: 備考 -->
 <table>
     <thead>
@@ -1394,8 +1723,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>ps -eLf</code></td><td>全プロセスを、スレッドごと(<code>-L</code>)に、フル形式(<code>-f</code>)で表示する</td></tr>
         <tr><td><code>wc -l</code></td><td>行数を数える</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: top; col: 使用例 -->
 <table>
     <thead>
@@ -1410,8 +1741,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>top -p [PID]</code></td><td>指定PIDのみ監視</td></tr>
         <tr><td><code>top -H -p [PID]</code></td><td>指定PIDのスレッド単位で表示</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: top; col: 備考 -->
 <table>
     <thead>
@@ -1426,8 +1759,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>-p [PID]</code></td><td>指定した PID だけ監視する</td></tr>
         <tr><td><code>-H</code></td><td>スレッド単位で表示する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: top; col: 備考 -->
 <table>
     <thead>
@@ -1443,12 +1778,16 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>k</code></td><td>プロセスにシグナルを送信(kill)</td></tr>
         <tr><td><code>q</code></td><td>終了</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: top -b -n 1 | head -n 3 | tail -n 1; col: 説明 -->
 出力例<br>
-<pre><code class="language-bash">%Cpu(s):  0.0 us, 25.0 sy,  0.0 ni, 75.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st</code></pre>
-
+<pre><code class="language-bash">%Cpu(s):  0.0 us, 25.0 sy,  0.0 ni, 75.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st</code></pre>
+
+
+
 <!-- into: top -b -n 1 | head -n 3 | tail -n 1; col: 備考 -->
 <table>
     <thead>
@@ -1459,8 +1798,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>head -n 3</code></td><td>先頭の3行だけを残す</td></tr>
         <tr><td><code>tail -n 1</code></td><td>その最後の1行(3行目 = <code>%Cpu</code> の行)だけを残す</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: top -b -n 1 | head -n 3 | tail -n 1; col: 備考 -->
 <table>
     <thead>
@@ -1476,8 +1817,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>si</code></td><td>ソフト割り込み</td></tr>
         <tr><td><code>st</code></td><td>仮想環境でホストに奪われた時間</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: 2>; col: 使用例 -->
 <table>
     <thead>
@@ -1488,8 +1831,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>ls /nonexistent 2&gt;/dev/null</code></td><td>エラーメッセージを捨てる(画面に出さない)</td></tr>
         <tr><td><code>make &gt; out.txt 2&gt; err.txt</code></td><td>通常の出力とエラーを、別のファイルに分ける</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: 2>; col: 備考 -->
 <table>
     <thead>
@@ -1501,8 +1846,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>2</code></td><td>標準エラー出力</td></tr>
         <tr><td><code>2&gt;&gt; ファイル</code></td><td>標準エラー出力を、ファイルの末尾に追記する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: 2>&1; col: 使用例 -->
 <table>
     <thead>
@@ -1513,8 +1860,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>ls /nonexistent /etc 2&gt;&amp;1 | grep -i no</code></td><td>エラーも含めて、パイプで <code>grep</code> に渡す</td></tr>
         <tr><td><code>cmd &gt; /dev/null 2&gt;&amp;1</code></td><td>出力もエラーも、すべて捨てる</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: 2>&1; col: 備考 -->
 <table>
     <thead>
@@ -1525,8 +1874,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>コマンド 2&gt;&amp;1 &gt; ファイル</code></td><td>順番が逆: エラーは画面(元の標準出力)へ、通常の出力だけがファイルへ</td></tr>
         <tr><td><code>コマンド 2&gt;&amp;1 | 次のコマンド</code></td><td>エラーも、パイプに流す(<code>|</code> は標準出力しか渡さないため)</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: &>; col: 使用例 -->
 <table>
     <thead>
@@ -1537,8 +1888,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>make &amp;&gt;&gt; build.log</code></td><td>出力もエラーも、<code>build.log</code> の末尾に追記する</td></tr>
         <tr><td><code>cmd &amp;&gt; /dev/null</code></td><td>出力もエラーも、すべて捨てる</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: &>; col: 備考 -->
 <table>
     <thead>
@@ -1549,8 +1902,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>コマンド &amp;&gt;&gt; ファイル</code></td><td><code>コマンド &gt;&gt; ファイル 2&gt;&amp;1</code> と同じ(追記)</td></tr>
         <tr><td><code>&amp;</code></td><td><code>&amp;&gt;</code> の <code>&amp;</code> は「両方」の意味で、バックグラウンドの <code>&amp;</code> とは別のもの</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: <<; col: 使用例 -->
 <table>
     <thead>
@@ -1561,8 +1916,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>cat &lt;&lt;EOF &gt; memo.txt<br>1行目<br>2行目<br>EOF</code></td><td>複数行を、<code>memo.txt</code> に書き込む</td></tr>
         <tr><td><code>sudo tee /etc/memo.txt &lt;&lt;EOF<br>1行目<br>EOF</code></td><td>root 権限が必要なファイルに、複数行を書き込む</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: <<; col: 備考 -->
 <table>
     <thead>
@@ -1573,8 +1930,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>コマンド &lt;&lt;-区切り</code></td><td>本文の行頭のタブを取り除く(インデントしたスクリプト向け)</td></tr>
         <tr><td><code>区切りの行</code></td><td>前後に空白を付けない(<code>EOF</code> だけの行にする)</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: <<'EOF'; col: 使用例 -->
 <table>
     <thead>
@@ -1584,8 +1943,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>cat &lt;&lt;'EOF'<br>HOME は $HOME<br>EOF</code></td><td><code>$HOME</code> を展開せず、そのまま表示する</td></tr>
         <tr><td><code>cat &lt;&lt;'EOF' &gt; run.sh<br>echo "$1"<br>EOF</code></td><td><code>$1</code> を展開せずに、スクリプトのファイルを書き出す</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: <<'EOF'; col: 備考 -->
 <table>
     <thead>
@@ -1596,8 +1957,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>&lt;&lt;'EOF'</code></td><td>区切りを <code>'</code> で囲む: 本文は、そのまま渡される</td></tr>
         <tr><td><code>&lt;&lt;\EOF</code></td><td><code>\</code> を付けても、囲んだときと同じ(展開しない)</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: '文字列'; col: 使用例 -->
 <table>
     <thead>
@@ -1608,8 +1971,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>echo 'a   b'</code></td><td>空白の数も、そのまま表示する</td></tr>
         <tr><td><code>grep 'a|b' file.txt</code></td><td><code>|</code> をパイプと取らず、検索条件の文字として渡す</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: '文字列'; col: 備考 -->
 <table>
     <thead>
@@ -1620,8 +1985,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>"…"</code></td><td>展開あり: <code>$変数</code>・<code>$(…)</code> は展開する</td></tr>
         <tr><td><code>'\''</code></td><td><code>'</code> を入れたいときは、いったん閉じて <code>\'</code> を挟む(<code>'it'\''s'</code>)</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: "文字列"; col: 使用例 -->
 <table>
     <thead>
@@ -1632,8 +1999,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>echo "今日は $(date +%F)"</code></td><td>コマンドの出力を、文字列に埋め込む</td></tr>
         <tr><td><code>f="my file.txt"; ls "$f"</code></td><td>空白を含む値も、1つの引数として渡す(囲まないと2つに分かれる)</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: "文字列"; col: 備考 -->
 <table>
     <thead>
@@ -1645,8 +2014,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>"$@"</code></td><td>引数を、1つずつ別の文字列のまま展開する</td></tr>
         <tr><td><code>"$*"</code></td><td>引数を、1つの文字列にまとめて展開する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: $; col: 使用例 -->
 <table>
     <thead>
@@ -1658,8 +2029,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>echo $(uname -r)</code></td><td>コマンドの出力を、その場に埋め込む(コマンド置換)</td></tr>
         <tr><td><code>echo $((1 + 2))</code></td><td>計算結果を、その場に埋め込む(算術展開)</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: $; col: 備考 -->
 <table>
     <thead>
@@ -1674,8 +2047,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>$$</code></td><td>いまのシェル自身の PID</td></tr>
         <tr><td><code>$!</code></td><td>最後にバックグラウンドで起動したプロセスの PID</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: ${}; col: 使用例 -->
 <table>
     <thead>
@@ -1687,8 +2062,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>echo ${#name}</code></td><td><code>name</code> の文字数を表示する</td></tr>
         <tr><td><code>f=a.txt; echo ${f%.txt}</code></td><td>後ろの <code>.txt</code> を取り除いて <code>a</code> を表示する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: ${}; col: 備考 -->
 <table>
     <thead>
@@ -1703,8 +2080,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>${変数名%パターン} / ${変数名%%パターン}</code></td><td>後ろから、最短・最長でマッチする部分を取り除く</td></tr>
         <tr><td><code>${変数名/置換前/置換後}</code></td><td>最初の1つを置き換える<br><br>bash の拡張<br>すべて置き換えるときは <code>//</code></td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: tee; col: 使用例 -->
 <table>
     <thead>
@@ -1721,8 +2100,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>tee out.txt &lt;&lt;EOF<br>1行目<br>2行目<br>EOF</code></td><td>複数行を、画面に表示しながら <code>out.txt</code> にも書き込む(ヒアドキュメント)</td></tr>
         <tr><td><code>sudo tee -a /etc/hosts &lt;&lt;'EOF'<br>127.0.0.1 host<br>EOF</code></td><td>展開せずに、複数行を root 権限で追記する</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: tee; col: 備考 -->
 <table>
     <thead>
@@ -1734,8 +2115,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>&gt; /dev/null</code></td><td>画面に出したくないときは、<code>tee ファイル &gt; /dev/null</code></td></tr>
         <tr><td><code>sudo tee</code></td><td><code>sudo echo x &gt; file</code> は、<code>&gt;</code> が root にならず失敗する<br><code>echo x | sudo tee file</code> を使う</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: <<<; col: 使用例 -->
 <table>
     <thead>
@@ -1747,8 +2130,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>bc &lt;&lt;&lt; "1 + 2"</code></td><td>式を <code>bc</code> に渡して、計算する</td></tr>
         <tr><td><code>tee out.txt &lt;&lt;&lt; "text"</code></td><td>文字列を、画面とファイルの両方に出す</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: <<<; col: 備考 -->
 <table>
     <thead>
@@ -1760,8 +2145,10 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>echo 文字列 | コマンド</code></td><td>同じ働きの書き方(パイプのため、コマンドは別のプロセスで動く)</td></tr>
         <tr><td><code>&lt;&lt;</code></td><td>複数行を渡すときは、ヒアドキュメント</td></tr>
     </tbody>
-</table>
-
+</table>
+
+
+
 <!-- into: if; col: 説明 -->
 <pre><code class="language-bash">if [ 条件 ]; then
     …
@@ -1769,14 +2156,119 @@ elif [ 条件 ]; then
     …
 else
     …
-fi</code></pre>
-
+fi</code></pre>
+
+
+
 <!-- into: while; col: 説明 -->
 <pre><code class="language-bash">while [ 条件 ]; do
     …
-done</code></pre>
-
+done</code></pre>
+
+
+
 <!-- into: for; col: 説明 -->
 <pre><code class="language-bash">for 変数 in 並び; do
     …
 done</code></pre>
+
+<!-- into: kill; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>kill [PID]</code></td><td>プロセスに、終了を求める(<code>SIGTERM</code>)</td></tr>
+        <tr><td><code>kill -9 [PID]</code></td><td>プロセスを強制終了する(<code>SIGKILL</code>。後片付けをさせないので、最後の手段)</td></tr>
+        <tr><td><code>kill -HUP [PID]</code></td><td>設定ファイルの再読み込みを求める(対応しているデーモンの場合)</td></tr>
+        <tr><td><code>kill -0 [PID]</code></td><td>何も送らず、プロセスがあるかだけ確認する(結果は <code>echo $?</code>)</td></tr>
+        <tr><td><code>kill -l</code></td><td>シグナルの名前と番号の一覧</td></tr>
+        <tr><td><code>kill %1</code></td><td>ジョブ番号 <code>1</code> のジョブを終了する(<code>jobs</code> で確認)</td></tr>
+        <tr><td><code>kill $(pgrep [名前])</code></td><td><code>pgrep</code> で調べた PID に送る(名前で送るなら <code>pkill</code>・<code>killall</code>)</td></tr>
+    </tbody>
+</table>
+
+<!-- into: kill; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>シグナル</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-15</code></td><td><code>-TERM</code>: 終了を求める(何も指定しないときの既定)</td></tr>
+        <tr><td><code>-9</code></td><td><code>-KILL</code>: 強制終了する(プロセス側で止められない)</td></tr>
+        <tr><td><code>-1</code></td><td><code>-HUP</code>: 設定の再読み込み(デーモン)・端末が閉じられた</td></tr>
+        <tr><td><code>-2</code></td><td><code>-INT</code>: 中断する(<code>Ctrl+C</code> と同じ)</td></tr>
+        <tr><td><code>-19</code></td><td><code>-STOP</code>: 一時停止する(止められない)</td></tr>
+        <tr><td><code>-18</code></td><td><code>-CONT</code>: 一時停止したプロセスを再開する</td></tr>
+    </tbody>
+</table>
+
+<!-- into: kill; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>kill [PID]...</code></td><td>PID は複数並べられる</td></tr>
+        <tr><td><code>kill -[番号 / 名前] [PID]</code></td><td>送るシグナルを指定する(<code>-9</code> と <code>-KILL</code> は同じ)</td></tr>
+        <tr><td><code>kill -0 [PID]</code></td><td>存在確認だけ(プロセスがあれば終了ステータス <code>0</code>)</td></tr>
+    </tbody>
+</table>
+
+<!-- into: pkill; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>pkill [名前]</code></td><td>名前に合うプロセスに、終了を求める(<code>SIGTERM</code>)</td></tr>
+        <tr><td><code>pkill -x [名前]</code></td><td>名前が完全に一致するプロセスだけが対象</td></tr>
+        <tr><td><code>pkill -f '[文字列]'</code></td><td>コマンドライン全体(引数を含む)から探す<br>例: <code>pkill -f 'python app.py'</code></td></tr>
+        <tr><td><code>pkill -9 [名前]</code></td><td>強制終了する(<code>SIGKILL</code>)</td></tr>
+        <tr><td><code>pkill -u [ユーザー名] [名前]</code></td><td>指定したユーザーのプロセスだけが対象</td></tr>
+        <tr><td><code>pgrep -l [名前]</code></td><td>実行前の確認: 対象になる PID とプロセス名を表示</td></tr>
+    </tbody>
+</table>
+
+<!-- into: pkill; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-[シグナル]</code></td><td>送るシグナル(<code>kill</code> と同じ。例: <code>-9</code>・<code>-HUP</code>)</td></tr>
+        <tr><td><code>-x</code></td><td>名前が完全に一致するものだけ</td></tr>
+        <tr><td><code>-f</code></td><td>プロセス名ではなく、コマンドライン全体と比べる</td></tr>
+        <tr><td><code>-u [ユーザー名]</code></td><td>指定したユーザーのプロセスだけ</td></tr>
+        <tr><td><code>-n</code></td><td>対象のうち、一番新しいものだけ(<code>-o</code>: 一番古いもの)</td></tr>
+    </tbody>
+</table>
+
+<!-- into: killall; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>killall [名前]</code></td><td>その名前のプロセスすべてに、終了を求める(<code>SIGTERM</code>)</td></tr>
+        <tr><td><code>killall -9 [名前]</code></td><td>強制終了する(<code>SIGKILL</code>)</td></tr>
+        <tr><td><code>killall -u [ユーザー名] [名前]</code></td><td>指定したユーザーのプロセスだけが対象</td></tr>
+        <tr><td><code>killall -w [名前]</code></td><td>終了するまで待つ</td></tr>
+        <tr><td><code>killall -l</code></td><td>シグナルの名前の一覧</td></tr>
+    </tbody>
+</table>
+
+<!-- into: killall; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-[シグナル]</code></td><td>送るシグナル(<code>-9</code> など)。<code>-s [シグナル]</code> でも指定できる</td></tr>
+        <tr><td><code>-i</code></td><td>終了させる前に、1つずつ確認する</td></tr>
+        <tr><td><code>-u [ユーザー名]</code></td><td>指定したユーザーのプロセスだけ</td></tr>
+        <tr><td><code>-w</code></td><td>対象がすべて終了するまで待つ</td></tr>
+        <tr><td><code>-v</code></td><td>終了させたことを表示する</td></tr>
+        <tr><td><code>-I</code></td><td>名前の大文字・小文字を区別しない</td></tr>
+    </tbody>
+</table>

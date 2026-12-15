@@ -23,15 +23,20 @@
                 <option value="busybox">busybox</option>
                 <option value="cat">cat</option>
                 <option value="df">df</option>
+                <option value="dos2unix">dos2unix</option>
                 <option value="echo">echo</option>
                 <option value="ethtool">ethtool</option>
+                <option value="find">find</option>
                 <option value="for">for</option>
                 <option value="free">free</option>
                 <option value="grep">grep</option>
                 <option value="head">head</option>
+                <option value="iconv">iconv</option>
                 <option value="if">if</option>
                 <option value="ip">ip</option>
                 <option value="iw">iw</option>
+                <option value="kill">kill</option>
+                <option value="killall">killall</option>
                 <option value="less">less</option>
                 <option value="ls">ls</option>
                 <option value="lsb_release">lsb_release</option>
@@ -39,6 +44,7 @@
                 <option value="lscpu">lscpu</option>
                 <option value="lspci">lspci</option>
                 <option value="lsusb">lsusb</option>
+                <option value="pkill">pkill</option>
                 <option value="ps">ps</option>
                 <option value="sed">sed</option>
                 <option value="sort">sort</option>
@@ -58,8 +64,8 @@
             <div class="me-1">分類</div>
             <div>
                 <div class="pb-4">
-                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="汎用コマンド">汎用コマンド <span class="badge text-bg-light">32</span></button>
-                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="演算子">演算子 <span class="badge text-bg-light">16</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理 <span class="badge text-bg-light">11</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="計算・出力">計算・出力 <span class="badge text-bg-light">2</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="制御構文">制御構文 <span class="badge text-bg-light">3</span></button></div></div>
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="汎用コマンド">汎用コマンド <span class="badge text-bg-light">35</span></button>
+                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="演算子">演算子 <span class="badge text-bg-light">16</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理 <span class="badge text-bg-light">14</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="計算・出力">計算・出力 <span class="badge text-bg-light">2</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="制御構文">制御構文 <span class="badge text-bg-light">3</span></button></div></div>
                 </div>
                 <div class="pb-4">
                     <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="システム">システム <span class="badge text-bg-light">9</span></button>
@@ -82,8 +88,8 @@
                     <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="インターフェース">インターフェース <span class="badge text-bg-light">5</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="ソケット">ソケット <span class="badge text-bg-light">5</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="Wi-Fi">Wi-Fi <span class="badge text-bg-light">2</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="カーネル統計">カーネル統計 <span class="badge text-bg-light">2</span></button></div></div>
                 </div>
                 <div class="pb-4">
-                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="プロセス">プロセス <span class="badge text-bg-light">8</span></button>
-                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="プロセスの確認">プロセスの確認 <span class="badge text-bg-light">6</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="リアルタイム監視">リアルタイム監視 <span class="badge text-bg-light">2</span></button></div></div>
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="プロセス">プロセス <span class="badge text-bg-light">11</span></button>
+                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="プロセスの確認">プロセスの確認 <span class="badge text-bg-light">6</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="リアルタイム監視">リアルタイム監視 <span class="badge text-bg-light">2</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="プロセスの終了・シグナル">プロセスの終了・シグナル <span class="badge text-bg-light">3</span></button></div></div>
                 </div>
             </div>
         </div>
@@ -574,6 +580,82 @@
     </tbody>
 </table></div></td>
                 </tr>
+                <tr data-tags="汎用コマンド|ファイル・テキスト処理|dos2unix">
+                    <th scope="row" class="name"><pre><code class="language-bash">dos2unix</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理</button></div></th>
+                    <td>テキストファイルの改行コードを、Windows 形式(CRLF)から Linux 形式(LF)に変換する</td>
+                    <td>パッケージ <code>dos2unix</code> が必要<br>元のファイルを直接書き換える(逆変換は <code>unix2dos</code>)
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-n [元] [先]</code></td><td>新しいファイルに出力する(元のファイルは変わらない)</td></tr>
+        <tr><td><code>-k</code></td><td>更新日時を保つ</td></tr>
+        <tr><td><code>-b</code></td><td>変換前のファイルを、<code>.bak</code> として残す</td></tr>
+        <tr><td><code>-q</code></td><td>メッセージを表示しない</td></tr>
+        <tr><td><code>-f</code></td><td>バイナリファイルと判断されても、強制的に変換する</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>dos2unix [ファイル]</code></td><td>ファイルの改行を、CRLF から LF に変換(ファイルを直接書き換える)</td></tr>
+        <tr><td><code>dos2unix -n [元のファイル] [新しいファイル]</code></td><td>元のファイルは残して、変換結果を別のファイルに出す</td></tr>
+        <tr><td><code>dos2unix -k [ファイル]</code></td><td>更新日時を変えずに変換する</td></tr>
+        <tr><td><code>unix2dos [ファイル]</code></td><td>逆に、LF から CRLF に変換する</td></tr>
+        <tr><td><code>file [ファイル]</code></td><td>改行コードの確認(<code>with CRLF line terminators</code> と出れば CRLF)</td></tr>
+        <tr><td><code>sed -i 's/\r$//' [ファイル]</code></td><td><code>dos2unix</code> が入っていない環境での代用(CRLF → LF)</td></tr>
+        <tr><td><code>sed -i 's/$/\r/' [ファイル]</code></td><td><code>unix2dos</code> が入っていない環境での代用(LF → CRLF)<br>すでに CRLF のファイルに実行すると <code>\r</code> が重なるので、先に <code>file</code> で確認する</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|ファイル・テキスト処理|find">
+                    <th scope="row" class="name"><pre><code class="language-bash">find</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理</button></div></th>
+                    <td>ファイル・フォルダを、名前・種類・サイズ・更新日時などの条件で探す</td>
+                    <td>見つけたものを、そのまま削除・実行することもできる(<code>-delete</code>・<code>-exec</code>)<br>権限のないフォルダのエラーは <code>2&gt;/dev/null</code> で隠せる
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>[フォルダ]</code></td><td>探し始める場所(最初に書く)。<code>.</code> は今のフォルダ</td></tr>
+        <tr><td><code>-name '[パターン]'</code></td><td>名前で探す(<code>*</code> などを使うときは、<code>'…'</code> で囲む)</td></tr>
+        <tr><td><code>-iname '[パターン]'</code></td><td>大文字・小文字を区別せずに、名前で探す</td></tr>
+        <tr><td><code>-type f</code></td><td>種類で絞る(<code>f</code>: ファイル、<code>d</code>: フォルダ、<code>l</code>: シンボリックリンク)</td></tr>
+        <tr><td><code>-size +[サイズ]</code></td><td>サイズで絞る(<code>+</code>: より大きい、<code>-</code>: より小さい。単位は <code>k</code> <code>M</code> <code>G</code>)</td></tr>
+        <tr><td><code>-mtime -[日数]</code></td><td>更新日時で絞る(<code>-1</code>: 24時間以内、<code>+7</code>: 8日以上前)<br>分単位は <code>-mmin</code></td></tr>
+        <tr><td><code>-maxdepth [数]</code></td><td>潜るフォルダの深さの上限(ほかの条件より前に書く)</td></tr>
+        <tr><td><code>-empty</code></td><td>空のファイル・フォルダだけ</td></tr>
+        <tr><td><code>-user [ユーザー名]</code></td><td>持ち主で絞る</td></tr>
+        <tr><td><code>-not [条件]</code></td><td>条件に合わないものだけ(<code>!</code> も同じ)</td></tr>
+        <tr><td><code>-o</code></td><td>または(OR)。条件を複数書くと、何もなければ AND になる<br>例: <code>\( -name '*.jpg' -o -name '*.png' \)</code></td></tr>
+        <tr><td><code>-exec [コマンド] {} \;</code></td><td>見つけたものごとに、コマンドを実行する(<code>{}</code> が見つけたファイル名)</td></tr>
+        <tr><td><code>-exec [コマンド] {} +</code></td><td>見つけたものをまとめて、コマンドに渡す(速い)</td></tr>
+        <tr><td><code>-delete</code></td><td>見つけたものを削除する<br>元に戻せないので、先に <code>-delete</code> なしで一覧を確認する</td></tr>
+        <tr><td><code>-print0</code></td><td>名前を <code>\0</code> 区切りで出す(<code>xargs -0</code> と組み合わせる)</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>find . -name '*.log'</code></td><td>カレント以下から、<code>.log</code> で終わる名前のファイルを探す</td></tr>
+        <tr><td><code>find . -iname '*.jpg'</code></td><td>大文字・小文字を区別せずに探す</td></tr>
+        <tr><td><code>find /var/log -type f -size +100M</code></td><td>100MB より大きいファイルを探す</td></tr>
+        <tr><td><code>find . -type f -mtime -1</code></td><td>24時間以内に更新されたファイルを探す</td></tr>
+        <tr><td><code>find . -type f -mtime +7</code></td><td>更新から8日以上たったファイルを探す</td></tr>
+        <tr><td><code>find . -maxdepth 1 -type d</code></td><td>直下のフォルダだけを探す(中までは潜らない)</td></tr>
+        <tr><td><code>find . -type f -empty</code></td><td>空のファイルを探す</td></tr>
+        <tr><td><code>find / -name '[名前]' 2&gt;/dev/null</code></td><td>権限のないフォルダのエラーを隠して探す</td></tr>
+        <tr><td><code>find . -type f -exec grep -l '[文字列]' {} +</code></td><td>見つかったファイルに <code>grep</code> をかけ、含むものを表示する</td></tr>
+        <tr><td><code>find . -name '*.tmp' -delete</code></td><td>見つかったファイルを削除する(先に <code>-delete</code> なしで確認する)</td></tr>
+        <tr><td><code>find . -type f -print0 | xargs -0 wc -l</code></td><td>名前に空白があっても安全に、<code>xargs</code> へ渡す</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
                 <tr data-tags="汎用コマンド|ファイル・テキスト処理|grep">
                     <th scope="row" class="name"><pre><code class="language-bash">grep</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理</button></div></th>
                     <td>条件に合う行だけを取り出す</td>
@@ -623,6 +705,48 @@
     <tbody>
         <tr><td><code>head -n 5 [ファイル]</code></td><td>先頭の5行を表示</td></tr>
         <tr><td><code>head -n 1 [ファイル]</code></td><td>先頭の1行(見出し行など)を表示</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|ファイル・テキスト処理|iconv">
+                    <th scope="row" class="name"><pre><code class="language-bash">iconv</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理</button></div></th>
+                    <td>ファイルの文字コードを変換する(例: Shift_JIS → UTF-8)</td>
+                    <td>変換結果は標準出力に出る(<code>&gt;</code> か <code>-o</code> でファイルへ)<br>入力と同じファイルには書き出せない(中身が空になる)
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-f [文字コード]</code></td><td>元の文字コード(<code>--from-code</code>)</td></tr>
+        <tr><td><code>-t [文字コード]</code></td><td>変換後の文字コード(<code>--to-code</code>)</td></tr>
+        <tr><td><code>-o [ファイル]</code></td><td>結果を書き出すファイル(省略すると、標準出力)</td></tr>
+        <tr><td><code>-l</code></td><td>使える文字コードの一覧を表示する</td></tr>
+        <tr><td><code>-c</code></td><td>変換できない文字を、エラーにせず捨てる</td></tr>
+        <tr><td><code>-t [文字コード]//TRANSLIT</code></td><td>変換できない文字を、近い文字に置き換える(例: <code>ASCII//TRANSLIT</code>)</td></tr>
+    </tbody>
+</table></div>
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>文字コードの名前</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>UTF-8</code></td><td>Linux で標準的な文字コード</td></tr>
+        <tr><td><code>CP932</code></td><td>Windows の日本語(Shift_JIS の Microsoft 拡張。<code>①</code> や <code>㈱</code> などを含む)</td></tr>
+        <tr><td><code>SHIFT_JIS</code></td><td>標準の Shift_JIS(Windows のファイルは、<code>CP932</code> を使うほうが文字化けしにくい)</td></tr>
+        <tr><td><code>EUC-JP</code></td><td>日本語の古い UNIX 系で使われた文字コード</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>iconv -f SHIFT_JIS -t UTF-8 [元のファイル] &gt; [新しいファイル]</code></td><td>Shift_JIS のファイルを、UTF-8 に変換して別のファイルに保存</td></tr>
+        <tr><td><code>iconv -f CP932 -t UTF-8 -o [新しいファイル] [元のファイル]</code></td><td>Windows の日本語ファイルを、UTF-8 に変換(<code>-o</code> で出力先を指定)</td></tr>
+        <tr><td><code>iconv -f UTF-8 -t CP932 [ファイル]</code></td><td>UTF-8 から Windows 向けの Shift_JIS 系に変換</td></tr>
+        <tr><td><code>iconv -f UTF-8 -t UTF-8 -c [ファイル]</code></td><td>不正なバイトを捨てて、正しい UTF-8 だけにする</td></tr>
+        <tr><td><code>iconv -l | grep -i jis</code></td><td>使える文字コードの名前を探す</td></tr>
+        <tr><td><code>file -i [ファイル]</code></td><td>文字コードの見当をつける(例: <code>charset=iso-8859-1</code>)</td></tr>
     </tbody>
 </table></div></td>
                 </tr>
@@ -680,7 +804,8 @@
     </thead>
     <tbody>
         <tr><td><code>-l</code></td><td>詳細(権限・サイズ・更新日時)を表示する</td></tr>
-        <tr><td><code>-a</code></td><td><code>.</code> で始まる隠しファイルも表示する</td></tr>
+        <tr><td><code>-a</code></td><td><code>.</code> で始まる隠しファイルも表示する(<code>.</code>(今のフォルダ)と <code>..</code>(親フォルダ)も含む)</td></tr>
+        <tr><td><code>-A</code></td><td>隠しファイルも表示する(<code>-a</code> から、<code>.</code> と <code>..</code> を除いたもの)</td></tr>
         <tr><td><code>-h</code></td><td>サイズを読みやすい単位で表示する(<code>-l</code> と組み合わせる)</td></tr>
         <tr><td><code>-t</code></td><td>更新日時の新しい順に並べる</td></tr>
         <tr><td><code>-S</code></td><td>サイズの大きい順に並べる</td></tr>
@@ -695,6 +820,7 @@
     <tbody>
         <tr><td><code>ls -l [フォルダ]</code></td><td>詳細つきで一覧を表示</td></tr>
         <tr><td><code>ls -lah [フォルダ]</code></td><td>隠しファイルも含め、読みやすい単位で表示</td></tr>
+        <tr><td><code>ls -A [フォルダ]</code></td><td><code>.</code> と <code>..</code> を除いて、隠しファイルも表示</td></tr>
         <tr><td><code>ls /sys/class/net</code></td><td>ネットワークインターフェースの一覧</td></tr>
     </tbody>
 </table></div></td>
@@ -1976,6 +2102,108 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
     </tbody>
 </table></div></td>
                     <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="プロセス|プロセスの終了・シグナル|kill">
+                    <th scope="row" class="name"><pre><code class="language-bash">kill</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="プロセスの終了・シグナル">プロセスの終了・シグナル</button></div></th>
+                    <td>プロセスに、シグナルを送る(何も付けなければ、終了を求める <code>SIGTERM</code>)</td>
+                    <td>PID は <code>ps</code> や <code>pgrep</code> で調べる<br>他のユーザーのプロセスには <code>sudo</code> が必要<br>名前で指定するなら <code>pkill</code>・<code>killall</code>
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>シグナル</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-15</code></td><td><code>-TERM</code>: 終了を求める(何も指定しないときの既定)</td></tr>
+        <tr><td><code>-9</code></td><td><code>-KILL</code>: 強制終了する(プロセス側で止められない)</td></tr>
+        <tr><td><code>-1</code></td><td><code>-HUP</code>: 設定の再読み込み(デーモン)・端末が閉じられた</td></tr>
+        <tr><td><code>-2</code></td><td><code>-INT</code>: 中断する(<code>Ctrl+C</code> と同じ)</td></tr>
+        <tr><td><code>-19</code></td><td><code>-STOP</code>: 一時停止する(止められない)</td></tr>
+        <tr><td><code>-18</code></td><td><code>-CONT</code>: 一時停止したプロセスを再開する</td></tr>
+    </tbody>
+</table></div>
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>kill [PID]...</code></td><td>PID は複数並べられる</td></tr>
+        <tr><td><code>kill -[番号 / 名前] [PID]</code></td><td>送るシグナルを指定する(<code>-9</code> と <code>-KILL</code> は同じ)</td></tr>
+        <tr><td><code>kill -0 [PID]</code></td><td>存在確認だけ(プロセスがあれば終了ステータス <code>0</code>)</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>kill [PID]</code></td><td>プロセスに、終了を求める(<code>SIGTERM</code>)</td></tr>
+        <tr><td><code>kill -9 [PID]</code></td><td>プロセスを強制終了する(<code>SIGKILL</code>。後片付けをさせないので、最後の手段)</td></tr>
+        <tr><td><code>kill -HUP [PID]</code></td><td>設定ファイルの再読み込みを求める(対応しているデーモンの場合)</td></tr>
+        <tr><td><code>kill -0 [PID]</code></td><td>何も送らず、プロセスがあるかだけ確認する(結果は <code>echo $?</code>)</td></tr>
+        <tr><td><code>kill -l</code></td><td>シグナルの名前と番号の一覧</td></tr>
+        <tr><td><code>kill %1</code></td><td>ジョブ番号 <code>1</code> のジョブを終了する(<code>jobs</code> で確認)</td></tr>
+        <tr><td><code>kill $(pgrep [名前])</code></td><td><code>pgrep</code> で調べた PID に送る(名前で送るなら <code>pkill</code>・<code>killall</code>)</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="プロセス|プロセスの終了・シグナル|pkill">
+                    <th scope="row" class="name"><pre><code class="language-bash">pkill</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="プロセスの終了・シグナル">プロセスの終了・シグナル</button></div></th>
+                    <td>名前(パターン)に合うプロセスを探して、シグナルを送る</td>
+                    <td>名前は一部が合えば対象になる(<code>-x</code> で完全一致)<br>先に <code>pgrep -l [名前]</code> で、対象を確認するとよい<br><code>kill</code> と同じシグナルの指定が使える
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-[シグナル]</code></td><td>送るシグナル(<code>kill</code> と同じ。例: <code>-9</code>・<code>-HUP</code>)</td></tr>
+        <tr><td><code>-x</code></td><td>名前が完全に一致するものだけ</td></tr>
+        <tr><td><code>-f</code></td><td>プロセス名ではなく、コマンドライン全体と比べる</td></tr>
+        <tr><td><code>-u [ユーザー名]</code></td><td>指定したユーザーのプロセスだけ</td></tr>
+        <tr><td><code>-n</code></td><td>対象のうち、一番新しいものだけ(<code>-o</code>: 一番古いもの)</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>pkill [名前]</code></td><td>名前に合うプロセスに、終了を求める(<code>SIGTERM</code>)</td></tr>
+        <tr><td><code>pkill -x [名前]</code></td><td>名前が完全に一致するプロセスだけが対象</td></tr>
+        <tr><td><code>pkill -f '[文字列]'</code></td><td>コマンドライン全体(引数を含む)から探す<br>例: <code>pkill -f 'python app.py'</code></td></tr>
+        <tr><td><code>pkill -9 [名前]</code></td><td>強制終了する(<code>SIGKILL</code>)</td></tr>
+        <tr><td><code>pkill -u [ユーザー名] [名前]</code></td><td>指定したユーザーのプロセスだけが対象</td></tr>
+        <tr><td><code>pgrep -l [名前]</code></td><td>実行前の確認: 対象になる PID とプロセス名を表示</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="プロセス|プロセスの終了・シグナル|killall">
+                    <th scope="row" class="name"><pre><code class="language-bash">killall</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="プロセスの終了・シグナル">プロセスの終了・シグナル</button></div></th>
+                    <td>指定した名前のプロセスすべてに、シグナルを送る</td>
+                    <td>名前は完全一致(<code>pkill</code> と違い、一部では対象にならない)<br>プロセス名は15文字までで比較される<br>パッケージ <code>psmisc</code> が必要な環境がある
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-[シグナル]</code></td><td>送るシグナル(<code>-9</code> など)。<code>-s [シグナル]</code> でも指定できる</td></tr>
+        <tr><td><code>-i</code></td><td>終了させる前に、1つずつ確認する</td></tr>
+        <tr><td><code>-u [ユーザー名]</code></td><td>指定したユーザーのプロセスだけ</td></tr>
+        <tr><td><code>-w</code></td><td>対象がすべて終了するまで待つ</td></tr>
+        <tr><td><code>-v</code></td><td>終了させたことを表示する</td></tr>
+        <tr><td><code>-I</code></td><td>名前の大文字・小文字を区別しない</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>killall [名前]</code></td><td>その名前のプロセスすべてに、終了を求める(<code>SIGTERM</code>)</td></tr>
+        <tr><td><code>killall -9 [名前]</code></td><td>強制終了する(<code>SIGKILL</code>)</td></tr>
+        <tr><td><code>killall -u [ユーザー名] [名前]</code></td><td>指定したユーザーのプロセスだけが対象</td></tr>
+        <tr><td><code>killall -w [名前]</code></td><td>終了するまで待つ</td></tr>
+        <tr><td><code>killall -l</code></td><td>シグナルの名前の一覧</td></tr>
+    </tbody>
+</table></div></td>
                 </tr>
             </tbody>
         </table>
