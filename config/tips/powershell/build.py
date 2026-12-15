@@ -1437,7 +1437,7 @@ if __name__ == "__main__":
     conv = TableMD2HTML(name_lang="bash")
     conv.get_column(["ターミナル", "説明", "備考", "使用例", "タグ"])   # 表の見出し行と同じ列にする(リストボックスの列は、下の `set_listbox` で足す)
     conv.set_listbox(["リストボックス"], label="コマンド")            # この列は表に出さず、上部のリストボックスにする(`-`・空は追加しない。複数は `, ` 区切り。アルファベット順)
-    conv.add_element("windows-nested.html")                                        # オプションの説明・使用例・コマンドの出力の項目などを、備考・使用例の列に入れ子の表として入れ込む
+    conv.add_element("powershell-nested.html")                                        # オプションの説明・使用例・コマンドの出力の項目などを、備考・使用例の列に入れ子の表として入れ込む
     # conv.add_element(into="penapi_add(a, b)", html="<table>…</table>", col="説明")   # HTML の直接指定
     conv.save()
     convs.append(conv)

@@ -2272,3 +2272,504 @@ done</code></pre>
         <tr><td><code>-I</code></td><td>名前の大文字・小文字を区別しない</td></tr>
     </tbody>
 </table>
+
+
+
+<!-- into: cd; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>cd /var/log &amp;&amp; ls</code></td><td>移動してから、一覧を表示する</td></tr>
+        <tr><td><code>(cd [フォルダ] &amp;&amp; [コマンド])</code></td><td><code>()</code> で囲むと、実行後も今のフォルダのまま(サブシェル)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: cd; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>cd</code></td><td>ホームフォルダに移動する(<code>cd ~</code> も同じ)</td></tr>
+        <tr><td><code>cd [フォルダ]</code></td><td>指定したフォルダに移動する</td></tr>
+        <tr><td><code>cd ..</code></td><td>1つ上(親)のフォルダに移動する</td></tr>
+        <tr><td><code>cd -</code></td><td>直前にいたフォルダに戻る(2つのフォルダを行き来できる)</td></tr>
+        <tr><td><code>cd ~[ユーザー名]</code></td><td>指定したユーザーのホームフォルダに移動する</td></tr>
+        <tr><td><code>cd "[空白を含むパス]"</code></td><td>空白を含むときは、<code>"…"</code> で囲む</td></tr>
+        <tr><td><code>pushd [フォルダ]</code></td><td>今のフォルダを覚えてから移動する(<code>popd</code> で覚えた場所に戻る)</td></tr>
+        <tr><td><code>-P</code></td><td>シンボリックリンクを辿って、実際のパスに移動する</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: cp; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>cp [コピー元] [コピー先]</code></td><td>ファイルをコピーする(コピー先がフォルダなら、その中に同じ名前で入る)</td></tr>
+        <tr><td><code>cp -r [フォルダ] [コピー先]</code></td><td>フォルダを、中身ごとコピーする</td></tr>
+        <tr><td><code>cp [ファイル1] [ファイル2] [フォルダ]/</code></td><td>複数のファイルを、フォルダにまとめてコピーする(最後がコピー先)</td></tr>
+        <tr><td><code>cp -a [コピー元] [コピー先]</code></td><td>権限・日時も含めて、丸ごとコピーする</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: cp; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-r</code></td><td>フォルダを、中身ごとコピーする(<code>-R</code> も同じ)</td></tr>
+        <tr><td><code>-i</code></td><td>上書きする前に、確認する</td></tr>
+        <tr><td><code>-n</code></td><td>すでにあるファイルは、上書きしない</td></tr>
+        <tr><td><code>-u</code></td><td>コピー元のほうが新しいときだけ、コピーする</td></tr>
+        <tr><td><code>-v</code></td><td>コピーしたものを、1つずつ表示する</td></tr>
+        <tr><td><code>-p</code></td><td>権限・所有者・更新日時を、そのまま引き継ぐ</td></tr>
+        <tr><td><code>-a</code></td><td>構成をそのまま、丸ごとコピーする(<code>-r</code> + <code>-p</code> + リンクもそのまま。バックアップ向き)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: mkdir; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>mkdir [フォルダ]</code></td><td>フォルダを作る</td></tr>
+        <tr><td><code>mkdir -p [a/b/c]</code></td><td>途中の <code>a</code>・<code>b</code> も含めて、まとめて作る</td></tr>
+        <tr><td><code>mkdir -p [名前]/{src,docs,tests}</code></td><td>(bash)複数のフォルダを、まとめて作る</td></tr>
+        <tr><td><code>mkdir -m 700 [フォルダ]</code></td><td>自分だけが入れるフォルダを作る</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: mkdir; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-p</code></td><td>途中のフォルダもまとめて作る(すでにあってもエラーにならない)</td></tr>
+        <tr><td><code>-m [モード]</code></td><td>作るときに、権限を指定する(例: <code>-m 700</code>)</td></tr>
+        <tr><td><code>-v</code></td><td>作ったフォルダを、表示する</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: mv; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>mv [旧名] [新名]</code></td><td>名前を変える</td></tr>
+        <tr><td><code>mv [ファイル] [フォルダ]/</code></td><td>フォルダの中へ、移動する</td></tr>
+        <tr><td><code>mv *.log [フォルダ]/</code></td><td>ワイルドカードで、まとめて移動する</td></tr>
+        <tr><td><code>mv [ファイル]{,.bak}</code></td><td>(bash)名前の末尾に <code>.bak</code> を付けて、名前を変える</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: mv; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-i</code></td><td>上書きする前に、確認する</td></tr>
+        <tr><td><code>-n</code></td><td>すでにあるファイルは、上書きしない</td></tr>
+        <tr><td><code>-u</code></td><td>移動元のほうが新しいときだけ、移動する</td></tr>
+        <tr><td><code>-v</code></td><td>移動したものを、1つずつ表示する</td></tr>
+        <tr><td><code>-b</code></td><td>上書きされるファイルを、バックアップ(末尾に <code>~</code>)してから移動する</td></tr>
+        <tr><td><code>-t [フォルダ]</code></td><td>移動先のフォルダを、先に書く(<code>xargs</code> や <code>find -exec</code> と組み合わせるとき)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: pwd; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>pwd</code></td><td>今いるフォルダの場所を表示する</td></tr>
+        <tr><td><code>cd /var/log &amp;&amp; pwd</code></td><td>移動したあとの場所を確認する</td></tr>
+        <tr><td><code>dir=$(pwd)</code></td><td>今の場所を、変数に保存する</td></tr>
+        <tr><td><code>echo "$PWD"</code></td><td>変数 <code>$PWD</code> にも、同じ場所が入っている</td></tr>
+    </tbody>
+</table>
+
+
+
+<!-- into: pwd; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-L</code></td><td>シンボリックリンクを、そのまま表示する(既定)</td></tr>
+        <tr><td><code>-P</code></td><td>シンボリックリンクを辿った、実際の場所を表示する</td></tr>
+        <tr><td><code>$OLDPWD</code></td><td>直前にいたフォルダ(<code>cd -</code> で戻れる場所)</td></tr>
+    </tbody>
+</table>
+
+
+
+<!-- into: rm; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>rm [ファイル]</code></td><td>ファイルを削除する</td></tr>
+        <tr><td><code>rm -r [フォルダ]</code></td><td>フォルダを、中身ごと削除する</td></tr>
+        <tr><td><code>rm -rf [フォルダ]</code></td><td>確認なしで、フォルダを中身ごと削除する(実行前に必ず対象を確認)</td></tr>
+        <tr><td><code>rm -i *.tmp</code></td><td>ワイルドカードに合うものを、確認しながら削除する</td></tr>
+        <tr><td><code>rm -- [-で始まる名前]</code></td><td><code>-</code> で始まる名前を、オプションと区別して削除する</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: rm; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-r</code></td><td>フォルダを、中身ごと削除する(<code>-R</code> も同じ)</td></tr>
+        <tr><td><code>-f</code></td><td>確認せず、ファイルがなくてもエラーにしない</td></tr>
+        <tr><td><code>-i</code></td><td>1つずつ、確認する</td></tr>
+        <tr><td><code>-I</code></td><td>4つ以上のファイルや <code>-r</code> のときだけ、最初に1回確認する(<code>-i</code> より楽)</td></tr>
+        <tr><td><code>-d</code></td><td>空のフォルダを削除する(<code>rmdir</code> と同じ)</td></tr>
+        <tr><td><code>-v</code></td><td>削除したものを、1つずつ表示する</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: rmdir; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>rmdir [フォルダ]</code></td><td>空のフォルダを削除する</td></tr>
+        <tr><td><code>rmdir [フォルダ1] [フォルダ2]</code></td><td>複数の空のフォルダを、まとめて削除する</td></tr>
+        <tr><td><code>rmdir -p [a/b/c]</code></td><td><code>c</code> を消し、空になれば <code>b</code>・<code>a</code> も消す</td></tr>
+        <tr><td><code>rm -r [フォルダ]</code></td><td>中身があるフォルダは、こちらで削除する(元に戻せない)</td></tr>
+    </tbody>
+</table>
+
+
+
+<!-- into: rmdir; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-p</code></td><td>親のフォルダも、空になれば順に削除する</td></tr>
+        <tr><td><code>-v</code></td><td>削除したフォルダを、1つずつ表示する</td></tr>
+        <tr><td><code>--ignore-fail-on-non-empty</code></td><td>中身があって消せないときも、エラーにしない</td></tr>
+    </tbody>
+</table>
+
+
+
+<!-- into: touch; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>touch [ファイル]</code></td><td>空のファイルを作る(あれば更新日時を今にする)</td></tr>
+        <tr><td><code>touch [ファイル1] [ファイル2]</code></td><td>複数のファイルを、まとめて作る</td></tr>
+        <tr><td><code>touch {1..3}.txt</code></td><td>(bash)<code>1.txt</code>〜<code>3.txt</code> を、まとめて作る</td></tr>
+        <tr><td><code>touch -d '2026-12-15 09:00' [ファイル]</code></td><td>更新日時を、指定した日時にする</td></tr>
+        <tr><td><code>touch -r [基準ファイル] [ファイル]</code></td><td>基準ファイルと、同じ更新日時にする</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: touch; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-c</code></td><td>ファイルがなければ、作らない</td></tr>
+        <tr><td><code>-a</code></td><td>アクセス日時だけを変える</td></tr>
+        <tr><td><code>-m</code></td><td>更新日時だけを変える</td></tr>
+        <tr><td><code>-d '[日時]'</code></td><td>指定した日時にする(例: <code>'2026-12-15 09:00'</code>・<code>'yesterday'</code>)</td></tr>
+        <tr><td><code>-t [YYYYMMDDhhmm]</code></td><td>日時を数字で指定する(例: <code>-t 202612150900</code>)</td></tr>
+        <tr><td><code>-r [ファイル]</code></td><td>指定したファイルと、同じ日時にする</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: chmod; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>chmod +x [スクリプト]</code></td><td>実行できるようにする</td></tr>
+        <tr><td><code>chmod 600 ~/.ssh/id_rsa</code></td><td>秘密鍵を、自分だけが読み書きできるようにする</td></tr>
+        <tr><td><code>chmod -R u=rwX,go=rX [フォルダ]</code></td><td>フォルダは入れるように、ファイルは実行できないまま、中身をまとめて設定する</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: chmod; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>[3桁の数字]</code></td><td>所有者・グループ・その他の順に、<code>r</code>=4 <code>w</code>=2 <code>x</code>=1 の合計で指定する(<code>7</code>=rwx、<code>6</code>=rw-、<code>5</code>=r-x、<code>4</code>=r--、<code>0</code>=---)</td></tr>
+        <tr><td><code>755</code></td><td>所有者は読み書き実行、それ以外は読み取りと実行(実行ファイル・フォルダ向き)</td></tr>
+        <tr><td><code>644</code></td><td>所有者は読み書き、それ以外は読み取りのみ(普通のファイル向き)</td></tr>
+        <tr><td><code>600</code></td><td>所有者だけが読み書きできる(秘密鍵・設定ファイル向き)</td></tr>
+        <tr><td><code>u+x</code></td><td>所有者に、実行権限を追加する(<code>u</code>: 所有者、<code>g</code>: グループ、<code>o</code>: その他、<code>a</code>: 全員)</td></tr>
+        <tr><td><code>go-w</code></td><td>グループとその他から、書き込み権限を外す(<code>+</code>: 追加、<code>-</code>: 外す、<code>=</code>: その通りに設定)</td></tr>
+        <tr><td><code>+X</code></td><td>フォルダと、すでに実行できるファイルにだけ、実行権限を付ける(<code>-R</code> と組み合わせる)</td></tr>
+        <tr><td><code>u+s</code> <code>g+s</code> <code>+t</code></td><td>特殊な権限(<code>u+s</code>: setuid、<code>g+s</code>: setgid・フォルダ内のグループを引き継ぐ、<code>+t</code>: スティッキー・他人のファイルを消せない)</td></tr>
+        <tr><td><code>-R</code></td><td>フォルダの中も、すべて変更する</td></tr>
+        <tr><td><code>-v</code></td><td>変更したものを、表示する</td></tr>
+        <tr><td><code>--reference=[ファイル]</code></td><td>指定したファイルと、同じ権限にする</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: chown; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>sudo chown [ユーザー] [ファイル]</code></td><td>所有者を変える</td></tr>
+        <tr><td><code>sudo chown -R [ユーザー]:[グループ] [フォルダ]</code></td><td>フォルダの中も含めて、所有者とグループを変える</td></tr>
+        <tr><td><code>sudo chown -R $USER: [フォルダ]</code></td><td><code>sudo</code> で作られたファイルを、自分のものに戻す</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: chown; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>[ユーザー] [ファイル]</code></td><td>所有者だけを変える</td></tr>
+        <tr><td><code>[ユーザー]:[グループ] [ファイル]</code></td><td>所有者とグループを、同時に変える</td></tr>
+        <tr><td><code>:[グループ] [ファイル]</code></td><td>グループだけを変える(<code>chgrp [グループ] [ファイル]</code> も同じ)</td></tr>
+        <tr><td><code>[ユーザー]: [ファイル]</code></td><td>グループを、そのユーザーのログイングループにする</td></tr>
+        <tr><td><code>-R</code></td><td>フォルダの中も、すべて変更する</td></tr>
+        <tr><td><code>-h</code></td><td>シンボリックリンク自体を変更する(付けないと、リンク先が変わる)</td></tr>
+        <tr><td><code>-c</code></td><td>実際に変更があったものだけを、表示する(<code>-v</code> は全部表示)</td></tr>
+        <tr><td><code>--reference=[ファイル]</code></td><td>指定したファイルと、同じ所有者・グループにする</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: passwd; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>passwd</code></td><td>自分のパスワードを変更する</td></tr>
+        <tr><td><code>sudo passwd [ユーザー]</code></td><td>指定したユーザーのパスワードを設定する</td></tr>
+        <tr><td><code>sudo passwd -l [ユーザー]</code></td><td>指定したユーザーを、ロックする</td></tr>
+        <tr><td><code>echo '[ユーザー]:[パスワード]' | sudo chpasswd</code></td><td>対話なしで設定する(コマンド履歴にパスワードが残る)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: passwd; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-l</code></td><td>アカウントをロックする(パスワードでのログインを止める)</td></tr>
+        <tr><td><code>-u</code></td><td>ロックを解除する</td></tr>
+        <tr><td><code>-e</code></td><td>パスワードを期限切れにして、次回ログイン時に変更させる</td></tr>
+        <tr><td><code>-S</code></td><td>パスワードの状態(ロック・最終変更日など)を表示する</td></tr>
+        <tr><td><code>-x [日数]</code></td><td>パスワードの有効日数を設定する</td></tr>
+        <tr><td><code>-d</code></td><td>パスワードを削除する(パスワードなしでログインできてしまうので注意)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: su; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>su -</code></td><td>root のログインシェルに切り替える</td></tr>
+        <tr><td><code>su - [ユーザー]</code></td><td>指定したユーザーのログインシェルに切り替える</td></tr>
+        <tr><td><code>su -c '[コマンド]' [ユーザー]</code></td><td>指定したユーザーとして、1コマンドだけ実行する</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: su; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>su</code></td><td>root に切り替える(環境は、元のユーザーのまま)</td></tr>
+        <tr><td><code>su -</code></td><td>ログインし直した状態で切り替える(ホーム・<code>PATH</code> などの環境も、切り替え先のものになる。<code>-l</code> と同じ)</td></tr>
+        <tr><td><code>su [ユーザー]</code></td><td>指定したユーザーに切り替える(<code>su - [ユーザー]</code> で、環境も切り替える)</td></tr>
+        <tr><td><code>-c '[コマンド]'</code></td><td>そのユーザーとして、1コマンドだけ実行する</td></tr>
+        <tr><td><code>-s [シェル]</code></td><td>使うシェルを指定する(<code>nologin</code> のユーザーに切り替えるときなど)</td></tr>
+        <tr><td><code>-m</code></td><td>環境変数を、できるだけそのまま引き継ぐ(<code>-p</code> も同じ)</td></tr>
+        <tr><td><code>exit</code></td><td>元のユーザーに戻る(<code>Ctrl+D</code> も可)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: sudo; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>sudo [コマンド]</code></td><td>root 権限で、コマンドを実行する</td></tr>
+        <tr><td><code>sudo -u [ユーザー] [コマンド]</code></td><td>指定したユーザーとして、コマンドを実行する</td></tr>
+        <tr><td><code>sudo -i</code></td><td>root のログインシェルを起動する</td></tr>
+        <tr><td><code>sudo !!</code></td><td>(bash)直前のコマンドを、<code>sudo</code> を付けて再実行する</td></tr>
+        <tr><td><code>sudo visudo</code></td><td><code>/etc/sudoers</code> を、文法チェックつきで編集する</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: sudo; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-u [ユーザー]</code></td><td>root ではなく、そのユーザーとして実行する</td></tr>
+        <tr><td><code>-i</code></td><td>root(<code>-u</code> 指定時はそのユーザー)のログインシェルを起動する(<code>exit</code> で戻る)</td></tr>
+        <tr><td><code>-s</code></td><td>今のシェルを、root 権限で起動する(環境は引き継ぐ。<code>-i</code> との違い)</td></tr>
+        <tr><td><code>-l</code></td><td>自分に許可されているコマンドを、一覧表示する</td></tr>
+        <tr><td><code>-v</code></td><td>パスワードを入力して、認証の有効時間(既定は約15分)を延ばす</td></tr>
+        <tr><td><code>-k</code></td><td>認証の記録を破棄する(次の <code>sudo</code> で、またパスワードを聞かれる)</td></tr>
+        <tr><td><code>-E</code></td><td>今の環境変数を、引き継いで実行する(既定では、一部が捨てられる)</td></tr>
+        <tr><td><code>-n</code></td><td>パスワードを聞かず、必要なら失敗にする(スクリプト向き)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: useradd; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>sudo useradd -m -s /bin/bash [ユーザー]</code></td><td>ホームフォルダとシェルを指定して作る</td></tr>
+        <tr><td><code>sudo useradd -m -G sudo [ユーザー]</code></td><td>管理者として作る(Debian 系は <code>sudo</code>、RHEL 系は <code>wheel</code> グループ)</td></tr>
+        <tr><td><code>sudo useradd -r -s /usr/sbin/nologin [ユーザー]</code></td><td>ログインできない、サービス用のユーザーを作る</td></tr>
+        <tr><td><code>sudo usermod -aG [グループ] [ユーザー]</code></td><td>あとからグループを追加する(<code>-a</code> を忘れると、ほかの追加グループから外れる)</td></tr>
+        <tr><td><code>sudo userdel -r [ユーザー]</code></td><td>ユーザーを、ホームフォルダごと削除する</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: useradd; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-m</code></td><td>ホームフォルダを作る(付けないと作られない)</td></tr>
+        <tr><td><code>-s [シェル]</code></td><td>ログインシェルを指定する(例: <code>/bin/bash</code>)</td></tr>
+        <tr><td><code>-g [グループ]</code></td><td>主グループを指定する</td></tr>
+        <tr><td><code>-G [グループ1,グループ2]</code></td><td>追加のグループに入れる(<code>,</code> 区切り)</td></tr>
+        <tr><td><code>-d [フォルダ]</code></td><td>ホームフォルダの場所を指定する</td></tr>
+        <tr><td><code>-u [UID]</code></td><td>ユーザー ID を指定する</td></tr>
+        <tr><td><code>-c '[コメント]'</code></td><td>フルネームなどの説明を付ける</td></tr>
+        <tr><td><code>-r</code></td><td>システムユーザー(サービス用)として作る</td></tr>
+        <tr><td><code>-e [YYYY-MM-DD]</code></td><td>アカウントの有効期限を設定する</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: userdel; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>sudo userdel [ユーザー]</code></td><td>ユーザーを削除する(ホームフォルダは残る)</td></tr>
+        <tr><td><code>sudo userdel -r [ユーザー]</code></td><td>ホームフォルダ・メールスプールも、まとめて削除する</td></tr>
+        <tr><td><code>sudo userdel -f -r [ユーザー]</code></td><td>ログイン中でも、強制的に削除する(通常は先にプロセスを止める)</td></tr>
+        <tr><td><code>getent passwd [ユーザー]</code></td><td>ユーザーが存在するか確認する(削除の前後に使う)</td></tr>
+    </tbody>
+</table>
+
+
+
+<!-- into: userdel; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-r</code></td><td>ホームフォルダとメールスプールも、削除する</td></tr>
+        <tr><td><code>-f</code></td><td>ログイン中でも、ほかのユーザーが同じホームを使っていても、強制的に削除する(危険)</td></tr>
+    </tbody>
+</table>
+
+
+
+<!-- into: usermod; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>sudo usermod -aG [グループ] [ユーザー]</code></td><td>追加のグループに入れる(<code>-a</code> を忘れると、ほかの追加グループから外れる)</td></tr>
+        <tr><td><code>sudo usermod -s /bin/bash [ユーザー]</code></td><td>ログインシェルを変更する</td></tr>
+        <tr><td><code>sudo usermod -l [新しい名前] [今の名前]</code></td><td>ユーザー名を変更する(ホームフォルダの名前は変わらない)</td></tr>
+        <tr><td><code>sudo usermod -d [新しいフォルダ] -m [ユーザー]</code></td><td>ホームフォルダを、中身ごと移動する</td></tr>
+        <tr><td><code>sudo usermod -L [ユーザー]</code></td><td>パスワードでのログインを、ロックする(解除は <code>-U</code>)</td></tr>
+        <tr><td><code>id [ユーザー]</code></td><td>変更後の、グループなどを確認する</td></tr>
+    </tbody>
+</table>
+
+
+
+<!-- into: usermod; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-a</code></td><td><code>-G</code> と一緒に使い、グループを追加する(付けないと置き換わる)</td></tr>
+        <tr><td><code>-G [グループ1,グループ2]</code></td><td>追加のグループを指定する(<code>,</code> 区切り)</td></tr>
+        <tr><td><code>-g [グループ]</code></td><td>主グループを変更する</td></tr>
+        <tr><td><code>-s [シェル]</code></td><td>ログインシェルを変更する</td></tr>
+        <tr><td><code>-l [新しい名前]</code></td><td>ユーザー名を変更する</td></tr>
+        <tr><td><code>-d [フォルダ]</code></td><td>ホームフォルダの場所を変更する(<code>-m</code> で中身も移動)</td></tr>
+        <tr><td><code>-m</code></td><td><code>-d</code> と一緒に使い、中身を新しい場所に移動する</td></tr>
+        <tr><td><code>-L</code></td><td>パスワードをロックする</td></tr>
+        <tr><td><code>-U</code></td><td>ロックを解除する</td></tr>
+        <tr><td><code>-e [YYYY-MM-DD]</code></td><td>アカウントの有効期限を設定する</td></tr>
+        <tr><td><code>-u [UID]</code></td><td>ユーザー ID を変更する</td></tr>
+        <tr><td><code>-c '[コメント]'</code></td><td>フルネームなどの説明を変更する</td></tr>
+    </tbody>
+</table>
+
+
+
