@@ -279,7 +279,11 @@ exec /home/pen/bin/udp-relay host</code></pre>
                                 <div class="fw-bold">
                                     ターミナル
                                 </div>
-                                <pre><code class="language-bash">chmod +x /home/pen/bin/udp-relay-host.sh</code></pre> 
+                                <pre><code class="language-bash">chmod +x /home/pen/bin/udp-relay-host.sh
+curl -OL https://bx293apen.github.io/html/download/content/patch_jp.py
+sudo cp patch_jp.py /usr/local/sbin/patch_jp.py
+echo 'DPkg::Post-Invoke { "python3 /usr/local/sbin/patch_jp.py >/dev/null 2>&1 || true"; };' \
+  | sudo tee /etc/apt/apt.conf.d/99-patch-jp</code></pre> 
                             </div>
 
                             <h3 class="pt-4 border-bottom fw-bold" id="moonlight">
@@ -334,7 +338,7 @@ Host rdp_ubuntu
                                 Moonlight のインストール
                             </h4>
 
-                            <h5 class="pt-4 fw-bold">
+                            <h5 class="pt-4 border-bottom fw-bold">
                                 Windows
                             </h5>
                             <div>
@@ -399,7 +403,7 @@ endlocal</code></pre>
                             </div>
 
 
-                            <h5 class="pt-4 fw-bold">
+                            <h5 class="pt-4 border-bottom fw-bold">
                                 Linux
                             </h5>
                             <div class="mb-3">
