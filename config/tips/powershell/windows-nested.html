@@ -1,0 +1,625 @@
+<!-- into: Get-CimInstance Win32_Processor | Select-Object -ExpandProperty CurrentClockSpeed; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>部分</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-CimInstance Win32_Processor</code></td><td>プロセッサの情報を取得する</td></tr>
+        <tr><td><code>Select-Object -ExpandProperty CurrentClockSpeed</code></td><td><code>CurrentClockSpeed</code>(現在のクロック)の値だけを取り出す</td></tr>
+    </tbody>
+</table>
+
+<!-- into: Get-CimInstance; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-CimInstance Win32_Processor</code></td><td>プロセッサの情報</td></tr>
+        <tr><td><code>Get-CimInstance Win32_OperatingSystem</code></td><td>OSの情報</td></tr>
+    </tbody>
+</table>
+
+<!-- into: Get-CimInstance; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-ClassName [クラス名]</code></td><td>取得するクラスを指定する(クラス名だけを最初に書いてもよい)</td></tr>
+        <tr><td><code>-Filter "[条件]"</code></td><td>条件に合うものだけ取得する</td></tr>
+        <tr><td><code>-Property [名前]</code></td><td>取得するプロパティを指定する</td></tr>
+    </tbody>
+</table>
+
+<!-- into: Select-Object; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-CimInstance Win32_Processor | Select-Object -Property Name</code></td><td>プロセッサの名前をプロパティとして取り出す</td></tr>
+        <tr><td><code>Get-CimInstance Win32_Processor | Select-Object -ExpandProperty Name</code></td><td>プロセッサの名前を値として取り出す</td></tr>
+    </tbody>
+</table>
+
+<!-- into: Select-Object; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-Property [名前]</code></td><td>指定したプロパティだけを取り出す</td></tr>
+        <tr><td><code>-ExpandProperty [名前]</code></td><td>指定したプロパティの値そのものを取り出す(オブジェクトではなく値になる)</td></tr>
+        <tr><td><code>-First [数]</code> / <code>-Last [数]</code></td><td>先頭 / 末尾の指定した数だけ取り出す</td></tr>
+    </tbody>
+</table>
+
+
+
+<!-- into: |; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-Process | Sort-Object CPU -Descending | Select-Object -First 5</code></td><td>CPU 時間の多い上位5プロセスを表示する(3つのコマンドをつなぐ)</td></tr>
+        <tr><td><code>Get-Service | Where-Object { $_.Status -eq 'Running' }</code></td><td>実行中のサービスだけを取り出す</td></tr>
+        <tr><td><code>Get-PnpDevice -PresentOnly | Where-Object { $_.InstanceId -match '^USB' }</code></td><td>接続中のデバイスから、USB のものだけを取り出す</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: |; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>A | B</code></td><td>A の出力(オブジェクト)を、B の入力に渡す</td></tr>
+        <tr><td><code>A | B | C</code></td><td>続けてつなげる(A → B → C の順に渡す)</td></tr>
+        <tr><td><code>A | Select-Object [プロパティ名]</code></td><td>渡されたオブジェクトから、必要なプロパティだけ取り出す</td></tr>
+        <tr><td><code>A | Get-Member</code></td><td>渡されるオブジェクトの、プロパティ・メソッドの一覧を表示する(<code>$_.[プロパティ名]</code> に何が書けるか調べるとき)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: &&; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>mkdir [フォルダ] &amp;&amp; cd [フォルダ]</code></td><td>フォルダが作れたときだけ、移動する</td></tr>
+        <tr><td><code>Get-Item [ファイル] &amp;&amp; Write-Host found</code></td><td>ファイルがあるときだけ、<code>found</code> を表示する</td></tr>
+        <tr><td><code>Get-Date &amp;&amp; Get-Location</code></td><td>1つ目が成功したら、2つ目も実行する</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: &&; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>A &amp;&amp; B</code></td><td>A が成功したら B を実行する<br>A が失敗したら B は実行しない</td></tr>
+        <tr><td><code>A &amp;&amp; B &amp;&amp; C</code></td><td>左から順に、成功している間だけ実行する(途中で失敗したら、そこで止まる)</td></tr>
+        <tr><td><code>A &amp;&amp; B || C</code></td><td>A と B が成功したら終わり<br>A が失敗したとき(B が失敗したときも)C を実行する</td></tr>
+        <tr><td><code>$?</code></td><td>直前のコマンドの成否(<code>True</code> が成功、<code>False</code> が失敗)</td></tr>
+        <tr><td><code>$LASTEXITCODE</code></td><td>直前に実行した外部プログラム(<code>ping.exe</code> など)の終了コード(<code>0</code> が成功)</td></tr>
+        <tr><td><code>Test-Path</code></td><td>ないときもエラーにならず、<code>False</code> を返すだけ(成功扱い)なので、<code>&amp;&amp;</code> の条件には向かない(<code>if</code> を使う)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: ||; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-Content a.txt || Get-Content b.txt</code></td><td>1つ目が失敗したら(ファイルがなければ)、2つ目を試す</td></tr>
+        <tr><td><code>Get-Item [ファイル] || Write-Host 'なし'</code></td><td>ファイルがなくてエラーになったときだけ、<code>なし</code> を表示する</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: ||; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>A || B</code></td><td>A が失敗したら B を実行する<br>A が成功したら B は実行しない</td></tr>
+        <tr><td><code>A || B || C</code></td><td>左から順に、成功するまで試す</td></tr>
+        <tr><td><code>A &amp;&amp; B || C</code></td><td>A が成功したら B、失敗したら C(B が失敗したときも C が実行される)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: &; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>&amp; 'C:\Program Files\[フォルダ]\[実行ファイル]' --version</code></td><td>空白を含むパスのプログラムを実行する</td></tr>
+        <tr><td><code>$cmd = 'Get-Date'; &amp; $cmd</code></td><td>変数に入れた文字列を、コマンドとして実行する</td></tr>
+        <tr><td><code>Start-Sleep 10 &amp;</code></td><td>10秒待つコマンドを、バックグラウンドジョブとして実行する(PowerShell 7 以降)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: &; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>&amp; [パス]</code></td><td>パスのプログラム・スクリプトを実行する</td></tr>
+        <tr><td><code>&amp; $変数</code></td><td>変数に入った文字列を、コマンドとして実行する</td></tr>
+        <tr><td><code>コマンド &amp;</code></td><td>バックグラウンドジョブとして実行する(PowerShell 7 以降。ジョブ ID が表示される)</td></tr>
+        <tr><td><code>Get-Job</code></td><td>ジョブの一覧を表示する</td></tr>
+        <tr><td><code>Receive-Job [ID]</code></td><td>ジョブの結果を受け取る</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: >; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-Process &gt; process.txt</code></td><td>プロセスの一覧を、<code>process.txt</code> に保存する</td></tr>
+        <tr><td><code>Get-NetFirewallRule &gt; rules.txt</code></td><td>ファイアウォール規則の一覧を、ファイルに保存する</td></tr>
+        <tr><td><code>Get-Process &gt; $null</code></td><td>出力を、捨てる</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: >; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>A &gt; [ファイル]</code></td><td>通常の出力を、ファイルに書き込む<br><br>ファイルがなければ作る<br>あれば上書き</td></tr>
+        <tr><td><code>A 2&gt; [ファイル]</code></td><td>エラー出力を、ファイルに書き込む</td></tr>
+        <tr><td><code>A &gt; [ファイル] 2&gt;&amp;1</code></td><td>通常の出力とエラー出力を、同じファイルに書き込む</td></tr>
+        <tr><td><code>A &gt; $null</code></td><td>出力を捨てる(<code>$null</code> は、書き込んだものが消える特別な値)</td></tr>
+        <tr><td><code>A | Out-File [ファイル]</code></td><td><code>&gt;</code> と同じ働き(<code>-Encoding</code> で文字コード、<code>-Append</code> で追記を指定できる)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: >>; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-Date &gt;&gt; log.txt</code></td><td>現在の日時を、ファイルの末尾に追記する</td></tr>
+        <tr><td><code>Get-Process &gt;&gt; log.txt</code></td><td>プロセスの一覧を、ファイルの末尾に追記する</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: >>; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>A &gt;&gt; [ファイル]</code></td><td>通常の出力を、ファイルの末尾に追記する</td></tr>
+        <tr><td><code>A 2&gt;&gt; [ファイル]</code></td><td>エラー出力を、ファイルの末尾に追記する</td></tr>
+        <tr><td><code>A *&gt;&gt; [ファイル]</code></td><td>すべての出力を、ファイルの末尾に追記する</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: 2>&1; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-Item C:\nothing 2&gt;&amp;1</code></td><td>エラーも、通常の出力と同じ行き先にまとめる</td></tr>
+        <tr><td><code>Get-Item C:\nothing &gt; out.txt 2&gt;&amp;1</code></td><td>通常の出力もエラーも、同じファイルに保存する</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: 2>&1; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>A 2&gt;&amp;1</code></td><td>エラー出力を、通常の出力にまとめる(パイプの先でも、エラーを扱える)</td></tr>
+        <tr><td><code>A &gt; [ファイル] 2&gt;&amp;1</code></td><td>両方が、ファイルへ</td></tr>
+        <tr><td><code>A *&gt;&amp;1</code></td><td>すべての出力(警告・詳細・デバッグ・情報も)を、通常の出力にまとめる</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: -like; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>'Get-Process' -like 'Get-*'</code></td><td><code>True</code>(<code>*</code> は、任意の文字列)</td></tr>
+        <tr><td><code>'abc' -like 'a?c'</code></td><td><code>True</code>(<code>?</code> は、任意の1文字)</td></tr>
+        <tr><td><code>'ファイルとプリンターの共有 (エコー要求 - ICMPv4 受信)' -like 'エコー要求'</code></td><td><code>False</code>(ワイルドカードがないので、完全一致になる)</td></tr>
+        <tr><td><code>'ファイルとプリンターの共有 (エコー要求 - ICMPv4 受信)' -like '*エコー要求*'</code></td><td><code>True</code>(前後に <code>*</code> を付けると、部分一致になる)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: -like; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>ワイルドカード</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>*</code></td><td>0文字以上の、任意の文字列</td></tr>
+        <tr><td><code>?</code></td><td>任意の1文字</td></tr>
+        <tr><td><code>[abc]</code></td><td>かっこの中の、どれか1文字(<code>[a-c]</code> のように範囲も指定できる)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: -match; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>'USB\VID_8087&amp;PID_0026' -match '^USB'</code></td><td><code>True</code>(先頭が <code>USB</code>)</td></tr>
+        <tr><td><code>'USBSTOR\DISK' -match '^USB'</code></td><td><code>True</code>(<code>USBSTOR</code> も、先頭が <code>USB</code> なので一致する)</td></tr>
+        <tr><td><code>'USBSTOR\DISK' -match '^USB\\'</code></td><td><code>False</code>(<code>USB\</code> で始まるものだけ。<code>\</code> は、正規表現では <code>\\</code> と書く)</td></tr>
+        <tr><td><code>'abc123' -match '\d+'</code></td><td><code>True</code>(数字が1文字以上続く部分を含む)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: -match; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>正規表現</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>^</code></td><td>行頭</td></tr>
+        <tr><td><code>$</code></td><td>行末</td></tr>
+        <tr><td><code>.</code></td><td>任意の1文字</td></tr>
+        <tr><td><code>*</code></td><td>直前の文字の、0回以上の繰り返し</td></tr>
+        <tr><td><code>+</code></td><td>直前の文字の、1回以上の繰り返し</td></tr>
+        <tr><td><code>\d</code></td><td>数字</td></tr>
+        <tr><td><code>A|B</code></td><td>A か B のどちらか</td></tr>
+        <tr><td><code>[abc]</code></td><td>かっこの中の、どれか1文字</td></tr>
+        <tr><td><code>$Matches</code></td><td>一致した部分が入る変数(<code>-match</code> が真のときだけ設定される)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: $_; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-Service | Where-Object { $_.Status -eq 'Running' }</code></td><td><code>$_</code> は、サービス1つ1つ(<code>$_.Status</code> は、その状態)</td></tr>
+        <tr><td><code>Get-Process | ForEach-Object { $_.Name }</code></td><td>各プロセスの名前を、取り出す</td></tr>
+        <tr><td><code>1, 2, 3 | ForEach-Object { $_ * 2 }</code></td><td><code>2</code> <code>4</code> <code>6</code> を出力する(<code>$_</code> は、数値1つ1つ)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: $_; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>$_</code></td><td>処理中のオブジェクト全体</td></tr>
+        <tr><td><code>$_.[プロパティ名]</code></td><td>そのオブジェクトの、プロパティの値(例: <code>$_.InstanceId</code>)</td></tr>
+        <tr><td><code>$_.[メソッド名]()</code></td><td>そのオブジェクトの、メソッドを実行する</td></tr>
+        <tr><td><code>$PSItem</code></td><td><code>$_</code> と同じ</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: ls; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>ls</code></td><td>いまのフォルダの一覧を表示</td></tr>
+        <tr><td><code>ls [フォルダ]</code></td><td>指定したフォルダの一覧を表示</td></tr>
+        <tr><td><code>ls -Force</code></td><td>隠しファイルも含めて表示</td></tr>
+        <tr><td><code>ls -Recurse -Filter *.log</code></td><td>サブフォルダも含め、<code>.log</code> のファイルを探す</td></tr>
+        <tr><td><code>ls -Name</code></td><td>名前だけを表示</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: ls; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-Path [パス]</code></td><td>対象のフォルダ(<code>-Path</code> を省略して、先頭に書いてもよい)</td></tr>
+        <tr><td><code>-Force</code></td><td>隠しファイル・システムファイルも表示する(bash の <code>-a</code>)</td></tr>
+        <tr><td><code>-Recurse</code></td><td>フォルダの中も、すべて表示する(bash の <code>-R</code>)</td></tr>
+        <tr><td><code>-Filter [パターン]</code></td><td>名前が、パターン(<code>*.log</code> など)に合うものだけ表示する</td></tr>
+        <tr><td><code>-Name</code></td><td>名前だけを表示する</td></tr>
+        <tr><td><code>-File</code></td><td>ファイルだけを表示する</td></tr>
+        <tr><td><code>-Directory</code></td><td>フォルダだけを表示する</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: ls; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>別名</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>ls</code> <code>dir</code> <code>gci</code></td><td>どれも <code>Get-ChildItem</code> の別名(<code>cmd</code> の <code>dir /s</code> のようなオプションは使えない)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Where-Object; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-Service | Where-Object { $_.Status -eq 'Running' }</code></td><td>実行中のサービスだけを取り出す</td></tr>
+        <tr><td><code>Get-Process | Where-Object { $_.CPU -gt 100 }</code></td><td>CPU 時間が100秒を超えるプロセスだけを取り出す</td></tr>
+        <tr><td><code>Get-PnpDevice | Where-Object { $_.InstanceId -match '^USB' }</code></td><td>InstanceId が <code>USB</code> で始まるデバイスだけを取り出す</td></tr>
+        <tr><td><code>Get-Service | Where-Object Status -eq Running</code></td><td>簡易構文で、同じ結果にする</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Where-Object; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Where-Object { $_.[プロパティ名] -[演算子] [値] }</code></td><td>標準の書き方(<code>{ }</code> の中が真になったものだけが残る)</td></tr>
+        <tr><td><code>Where-Object [プロパティ名] -[演算子] [値]</code></td><td>簡易構文(条件が1つのとき、<code>{ }</code> と <code>$_.</code> を省略できる)</td></tr>
+        <tr><td><code>?</code> <code>where</code></td><td>どちらも <code>Where-Object</code> の別名</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Get-PnpDevice; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-PnpDevice -PresentOnly</code></td><td>現在接続中のデバイスの一覧</td></tr>
+        <tr><td><code>Get-PnpDevice -Class USB</code></td><td>クラスが <code>USB</code> のデバイスの一覧</td></tr>
+        <tr><td><code>Get-PnpDevice -PresentOnly | Select-Object Status, Class, FriendlyName, InstanceId</code></td><td>表示する項目を絞る</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Get-PnpDevice; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-PresentOnly</code></td><td>現在接続中のデバイスだけを取得する</td></tr>
+        <tr><td><code>-Class [クラス名]</code></td><td>デバイスのクラス(<code>USB</code> <code>Net</code> <code>Bluetooth</code> など)で絞る</td></tr>
+        <tr><td><code>-FriendlyName [名前]</code></td><td>表示名で絞る(<code>*</code> が使える)</td></tr>
+        <tr><td><code>-Status [状態]</code></td><td>状態(<code>OK</code> <code>Error</code> <code>Unknown</code>)で絞る</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Get-PnpDevice -PresentOnly | Where-Object { $_.InstanceId -match '^USB' }; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>部分</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-PnpDevice -PresentOnly</code></td><td>現在接続中のデバイスを取得する</td></tr>
+        <tr><td><code>Where-Object { … }</code></td><td><code>{ }</code> の中が真になるデバイスだけを残す</td></tr>
+        <tr><td><code>$_.InstanceId</code></td><td>デバイスの ID(<code>USB\VID_xxxx&amp;PID_xxxx\…</code> のような文字列)</td></tr>
+        <tr><td><code>-match '^USB'</code></td><td><code>InstanceId</code> が <code>USB</code> で始まるか調べる(正規表現)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Get-PnpDevice -PresentOnly | Where-Object { $_.InstanceId -match '^USB' }; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>InstanceId の先頭</th><th>デバイス</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>USB\VID_xxxx&amp;PID_xxxx\…</code></td><td>USB デバイス本体(<code>VID</code> はメーカー、<code>PID</code> は製品の番号)</td></tr>
+        <tr><td><code>USB\ROOT_HUB…</code></td><td>USB のルートハブ</td></tr>
+        <tr><td><code>USBSTOR\…</code></td><td>USB ストレージ(USB メモリなど)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Test-NetConnection; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Test-NetConnection [IPアドレス/ドメイン名]</code></td><td>ping(ICMP)で、疎通を確認する</td></tr>
+        <tr><td><code>Test-NetConnection [IPアドレス/ドメイン名] -Port 5201</code></td><td>指定したポートへの、TCP 接続を確認する(<code>-ComputerName</code> は省略できる)</td></tr>
+        <tr><td><code>Test-NetConnection [IPアドレス/ドメイン名] -Port 443 -InformationLevel Quiet</code></td><td>結果を <code>True</code> / <code>False</code> だけで返す</td></tr>
+        <tr><td><code>Test-NetConnection [IPアドレス/ドメイン名] -TraceRoute</code></td><td>相手までの経路も調べる</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Test-NetConnection; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-ComputerName [名前]</code></td><td>相手の IP アドレス・ドメイン名(<code>-RemoteAddress</code> と同じ)</td></tr>
+        <tr><td><code>-Port [番号]</code></td><td>TCP で接続を確認するポート番号(省略すると、ping で確認する)</td></tr>
+        <tr><td><code>-CommonTCPPort [名前]</code></td><td>よく使うポートを、名前(<code>HTTP</code> <code>RDP</code> <code>SMB</code> <code>WINRM</code>)で指定する</td></tr>
+        <tr><td><code>-InformationLevel [レベル]</code></td><td><code>Quiet</code> は <code>True</code> / <code>False</code> だけ、<code>Detailed</code> は詳細を返す</td></tr>
+        <tr><td><code>-TraceRoute</code></td><td>相手までの経路を調べる</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Test-NetConnection -ComputerName [IPアドレス/ドメイン名] -port [ポート番号]; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>出力の項目</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>ComputerName</code></td><td>確認した相手の名前</td></tr>
+        <tr><td><code>RemoteAddress</code></td><td>相手の IP アドレス</td></tr>
+        <tr><td><code>RemotePort</code></td><td>確認したポート番号</td></tr>
+        <tr><td><code>InterfaceAlias</code></td><td>使われた、自端末のネットワークインターフェース</td></tr>
+        <tr><td><code>SourceAddress</code></td><td>自端末の IP アドレス</td></tr>
+        <tr><td><code>TcpTestSucceeded</code></td><td><code>True</code> なら、ポートに接続できた</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Get-NetFirewallRule; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-NetFirewallRule -DisplayName 'iperf3*'</code></td><td>表示名が <code>iperf3</code> で始まる規則を探す</td></tr>
+        <tr><td><code>Get-NetFirewallRule -Direction Inbound -Enabled True</code></td><td>有効な、受信の規則の一覧</td></tr>
+        <tr><td><code>Get-NetFirewallRule | Select-Object DisplayName, Enabled, Direction, Action</code></td><td>表示する項目を絞る</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Get-NetFirewallRule; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-DisplayName [名前]</code></td><td>表示名で絞る(<code>*</code> が使える)</td></tr>
+        <tr><td><code>-Enabled [True/False]</code></td><td>有効(<code>True</code>)・無効(<code>False</code>)で絞る</td></tr>
+        <tr><td><code>-Direction [Inbound/Outbound]</code></td><td>受信(<code>Inbound</code>)・送信(<code>Outbound</code>)で絞る</td></tr>
+        <tr><td><code>-Action [Allow/Block]</code></td><td>許可(<code>Allow</code>)・遮断(<code>Block</code>)で絞る</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: New-NetFirewallRule; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>New-NetFirewallRule -DisplayName 'iperf3 UDP' -Direction Inbound -Protocol UDP -LocalPort 5201 -Action Allow</code></td><td>UDP 5201 への受信を許可する</td></tr>
+        <tr><td><code>Remove-NetFirewallRule -DisplayName 'iperf3 UDP'</code></td><td>作った規則を消す</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: New-NetFirewallRule; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-DisplayName [名前]</code></td><td>規則の表示名(必須)</td></tr>
+        <tr><td><code>-Direction [Inbound/Outbound]</code></td><td>受信(外から自端末へ)・送信(自端末から外へ)</td></tr>
+        <tr><td><code>-Protocol [プロトコル]</code></td><td><code>TCP</code> <code>UDP</code> <code>ICMPv4</code> <code>ICMPv6</code> など</td></tr>
+        <tr><td><code>-LocalPort [番号]</code></td><td>自端末側のポート番号</td></tr>
+        <tr><td><code>-RemoteAddress [アドレス]</code></td><td>相手の IP アドレスで絞る</td></tr>
+        <tr><td><code>-Program [パス]</code></td><td>プログラムで絞る</td></tr>
+        <tr><td><code>-Action [Allow/Block]</code></td><td>許可(<code>Allow</code>)・遮断(<code>Block</code>)</td></tr>
+        <tr><td><code>-Profile [プロファイル]</code></td><td>適用するネットワークの種類(<code>Any</code> <code>Domain</code> <code>Private</code> <code>Public</code>)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: New-NetFirewallRule -DisplayName 'iperf3 TCP' -Direction Inbound -Protocol TCP -LocalPort 5201 -Action Allow -Profile Any; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>部分</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-DisplayName 'iperf3 TCP'</code></td><td>規則の表示名</td></tr>
+        <tr><td><code>-Direction Inbound</code></td><td>受信(外から自端末への通信)</td></tr>
+        <tr><td><code>-Protocol TCP</code></td><td>TCP の通信</td></tr>
+        <tr><td><code>-LocalPort 5201</code></td><td>自端末側のポート番号(iperf3 サーバの既定)</td></tr>
+        <tr><td><code>-Action Allow</code></td><td>許可する</td></tr>
+        <tr><td><code>-Profile Any</code></td><td>すべてのネットワークの種類(ドメイン・プライベート・パブリック)に適用する</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Enable-NetFirewallRule; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Enable-NetFirewallRule -DisplayName 'iperf3 TCP'</code></td><td>表示名で指定した規則を、有効にする</td></tr>
+        <tr><td><code>Get-NetFirewallRule -DisplayName 'iperf3*' | Enable-NetFirewallRule</code></td><td>探した規則を、パイプで渡して有効にする</td></tr>
+        <tr><td><code>Disable-NetFirewallRule -DisplayName 'iperf3 TCP'</code></td><td>規則を、無効にする</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Enable-NetFirewallRule; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-DisplayName [名前]</code></td><td>有効にする規則の表示名</td></tr>
+        <tr><td><code>-Name [名前]</code></td><td>有効にする規則の内部名(<code>Get-NetFirewallRule</code> の <code>Name</code>)</td></tr>
+        <tr><td>パイプ</td><td><code>Get-NetFirewallRule</code> の結果を、パイプで渡せる</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Get-NetFirewallRule | Where-Object { $_.DisplayName -like 'エコー要求' } | Enable-NetFirewallRule; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>部分</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-NetFirewallRule</code></td><td>ファイアウォール規則を、すべて取得する</td></tr>
+        <tr><td><code>Where-Object { … }</code></td><td><code>{ }</code> の中が真になる規則だけを残す</td></tr>
+        <tr><td><code>$_.DisplayName -like 'エコー要求'</code></td><td>表示名が <code>エコー要求</code> と等しいか調べる(ワイルドカードがないので、完全一致)</td></tr>
+        <tr><td><code>Enable-NetFirewallRule</code></td><td>渡された規則を、有効にする</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Get-NetFirewallRule | Where-Object { $_.DisplayName -like 'エコー要求' } | Enable-NetFirewallRule; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-NetFirewallRule | Where-Object { $_.DisplayName -like '*エコー要求*' } | Enable-NetFirewallRule</code></td><td>表示名に <code>エコー要求</code> を含む規則を、すべて有効にする(ICMPv4・ICMPv6 など、複数が一致する)</td></tr>
+        <tr><td><code>Get-NetFirewallRule | Where-Object { $_.DisplayName -like '*エコー要求*' } | Select-Object DisplayName, Enabled</code></td><td>有効にする前に、対象の規則と状態を確認する</td></tr>
+    </tbody>
+</table>
