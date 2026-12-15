@@ -275,5 +275,9 @@
     {
         "href" : "/html/tips/server/vnc.html",
         "word" : ["vnc", "rdp", "sunshine", "moonlight"]
+    },
+    {
+        "href" : "/html/tips/windows/ps1.html",
+        "word" : ["powershell", "pwsh", "ps1"]
     }
 ]

@@ -8,6 +8,10 @@ class WindowsTipsModel {
             {
                 "page" : 2,
                 "href" : "/html/tips/windows/wsl.html"
+            },
+            {
+                "page" : 3,
+                "href" : "/html/tips/windows/ps1.html"
             }
         ]
 

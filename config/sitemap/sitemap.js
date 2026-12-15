@@ -148,6 +148,10 @@ let sitemap = [
         "word" : ["msquic"]
     },
     {
+        "href" : "/html/tips/windows/ps1.html",
+        "word" : ["powershell", "pwsh", "ps1"]
+    },
+    {
         "href" : "/html/about/security/security.html",
         "word" : ["security", "cyberattack", "tls", "auth"]
     },

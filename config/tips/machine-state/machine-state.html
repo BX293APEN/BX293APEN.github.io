@@ -80,8 +80,8 @@
             <div class="me-1">分類</div>
             <div>
                 <div class="pb-4">
-                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="汎用コマンド">汎用コマンド <span class="badge text-bg-light">51</span></button>
-                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="演算子">演算子 <span class="badge text-bg-light">16</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理 <span class="badge text-bg-light">14</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="計算・出力">計算・出力 <span class="badge text-bg-light">2</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="制御構文">制御構文 <span class="badge text-bg-light">3</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="ファイル・フォルダ操作">ファイル・フォルダ操作 <span class="badge text-bg-light">8</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="ユーザー・権限">ユーザー・権限 <span class="badge text-bg-light">8</span></button></div></div>
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="汎用コマンド">汎用コマンド <span class="badge text-bg-light">53</span></button>
+                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="演算子">演算子 <span class="badge text-bg-light">18</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理 <span class="badge text-bg-light">14</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="計算・出力">計算・出力 <span class="badge text-bg-light">2</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="制御構文">制御構文 <span class="badge text-bg-light">3</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="ファイル・フォルダ操作">ファイル・フォルダ操作 <span class="badge text-bg-light">8</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="ユーザー・権限">ユーザー・権限 <span class="badge text-bg-light">8</span></button></div></div>
                 </div>
                 <div class="pb-4">
                     <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="システム">システム <span class="badge text-bg-light">9</span></button>
@@ -482,6 +482,18 @@
         <tr><td><code>f="my file.txt"; ls "$f"</code></td><td>空白を含む値も、1つの引数として渡す(囲まないと2つに分かれる)</td></tr>
     </tbody>
 </table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|演算子">
+                    <th scope="row" class="name"><pre><code class="language-bash">#</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button></div></th>
+                    <td>コメント: この記号から行末までは、実行されない</td>
+                    <td>単語の先頭にあるときだけコメントになる(<code>echo a#b</code> は <code>a#b</code> と表示される)<br><code>'…'</code> <code>"…"</code> の中の <code>#</code> は、ただの文字<br>複数行をまとめてコメントにする専用の記号はない</td>
+                    <td><code>echo a # b</code></td>
+                </tr>
+                <tr data-tags="汎用コマンド|演算子">
+                    <th scope="row" class="name"><pre><code class="language-bash">#!</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button></div></th>
+                    <td>シェバン: スクリプトの1行目に書いて、そのスクリプトを実行するプログラムを指定する</td>
+                    <td><code>#!/bin/bash</code> のように、プログラムのパスを続ける<br><code>#!/usr/bin/env bash</code> なら、<code>PATH</code> から <code>bash</code> を探す<br>実行権限を付けて <code>./スクリプト</code> で実行するときに使われる(<code>bash スクリプト</code> で実行するときは、ただのコメント扱い)<br>必ず<b>1行目の先頭</b>に書く</td>
+                    <td><code>#!/bin/bash</code></td>
                 </tr>
                 <tr data-tags="汎用コマンド|演算子">
                     <th scope="row" class="name"><pre><code class="language-bash">$</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button></div></th>

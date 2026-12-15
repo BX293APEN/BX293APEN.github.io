@@ -623,3 +623,514 @@
         <tr><td><code>Get-NetFirewallRule | Where-Object { $_.DisplayName -like '*エコー要求*' } | Select-Object DisplayName, Enabled</code></td><td>有効にする前に、対象の規則と状態を確認する</td></tr>
     </tbody>
 </table>
+<!-- into: Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>値</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Restricted</code></td><td>スクリプトは一切実行できない(Windows 10/11 の初期設定)</td></tr>
+        <tr><td><code>AllSigned</code></td><td>署名のあるスクリプトだけ実行できる</td></tr>
+        <tr><td><code>RemoteSigned</code></td><td>自分で書いたものは実行でき、ダウンロードしたものは署名が必要(Windows Server の初期設定)</td></tr>
+        <tr><td><code>Unrestricted</code></td><td>すべて実行できる(ダウンロードしたものは、確認が出る)</td></tr>
+        <tr><td><code>Bypass</code></td><td>すべて実行でき、確認も出ない</td></tr>
+        <tr><td><code>-Scope CurrentUser</code></td><td>自分のユーザーだけに適用する(管理者権限が不要)</td></tr>
+        <tr><td><code>-Scope Process</code></td><td>いまのウィンドウだけに適用する(閉じると元に戻る)</td></tr>
+        <tr><td><code>-Scope LocalMachine</code></td><td>このコンピューター全体に適用する(管理者権限が必要)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser</code></td><td>ps1 を実行できるようにする(最初に1回)</td></tr>
+        <tr><td><code>Get-ExecutionPolicy</code></td><td>いま効いている設定を確認する</td></tr>
+        <tr><td><code>Set-ExecutionPolicy -ExecutionPolicy Restricted -Scope CurrentUser</code></td><td>元(実行不可)に戻す</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: .\[ファイル名].ps1; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>.\setup.ps1</code></td><td>今いるフォルダの <code>setup.ps1</code> を実行する</td></tr>
+        <tr><td><code>.\setup.ps1 -Name test</code></td><td>引数(<code>-Name</code>)を渡して実行する</td></tr>
+        <tr><td><code>&amp; 'C:\my tools\setup.ps1'</code></td><td>空白を含むパスのスクリプトを実行する</td></tr>
+        <tr><td><code>. .\setup.ps1</code></td><td>ドット読み込み: スクリプト内の変数・関数を、いまのウィンドウに残す</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Get-Help; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-Help Get-Process</code></td><td><code>Get-Process</code> の説明</td></tr>
+        <tr><td><code>Get-Help Get-Process -Examples</code></td><td>使用例だけを表示する</td></tr>
+        <tr><td><code>Get-Help Get-Process -Full</code></td><td>すべての情報(引数の詳細を含む)を表示する</td></tr>
+        <tr><td><code>Get-Help *firewall*</code></td><td>名前に <code>firewall</code> を含むヘルプを探す</td></tr>
+        <tr><td><code>Get-Process -?</code></td><td><code>-?</code> でも、同じヘルプが出る</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Get-Command; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-Command *firewall*</code></td><td>名前に <code>firewall</code> を含むコマンドを探す</td></tr>
+        <tr><td><code>Get-Command -Module NetTCPIP</code></td><td>ネットワーク関係のモジュールの、コマンド一覧</td></tr>
+        <tr><td><code>Get-Command git</code></td><td><code>git</code> の場所を調べる(bash の <code>which git</code>)</td></tr>
+        <tr><td><code>Get-Verb</code></td><td>コマンドの先頭(動詞)に使える語の一覧</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: if; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>if ($x -gt 5) { 'big' } elseif ($x -eq 5) { 'five' } else { 'small' }</code></td><td><code>$x</code> の大きさによって、表示を変える</td></tr>
+        <tr><td><code>if (Test-Path [ファイル]) { 'ある' } else { 'ない' }</code></td><td>ファイルの有無を調べる</td></tr>
+        <tr><td><code>if (-not (Test-Path [フォルダ])) { New-Item [フォルダ] -ItemType Directory }</code></td><td>なければ作る</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: foreach; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>foreach ($f in Get-ChildItem *.log) { $f.Name }</code></td><td><code>.log</code> のファイルの名前を、1つずつ表示する</td></tr>
+        <tr><td><code>foreach ($i in 1..3) { "No.$i" }</code></td><td><code>No.1</code> <code>No.2</code> <code>No.3</code> を表示する</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: for; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>for ($i = 0; $i -lt 3; $i++) { $i }</code></td><td><code>0</code> <code>1</code> <code>2</code> を表示する</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: while; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>while ($true) { Get-Date; Start-Sleep 1 }</code></td><td>1秒ごとに、日時を表示し続ける(<code>Ctrl+C</code> で止める)</td></tr>
+        <tr><td><code>$i = 0; do { $i++ } while ($i -lt 3)</code></td><td>最初に1回実行してから、条件を調べる</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: switch; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>switch ($x) { 1 { 'one' } 2 { 'two' } default { 'other' } }</code></td><td><code>$x</code> の値で処理を分ける</td></tr>
+        <tr><td><code>switch -Wildcard ($name) { 'a*' { 'a で始まる' } }</code></td><td>ワイルドカードで分ける</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: try; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>try { Get-Item C:\nothing -ErrorAction Stop } catch { $_.Exception.Message }</code></td><td>エラーを捕まえて、メッセージを表示する</td></tr>
+        <tr><td><code>try { … } catch { … } finally { … }</code></td><td><code>finally</code> は、エラーの有無にかかわらず最後に実行される</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: function; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>function Say { param($n) "Hi $n" }</code></td><td>関数を定義する(<code>param</code> が引数)</td></tr>
+        <tr><td><code>Say -n Taro</code> / <code>Say Taro</code></td><td>呼び出す(引数名は省略できる)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Get-Content; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-Path [パス]</code></td><td>読むファイル(先頭に、<code>-Path</code> を省略して書いてもよい)</td></tr>
+        <tr><td><code>-TotalCount [数]</code></td><td>先頭から、指定した行数だけ読む(<code>-First</code> <code>-Head</code> も同じ)</td></tr>
+        <tr><td><code>-Tail [数]</code></td><td>末尾から、指定した行数だけ読む</td></tr>
+        <tr><td><code>-Wait</code></td><td>追記を待ち続ける(<code>Ctrl+C</code> で止める)</td></tr>
+        <tr><td><code>-Raw</code></td><td>改行を含めた、1つの文字列として読む</td></tr>
+        <tr><td><code>-Encoding [名前]</code></td><td>文字コード(<code>UTF8</code> <code>Default</code> <code>Unicode</code> など)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Select-String; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Select-String -Path .\a.log -Pattern 'error'</code></td><td><code>a.log</code> から、<code>error</code> を含む行を探す</td></tr>
+        <tr><td><code>Select-String -Path .\*.log -Pattern 'error' -CaseSensitive</code></td><td>大文字・小文字を区別する</td></tr>
+        <tr><td><code>Select-String -Path .\a.log -Pattern 'ok' -NotMatch</code></td><td><code>ok</code> を含まない行を探す(<code>grep -v</code>)</td></tr>
+        <tr><td><code>Select-String -Path .\a.log -Pattern 'error' -Context 2,2</code></td><td>前後2行も表示する(<code>grep -C 2</code>)</td></tr>
+        <tr><td><code>'abc' | Select-String 'b'</code></td><td>パイプで渡した文字列からも探せる</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Select-String; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-Pattern [正規表現]</code></td><td>探す文字列(正規表現)</td></tr>
+        <tr><td><code>-SimpleMatch</code></td><td>正規表現ではなく、そのままの文字列として探す</td></tr>
+        <tr><td><code>-CaseSensitive</code></td><td>大文字・小文字を区別する</td></tr>
+        <tr><td><code>-NotMatch</code></td><td>合わない行を取り出す</td></tr>
+        <tr><td><code>-Context [前],[後]</code></td><td>前後の行も表示する</td></tr>
+        <tr><td><code>-List</code></td><td>1つのファイルで、最初に一致した行だけ</td></tr>
+        <tr><td><code>.Line</code> / <code>.LineNumber</code> / <code>.Filename</code></td><td>結果のオブジェクトから、行の内容・行番号・ファイル名を取り出す</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Sort-Object; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-Process | Sort-Object CPU -Descending</code></td><td>CPU時間の多い順に並べる</td></tr>
+        <tr><td><code>Get-Content a.txt | Sort-Object -Unique</code></td><td>並べ替えて、重複を除く(<code>sort -u</code>)</td></tr>
+        <tr><td><code>Get-ChildItem | Sort-Object Length, Name</code></td><td>サイズ、同じなら名前の順に並べる</td></tr>
+        <tr><td><code>1, 10, 2 | Sort-Object</code></td><td><code>1</code> <code>2</code> <code>10</code> の順に並ぶ(数値として)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Measure-Object; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-ChildItem | Measure-Object</code></td><td>ファイル・フォルダの数(<code>Count</code>)</td></tr>
+        <tr><td><code>Get-ChildItem -File | Measure-Object -Property Length -Sum</code></td><td>ファイルの合計サイズ(バイト)</td></tr>
+        <tr><td><code>1, 2, 3 | Measure-Object -Average -Maximum -Minimum</code></td><td>平均・最大・最小</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: ForEach-Object; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-Process | ForEach-Object { $_.Name }</code></td><td>各プロセスの名前を取り出す</td></tr>
+        <tr><td><code>1..3 | ForEach-Object { $_ * 10 }</code></td><td><code>10</code> <code>20</code> <code>30</code></td></tr>
+        <tr><td><code>Get-ChildItem *.txt | ForEach-Object { Rename-Item $_ ($_.BaseName + '.bak') }</code></td><td>拡張子を <code>.bak</code> に変える(<code>-WhatIf</code> で確認してから)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Format-Table; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-Process | Format-Table Name, Id, CPU -AutoSize</code></td><td>表示する列を選んで、表にする</td></tr>
+        <tr><td><code>Get-Service | Format-Table -Wrap</code></td><td>長い値を折り返して表示する</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Export-Csv; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-Process | Select-Object Name, Id | Export-Csv -Path p.csv -NoTypeInformation -Encoding UTF8</code></td><td>プロセスの名前と ID を、CSV に書き出す</td></tr>
+        <tr><td><code>Import-Csv p.csv</code></td><td>CSV を読み込む(1行が1つのオブジェクトになる)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Copy-Item; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Copy-Item a.txt b.txt</code></td><td>ファイルをコピーする</td></tr>
+        <tr><td><code>Copy-Item a.txt D:\backup\</code></td><td>別のフォルダへコピーする</td></tr>
+        <tr><td><code>Copy-Item .\src .\dst -Recurse</code></td><td>フォルダを、中身ごとコピーする</td></tr>
+        <tr><td><code>Copy-Item a.txt b.txt -WhatIf</code></td><td>実行せずに、何が起きるか確認する</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Move-Item; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Move-Item a.txt D:\work\</code></td><td>ファイルを別のフォルダへ移動する</td></tr>
+        <tr><td><code>Move-Item a.txt b.txt -Force</code></td><td>同名のファイルがあっても、上書きして移動する</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Remove-Item; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Remove-Item a.txt</code></td><td>ファイルを削除する</td></tr>
+        <tr><td><code>Remove-Item .\*.tmp -WhatIf</code></td><td>消す対象だけを確認する(実際には消さない)</td></tr>
+        <tr><td><code>Remove-Item .\old -Recurse -Force</code></td><td>フォルダを、中身ごと削除する(元に戻せない)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Remove-Item; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-Recurse</code></td><td>フォルダの中身も、すべて削除する</td></tr>
+        <tr><td><code>-Force</code></td><td>隠しファイル・読み取り専用のファイルも削除する</td></tr>
+        <tr><td><code>-WhatIf</code></td><td>実際には削除せずに、対象だけを表示する</td></tr>
+        <tr><td><code>-Confirm</code></td><td>1つずつ確認する</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Get-Process; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-Name [名前]</code></td><td>プロセス名で絞る(ワイルドカード可)</td></tr>
+        <tr><td><code>-Id [PID]</code></td><td>PID で絞る</td></tr>
+        <tr><td><code>-IncludeUserName</code></td><td>所有者のユーザー名も表示する(管理者として実行した PowerShell が必要)</td></tr>
+        <tr><td><code>.CPU</code></td><td>累計 CPU 時間(秒)</td></tr>
+        <tr><td><code>.WorkingSet</code></td><td>使用中の物理メモリ(バイト)</td></tr>
+        <tr><td><code>.StartTime</code></td><td>起動した日時</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Stop-Process; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Stop-Process -Id 1234</code></td><td>PID を指定して終了する</td></tr>
+        <tr><td><code>Stop-Process -Name notepad</code></td><td><code>notepad</code> をすべて終了する</td></tr>
+        <tr><td><code>Stop-Process -Name notepad -WhatIf</code></td><td>終了する対象だけを確認する</td></tr>
+        <tr><td><code>Get-Process notepad | Stop-Process</code></td><td>パイプでも渡せる</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Get-NetTCPConnection; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-State [状態]</code></td><td><code>Listen</code> <code>Established</code> <code>TimeWait</code> など</td></tr>
+        <tr><td><code>-LocalPort [番号]</code></td><td>自端末のポートで絞る</td></tr>
+        <tr><td><code>-RemotePort [番号]</code></td><td>相手のポートで絞る</td></tr>
+        <tr><td><code>-OwningProcess [PID]</code></td><td>プロセスで絞る</td></tr>
+        <tr><td><code>-RemoteAddress [IP]</code></td><td>相手の IP アドレスで絞る</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Get-Service; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-Name [名前]</code></td><td>サービス名で絞る(ワイルドカード可)</td></tr>
+        <tr><td><code>-DisplayName [名前]</code></td><td>表示名で絞る</td></tr>
+        <tr><td><code>Status</code></td><td><code>Running</code>(実行中)・<code>Stopped</code>(停止)</td></tr>
+        <tr><td><code>StartType</code></td><td><code>Automatic</code>(自動)・<code>Manual</code>(手動)・<code>Disabled</code>(無効)</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Get-WinEvent -LogName System -MaxEvents 20; col: 備考 -->
+<table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-LogName [名前]</code></td><td>ログの名前(<code>System</code> <code>Application</code> <code>Security</code>)</td></tr>
+        <tr><td><code>-MaxEvents [数]</code></td><td>新しい順に、取得する件数</td></tr>
+        <tr><td><code>-FilterHashtable @{ … }</code></td><td><code>LogName</code> <code>Level</code> <code>ProviderName</code> <code>StartTime</code> などで絞る(速い)</td></tr>
+        <tr><td><code>.Message</code> / <code>.TimeCreated</code> / <code>.Id</code></td><td>イベントの内容・日時・ID</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Test-Connection [IPアドレス/ドメイン名]; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Test-Connection 8.8.8.8</code></td><td>4回 ping する</td></tr>
+        <tr><td><code>Test-Connection 8.8.8.8 -Count 1 -Quiet</code></td><td>1回だけ送り、<code>True</code> / <code>False</code> で返す</td></tr>
+        <tr><td><code>Test-Connection 192.168.0.1 -Count 2</code></td><td>ルーターに2回 ping する</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Get-Volume; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-Volume -DriveLetter C</code></td><td>C ドライブだけを表示する</td></tr>
+        <tr><td><code>Get-Volume | Where-Object { $_.SizeRemaining -lt 10GB }</code></td><td>空きが 10GB より少ないボリュームを探す</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Get-PSDrive -PSProvider FileSystem; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-PSDrive C</code></td><td>C ドライブの使用量・空き</td></tr>
+        <tr><td><code>(Get-PSDrive C).Free / 1GB</code></td><td>C ドライブの空き [GB]</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Get-Counter '\Processor(_Total)\% Processor Time'; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-Counter -ListSet Processor</code></td><td><code>Processor</code> に含まれるカウンターの名前を調べる</td></tr>
+        <tr><td><code>Get-Counter '\Processor(_Total)\% Processor Time' -SampleInterval 2 -MaxSamples 5</code></td><td>2秒ごとに5回測る</td></tr>
+        <tr><td><code>(Get-Counter '\Processor(_Total)\% Processor Time').CounterSamples.CookedValue</code></td><td>値だけを取り出す</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: New-LocalUser; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>New-LocalUser -Name test -Password (Read-Host -AsSecureString 'Password')</code></td><td>パスワードを入力して、ユーザーを作る</td></tr>
+        <tr><td><code>Add-LocalGroupMember -Group Users -Member test</code></td><td><code>Users</code> グループに追加する</td></tr>
+        <tr><td><code>Get-LocalUser test</code></td><td>作成を確認する</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: icacls; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>icacls .\a.txt</code></td><td>アクセス権を表示する</td></tr>
+        <tr><td><code>icacls .\a.txt /grant 'Everyone:(R)'</code></td><td>全員に、読み取りを許可する(<code>(R)</code> 読み取り・<code>(M)</code> 変更・<code>(F)</code> フルコントロール)</td></tr>
+        <tr><td><code>icacls .\a.txt /remove 'Everyone'</code></td><td>全員の許可を、取り消す</td></tr>
+        <tr><td><code>icacls .\dir /inheritance:r</code></td><td>親から引き継いだアクセス権を、解除する</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Get-ComputerInfo; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-ComputerInfo -Property OsName, OsVersion, CsProcessors</code></td><td>OS名・バージョン・CPU に絞る</td></tr>
+        <tr><td><code>(Get-ComputerInfo).CsTotalPhysicalMemory / 1GB</code></td><td>メモリの総量 [GB]</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Select-Object; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Get-Process | Select-Object -First 5 -Property Name, @{N='MB'; E={[math]::Round($_.WorkingSet / 1MB, 1)}}</code></td><td>計算プロパティ: <code>@{N=列名; E={計算式}}</code> で、新しい列を作る</td></tr>
+        <tr><td><code>Get-Process | Select-Object -Last 3</code></td><td>末尾の3件</td></tr>
+        <tr><td><code>Get-Process | Select-Object -Unique -Property Name</code></td><td>重複を除く</td></tr>
+    </tbody>
+</table>
+
+
+<!-- into: Start-Process; col: 使用例 -->
+<table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Start-Process notepad</code></td><td>メモ帳を起動する</td></tr>
+        <tr><td><code>Start-Process powershell -Verb RunAs</code></td><td>管理者として、PowerShell を起動する</td></tr>
+        <tr><td><code>Start-Process .\setup.exe -ArgumentList '/S' -Wait</code></td><td>引数を付けて起動し、終了まで待つ</td></tr>
+        <tr><td><code>Start-Process https://example.com</code></td><td>既定のブラウザで URL を開く</td></tr>
+    </tbody>
+</table>
+

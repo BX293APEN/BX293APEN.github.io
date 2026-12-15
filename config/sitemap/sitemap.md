@@ -1,6 +1,6 @@
 # sitemap
 
-`model/` 内の JS から抽出した href の一覧 (70 件)。
+`model/` 内の JS から抽出した href の一覧 (71 件)。
 
 | href | 出典 | キー名 | ページ |
 | --- | --- | --- | --- |
@@ -66,6 +66,7 @@
 | /html/tips/visualstudio.html | model/tips/tips.js:53 | visualstudioTip | 1 |
 | /html/tips/windows.html | model/tips/tips.js:82 | windowsTip | 1 |
 | /html/tips/windows.html | model/tips/windowsTips.js:6 | - | 1 |
+| /html/tips/windows/ps1.html | model/tips/windowsTips.js:14 | - | 3 |
 | /html/tips/windows/wsl.html | model/tips/windowsTips.js:10 | - | 2 |
 | https://code.visualstudio.com/ | model/download/index.js:12 | vscodeDL | - |
 | https://github.com/BX293APEN/Gentoo_Docker | model/tips/linuxMemoTips.js:39 | Gentoo | - |
