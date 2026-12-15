@@ -13,17 +13,61 @@
     </div>
 
     <div class="mb-2 pb-4">
+        <div class="pt-3 d-flex flex-wrap gap-2 align-items-center mb-1">
+            <label for="machine-state-listbox" class="me-1">コマンド</label>
+            <select id="machine-state-listbox" class="form-select form-select-sm w-auto">
+                <option value="">指定なし</option>
+                <option value="arch">arch</option>
+                <option value="awk">awk</option>
+                <option value="bc">bc</option>
+                <option value="busybox">busybox</option>
+                <option value="cat">cat</option>
+                <option value="df">df</option>
+                <option value="echo">echo</option>
+                <option value="ethtool">ethtool</option>
+                <option value="for">for</option>
+                <option value="free">free</option>
+                <option value="grep">grep</option>
+                <option value="head">head</option>
+                <option value="if">if</option>
+                <option value="ip">ip</option>
+                <option value="iw">iw</option>
+                <option value="less">less</option>
+                <option value="ls">ls</option>
+                <option value="lsb_release">lsb_release</option>
+                <option value="lsblk">lsblk</option>
+                <option value="lscpu">lscpu</option>
+                <option value="lspci">lspci</option>
+                <option value="lsusb">lsusb</option>
+                <option value="ps">ps</option>
+                <option value="sed">sed</option>
+                <option value="sort">sort</option>
+                <option value="ss">ss</option>
+                <option value="swapon">swapon</option>
+                <option value="tail">tail</option>
+                <option value="tc">tc</option>
+                <option value="tee">tee</option>
+                <option value="top">top</option>
+                <option value="uname">uname</option>
+                <option value="wc">wc</option>
+                <option value="while">while</option>
+            </select>
+        </div>
         
         <div class="pt-3">
             <div class="me-1">分類</div>
             <div>
                 <div class="pb-4">
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="汎用コマンド">汎用コマンド <span class="badge text-bg-light">32</span></button>
+                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="演算子">演算子 <span class="badge text-bg-light">16</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理 <span class="badge text-bg-light">11</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="計算・出力">計算・出力 <span class="badge text-bg-light">2</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="制御構文">制御構文 <span class="badge text-bg-light">3</span></button></div></div>
+                </div>
+                <div class="pb-4">
                     <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="システム">システム <span class="badge text-bg-light">9</span></button>
                     <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="概要">概要 <span class="badge text-bg-light">7</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="OS・カーネル">OS・カーネル <span class="badge text-bg-light">2</span></button></div></div>
                 </div>
                 <div class="pb-4">
-                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="CPU">CPU <span class="badge text-bg-light">12</span></button>
-                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="CPU情報">CPU情報 <span class="badge text-bg-light">3</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="周波数">周波数 <span class="badge text-bg-light">4</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="温度">温度 <span class="badge text-bg-light">3</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="負荷">負荷 <span class="badge text-bg-light">2</span></button></div></div>
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="CPU">CPU <span class="badge text-bg-light">11</span></button>
+                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="CPU情報">CPU情報 <span class="badge text-bg-light">3</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="周波数">周波数 <span class="badge text-bg-light">3</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="温度">温度 <span class="badge text-bg-light">3</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="負荷">負荷 <span class="badge text-bg-light">2</span></button></div></div>
                 </div>
                 <div class="pb-4">
                     <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="メモリ">メモリ <span class="badge text-bg-light">2</span></button>
@@ -34,23 +78,13 @@
                     <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="ディスク">ディスク <span class="badge text-bg-light">3</span></button></div></div>
                 </div>
                 <div class="pb-4">
-                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="ネットワーク">ネットワーク <span class="badge text-bg-light">21</span></button>
-                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="インターフェース">インターフェース <span class="badge text-bg-light">8</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="ソケット">ソケット <span class="badge text-bg-light">5</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="Wi-Fi">Wi-Fi <span class="badge text-bg-light">6</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="カーネル統計">カーネル統計 <span class="badge text-bg-light">2</span></button></div></div>
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="ネットワーク">ネットワーク <span class="badge text-bg-light">14</span></button>
+                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="インターフェース">インターフェース <span class="badge text-bg-light">5</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="ソケット">ソケット <span class="badge text-bg-light">5</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="Wi-Fi">Wi-Fi <span class="badge text-bg-light">2</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="カーネル統計">カーネル統計 <span class="badge text-bg-light">2</span></button></div></div>
                 </div>
                 <div class="pb-4">
-                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="プロセス">プロセス <span class="badge text-bg-light">18</span></button>
-                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="ps">ps <span class="badge text-bg-light">8</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="top">top <span class="badge text-bg-light">10</span></button></div></div>
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="プロセス">プロセス <span class="badge text-bg-light">8</span></button>
+                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="プロセスの確認">プロセスの確認 <span class="badge text-bg-light">6</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="リアルタイム監視">リアルタイム監視 <span class="badge text-bg-light">2</span></button></div></div>
                 </div>
-            </div>
-        </div>
-        <div class="pt-3 d-flex flex-wrap gap-1 align-items-center mb-1">
-            <div class="me-1">特徴</div>
-            <div>
-                <button type="button" class="btn btn-sm btn-outline-primary" data-tag="Windows用">
-                    Windows用 
-                    <span class="badge text-bg-light">1</span>
-                </button>
-                
             </div>
         </div>
         
@@ -61,88 +95,1231 @@
             <thead>
                 <tr class="r1">
                     <th class="name">ターミナル</th>
-                    <th>説明</th><th>備考</th>
+                    <th>説明</th><th>備考</th><th>使用例</th>
                 </tr>
             </thead>
             <tbody>
-                <tr data-tags="システム|概要">
+                <tr data-tags="汎用コマンド|演算子">
+                    <th scope="row" class="name"><pre><code class="language-bash">&amp;</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button></div></th>
+                    <td>コマンドを、バックグラウンドで実行する(終了を待たずに、すぐ次の操作に進める)</td>
+                    <td><code>&amp;&amp;</code>(AND) や <code>&gt;&amp; [ファイル名]</code> 及び <code>2&gt;&amp;1</code> とは別のもの
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>コマンド &amp;</code></td><td>バックグラウンドで実行する(実行するとジョブ番号と PID が表示される)</td></tr>
+        <tr><td><code>コマンド1 &amp; コマンド2</code></td><td>コマンド1を待たずに、コマンド2を実行する(並行して動く)</td></tr>
+        <tr><td><code>jobs</code></td><td>バックグラウンドのジョブの一覧を表示する</td></tr>
+        <tr><td><code>fg</code></td><td>バックグラウンドのジョブを、前面に戻す</td></tr>
+        <tr><td><code>wait</code></td><td>バックグラウンドのジョブが終わるまで待つ</td></tr>
+        <tr><td><code>$!</code></td><td>最後にバックグラウンドで起動したプロセスの PID</td></tr>
+        <tr><td><code>nohup コマンド &amp;</code></td><td>ログアウトしても止まらないように、バックグラウンドで実行する</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>sleep 10 &amp;</code></td><td>10秒待つコマンドを、バックグラウンドで実行する</td></tr>
+        <tr><td><code>sleep 10 &amp; echo done</code></td><td>待たずに、すぐ <code>echo</code> を実行する</td></tr>
+        <tr><td><code>sleep 10 &amp; wait</code></td><td>バックグラウンドの終了を待つ</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|演算子">
+                    <th scope="row" class="name"><pre><code class="language-bash">&amp;&amp;</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button></div></th>
+                    <td>前のコマンドが成功したときだけ、次のコマンドを実行する(AND)</td>
+                    <td>成功 = 終了ステータスが <code>0</code><br>このページの <code>lsblk … &amp;&amp; lsblk …</code> の行でも使っている
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>A &amp;&amp; B</code></td><td>A が成功したら B を実行する<br>A が失敗したら B は実行しない</td></tr>
+        <tr><td><code>A &amp;&amp; B &amp;&amp; C</code></td><td>左から順に、成功している間だけ実行する(途中で失敗したら、そこで止まる)</td></tr>
+        <tr><td><code>A &amp;&amp; B || C</code></td><td>A と B が成功したら終わり<br>A が失敗したとき(B が失敗したときも)C を実行する</td></tr>
+        <tr><td><code>$?</code></td><td>直前のコマンドの終了ステータス(<code>0</code> が成功、それ以外が失敗)</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>mkdir [フォルダ] &amp;&amp; cd [フォルダ]</code></td><td>フォルダが作れたときだけ、移動する</td></tr>
+        <tr><td><code>grep -q root /etc/passwd &amp;&amp; echo found</code></td><td><code>root</code> が見つかったときだけ、<code>found</code> を表示する</td></tr>
+        <tr><td><code>cat /proc/loadavg &amp;&amp; uname -r</code></td><td>1つ目が成功したら、2つ目も実行する</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|演算子">
+                    <th scope="row" class="name"><pre><code class="language-bash">|</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button></div></th>
+                    <td>前のコマンドの出力を、次のコマンドの入力に渡す(パイプ)</td>
+                    <td>渡されるのは標準出力だけ(標準エラー出力は画面に出る)<br>このページの、組み合わせたコマンドの行で使っている
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>A | B</code></td><td>A の出力を、B の入力に渡す</td></tr>
+        <tr><td><code>A | B | C</code></td><td>続けてつなげる(A → B → C の順に渡す)</td></tr>
+        <tr><td><code>A 2&gt;&amp;1 | B</code></td><td>A の標準エラー出力も、標準出力にまとめて B に渡す</td></tr>
+        <tr><td><code>A |&amp; B</code></td><td><code>2&gt;&amp;1 |</code> の短い書き方(bash)</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>ps aux | grep sshd</code></td><td>プロセスの一覧から、<code>sshd</code> を含む行だけを取り出す</td></tr>
+        <tr><td><code>ps aux --sort=-%cpu | head -n 11</code></td><td>CPU使用率の高い上位10プロセスを表示する</td></tr>
+        <tr><td><code>ss -tulpn | awk '/LISTEN/ {print $5}' | sort -nu</code></td><td>3つのコマンドをつなぐ</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|演算子">
+                    <th scope="row" class="name"><pre><code class="language-bash">||</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button></div></th>
+                    <td>前のコマンドが失敗したときだけ、次のコマンドを実行する(OR)</td>
+                    <td>失敗 = 終了ステータスが <code>0</code> 以外
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>A || B</code></td><td>A が失敗したら B を実行する<br>A が成功したら B は実行しない</td></tr>
+        <tr><td><code>A || B || C</code></td><td>左から順に、成功するまで試す</td></tr>
+        <tr><td><code>A &amp;&amp; B || C</code></td><td>A が成功したら B、失敗したら C(B が失敗したときも C が実行される)</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>cat /etc/lsb-release || cat /etc/os-release</code></td><td>1つ目が失敗したら(ファイルがなければ)、2つ目を試す</td></tr>
+        <tr><td><code>[ -d /sys/class/hwmon/hwmon0 ] || echo "hwmon0 なし"</code></td><td>フォルダがなければ、メッセージを表示する</td></tr>
+        <tr><td><code>grep -q root /etc/passwd || echo none</code></td><td>見つからなかったときだけ、<code>none</code> を表示する</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|演算子">
+                    <th scope="row" class="name"><pre><code class="language-bash">&gt;</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button></div></th>
+                    <td>コマンドの出力を、ファイルに書き込む<br><br>リダイレクト<br>ファイルがあれば上書きする</td>
+                    <td>既存のファイルの中身は消える(消したくないときは <code>&gt;&gt;</code>)
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>A &gt; [ファイル]</code></td><td>標準出力を、ファイルに書き込む<br><br>ファイルがなければ作る<br>あれば上書き</td></tr>
+        <tr><td><code>A 2&gt; [ファイル]</code></td><td>標準エラー出力を、ファイルに書き込む</td></tr>
+        <tr><td><code>A &gt; [ファイル] 2&gt;&amp;1</code></td><td>標準出力と標準エラー出力を、同じファイルに書き込む(<code>&amp;&gt; [ファイル]</code> は bash の短い書き方)</td></tr>
+        <tr><td><code>A &gt; /dev/null</code></td><td>標準出力を捨てる(<code>/dev/null</code> は、書き込んだものが消える特別なファイル)</td></tr>
+        <tr><td><code>A &lt; [ファイル]</code></td><td>ファイルの内容を、入力として渡す(出力の向きを変える <code>&gt;</code> の逆)</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>top -b -n 1 &gt; top.txt</code></td><td><code>top</code> の結果を、<code>top.txt</code> に保存する</td></tr>
+        <tr><td><code>ls /sys/class/net/[インターフェース名]/statistics &gt; files.txt</code></td><td>一覧を、ファイルに保存する</td></tr>
+        <tr><td><code>ls /nonexistent 2&gt; err.txt</code></td><td>エラーの出力だけを、ファイルに保存する</td></tr>
+        <tr><td><code>ps aux &gt; /dev/null 2&gt;&amp;1</code></td><td>出力もエラーも、捨てる</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|演算子">
+                    <th scope="row" class="name"><pre><code class="language-bash">&gt;&gt;</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button></div></th>
+                    <td>コマンドの出力を、ファイルの末尾に追記する<br><br>リダイレクト<br>ファイルがなければ作る</td>
+                    <td>既存の中身は消えない(消して書き直すときは <code>&gt;</code>)
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>A &gt;&gt; [ファイル]</code></td><td>標準出力を、ファイルの末尾に追記する</td></tr>
+        <tr><td><code>A 2&gt;&gt; [ファイル]</code></td><td>標準エラー出力を、ファイルの末尾に追記する</td></tr>
+        <tr><td><code>A &gt;&gt; [ファイル] 2&gt;&amp;1</code></td><td>標準出力と標準エラー出力を、どちらも追記する</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>echo "text" &gt;&gt; log.txt</code></td><td>文字列を、ファイルの末尾に追記する</td></tr>
+        <tr><td><code>cat /proc/loadavg &gt;&gt; load.log</code></td><td>実行のたびに、負荷を1行ずつ記録する</td></tr>
+        <tr><td><code>ls /nonexistent 2&gt;&gt; err.log</code></td><td>エラーの出力を、追記する</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|演算子">
+                    <th scope="row" class="name"><pre><code class="language-bash">2&gt;</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button></div></th>
+                    <td>コマンドの標準エラー出力だけを、ファイルに書き込む(リダイレクト)</td>
+                    <td>標準出力は画面に出たまま<br><code>2&gt;&gt;</code> なら追記
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>0</code></td><td>標準入力(キーボードなど)</td></tr>
+        <tr><td><code>1</code></td><td>標準出力(<code>&gt;</code> は <code>1&gt;</code> の省略形)</td></tr>
+        <tr><td><code>2</code></td><td>標準エラー出力</td></tr>
+        <tr><td><code>2&gt;&gt; ファイル</code></td><td>標準エラー出力を、ファイルの末尾に追記する</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>ls /nonexistent 2&gt; err.txt</code></td><td>エラーメッセージだけを、<code>err.txt</code> に書き込む</td></tr>
+        <tr><td><code>ls /nonexistent 2&gt;/dev/null</code></td><td>エラーメッセージを捨てる(画面に出さない)</td></tr>
+        <tr><td><code>make &gt; out.txt 2&gt; err.txt</code></td><td>通常の出力とエラーを、別のファイルに分ける</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|演算子">
+                    <th scope="row" class="name"><pre><code class="language-bash">2&gt;&amp;1</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button></div></th>
+                    <td>標準エラー出力を、標準出力と同じ行き先にまとめる</td>
+                    <td>書く順番が大事: <code>&gt; ファイル 2&gt;&amp;1</code> は両方がファイルへ、<code>2&gt;&amp;1 &gt; ファイル</code> はエラーだけ画面に出る<br><code>&gt;&amp; [ファイル名]</code> や <code>&amp;&amp;</code> とは別のもの
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>コマンド &gt; ファイル 2&gt;&amp;1</code></td><td>先に標準出力をファイルへ向け、そのあとエラーを同じ場所へ向ける(両方がファイルへ)</td></tr>
+        <tr><td><code>コマンド 2&gt;&amp;1 &gt; ファイル</code></td><td>順番が逆: エラーは画面(元の標準出力)へ、通常の出力だけがファイルへ</td></tr>
+        <tr><td><code>コマンド 2&gt;&amp;1 | 次のコマンド</code></td><td>エラーも、パイプに流す(<code>|</code> は標準出力しか渡さないため)</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>ls /nonexistent /etc &gt; all.txt 2&gt;&amp;1</code></td><td>出力もエラーも、<code>all.txt</code> に入れる</td></tr>
+        <tr><td><code>ls /nonexistent /etc 2&gt;&amp;1 | grep -i no</code></td><td>エラーも含めて、パイプで <code>grep</code> に渡す</td></tr>
+        <tr><td><code>cmd &gt; /dev/null 2&gt;&amp;1</code></td><td>出力もエラーも、すべて捨てる</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|演算子">
+                    <th scope="row" class="name"><pre><code class="language-bash">&amp;&gt;</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button></div></th>
+                    <td>標準出力と標準エラー出力の両方を、ファイルに書き込む(bash の拡張)</td>
+                    <td>追記は <code>&amp;&gt;&gt;</code><br><code>sh</code> では使えない(<code>&gt; ファイル 2&gt;&amp;1</code> で代用する)
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>コマンド &amp;&gt; ファイル</code></td><td><code>コマンド &gt; ファイル 2&gt;&amp;1</code> と同じ(bash の短い書き方)</td></tr>
+        <tr><td><code>コマンド &amp;&gt;&gt; ファイル</code></td><td><code>コマンド &gt;&gt; ファイル 2&gt;&amp;1</code> と同じ(追記)</td></tr>
+        <tr><td><code>&amp;</code></td><td><code>&amp;&gt;</code> の <code>&amp;</code> は「両方」の意味で、バックグラウンドの <code>&amp;</code> とは別のもの</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>make &amp;&gt; build.log</code></td><td>出力もエラーも、<code>build.log</code> に書き込む</td></tr>
+        <tr><td><code>make &amp;&gt;&gt; build.log</code></td><td>出力もエラーも、<code>build.log</code> の末尾に追記する</td></tr>
+        <tr><td><code>cmd &amp;&gt; /dev/null</code></td><td>出力もエラーも、すべて捨てる</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|演算子">
+                    <th scope="row" class="name"><pre><code class="language-bash">&lt;&lt;</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button></div></th>
+                    <td>次の行から、区切りの単語だけの行までを、コマンドの入力に渡す(ヒアドキュメント)</td>
+                    <td>区切りの単語は何でもよい(<code>EOF</code> が慣例)<br>本文の中の <code>$変数</code> や <code>$(…)</code> は展開される<br><code>&lt;&lt;-</code> にすると、行頭のタブを無視する
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>コマンド &lt;&lt;区切り</code></td><td>次の行から、<code>区切り</code> だけの行までを、入力として渡す</td></tr>
+        <tr><td><code>コマンド &lt;&lt;-区切り</code></td><td>本文の行頭のタブを取り除く(インデントしたスクリプト向け)</td></tr>
+        <tr><td><code>区切りの行</code></td><td>前後に空白を付けない(<code>EOF</code> だけの行にする)</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>cat &lt;&lt;EOF<br>HOME は $HOME<br>EOF</code></td><td><code>$HOME</code> を展開して表示する</td></tr>
+        <tr><td><code>cat &lt;&lt;EOF &gt; memo.txt<br>1行目<br>2行目<br>EOF</code></td><td>複数行を、<code>memo.txt</code> に書き込む</td></tr>
+        <tr><td><code>sudo tee /etc/memo.txt &lt;&lt;EOF<br>1行目<br>EOF</code></td><td>root 権限が必要なファイルに、複数行を書き込む</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|演算子">
+                    <th scope="row" class="name"><pre><code class="language-bash">&lt;&lt;'EOF'</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button></div></th>
+                    <td>ヒアドキュメントで、本文を展開せずにそのまま渡す(区切りの単語を <code>'</code> で囲む)</td>
+                    <td><code>&lt;&lt;"EOF"</code> でも同じ<br><code>$</code> やバッククォートをそのまま書きたいとき(スクリプトの書き出しなど)に使う
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>&lt;&lt;EOF</code></td><td>区切りを囲まない: <code>$変数</code>・<code>$(…)</code>・バッククォートは展開される</td></tr>
+        <tr><td><code>&lt;&lt;'EOF'</code></td><td>区切りを <code>'</code> で囲む: 本文は、そのまま渡される</td></tr>
+        <tr><td><code>&lt;&lt;\EOF</code></td><td><code>\</code> を付けても、囲んだときと同じ(展開しない)</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>cat &lt;&lt;'EOF'<br>HOME は $HOME<br>EOF</code></td><td><code>$HOME</code> を展開せず、そのまま表示する</td></tr>
+        <tr><td><code>cat &lt;&lt;'EOF' &gt; run.sh<br>echo "$1"<br>EOF</code></td><td><code>$1</code> を展開せずに、スクリプトのファイルを書き出す</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|演算子">
+                    <th scope="row" class="name"><pre><code class="language-bash">&lt;&lt;&lt;</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button></div></th>
+                    <td>文字列を、コマンドの入力に渡す<br><br>ヒアストリング<br>bash の拡張</td>
+                    <td>末尾に改行が付く<br><code>echo 文字列 | コマンド</code> と同じ働き<br><code>sh</code> では使えない(<code>echo</code> と <code>|</code> で代用する)
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>コマンド &lt;&lt;&lt; 文字列</code></td><td>文字列を、標準入力として渡す(末尾に改行が付く)</td></tr>
+        <tr><td><code>コマンド &lt;&lt;&lt; "$変数"</code></td><td>変数の値を、標準入力として渡す(<code>"…"</code> で囲む)</td></tr>
+        <tr><td><code>echo 文字列 | コマンド</code></td><td>同じ働きの書き方(パイプのため、コマンドは別のプロセスで動く)</td></tr>
+        <tr><td><code>&lt;&lt;</code></td><td>複数行を渡すときは、ヒアドキュメント</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>grep a &lt;&lt;&lt; "abc"</code></td><td>文字列 <code>abc</code> から、<code>a</code> を含む行を取り出す</td></tr>
+        <tr><td><code>read x y &lt;&lt;&lt; "1 2"</code></td><td>文字列を、変数 <code>x</code> と <code>y</code> に分けて入れる</td></tr>
+        <tr><td><code>bc &lt;&lt;&lt; "1 + 2"</code></td><td>式を <code>bc</code> に渡して、計算する</td></tr>
+        <tr><td><code>tee out.txt &lt;&lt;&lt; "text"</code></td><td>文字列を、画面とファイルの両方に出す</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|演算子">
+                    <th scope="row" class="name"><pre><code class="language-bash">'文字列'</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button></div></th>
+                    <td>シングルクォート: 中身を、そのままの文字列として扱う(展開しない)</td>
+                    <td><code>$変数</code> も <code>*</code> も、そのまま文字として扱う<br><code>'</code> の中に <code>'</code> は書けない
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>'…'</code></td><td>展開なし: <code>$</code>・バッククォート・<code>\</code>・<code>*</code> も、そのまま文字になる</td></tr>
+        <tr><td><code>"…"</code></td><td>展開あり: <code>$変数</code>・<code>$(…)</code> は展開する</td></tr>
+        <tr><td><code>'\''</code></td><td><code>'</code> を入れたいときは、いったん閉じて <code>\'</code> を挟む(<code>'it'\''s'</code>)</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>echo '$HOME'</code></td><td><code>$HOME</code> と、そのまま表示する</td></tr>
+        <tr><td><code>echo 'a   b'</code></td><td>空白の数も、そのまま表示する</td></tr>
+        <tr><td><code>grep 'a|b' file.txt</code></td><td><code>|</code> をパイプと取らず、検索条件の文字として渡す</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|演算子">
+                    <th scope="row" class="name"><pre><code class="language-bash">"文字列"</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button></div></th>
+                    <td>ダブルクォート: <code>$変数</code>・<code>$(…)</code> は展開し、空白や <code>*</code> は文字として扱う</td>
+                    <td><code>"$変数"</code> のように囲むと、空白を含む値も1つの引数になる<br><code>$</code>・バッククォート・<code>\</code>・<code>!</code> は、中でも特別扱いされる
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>"…"</code></td><td>展開あり: <code>$変数</code>・<code>$(…)</code>・バッククォートは展開する</td></tr>
+        <tr><td><code>\$</code></td><td><code>$</code> をそのまま表示したいときは、<code>\</code> を付ける(<code>"\$HOME"</code>)</td></tr>
+        <tr><td><code>"$@"</code></td><td>引数を、1つずつ別の文字列のまま展開する</td></tr>
+        <tr><td><code>"$*"</code></td><td>引数を、1つの文字列にまとめて展開する</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>echo "$HOME"</code></td><td><code>$HOME</code> を展開して表示する(例: <code>/home/user</code>)</td></tr>
+        <tr><td><code>echo "今日は $(date +%F)"</code></td><td>コマンドの出力を、文字列に埋め込む</td></tr>
+        <tr><td><code>f="my file.txt"; ls "$f"</code></td><td>空白を含む値も、1つの引数として渡す(囲まないと2つに分かれる)</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|演算子">
+                    <th scope="row" class="name"><pre><code class="language-bash">$</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button></div></th>
+                    <td>変数・引数・特殊パラメータの値を取り出す(<code>$変数名</code>、<code>$1</code>、<code>$@</code>、<code>$?</code> など)</td>
+                    <td><code>$(コマンド)</code> はコマンドの出力、<code>$((式))</code> は計算結果に置き換わる<br><code>'…'</code> の中では展開されない
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>$0</code></td><td>スクリプト自身の名前</td></tr>
+        <tr><td><code>$1 $2 …</code></td><td>1番目・2番目…の引数<br><br><code>$9</code> まで<br>10番目以降は <code>${10}</code></td></tr>
+        <tr><td><code>$@</code></td><td>すべての引数(<code>"$@"</code> で、1つずつ別の文字列のまま渡せる)</td></tr>
+        <tr><td><code>$#</code></td><td>引数の数</td></tr>
+        <tr><td><code>$?</code></td><td>直前のコマンドの終了ステータス(<code>0</code> が成功)</td></tr>
+        <tr><td><code>$$</code></td><td>いまのシェル自身の PID</td></tr>
+        <tr><td><code>$!</code></td><td>最後にバックグラウンドで起動したプロセスの PID</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>echo $HOME</code></td><td>環境変数 <code>HOME</code> の値を表示する</td></tr>
+        <tr><td><code>name=abc; echo $name</code></td><td>自分で作った変数の値を表示する</td></tr>
+        <tr><td><code>echo $(uname -r)</code></td><td>コマンドの出力を、その場に埋め込む(コマンド置換)</td></tr>
+        <tr><td><code>echo $((1 + 2))</code></td><td>計算結果を、その場に埋め込む(算術展開)</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|演算子">
+                    <th scope="row" class="name"><pre><code class="language-bash">${}</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button></div></th>
+                    <td>変数の値を取り出す(<code>${変数名}</code>)<br><code>$変数名</code> と違い、名前の終わりをはっきりさせたり、既定値・切り出しを指定できる</td>
+                    <td><code>${変数名}_x</code> のように、後ろに文字が続くときに使う<br><code>${10}</code> のように、2桁以上の引数番号にも必要<br><code>${変数名:-既定値}</code> などの形は bash・<code>sh</code> で使える
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>${変数名}</code></td><td>変数の値<br><br><code>$変数名</code> と同じ<br>名前の終わりを明示する</td></tr>
+        <tr><td><code>${変数名:-既定値}</code></td><td>空・未設定のとき、既定値を使う(変数は変わらない)</td></tr>
+        <tr><td><code>${変数名:=既定値}</code></td><td>空・未設定のとき、既定値を使い、変数にも代入する</td></tr>
+        <tr><td><code>${#変数名}</code></td><td>文字数</td></tr>
+        <tr><td><code>${変数名#パターン} / ${変数名##パターン}</code></td><td>前から、最短・最長でマッチする部分を取り除く</td></tr>
+        <tr><td><code>${変数名%パターン} / ${変数名%%パターン}</code></td><td>後ろから、最短・最長でマッチする部分を取り除く</td></tr>
+        <tr><td><code>${変数名/置換前/置換後}</code></td><td>最初の1つを置き換える<br><br>bash の拡張<br>すべて置き換えるときは <code>//</code></td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>name=abc; echo ${name}_x</code></td><td><code>abc_x</code> と表示する(<code>$name_x</code> だと、<code>name_x</code> という変数になる)</td></tr>
+        <tr><td><code>echo ${name:-none}</code></td><td><code>name</code> が空・未設定なら <code>none</code> を表示する</td></tr>
+        <tr><td><code>echo ${#name}</code></td><td><code>name</code> の文字数を表示する</td></tr>
+        <tr><td><code>f=a.txt; echo ${f%.txt}</code></td><td>後ろの <code>.txt</code> を取り除いて <code>a</code> を表示する</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|ファイル・テキスト処理|awk">
+                    <th scope="row" class="name"><pre><code class="language-bash">awk</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理</button></div></th>
+                    <td>テキストを、フィールド(列)ごとに取り出す・計算する</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-F[区切り文字]</code></td><td>フィールドの区切りを指定する(例: <code>-F:</code>)</td></tr>
+        <tr><td><code>-v [変数]=[値]</code></td><td>プログラムに変数を渡す</td></tr>
+        <tr><td><code>/[正規表現]/</code></td><td>一致した行だけを処理する</td></tr>
+        <tr><td><code>$1</code> <code>$2</code> …</td><td>1番目・2番目…のフィールド(<code>$0</code> は行全体)</td></tr>
+        <tr><td><code>$NF</code> / <code>NF</code></td><td>最後のフィールド / フィールドの数</td></tr>
+        <tr><td><code>NR</code></td><td>いま処理している行の番号</td></tr>
+        <tr><td><code>BEGIN {…}</code> / <code>END {…}</code></td><td>最初の前 / 最後の後に1回だけ実行する</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>awk '{print $1}' [ファイル]</code></td><td>1番目のフィールドを表示</td></tr>
+        <tr><td><code>awk -F: '{print $1}' /etc/passwd</code></td><td><code>:</code> 区切りの1番目(ユーザー名)を表示</td></tr>
+        <tr><td><code>awk '{sum+=$1} END {print sum}' [ファイル]</code></td><td>1番目のフィールドの合計を表示</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|ファイル・テキスト処理|cat">
+                    <th scope="row" class="name"><pre><code class="language-bash">cat</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理</button></div></th>
+                    <td>ファイルの内容を表示する(複数のファイルをつなげて表示する)</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-n</code></td><td>すべての行に行番号を付ける</td></tr>
+        <tr><td><code>-b</code></td><td>空行以外に行番号を付ける</td></tr>
+        <tr><td><code>-s</code></td><td>連続した空行を1つにまとめる</td></tr>
+        <tr><td><code>-A</code></td><td>改行・タブなどの見えない文字も表示する</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>cat [ファイル]</code></td><td>ファイルの内容を表示</td></tr>
+        <tr><td><code>cat -n [ファイル]</code></td><td>行番号つきで表示</td></tr>
+        <tr><td><code>cat [ファイル1] [ファイル2]</code></td><td>2つのファイルをつなげて表示</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|ファイル・テキスト処理|grep">
+                    <th scope="row" class="name"><pre><code class="language-bash">grep</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理</button></div></th>
+                    <td>条件に合う行だけを取り出す</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-i</code></td><td>大文字・小文字を区別しない</td></tr>
+        <tr><td><code>-v</code></td><td>一致しない行を表示する</td></tr>
+        <tr><td><code>-n</code></td><td>行番号も表示する</td></tr>
+        <tr><td><code>-c</code></td><td>一致した行の数だけ表示する</td></tr>
+        <tr><td><code>-w</code></td><td>単語として一致したものだけを対象にする</td></tr>
+        <tr><td><code>-E</code></td><td>拡張正規表現(<code>a|b</code> など)を使う</td></tr>
+        <tr><td><code>-F</code></td><td>正規表現ではなく、文字列そのものとして探す</td></tr>
+        <tr><td><code>-r</code></td><td>フォルダの中のファイルも、すべて探す</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>grep -i [文字列] [ファイル]</code></td><td>大文字・小文字を区別せず探す</td></tr>
+        <tr><td><code>grep -E 'a|b' [ファイル]</code></td><td><code>a</code> または <code>b</code> を含む行を表示</td></tr>
+        <tr><td><code>grep -c [文字列] [ファイル]</code></td><td>一致した行の数を表示</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|ファイル・テキスト処理|head">
+                    <th scope="row" class="name"><pre><code class="language-bash">head</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理</button></div></th>
+                    <td>先頭の行を表示する</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-n [行数]</code></td><td>先頭から指定した行数だけ表示する(省略すると10行)</td></tr>
+        <tr><td><code>-n -[行数]</code></td><td>最後の指定した行数を除いて表示する</td></tr>
+        <tr><td><code>-c [バイト数]</code></td><td>先頭から指定したバイト数だけ表示する</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>head -n 5 [ファイル]</code></td><td>先頭の5行を表示</td></tr>
+        <tr><td><code>head -n 1 [ファイル]</code></td><td>先頭の1行(見出し行など)を表示</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|ファイル・テキスト処理|less">
+                    <th scope="row" class="name"><pre><code class="language-bash">less</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理</button></div></th>
+                    <td>ファイル・コマンドの出力を、1画面ずつ表示する(検索もできる)</td>
+                    <td><code>q</code> で終了
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-N</code></td><td>行番号を表示する</td></tr>
+        <tr><td><code>-S</code></td><td>長い行を折り返さず、横にスクロールする</td></tr>
+        <tr><td><code>-i</code></td><td>検索で大文字・小文字を区別しない(検索パターンに大文字があれば区別する)</td></tr>
+        <tr><td><code>-R</code></td><td>色の指定(エスケープシーケンス)を、そのまま色として表示する</td></tr>
+        <tr><td><code>+[行番号]</code></td><td>指定した行から表示する</td></tr>
+        <tr><td><code>+/[文字列]</code></td><td>最初に見つかった文字列の位置から表示する</td></tr>
+        <tr><td><code>+F</code></td><td>ファイルの追記を監視して表示し続ける<br><br><code>tail -f</code> と同じ<br><code>Ctrl+C</code> で止まり、<code>F</code> で再開する</td></tr>
+    </tbody>
+</table></div>
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>キー(<code>less</code> の起動中に押す)</th><th>動作</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>Space</code> / <code>f</code></td><td>次の1画面へ進む</td></tr>
+        <tr><td><code>b</code></td><td>前の1画面へ戻る</td></tr>
+        <tr><td><code>j</code> / <code>k</code>(<code>↓</code> / <code>↑</code>)</td><td>1行進む / 戻る</td></tr>
+        <tr><td><code>g</code> / <code>G</code></td><td>先頭 / 末尾へ移動する</td></tr>
+        <tr><td><code>/[文字列]</code></td><td>下方向に検索する</td></tr>
+        <tr><td><code>?[文字列]</code></td><td>上方向に検索する</td></tr>
+        <tr><td><code>n</code> / <code>N</code></td><td>次 / 前の検索結果へ移動する</td></tr>
+        <tr><td><code>q</code></td><td>終了</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>less [ファイル]</code></td><td>ファイルを1画面ずつ表示</td></tr>
+        <tr><td><code>less -N [ファイル]</code></td><td>行番号つきで表示</td></tr>
+        <tr><td><code>ps aux | less</code></td><td>コマンドの出力を1画面ずつ表示</td></tr>
+        <tr><td><code>less +F [ファイル]</code></td><td>追記を監視して表示し続ける</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|ファイル・テキスト処理|ls">
+                    <th scope="row" class="name"><pre><code class="language-bash">ls</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理</button></div></th>
+                    <td>ファイル・フォルダの一覧を表示する</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-l</code></td><td>詳細(権限・サイズ・更新日時)を表示する</td></tr>
+        <tr><td><code>-a</code></td><td><code>.</code> で始まる隠しファイルも表示する</td></tr>
+        <tr><td><code>-h</code></td><td>サイズを読みやすい単位で表示する(<code>-l</code> と組み合わせる)</td></tr>
+        <tr><td><code>-t</code></td><td>更新日時の新しい順に並べる</td></tr>
+        <tr><td><code>-S</code></td><td>サイズの大きい順に並べる</td></tr>
+        <tr><td><code>-R</code></td><td>フォルダの中も、すべて表示する</td></tr>
+        <tr><td><code>-1</code></td><td>1行に1つずつ表示する</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>ls -l [フォルダ]</code></td><td>詳細つきで一覧を表示</td></tr>
+        <tr><td><code>ls -lah [フォルダ]</code></td><td>隠しファイルも含め、読みやすい単位で表示</td></tr>
+        <tr><td><code>ls /sys/class/net</code></td><td>ネットワークインターフェースの一覧</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|ファイル・テキスト処理|sed">
+                    <th scope="row" class="name"><pre><code class="language-bash">sed</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理</button></div></th>
+                    <td>テキストを置き換える・行を取り出す</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>s/[パターン]/[置換後]/</code></td><td>パターンに一致した部分を置き換える(最後に <code>g</code> を付けると、行内のすべて)</td></tr>
+        <tr><td><code>-n</code></td><td>自動の出力をやめる(<code>p</code> と組み合わせて、必要な行だけ表示する)</td></tr>
+        <tr><td><code>[開始],[終了]p</code></td><td>指定した範囲の行を表示する(<code>-n</code> と組み合わせる)</td></tr>
+        <tr><td><code>-E</code></td><td>拡張正規表現を使う</td></tr>
+        <tr><td><code>-i</code></td><td>ファイルを直接書き換える</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>sed 's/^ //' [ファイル]</code></td><td>行頭の空白1つを削除</td></tr>
+        <tr><td><code>sed -n '1,3p' [ファイル]</code></td><td>1〜3行目だけ表示</td></tr>
+        <tr><td><code>sed 's/a/b/g' [ファイル]</code></td><td><code>a</code> をすべて <code>b</code> に置き換える</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|ファイル・テキスト処理|sort">
+                    <th scope="row" class="name"><pre><code class="language-bash">sort</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理</button></div></th>
+                    <td>行を並べ替える</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-n</code></td><td>数値として比べる</td></tr>
+        <tr><td><code>-r</code></td><td>逆順(降順)にする</td></tr>
+        <tr><td><code>-u</code></td><td>重複した行を除く</td></tr>
+        <tr><td><code>-k [番号]</code></td><td>指定した番号のフィールドで並べ替える</td></tr>
+        <tr><td><code>-t [区切り文字]</code></td><td>フィールドの区切りを指定する</td></tr>
+        <tr><td><code>-h</code></td><td><code>1K</code>・<code>2G</code> のような、読みやすい単位の数値として比べる</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>sort -n [ファイル]</code></td><td>数値の昇順に並べる</td></tr>
+        <tr><td><code>sort -nu [ファイル]</code></td><td>数値の昇順に並べ、重複を除く</td></tr>
+        <tr><td><code>sort -k2 -nr [ファイル]</code></td><td>2番目のフィールドの、数値の降順に並べる</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|ファイル・テキスト処理|tee">
+                    <th scope="row" class="name"><pre><code class="language-bash">tee</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理</button></div></th>
+                    <td>入力を、画面に表示しながら、ファイルにも書き込む(パイプの途中で使う)</td>
+                    <td><code>-a</code> で追記(なければ上書き)<br>root 権限で書くときは <code>sudo tee</code>(<code>sudo cmd &gt; file</code> では、<code>&gt;</code> が root にならない)
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>書き方</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-a</code></td><td>追記する(付けないと、ファイルを上書きする)</td></tr>
+        <tr><td><code>ファイル1 ファイル2</code></td><td>複数のファイルに、同時に書き込める</td></tr>
+        <tr><td><code>&gt; /dev/null</code></td><td>画面に出したくないときは、<code>tee ファイル &gt; /dev/null</code></td></tr>
+        <tr><td><code>sudo tee</code></td><td><code>sudo echo x &gt; file</code> は、<code>&gt;</code> が root にならず失敗する<br><code>echo x | sudo tee file</code> を使う</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>ls | tee list.txt</code></td><td><code>ls</code> の結果を、画面に表示しながら <code>list.txt</code> にも書き込む</td></tr>
+        <tr><td><code>make 2&gt;&amp;1 | tee build.log</code></td><td>エラーも含めて、画面とログの両方に残す</td></tr>
+        <tr><td><code>echo line | tee -a list.txt</code></td><td><code>list.txt</code> の末尾に追記する</td></tr>
+        <tr><td><code>echo 127.0.0.1 host | sudo tee -a /etc/hosts</code></td><td>root 権限が必要なファイルに追記する</td></tr>
+        <tr><td><code>tee out.txt &lt;&lt;&lt; "text"</code></td><td>文字列を、画面に表示しながら <code>out.txt</code> にも書き込む(ヒアストリング)</td></tr>
+        <tr><td><code>tee -a out.txt &lt;&lt;&lt; "$(date) start"</code></td><td>コマンドの出力を埋め込んだ1行を、<code>out.txt</code> の末尾に追記する</td></tr>
+        <tr><td><code>sudo tee /etc/memo.txt &lt;&lt;&lt; "line"</code></td><td>root 権限が必要なファイルに、1行を書き込む</td></tr>
+        <tr><td><code>tee out.txt &lt;&lt;EOF<br>1行目<br>2行目<br>EOF</code></td><td>複数行を、画面に表示しながら <code>out.txt</code> にも書き込む(ヒアドキュメント)</td></tr>
+        <tr><td><code>sudo tee -a /etc/hosts &lt;&lt;'EOF'<br>127.0.0.1 host<br>EOF</code></td><td>展開せずに、複数行を root 権限で追記する</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|ファイル・テキスト処理|tail">
+                    <th scope="row" class="name"><pre><code class="language-bash">tail</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理</button></div></th>
+                    <td>末尾の行を表示する</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-n [行数]</code></td><td>末尾から指定した行数だけ表示する(省略すると10行)</td></tr>
+        <tr><td><code>-n +[行番号]</code></td><td>指定した行番号から最後まで表示する</td></tr>
+        <tr><td><code>-f</code></td><td>ファイルの追記を監視して、表示し続ける(<code>Ctrl+C</code> で終了)</td></tr>
+        <tr><td><code>-c [バイト数]</code></td><td>末尾から指定したバイト数だけ表示する</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>tail -n 5 [ファイル]</code></td><td>末尾の5行を表示</td></tr>
+        <tr><td><code>tail -n +2 [ファイル]</code></td><td>2行目から最後まで表示(見出し行を除く)</td></tr>
+        <tr><td><code>tail -f [ファイル]</code></td><td>追記を監視して表示し続ける</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|ファイル・テキスト処理|wc">
+                    <th scope="row" class="name"><pre><code class="language-bash">wc</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理</button></div></th>
+                    <td>行数・単語数・バイト数を数える</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-l</code></td><td>行数</td></tr>
+        <tr><td><code>-w</code></td><td>単語数</td></tr>
+        <tr><td><code>-c</code></td><td>バイト数</td></tr>
+        <tr><td><code>-m</code></td><td>文字数</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>wc -l [ファイル]</code></td><td>行数を数える</td></tr>
+        <tr><td><code>ps -eLf | wc -l</code></td><td>コマンドの出力の行数を数える</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|計算・出力|bc">
+                    <th scope="row" class="name"><pre><code class="language-bash">bc</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="計算・出力">計算・出力</button></div></th>
+                    <td>計算をする(小数も扱える)</td>
+                    <td>パッケージ <code>bc</code> が必要
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-l</code></td><td>小数を扱える標準数学ライブラリを使う(桁数は <code>scale=20</code> になる)</td></tr>
+        <tr><td><code>-q</code></td><td>起動時のメッセージを表示しない</td></tr>
+        <tr><td><code>scale=[桁数]</code></td><td>小数点以下の桁数を指定する(式の中に書く)</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>echo "scale=2; 10 / 3" | bc</code></td><td>小数点以下2桁で割り算する</td></tr>
+        <tr><td><code>echo "1 / 3" | bc -l</code></td><td>標準数学ライブラリで割り算する</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|計算・出力|echo">
+                    <th scope="row" class="name"><pre><code class="language-bash">echo</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="計算・出力">計算・出力</button></div></th>
+                    <td>文字列を表示する(パイプで、ほかのコマンドに文字列を渡すときにも使う)</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-n</code></td><td>最後に改行を付けない</td></tr>
+        <tr><td><code>-e</code></td><td><code>\n</code>・<code>\t</code> などのエスケープを解釈する</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>echo "text"</code></td><td>文字列を表示</td></tr>
+        <tr><td><code>echo -e "a\nb"</code></td><td>改行を含む文字列を表示</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|制御構文|if">
+                    <th scope="row" class="name"><pre><code class="language-bash">if</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="制御構文">制御構文</button></div></th>
+                    <td>条件によって処理を分ける
+<div class="machine-state-nested"><pre><code class="language-bash">if [ 条件 ]; then
+    …
+elif [ 条件 ]; then
+    …
+else
+    …
+fi</code></pre></div></td>
+                    <td><code>[</code> と <code>]</code> の前後には、空白が必要<br><code>[[ … ]]</code> と <code>(( … ))</code> は bash の拡張
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>文字列の条件</th><th>真になるとき</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>[ -z "$a" ]</code></td><td>空の文字列</td></tr>
+        <tr><td><code>[ -n "$a" ]</code></td><td>空ではない文字列</td></tr>
+        <tr><td><code>[ "$a" = "$b" ]</code></td><td>等しい</td></tr>
+        <tr><td><code>[ "$a" != "$b" ]</code></td><td>等しくない</td></tr>
+        <tr><td><code>[[ "$a" == *.txt ]]</code></td><td>パターンに一致する(bash)</td></tr>
+        <tr><td><code>[[ "$a" =~ [正規表現] ]]</code></td><td>正規表現に一致する(bash)</td></tr>
+    </tbody>
+</table></div>
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>数値の条件</th><th>真になるとき</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>[ "$a" -eq "$b" ]</code></td><td>等しい(equal)</td></tr>
+        <tr><td><code>[ "$a" -ne "$b" ]</code></td><td>等しくない(not equal)</td></tr>
+        <tr><td><code>[ "$a" -lt "$b" ]</code></td><td><code>$a</code> が小さい(less than)</td></tr>
+        <tr><td><code>[ "$a" -le "$b" ]</code></td><td><code>$a</code> が以下(less or equal)</td></tr>
+        <tr><td><code>[ "$a" -gt "$b" ]</code></td><td><code>$a</code> が大きい(greater than)</td></tr>
+        <tr><td><code>[ "$a" -ge "$b" ]</code></td><td><code>$a</code> が以上(greater or equal)</td></tr>
+        <tr><td><code>(( a &gt; b ))</code></td><td>算術式で比べる(bash)</td></tr>
+    </tbody>
+</table></div>
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>ファイルの条件</th><th>真になるとき</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>[ -e [パス] ]</code></td><td>存在する</td></tr>
+        <tr><td><code>[ -f [パス] ]</code></td><td>通常のファイルである</td></tr>
+        <tr><td><code>[ -d [パス] ]</code></td><td>フォルダである</td></tr>
+        <tr><td><code>[ -L [パス] ]</code></td><td>シンボリックリンクである</td></tr>
+        <tr><td><code>[ -s [パス] ]</code></td><td>サイズが0ではない</td></tr>
+        <tr><td><code>[ -r [パス] ]</code> / <code>-w</code> / <code>-x</code></td><td>読める / 書ける / 実行できる</td></tr>
+    </tbody>
+</table></div>
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>組み合わせ</th><th>真になるとき</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>[ ! 条件 ]</code></td><td>条件が偽</td></tr>
+        <tr><td><code>[ 条件1 ] &amp;&amp; [ 条件2 ]</code></td><td>両方とも真</td></tr>
+        <tr><td><code>[ 条件1 ] || [ 条件2 ]</code></td><td>どちらかが真</td></tr>
+        <tr><td><code>if [コマンド]; then</code></td><td>コマンドが成功した(終了ステータスが <code>0</code>)</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>if [ -f /etc/os-release ]; then cat /etc/os-release; fi</code></td><td>ファイルがあれば、中身を表示する</td></tr>
+        <tr><td><code>if [ "$a" -gt 5 ]; then echo big; else echo small; fi</code></td><td>数値を比べて、表示を変える</td></tr>
+        <tr><td><code>if grep -q root /etc/passwd; then echo found; fi</code></td><td>コマンドが成功したら(見つかったら)実行する</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|制御構文|while">
+                    <th scope="row" class="name"><pre><code class="language-bash">while</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="制御構文">制御構文</button></div></th>
+                    <td>条件が真の間、処理を繰り返す
+<div class="machine-state-nested"><pre><code class="language-bash">while [ 条件 ]; do
+    …
+done</code></pre></div></td>
+                    <td>条件の書き方は <code>if</code> と同じ<br>止めるときは <code>Ctrl+C</code>
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>条件</th><th>繰り返すとき</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>[ 条件 ]</code></td><td>条件が真の間(書き方は <code>if</code> の条件の表を参照)</td></tr>
+        <tr><td><code>true</code> / <code>:</code></td><td>常に繰り返す<br><br>無限ループ<br><code>break</code> か <code>Ctrl+C</code> で抜ける</td></tr>
+        <tr><td><code>read -r line</code></td><td>読み込む行がある間(<code>&lt; [ファイル]</code> や <code>|</code> で渡す)</td></tr>
+        <tr><td><code>[コマンド]</code></td><td>コマンドが成功する(終了ステータスが <code>0</code>)間</td></tr>
+        <tr><td><code>! [コマンド]</code></td><td>コマンドが失敗する間</td></tr>
+        <tr><td><code>until [条件]</code>(<code>while</code> の代わり)</td><td>条件が偽の間(<code>until [ 条件 ]; do …; done</code>)</td></tr>
+    </tbody>
+</table></div>
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>ループの制御</th><th>動作</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>break</code></td><td>ループを抜ける</td></tr>
+        <tr><td><code>continue</code></td><td>残りの処理を飛ばして、次の周に進む</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>i=0; while [ "$i" -lt 3 ]; do echo "$i"; i=$((i+1)); done</code></td><td>0〜2を表示する(カウンタで繰り返す)</td></tr>
+        <tr><td><code>while read -r line; do echo "$line"; done &lt; [ファイル]</code></td><td>ファイルを1行ずつ読んで処理する</td></tr>
+        <tr><td><code>while true; do cat /proc/loadavg; sleep 1; done</code></td><td>1秒ごとに、負荷を表示し続ける</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|制御構文|for">
+                    <th scope="row" class="name"><pre><code class="language-bash">for</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="制御構文">制御構文</button></div></th>
+                    <td>並びの要素を1つずつ取り出して、処理を繰り返す
+<div class="machine-state-nested"><pre><code class="language-bash">for 変数 in 並び; do
+    …
+done</code></pre></div></td>
+                    <td><code>for ((…))</code> と <code>{1..5}</code> は bash の拡張
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th><code>in</code> の後ろに書くもの</th><th>取り出される要素</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>[値1] [値2] …</code></td><td>空白で区切って並べた値</td></tr>
+        <tr><td><code>{1..5}</code></td><td>1〜5の連番(bash)</td></tr>
+        <tr><td><code>$(seq 1 5)</code></td><td>1〜5の連番(<code>seq</code> コマンド)</td></tr>
+        <tr><td><code>*.txt</code></td><td>条件に合うファイル名(ワイルドカードで展開される)</td></tr>
+        <tr><td><code>$(コマンド)</code></td><td>コマンドの出力を、空白で区切った単語</td></tr>
+        <tr><td><code>"$@"</code></td><td>スクリプトに渡された引数すべて</td></tr>
+    </tbody>
+</table></div>
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>C言語形式</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>for ((i=0; i&lt;5; i++))</code></td><td>初期化; 継続の条件; 更新(bash)</td></tr>
+    </tbody>
+</table></div>
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>ループの制御</th><th>動作</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>break</code></td><td>ループを抜ける</td></tr>
+        <tr><td><code>continue</code></td><td>残りの処理を飛ばして、次の周に進む</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>for i in 1 2 3; do echo "$i"; done</code></td><td>1〜3を順に表示する</td></tr>
+        <tr><td><code>for f in /sys/class/net/*; do echo "${f##*/}"; done</code></td><td>ネットワークインターフェース名の一覧</td></tr>
+        <tr><td><code>for f in /sys/devices/system/cpu/cpu*/cpufreq/scaling_cur_freq; do cat "$f"; done</code></td><td>全コアの周波数を、1つずつ表示する</td></tr>
+        <tr><td><code>for ((i=0; i&lt;3; i++)); do echo "$i"; done</code></td><td>C言語のような書き方で、0〜2を表示する(bash)</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="システム|概要|arch">
                     <th scope="row" class="name"><pre><code class="language-bash">arch</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="システム">システム</button><button type="button" class="tag badge text-bg-secondary" data-tag="概要">概要</button></div></th>
                     <td>CPUのアーキテクチャ(<code>x86_64</code>・<code>aarch64</code> など)を表示する</td>
                     <td><span class="text-body-tertiary">—</span></td>
+                    <td><code>arch</code></td>
                 </tr>
-                <tr data-tags="システム|概要">
-                    <th scope="row" class="name"><pre><code class="language-bash">busybox ls</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="システム">システム</button><button type="button" class="tag badge text-bg-secondary" data-tag="概要">概要</button></div></th>
-                    <td>BusyBox の <code>ls</code> を実行する<br>BusyBox が入っているかの確認にも使える</td>
-                    <td>組み込み機器・最小構成の環境向け</td>
+                <tr data-tags="システム|概要|busybox">
+                    <th scope="row" class="name"><pre><code class="language-bash">busybox</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="システム">システム</button><button type="button" class="tag badge text-bg-secondary" data-tag="概要">概要</button></div></th>
+                    <td>BusyBox に入っているコマンドを実行する<br>BusyBox が入っているかの確認にも使える</td>
+                    <td>組み込み機器・最小構成の環境向け
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>[コマンド名]</code></td><td>そのコマンドを BusyBox の実装で実行する</td></tr>
+        <tr><td><code>--list</code></td><td>BusyBox に入っているコマンドの一覧を表示する</td></tr>
+        <tr><td><code>--help</code></td><td>使い方を表示する</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>busybox ls</code></td><td>BusyBox の <code>ls</code> を実行する(入っているかの確認にも使える)</td></tr>
+        <tr><td><code>busybox --list</code></td><td>使えるコマンドの一覧</td></tr>
+    </tbody>
+</table></div></td>
                 </tr>
-                <tr data-tags="システム|概要">
+                <tr data-tags="システム|概要|lsusb">
                     <th scope="row" class="name"><pre><code class="language-bash">lsusb</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="システム">システム</button><button type="button" class="tag badge text-bg-secondary" data-tag="概要">概要</button></div></th>
                     <td>接続中の USB デバイスを一覧表示する</td>
-                    <td><code>usbutils</code> パッケージが必要</td>
+                    <td><code>usbutils</code> パッケージが必要
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-v</code></td><td>詳細を表示する(全項目を見るには root で実行)</td></tr>
+        <tr><td><code>-t</code></td><td>バス・ハブ・デバイスの接続関係をツリーで表示する</td></tr>
+        <tr><td><code>-d [ベンダーID]:[プロダクトID]</code></td><td>IDで絞り込む</td></tr>
+        <tr><td><code>-s [バス番号]:[デバイス番号]</code></td><td>バス・デバイス番号で絞り込む</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>lsusb</code></td><td>USB デバイスの一覧</td></tr>
+        <tr><td><code>lsusb -t</code></td><td>接続関係のツリー</td></tr>
+        <tr><td><code>lsusb -d 1d6b:0002</code></td><td>ID が <code>1d6b:0002</code> のデバイスだけ表示</td></tr>
+    </tbody>
+</table></div></td>
                 </tr>
-                <tr data-tags="システム|概要">
+                <tr data-tags="システム|概要|lspci">
                     <th scope="row" class="name"><pre><code class="language-bash">lspci</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="システム">システム</button><button type="button" class="tag badge text-bg-secondary" data-tag="概要">概要</button></div></th>
                     <td>PCI デバイス(GPU・NIC など)を一覧表示する</td>
-                    <td><code>pciutils</code> パッケージが必要</td>
+                    <td><code>pciutils</code> パッケージが必要
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-v</code> / <code>-vv</code></td><td>詳細を表示する(<code>-vv</code> はさらに詳しく)</td></tr>
+        <tr><td><code>-k</code></td><td>使われているカーネルドライバ・モジュールを表示する</td></tr>
+        <tr><td><code>-nn</code></td><td>名前に加えて、ベンダーID・デバイスIDも表示する</td></tr>
+        <tr><td><code>-t</code></td><td>接続関係をツリーで表示する</td></tr>
+        <tr><td><code>-s [スロット]</code></td><td>指定したスロット(例: <code>00:02.0</code>)だけ表示する</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>lspci</code></td><td>PCI デバイスの一覧</td></tr>
+        <tr><td><code>lspci -k</code></td><td>各デバイスが使っているドライバも表示</td></tr>
+        <tr><td><code>lspci -nn</code></td><td>ID つきで表示</td></tr>
+    </tbody>
+</table></div></td>
                 </tr>
-                <tr data-tags="システム|OS・カーネル">
-                    <th scope="row" class="name"><pre><code class="language-bash">lsb_release -a</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="システム">システム</button><button type="button" class="tag badge text-bg-secondary" data-tag="OS・カーネル">OS・カーネル</button></div></th>
+                <tr data-tags="システム|OS・カーネル|lsb_release">
+                    <th scope="row" class="name"><pre><code class="language-bash">lsb_release</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="システム">システム</button><button type="button" class="tag badge text-bg-secondary" data-tag="OS・カーネル">OS・カーネル</button></div></th>
                     <td>OSの確認(ディストリビューション名・バージョン)</td>
-                    <td>入っていない環境では <code>cat /etc/os-release</code> で代用できる</td>
+                    <td>入っていない環境では <code>cat /etc/os-release</code> で代用できる
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-a</code></td><td>すべての情報を表示する</td></tr>
+        <tr><td><code>-i</code></td><td>ディストリビューションIDを表示する</td></tr>
+        <tr><td><code>-d</code></td><td>説明(名前とバージョン)を表示する</td></tr>
+        <tr><td><code>-r</code></td><td>リリース番号を表示する</td></tr>
+        <tr><td><code>-c</code></td><td>コードネームを表示する</td></tr>
+        <tr><td><code>-s</code></td><td>見出しを付けず、値だけを表示する(<code>-d</code> <code>-r</code> などと組み合わせる)</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>lsb_release -a</code></td><td>ディストリビューション名・バージョンなどすべて</td></tr>
+        <tr><td><code>lsb_release -rs</code></td><td>リリース番号だけ</td></tr>
+    </tbody>
+</table></div></td>
                 </tr>
-                <tr data-tags="システム|OS・カーネル">
-                    <th scope="row" class="name"><pre><code class="language-bash">uname -r</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="システム">システム</button><button type="button" class="tag badge text-bg-secondary" data-tag="OS・カーネル">OS・カーネル</button></div></th>
-                    <td>カーネルバージョンの確認</td>
-                    <td><span class="text-body-tertiary">—</span></td>
+                <tr data-tags="システム|OS・カーネル|uname">
+                    <th scope="row" class="name"><pre><code class="language-bash">uname</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="システム">システム</button><button type="button" class="tag badge text-bg-secondary" data-tag="OS・カーネル">OS・カーネル</button></div></th>
+                    <td>カーネル・システムの情報を表示する</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-r</code></td><td>カーネルのリリース(バージョン)</td></tr>
+        <tr><td><code>-a</code></td><td>すべての情報</td></tr>
+        <tr><td><code>-s</code></td><td>カーネル名</td></tr>
+        <tr><td><code>-n</code></td><td>ホスト名</td></tr>
+        <tr><td><code>-m</code></td><td>ハードウェア(アーキテクチャ)名</td></tr>
+        <tr><td><code>-v</code></td><td>カーネルのビルド情報</td></tr>
+        <tr><td><code>-o</code></td><td>OS名</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>uname -r</code></td><td>カーネルバージョンの確認</td></tr>
+        <tr><td><code>uname -a</code></td><td>すべての情報</td></tr>
+        <tr><td><code>uname -m</code></td><td>アーキテクチャの確認</td></tr>
+    </tbody>
+</table></div></td>
                 </tr>
-                <tr data-tags="CPU|CPU情報|システム|概要">
+                <tr data-tags="CPU|CPU情報|システム|概要|lscpu">
                     <th scope="row" class="name"><pre><code class="language-bash">lscpu</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="CPU情報">CPU情報</button><button type="button" class="tag badge text-bg-secondary" data-tag="システム">システム</button><button type="button" class="tag badge text-bg-secondary" data-tag="概要">概要</button></div></th>
                     <td>CPUの構成(モデル名・コア数・キャッシュなど)を表示する</td>
-                    <td><span class="text-body-tertiary">—</span></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-e</code></td><td>論理CPUごとの表で表示する(<code>-e=CPU,CORE,MAXMHZ</code> のように列も指定できる)</td></tr>
+        <tr><td><code>-p</code></td><td>コメント付きの CSV 形式で表示する(スクリプト向け)</td></tr>
+        <tr><td><code>-J</code></td><td>JSON 形式で表示する(新しい <code>util-linux</code> のみ)</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>lscpu</code></td><td>CPUの構成</td></tr>
+        <tr><td><code>lscpu -e</code></td><td>論理CPUごとの一覧</td></tr>
+        <tr><td><code>lscpu -J</code></td><td>JSON形式で出力</td></tr>
+    </tbody>
+</table></div></td>
                 </tr>
-                <tr data-tags="CPU|CPU情報">
+                <tr data-tags="CPU|CPU情報|cat">
                     <th scope="row" class="name"><pre><code class="language-bash">cat /proc/cpuinfo</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="CPU情報">CPU情報</button></div></th>
                     <td>CPUの情報(論理コアごと)</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>項目</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>processor</code></td><td>論理コアの番号</td></tr>
+        <tr><td><code>model name</code></td><td>CPUの名前</td></tr>
+        <tr><td><code>cpu MHz</code></td><td>現在の周波数 [MHz]</td></tr>
+        <tr><td><code>cache size</code></td><td>キャッシュの大きさ</td></tr>
+        <tr><td><code>physical id</code></td><td>CPUパッケージ(ソケット)の番号</td></tr>
+        <tr><td><code>siblings</code></td><td>1パッケージあたりの論理コア数</td></tr>
+        <tr><td><code>cpu cores</code></td><td>1パッケージあたりの物理コア数</td></tr>
+        <tr><td><code>flags</code></td><td>対応している機能の一覧</td></tr>
+    </tbody>
+</table></div></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="CPU|CPU情報">
+                <tr data-tags="CPU|CPU情報|awk|sed">
                     <th scope="row" class="name"><pre><code class="language-bash">awk -F: '/model name/ {print $2; exit}' /proc/cpuinfo | sed 's/^ //'</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="CPU情報">CPU情報</button></div></th>
                     <td>CPU名取得(最初のコアの <code>model name</code> だけを取り出し、先頭の空白を除く)</td>
-                    <td><code>aarch64</code> などでは <code>model name</code> 行がなく、出力が空になることがある</td>
+                    <td><code>aarch64</code> などでは <code>model name</code> 行がなく、出力が空になることがある
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>部分</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>awk -F:</code></td><td>フィールドの区切りを <code>:</code> にする</td></tr>
+        <tr><td><code>/model name/</code></td><td><code>model name</code> を含む行だけを処理する</td></tr>
+        <tr><td><code>{print $2; exit}</code></td><td>2番目のフィールド(<code>:</code> の右側)を出力して終了する(最初のコアだけ取り出す)</td></tr>
+        <tr><td><code>sed 's/^ //'</code></td><td>行頭の空白1つを削除する</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="CPU|周波数">
+                <tr data-tags="CPU|周波数|awk">
                     <th scope="row" class="name"><pre><code class="language-bash">awk '{print $1/1000000}' /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="周波数">周波数</button></div></th>
                     <td>コア0のCPU周波数取得 [GHz](ファイルの値は kHz)</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>部分</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>{print $1/1000000}</code></td><td>1番目のフィールド(kHz)を 1000000 で割って、GHz にして出力する</td></tr>
+        <tr><td><code>/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq</code></td><td>コア0の現在の周波数が入ったファイル</td></tr>
+    </tbody>
+</table></div></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="CPU|周波数">
+                <tr data-tags="CPU|周波数|bc|cat|echo">
                     <th scope="row" class="name"><pre><code class="language-bash">echo "scale=2; $(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq) / 1000000" | bc -l</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="周波数">周波数</button></div></th>
                     <td>コア0のCPU周波数取得 [GHz](小数点以下2桁)</td>
-                    <td><code>bc</code> が必要</td>
-                </tr>
-                <tr data-tags="CPU|周波数">
-                    <th scope="row" class="name"><pre><code class="language-bash">awk '{sum+=$1; n++} END {if(n&gt;0) print sum/n/1000000}' /sys/devices/system/cpu/cpu*/cpufreq/scaling_cur_freq</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="周波数">周波数</button></div></th>
-                    <td>全コアのCPU平均周波数 [GHz]</td>
+                    <td><code>bc</code> が必要
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>部分</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>scale=2;</code></td><td>小数点以下の桁数を2桁にする(<code>bc</code> の命令)</td></tr>
+        <tr><td><code>$(cat …scaling_cur_freq)</code></td><td>ファイルの値(kHz)に置き換える</td></tr>
+        <tr><td><code>/ 1000000</code></td><td>1000000 で割って GHz にする</td></tr>
+        <tr><td><code>echo "…" | bc -l</code></td><td>式を <code>bc</code> に渡して計算する(<code>-l</code> は小数を扱える標準数学ライブラリ)</td></tr>
+    </tbody>
+</table></div></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="CPU|周波数|Windows用">
-                    <th scope="row" class="name"><pre><code class="language-bash">Get-CimInstance Win32_Processor | Select-Object -ExpandProperty CurrentClockSpeed</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="周波数">周波数</button><button type="button" class="tag badge text-bg-secondary" data-tag="Windows用">Windows用</button></div></th>
-                    <td>現在のCPU周波数 [MHz]</td>
-                    <td>PowerShell で実行</td>
+                <tr data-tags="CPU|周波数|awk">
+                    <th scope="row" class="name"><pre><code class="language-bash">awk '{sum+=$1; n++} END {if(n&gt;0) print sum/n/1000000}' /sys/devices/system/cpu/cpu*/cpufreq/scaling_cur_freq</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="周波数">周波数</button></div></th>
+                    <td>全コアのCPU平均周波数 [GHz]</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>部分</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>{sum+=$1; n++}</code></td><td>各行の値を合計し、個数を数える</td></tr>
+        <tr><td><code>END {if(n&gt;0) print sum/n/1000000}</code></td><td>全部読み終えたあと、平均を GHz にして出力する(0件のときは出力しない)</td></tr>
+        <tr><td><code>cpu*</code></td><td>すべてのコア(<code>cpu0</code> <code>cpu1</code> …)のファイルを対象にする</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="CPU|温度">
+                <tr data-tags="CPU|温度|awk">
                     <th scope="row" class="name"><pre><code class="language-bash">awk '{printf "%.2f\n", $1/1000}' /sys/class/hwmon/hwmon0/temp*_input</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="温度">温度</button></div></th>
                     <td>CPUのコア温度一覧取得 [℃](ファイルの値は 1/1000 ℃)</td>
-                    <td>※ hwmon0にデータがある場合</td>
+                    <td>※ hwmon0にデータがある場合
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>部分</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>printf "%.2f\n"</code></td><td>小数点以下2桁で、改行をつけて出力する</td></tr>
+        <tr><td><code>$1/1000</code></td><td>1/1000 ℃ の値を ℃ にする</td></tr>
+        <tr><td><code>temp*_input</code></td><td>すべての温度センサの現在値のファイル</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="CPU|温度">
+                <tr data-tags="CPU|温度|awk">
                     <th scope="row" class="name"><pre><code class="language-bash">awk '{printf "%.2f\n", $1/1000}' /sys/class/hwmon/hwmon0/temp1_input</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="温度">温度</button></div></th>
                     <td>Core1の温度取得 [℃]</td>
-                    <td>※ hwmon0にデータがある場合<br>どのセンサかは <code>temp1_label</code> で確認する</td>
+                    <td>※ hwmon0にデータがある場合<br>どのセンサかは <code>temp1_label</code> で確認する
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>部分</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>temp1_input</code></td><td>1番目の温度センサの現在値のファイル(1/1000 ℃ 単位)</td></tr>
+        <tr><td><code>temp1_label</code></td><td>1番目のセンサの名前(<code>cat</code> で確認する)</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="CPU|温度">
-                    <th scope="row" class="name"><pre><code class="language-bash">/sys/class/hwmon/hwmon0</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="温度">温度</button></div></th>
-                    <td>温度センサの情報が入ったフォルダ
+                <tr data-tags="CPU|温度|ls">
+                    <th scope="row" class="name"><pre><code class="language-bash">ls /sys/class/hwmon/hwmon0</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="温度">温度</button></div></th>
+                    <td>温度センサの情報が入ったフォルダの中身を一覧表示する
 <div class="machine-state-nested">出力例<br>
 <pre><code class="language-bash">device      temp1_crit_alarm  temp2_crit_alarm  temp3_crit_alarm  temp4_crit_alarm  temp5_crit_alarm
 name        temp1_input       temp2_input       temp3_input       temp4_input       temp5_input
@@ -156,7 +1333,7 @@ temp1_crit  temp2_crit        temp3_crit        temp4_crit        temp5_crit    
     </thead>
     <tbody>
         <tr><td><code>name</code></td><td>センサ(ドライバ)の名前</td></tr>
-        <tr><td><code>tempN_input</code></td><td>現在の温度(1/1000 ℃ 単位&lt;br&gt;<code>N</code> は <code>1</code>〜<code>5</code>)</td></tr>
+        <tr><td><code>tempN_input</code></td><td>現在の温度<br><br>1/1000 ℃ 単位<br><code>N</code> は <code>1</code>〜<code>5</code></td></tr>
         <tr><td><code>tempN_label</code></td><td>センサのラベル(<code>Package id 0</code>・<code>Core 0</code> など)</td></tr>
         <tr><td><code>tempN_max</code></td><td>高温の警告しきい値</td></tr>
         <tr><td><code>tempN_crit</code></td><td>危険温度のしきい値</td></tr>
@@ -167,75 +1344,235 @@ temp1_crit  temp2_crit        temp3_crit        temp4_crit        temp5_crit    
         <tr><td><code>uevent</code></td><td>デバイスのイベント情報</td></tr>
     </tbody>
 </table></div></td>
+                    <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="CPU|負荷">
+                <tr data-tags="CPU|負荷|cat">
                     <th scope="row" class="name"><pre><code class="language-bash">cat /proc/loadavg</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="負荷">負荷</button></div></th>
                     <td>CPU負荷(1・5・15分の平均負荷、実行中/全プロセス数、最後に作られた PID)</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>左から</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>1〜3つ目</td><td>1分・5分・15分の平均負荷(実行待ちのプロセス数の平均)</td></tr>
+        <tr><td>4つ目(<code>1/234</code>)</td><td>実行中(実行待ち)のプロセス数 / 全プロセス数</td></tr>
+        <tr><td>5つ目</td><td>最後に作られたプロセスの PID</td></tr>
+    </tbody>
+</table></div></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="メモリ|メモリ・スワップ">
-                    <th scope="row" class="name"><pre><code class="language-bash">free -h</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="メモリ">メモリ</button><button type="button" class="tag badge text-bg-secondary" data-tag="メモリ・スワップ">メモリ・スワップ</button></div></th>
+                <tr data-tags="メモリ|メモリ・スワップ|free">
+                    <th scope="row" class="name"><pre><code class="language-bash">free</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="メモリ">メモリ</button><button type="button" class="tag badge text-bg-secondary" data-tag="メモリ・スワップ">メモリ・スワップ</button></div></th>
                     <td>メモリ使用量の確認</td>
-                    <td><span class="text-body-tertiary">—</span></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-h</code></td><td>単位を自動で選び、読みやすく表示する(<code>Mi</code>・<code>Gi</code>)</td></tr>
+        <tr><td><code>-m</code> / <code>-g</code></td><td>MiB / GiB 単位で表示する</td></tr>
+        <tr><td><code>-s [秒]</code></td><td>指定した秒ごとに繰り返し表示する</td></tr>
+        <tr><td><code>-c [回数]</code></td><td>繰り返す回数(<code>-s</code> と組み合わせる)</td></tr>
+        <tr><td><code>-t</code></td><td>合計の行を追加する</td></tr>
+        <tr><td><code>-w</code></td><td><code>buffers</code> と <code>cache</code> を分けて表示する</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>free -h</code></td><td>メモリ使用量を読みやすい単位で表示</td></tr>
+        <tr><td><code>free -h -s 1</code></td><td>1秒ごとに更新して表示</td></tr>
+        <tr><td><code>free -m</code></td><td>MiB 単位で表示</td></tr>
+    </tbody>
+</table></div></td>
                 </tr>
-                <tr data-tags="メモリ|メモリ・スワップ">
-                    <th scope="row" class="name"><pre><code class="language-bash">swapon --show</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="メモリ">メモリ</button><button type="button" class="tag badge text-bg-secondary" data-tag="メモリ・スワップ">メモリ・スワップ</button></div></th>
+                <tr data-tags="メモリ|メモリ・スワップ|swapon">
+                    <th scope="row" class="name"><pre><code class="language-bash">swapon</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="メモリ">メモリ</button><button type="button" class="tag badge text-bg-secondary" data-tag="メモリ・スワップ">メモリ・スワップ</button></div></th>
                     <td>スワップの使用状況</td>
-                    <td><span class="text-body-tertiary">—</span></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>--show</code></td><td>スワップの状態を表で表示する</td></tr>
+        <tr><td><code>--bytes</code></td><td>サイズをバイト単位で表示する</td></tr>
+        <tr><td><code>--noheadings</code></td><td>見出し行を付けずに表示する</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><code>swapon --show</code></td>
                 </tr>
-                <tr data-tags="ストレージ|ディスク">
-                    <th scope="row" class="name"><pre><code class="language-bash">df -h</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ストレージ">ストレージ</button><button type="button" class="tag badge text-bg-secondary" data-tag="ディスク">ディスク</button></div></th>
+                <tr data-tags="ストレージ|ディスク|df">
+                    <th scope="row" class="name"><pre><code class="language-bash">df</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ストレージ">ストレージ</button><button type="button" class="tag badge text-bg-secondary" data-tag="ディスク">ディスク</button></div></th>
                     <td>ディスク容量の確認</td>
-                    <td><span class="text-body-tertiary">—</span></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-h</code></td><td>読みやすい単位(<code>K</code>・<code>M</code>・<code>G</code>)で表示する</td></tr>
+        <tr><td><code>-T</code></td><td>ファイルシステムの種類も表示する</td></tr>
+        <tr><td><code>-i</code></td><td>容量ではなく、inode の使用状況を表示する</td></tr>
+        <tr><td><code>-x [種類]</code></td><td>指定した種類のファイルシステムを除く(例: <code>-x tmpfs</code>)</td></tr>
+        <tr><td><code>--total</code></td><td>合計の行を追加する</td></tr>
+        <tr><td><code>[パス]</code></td><td>そのパスがあるファイルシステムだけ表示する</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>df -h</code></td><td>ディスク容量を読みやすい単位で表示</td></tr>
+        <tr><td><code>df -hT</code></td><td>ファイルシステムの種類つきで表示</td></tr>
+        <tr><td><code>df -h /</code></td><td>ルートがあるファイルシステムだけ表示</td></tr>
+        <tr><td><code>df -i</code></td><td>inode の使用状況</td></tr>
+    </tbody>
+</table></div></td>
                 </tr>
-                <tr data-tags="ストレージ|ディスク|システム|概要">
+                <tr data-tags="ストレージ|ディスク|システム|概要|lsblk">
                     <th scope="row" class="name"><pre><code class="language-bash">lsblk</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ストレージ">ストレージ</button><button type="button" class="tag badge text-bg-secondary" data-tag="ディスク">ディスク</button><button type="button" class="tag badge text-bg-secondary" data-tag="システム">システム</button><button type="button" class="tag badge text-bg-secondary" data-tag="概要">概要</button></div></th>
                     <td>ディスク・パーティション構成を一覧表示</td>
-                    <td><span class="text-body-tertiary">—</span></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-p</code></td><td>デバイス名をフルパス(<code>/dev/…</code>)で表示する</td></tr>
+        <tr><td><code>-o [列]</code></td><td>表示する列を指定する(例: <code>NAME,SIZE,LABEL,MOUNTPOINT</code>)</td></tr>
+        <tr><td><code>-f</code></td><td>ファイルシステムの情報(<code>FSTYPE</code>・<code>LABEL</code>・<code>UUID</code>・<code>MOUNTPOINT</code>)を表示する</td></tr>
+        <tr><td><code>-l</code></td><td>ツリーではなく、リスト形式で表示する</td></tr>
+        <tr><td><code>-d</code></td><td>ディスクだけ表示する(パーティションは除く)</td></tr>
+        <tr><td><code>-a</code></td><td>空のデバイスも表示する</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>lsblk</code></td><td>ディスク・パーティション構成</td></tr>
+        <tr><td><code>lsblk -f</code></td><td>ファイルシステム・UUID も表示</td></tr>
+        <tr><td><code>lsblk -d</code></td><td>ディスクだけ表示</td></tr>
+        <tr><td><code>lsblk -po NAME,SIZE,LABEL,MOUNTPOINT</code></td><td>フルパスで、指定した列だけ表示</td></tr>
+    </tbody>
+</table></div></td>
                 </tr>
-                <tr data-tags="ストレージ|ディスク">
+                <tr data-tags="ストレージ|ディスク|grep|head|lsblk">
                     <th scope="row" class="name"><pre><code class="language-bash">lsblk -po NAME,SIZE,LABEL,MOUNTPOINT | head -n1 &amp;&amp; lsblk -po NAME,SIZE,LABEL,MOUNTPOINT,UUID,FSTYPE | grep -E '^(/dev/sd|/dev/nvme)|^├─|^└─'</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ストレージ">ストレージ</button><button type="button" class="tag badge text-bg-secondary" data-tag="ディスク">ディスク</button></div></th>
                     <td>見出し行と、ディスク・パーティションの行だけを表示(UUID・ファイルシステムの種類つき)</td>
-                    <td><code>/dev/sd</code> と <code>/dev/nvme</code> だけが対象で、<code>/dev/mmcblk</code> などは出ない<br>見出し行には <code>UUID</code>・<code>FSTYPE</code> が含まれない</td>
-                </tr>
-                <tr data-tags="ネットワーク|インターフェース|システム|概要">
-                    <th scope="row" class="name"><pre><code class="language-bash">ip a</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="インターフェース">インターフェース</button><button type="button" class="tag badge text-bg-secondary" data-tag="システム">システム</button><button type="button" class="tag badge text-bg-secondary" data-tag="概要">概要</button></div></th>
-                    <td>全インターフェースのアドレス・状態</td>
+                    <td><code>/dev/sd</code> と <code>/dev/nvme</code> だけが対象で、<code>/dev/mmcblk</code> などは出ない<br>見出し行には <code>UUID</code>・<code>FSTYPE</code> が含まれない
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>部分</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>lsblk -po … | head -n1</code></td><td>見出し行(1行目)だけを表示する</td></tr>
+        <tr><td><code>&amp;&amp;</code></td><td>前のコマンドが成功したら、次のコマンドを実行する</td></tr>
+        <tr><td><code>lsblk -po …,UUID,FSTYPE</code></td><td><code>UUID</code>・<code>FSTYPE</code> の列も加えて表示する</td></tr>
+        <tr><td><code>grep -E '^(/dev/sd|/dev/nvme)|^├─|^└─'</code></td><td>ディスク(<code>/dev/sd…</code>・<code>/dev/nvme…</code>)と、パーティション(<code>├─</code>・<code>└─</code>)の行だけを残す</td></tr>
+    </tbody>
+</table></div></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="ネットワーク|インターフェース">
-                    <th scope="row" class="name"><pre><code class="language-bash">ip link show</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="インターフェース">インターフェース</button></div></th>
-                    <td>インターフェースの状態確認</td>
-                    <td><span class="text-body-tertiary">—</span></td>
+                <tr data-tags="ネットワーク|インターフェース|システム|概要|ip">
+                    <th scope="row" class="name"><pre><code class="language-bash">ip</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="インターフェース">インターフェース</button><button type="button" class="tag badge text-bg-secondary" data-tag="システム">システム</button><button type="button" class="tag badge text-bg-secondary" data-tag="概要">概要</button></div></th>
+                    <td>インターフェース・アドレス・経路の確認</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>a</code>(<code>addr</code>)</td><td>アドレスを表示する</td></tr>
+        <tr><td><code>link</code></td><td>インターフェースの状態を表示する</td></tr>
+        <tr><td><code>r</code>(<code>route</code>)</td><td>ルーティングテーブルを表示する</td></tr>
+        <tr><td><code>-s</code></td><td>統計も表示する(<code>ip -s link</code> のように、サブコマンドの前に付ける)</td></tr>
+        <tr><td><code>-br</code></td><td>1インターフェース1行の簡易表示にする(<code>ip -br a</code> のように使う)</td></tr>
+        <tr><td><code>-c</code></td><td>色をつけて表示する</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>ip a</code></td><td>全インターフェースのアドレス・状態</td></tr>
+        <tr><td><code>ip link show</code></td><td>インターフェースの状態確認</td></tr>
+        <tr><td><code>ip r</code></td><td>ルーティングテーブル</td></tr>
+        <tr><td><code>ip -s link</code></td><td>パケット統計(RX/TX の bytes・packets・errors・dropped・carrier・collsns)</td></tr>
+        <tr><td><code>ip -br a</code></td><td>アドレスを1行ずつの簡易表示</td></tr>
+    </tbody>
+</table></div></td>
                 </tr>
-                <tr data-tags="ネットワーク|インターフェース">
-                    <th scope="row" class="name"><pre><code class="language-bash">ip r</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="インターフェース">インターフェース</button></div></th>
-                    <td>ルーティングテーブル</td>
-                    <td><span class="text-body-tertiary">—</span></td>
+                <tr data-tags="ネットワーク|インターフェース|ethtool">
+                    <th scope="row" class="name"><pre><code class="language-bash">ethtool</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="インターフェース">インターフェース</button></div></th>
+                    <td>NICの詳細を確認する</td>
+                    <td>ドライバが対応している場合のみ
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-S</code></td><td>NICの詳細統計を表示する</td></tr>
+        <tr><td><code>-i</code></td><td>ドライバ・ファームウェアの情報を表示する</td></tr>
+        <tr><td><code>-k</code></td><td>オフロード機能の設定を表示する</td></tr>
+        <tr><td>(オプションなし)</td><td>リンクの状態・速度・デュプレックスなどを表示する</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>ethtool -S [ethインターフェース名]</code></td><td>NICの詳細統計</td></tr>
+        <tr><td><code>ethtool [ethインターフェース名]</code></td><td>リンク速度・リンクの状態</td></tr>
+        <tr><td><code>ethtool -i [ethインターフェース名]</code></td><td>ドライバの情報</td></tr>
+    </tbody>
+</table></div></td>
                 </tr>
-                <tr data-tags="ネットワーク|インターフェース">
-                    <th scope="row" class="name"><pre><code class="language-bash">ip -s link</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="インターフェース">インターフェース</button></div></th>
-                    <td>パケット統計(RX/TX の bytes・packets・errors・dropped・carrier・collsns)</td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                </tr>
-                <tr data-tags="ネットワーク|インターフェース">
-                    <th scope="row" class="name"><pre><code class="language-bash">ethtool -S [ethインターフェース名]</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="インターフェース">インターフェース</button></div></th>
-                    <td>NICの詳細統計</td>
-                    <td>ドライバが対応している場合のみ</td>
-                </tr>
-                <tr data-tags="ネットワーク|インターフェース">
+                <tr data-tags="ネットワーク|インターフェース|cat">
                     <th scope="row" class="name"><pre><code class="language-bash">cat /proc/net/dev</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="インターフェース">インターフェース</button></div></th>
                     <td>各ネットワークインターフェースの統計</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>項目</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>bytes</code> <code>packets</code></td><td>バイト数・パケット数</td></tr>
+        <tr><td><code>errs</code></td><td>エラーの数</td></tr>
+        <tr><td><code>drop</code></td><td>破棄した数</td></tr>
+        <tr><td><code>fifo</code></td><td>FIFO のエラー</td></tr>
+        <tr><td><code>frame</code></td><td>フレームのエラー(Receive のみ)</td></tr>
+        <tr><td><code>compressed</code></td><td>圧縮パケットの数</td></tr>
+        <tr><td><code>multicast</code></td><td>マルチキャストの数(Receive のみ)</td></tr>
+        <tr><td><code>colls</code></td><td>衝突の数(Transmit のみ)</td></tr>
+        <tr><td><code>carrier</code></td><td>キャリア(リンク)の喪失(Transmit のみ)</td></tr>
+    </tbody>
+</table></div></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="ネットワーク|インターフェース">
+                <tr data-tags="ネットワーク|インターフェース|cat">
                     <th scope="row" class="name"><pre><code class="language-bash">cat /proc/net/arp</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="インターフェース">インターフェース</button></div></th>
                     <td>ARPテーブル</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>項目</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>IP address</code></td><td>IP アドレス</td></tr>
+        <tr><td><code>HW type</code></td><td>ハードウェアの種類(<code>0x1</code> は Ethernet)</td></tr>
+        <tr><td><code>Flags</code></td><td>状態(<code>0x2</code> は有効なエントリ)</td></tr>
+        <tr><td><code>HW address</code></td><td>MAC アドレス</td></tr>
+        <tr><td><code>Mask</code></td><td>マスク</td></tr>
+        <tr><td><code>Device</code></td><td>使っているインターフェース</td></tr>
+    </tbody>
+</table></div></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="ネットワーク|インターフェース">
-                    <th scope="row" class="name"><pre><code class="language-bash">/sys/class/net/[インターフェース名]/statistics</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="インターフェース">インターフェース</button></div></th>
-                    <td>[インターフェース名]の統計情報が入ったフォルダ
+                <tr data-tags="ネットワーク|インターフェース|ls">
+                    <th scope="row" class="name"><pre><code class="language-bash">ls /sys/class/net/[インターフェース名]/statistics</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="インターフェース">インターフェース</button></div></th>
+                    <td>[インターフェース名]の統計情報が入ったフォルダの中身を一覧表示する
 <div class="machine-state-nested">出力例<br>
 <pre><code class="language-bash">collisions     rx_crc_errors   rx_frame_errors   rx_over_errors     tx_carrier_errors  tx_fifo_errors
 multicast      rx_dropped      rx_length_errors  rx_packets         tx_compressed      tx_heartbeat_errors
@@ -272,76 +1609,194 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>collisions</code></td><td>衝突の回数(半二重の場合)</td></tr>
     </tbody>
 </table></div></td>
-                </tr>
-                <tr data-tags="ネットワーク|ソケット">
-                    <th scope="row" class="name"><pre><code class="language-bash">ss -s</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="ソケット">ソケット</button></div></th>
-                    <td>ソケット統計</td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="ネットワーク|ソケット">
+                <tr data-tags="ネットワーク|ソケット|ss">
+                    <th scope="row" class="name"><pre><code class="language-bash">ss</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="ソケット">ソケット</button></div></th>
+                    <td>ソケットの状態を確認する</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-s</code></td><td>ソケットの統計を表示する</td></tr>
+        <tr><td><code>-t</code> / <code>-u</code></td><td>TCP / UDP だけ表示する</td></tr>
+        <tr><td><code>-l</code></td><td>待ち受け(LISTEN)中のソケットだけ表示する</td></tr>
+        <tr><td><code>-a</code></td><td>待ち受け中と接続中、すべてのソケットを表示する</td></tr>
+        <tr><td><code>-n</code></td><td>ポート番号・アドレスを、名前に変換せず数値で表示する</td></tr>
+        <tr><td><code>-p</code></td><td>ソケットを使っているプロセスを表示する</td></tr>
+        <tr><td><code>-4</code> / <code>-6</code></td><td>IPv4 / IPv6 だけ表示する</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>ss -s</code></td><td>ソケット統計</td></tr>
+        <tr><td><code>ss -tulpn</code></td><td>待ち受け中の TCP・UDP のポートと、使っているプロセス</td></tr>
+        <tr><td><code>ss -tn</code></td><td>接続中の TCP 接続(数値表示)</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="ネットワーク|ソケット|grep|ss">
                     <th scope="row" class="name"><pre><code class="language-bash">ss -tupn | grep [ポート番号]</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="ソケット">ソケット</button></div></th>
                     <td>自端末の指定ポートの状態を調べる</td>
-                    <td><code>-p</code> のプロセス名は、root でないと他のユーザーのものが出ない</td>
-                </tr>
-                <tr data-tags="ネットワーク|ソケット">
-                    <th scope="row" class="name"><pre><code class="language-bash">ss -tulpn | grep [ポート番号]</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="ソケット">ソケット</button></div></th>
-                    <td>自端末の指定ポートが LISTEN しているか調べる</td>
+                    <td><code>-p</code> のプロセス名は、root でないと他のユーザーのものが出ない
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>部分</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>ss -tupn</code></td><td>TCP(<code>-t</code>)・UDP(<code>-u</code>)のソケットを、プロセス名つき(<code>-p</code>)・数値表示(<code>-n</code>)で表示する</td></tr>
+        <tr><td><code>grep [ポート番号]</code></td><td>指定したポート番号を含む行だけを残す</td></tr>
+    </tbody>
+</table></div></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="ネットワーク|ソケット">
+                <tr data-tags="ネットワーク|ソケット|grep|ss">
+                    <th scope="row" class="name"><pre><code class="language-bash">ss -tulpn | grep [ポート番号]</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="ソケット">ソケット</button></div></th>
+                    <td>自端末の指定ポートが LISTEN しているか調べる</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>部分</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>ss -tulpn</code></td><td>待ち受け中(<code>-l</code>)の TCP・UDP のソケットを、プロセス名つき・数値表示で表示する</td></tr>
+        <tr><td><code>grep [ポート番号]</code></td><td>指定したポート番号を含む行だけを残す</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="ネットワーク|ソケット|awk|sort|ss">
                     <th scope="row" class="name"><pre><code class="language-bash">ss -tulpn | awk '/LISTEN/ {print $5}' | awk -F: '{print $NF}' | sort -nu</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="ソケット">ソケット</button></div></th>
                     <td>LISTEN 中のポート番号の一覧(重複なし・昇順)</td>
-                    <td>UDP は <code>LISTEN</code> ではなく <code>UNCONN</code> と表示されるため含まれない</td>
+                    <td>UDP は <code>LISTEN</code> ではなく <code>UNCONN</code> と表示されるため含まれない
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>部分</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>awk '/LISTEN/ {print $5}'</code></td><td><code>LISTEN</code> の行の、5番目のフィールド(ローカルアドレス:ポート)を取り出す</td></tr>
+        <tr><td><code>awk -F: '{print $NF}'</code></td><td><code>:</code> 区切りの最後のフィールド(ポート番号)を取り出す</td></tr>
+        <tr><td><code>sort -nu</code></td><td>数値(<code>-n</code>)の昇順に並べ、重複(<code>-u</code>)を除く</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="ネットワーク|ソケット">
+                <tr data-tags="ネットワーク|ソケット|cat">
                     <th scope="row" class="name"><pre><code class="language-bash">cat /proc/net/nf_conntrack</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="ソケット">ソケット</button></div></th>
                     <td>追跡中のコネクションの一覧(行数がコネクション数)</td>
                     <td><code>nf_conntrack</code> モジュールが読み込まれている場合のみ</td>
-                </tr>
-                <tr data-tags="ネットワーク|Wi-Fi">
-                    <th scope="row" class="name"><pre><code class="language-bash">iw dev</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="Wi-Fi">Wi-Fi</button></div></th>
-                    <td>Wi-Fiインターフェース一覧</td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="ネットワーク|Wi-Fi">
-                    <th scope="row" class="name"><pre><code class="language-bash">iw dev [Wi-Fiインターフェース名] link</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="Wi-Fi">Wi-Fi</button></div></th>
-                    <td>接続状態(RSSI、ビットレート)</td>
-                    <td><span class="text-body-tertiary">—</span></td>
+                <tr data-tags="ネットワーク|Wi-Fi|iw">
+                    <th scope="row" class="name"><pre><code class="language-bash">iw</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="Wi-Fi">Wi-Fi</button></div></th>
+                    <td>Wi-Fi の状態を確認する</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>dev</code></td><td>Wi-Fi インターフェースの一覧を表示する</td></tr>
+        <tr><td><code>dev [Wi-Fiインターフェース名] link</code></td><td>接続中のアクセスポイントとの接続状態を表示する</td></tr>
+        <tr><td><code>dev [Wi-Fiインターフェース名] station dump</code></td><td>接続先の局(アクセスポイント)の詳細な統計を表示する</td></tr>
+        <tr><td><code>[Wi-Fiインターフェース名] survey dump</code></td><td>チャネルごとの調査結果(使用時間・ノイズ)を表示する</td></tr>
+        <tr><td><code>reg get</code></td><td>設定されている電波の地域(規制ドメイン)を表示する</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>iw dev</code></td><td>Wi-Fiインターフェース一覧</td></tr>
+        <tr><td><code>iw dev [Wi-Fiインターフェース名] link</code></td><td>接続状態(RSSI、ビットレート)</td></tr>
+        <tr><td><code>iw dev [Wi-Fiインターフェース名] station dump</code></td><td>接続中クライアントの詳細(MCS、RSSI、リトライ率)</td></tr>
+        <tr><td><code>iw [Wi-Fiインターフェース名] survey dump</code></td><td>チャネルの混雑状況(busy time / noise)</td></tr>
+        <tr><td><code>iw reg get</code></td><td>電波地域確認</td></tr>
+    </tbody>
+</table></div></td>
                 </tr>
-                <tr data-tags="ネットワーク|Wi-Fi">
-                    <th scope="row" class="name"><pre><code class="language-bash">iw dev [Wi-Fiインターフェース名] station dump</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="Wi-Fi">Wi-Fi</button></div></th>
-                    <td>接続中クライアントの詳細(MCS、RSSI、リトライ率)</td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                </tr>
-                <tr data-tags="ネットワーク|Wi-Fi">
-                    <th scope="row" class="name"><pre><code class="language-bash">iw [Wi-Fiインターフェース名] survey dump</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="Wi-Fi">Wi-Fi</button></div></th>
-                    <td>チャネルの混雑状況(busy time / noise)</td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                </tr>
-                <tr data-tags="ネットワーク|Wi-Fi">
-                    <th scope="row" class="name"><pre><code class="language-bash">iw reg get</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="Wi-Fi">Wi-Fi</button></div></th>
-                    <td>電波地域確認</td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                </tr>
-                <tr data-tags="ネットワーク|Wi-Fi">
+                <tr data-tags="ネットワーク|Wi-Fi|cat">
                     <th scope="row" class="name"><pre><code class="language-bash">cat /proc/net/wireless</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="Wi-Fi">Wi-Fi</button></div></th>
                     <td>Wi-Fiの品質情報</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>項目</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>status</code></td><td>インターフェースの状態</td></tr>
+        <tr><td><code>link</code></td><td>リンクの品質</td></tr>
+        <tr><td><code>level</code></td><td>信号の強さ</td></tr>
+        <tr><td><code>noise</code></td><td>ノイズの大きさ</td></tr>
+        <tr><td><code>nwid</code> <code>crypt</code> <code>frag</code></td><td>ほかのネットワーク宛て・暗号化の失敗・断片化の失敗で破棄したパケット数</td></tr>
+        <tr><td><code>retry</code></td><td>再送の回数</td></tr>
+        <tr><td><code>misc</code></td><td>そのほかの理由で破棄したパケット数</td></tr>
+        <tr><td><code>beacon</code></td><td>取りこぼしたビーコンの数</td></tr>
+    </tbody>
+</table></div></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="ネットワーク|カーネル統計">
-                    <th scope="row" class="name"><pre><code class="language-bash">tc -s qdisc</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="カーネル統計">カーネル統計</button></div></th>
-                    <td>キュー制御(遅延・ドロップ)</td>
-                    <td><span class="text-body-tertiary">—</span></td>
+                <tr data-tags="ネットワーク|カーネル統計|tc">
+                    <th scope="row" class="name"><pre><code class="language-bash">tc</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="カーネル統計">カーネル統計</button></div></th>
+                    <td>キュー制御の状態を確認する</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-s</code></td><td>統計(送信量・ドロップ・遅延など)も表示する</td></tr>
+        <tr><td><code>-d</code></td><td>詳細を表示する</td></tr>
+        <tr><td><code>qdisc</code></td><td>キューイング規律(送信の待ち行列の制御)を対象にする</td></tr>
+        <tr><td><code>show dev [インターフェース名]</code></td><td>指定したインターフェースだけ表示する</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>tc -s qdisc</code></td><td>キュー制御(遅延・ドロップ)</td></tr>
+        <tr><td><code>tc -s qdisc show dev [インターフェース名]</code></td><td>指定したインターフェースだけ</td></tr>
+    </tbody>
+</table></div></td>
                 </tr>
-                <tr data-tags="ネットワーク|カーネル統計">
+                <tr data-tags="ネットワーク|カーネル統計|cat">
                     <th scope="row" class="name"><pre><code class="language-bash">cat /proc/net/softnet_stat</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ネットワーク">ネットワーク</button><button type="button" class="tag badge text-bg-secondary" data-tag="カーネル統計">カーネル統計</button></div></th>
                     <td>カーネルのパケット処理統計</td>
-                    <td>CPUごとに1行、値は16進数</td>
+                    <td>CPUごとに1行、値は16進数
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>左から</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>1つ目</td><td>処理したパケット数</td></tr>
+        <tr><td>2つ目</td><td>バックログがあふれて破棄したパケット数</td></tr>
+        <tr><td>3つ目</td><td>処理時間が足りず、途中で打ち切った回数</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="プロセス|ps">
-                    <th scope="row" class="name"><pre><code class="language-bash">ps aux</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="ps">ps</button></div></th>
-                    <td>全プロセスの一覧</td>
+                <tr data-tags="プロセス|プロセスの確認|ps">
+                    <th scope="row" class="name"><pre><code class="language-bash">ps</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="プロセスの確認">プロセスの確認</button></div></th>
+                    <td>プロセスの一覧・詳細を確認する</td>
                     <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>aux</code></td><td>全ユーザー・端末のないプロセスも含めて表示する<br><br>BSD 形式<br>先頭に <code>-</code> を付けない</td></tr>
+        <tr><td><code>-ef</code></td><td>全プロセスを、フル形式で表示する</td></tr>
+        <tr><td><code>-eo [項目]</code></td><td>全プロセスを、表示する項目を指定して表示する(例: <code>pid,ppid,%cpu,cmd</code>)</td></tr>
+        <tr><td><code>-o [項目]</code></td><td>表示する項目を指定する</td></tr>
+        <tr><td><code>--sort=[項目]</code></td><td>並べ替える(項目の前に <code>-</code> を付けると降順)</td></tr>
+        <tr><td><code>--forest</code></td><td>親子関係をツリーで表示する</td></tr>
+        <tr><td><code>-p [PID]</code></td><td>指定した PID のプロセスだけ表示する</td></tr>
+        <tr><td><code>-L</code></td><td>スレッドごとに表示する</td></tr>
+    </tbody>
+</table></div>
+<div class="machine-state-nested"><table>
     <thead>
         <tr><th>STAT</th><th>意味</th></tr>
     </thead>
@@ -356,46 +1811,110 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>+</code></td><td>フォアグラウンドプロセスグループ(先頭の文字のあとに付く)</td></tr>
     </tbody>
 </table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>ps aux</code></td><td>全プロセスの一覧</td></tr>
+        <tr><td><code>ps -ef --forest</code></td><td>プロセスツリー表示</td></tr>
+        <tr><td><code>ps -p [PID] -o pid,ppid,%cpu,%mem,etime,cmd</code></td><td>指定PIDの詳細</td></tr>
+        <tr><td><code>ps -eo pid,ppid,user,%cpu,%mem,stat,etime,cmd --sort=-%cpu</code></td><td>表示項目を指定して、CPU使用率の高い順に並べる</td></tr>
+    </tbody>
+</table></div></td>
                 </tr>
-                <tr data-tags="プロセス|ps">
-                    <th scope="row" class="name"><pre><code class="language-bash">ps aux --sort=-%cpu | head -n 11</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="ps">ps</button></div></th>
+                <tr data-tags="プロセス|プロセスの確認|head|ps">
+                    <th scope="row" class="name"><pre><code class="language-bash">ps aux --sort=-%cpu | head -n 11</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="プロセスの確認">プロセスの確認</button></div></th>
                     <td>CPU使用率の高い上位10プロセス</td>
-                    <td>1行目が見出しなので <code>11</code></td>
+                    <td>1行目が見出しなので <code>11</code>
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>部分</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>ps aux --sort=-%cpu</code></td><td>全プロセスを、CPU使用率の高い順に並べる</td></tr>
+        <tr><td><code>head -n 11</code></td><td>先頭の11行(見出し + 上位10プロセス)だけを残す</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="プロセス|ps">
-                    <th scope="row" class="name"><pre><code class="language-bash">ps aux --sort=-%mem | head -n 11</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="ps">ps</button></div></th>
+                <tr data-tags="プロセス|プロセスの確認|head|ps">
+                    <th scope="row" class="name"><pre><code class="language-bash">ps aux --sort=-%mem | head -n 11</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="プロセスの確認">プロセスの確認</button></div></th>
                     <td>メモリ使用率の高い上位10プロセス</td>
-                    <td>1行目が見出しなので <code>11</code></td>
+                    <td>1行目が見出しなので <code>11</code>
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>部分</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>ps aux --sort=-%mem</code></td><td>全プロセスを、メモリ使用率の高い順に並べる</td></tr>
+        <tr><td><code>head -n 11</code></td><td>先頭の11行(見出し + 上位10プロセス)だけを残す</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="プロセス|ps">
-                    <th scope="row" class="name"><pre><code class="language-bash">ps -eo pid,ppid,user,%cpu,%mem,stat,etime,cmd --sort=-%cpu | head -n 11</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="ps">ps</button></div></th>
+                <tr data-tags="プロセス|プロセスの確認|head|ps">
+                    <th scope="row" class="name"><pre><code class="language-bash">ps -eo pid,ppid,user,%cpu,%mem,stat,etime,cmd --sort=-%cpu | head -n 11</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="プロセスの確認">プロセスの確認</button></div></th>
                     <td>表示項目を指定して上位10プロセスを表示</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>部分</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-eo pid,ppid,user,%cpu,%mem,stat,etime,cmd</code></td><td>全プロセスを、PID・親PID・ユーザー・CPU・メモリ・状態・経過時間・コマンドの項目で表示する</td></tr>
+        <tr><td><code>--sort=-%cpu</code></td><td>CPU使用率の高い順に並べる</td></tr>
+        <tr><td><code>head -n 11</code></td><td>先頭の11行(見出し + 上位10プロセス)だけを残す</td></tr>
+    </tbody>
+</table></div></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="プロセス|ps">
-                    <th scope="row" class="name"><pre><code class="language-bash">ps -ef --forest</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="ps">ps</button></div></th>
-                    <td>プロセスツリー表示</td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                </tr>
-                <tr data-tags="プロセス|ps">
-                    <th scope="row" class="name"><pre><code class="language-bash">ps -p [PID] -o pid,ppid,%cpu,%mem,etime,cmd</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="ps">ps</button></div></th>
-                    <td>指定PIDの詳細</td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                </tr>
-                <tr data-tags="プロセス|ps">
-                    <th scope="row" class="name"><pre><code class="language-bash">ps -eo stat,pid,ppid,cmd | awk '$1 ~ /^Z/'</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="ps">ps</button></div></th>
+                <tr data-tags="プロセス|プロセスの確認|awk|ps">
+                    <th scope="row" class="name"><pre><code class="language-bash">ps -eo stat,pid,ppid,cmd | awk '$1 ~ /^Z/'</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="プロセスの確認">プロセスの確認</button></div></th>
                     <td>ゾンビプロセスの検索</td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>部分</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>ps -eo stat,pid,ppid,cmd</code></td><td>全プロセスの、状態・PID・親PID・コマンドを表示する</td></tr>
+        <tr><td><code>awk '$1 ~ /^Z/'</code></td><td>1番目のフィールド(状態)が <code>Z</code> で始まる行(ゾンビ)だけを残す</td></tr>
+    </tbody>
+</table></div></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="プロセス|ps">
-                    <th scope="row" class="name"><pre><code class="language-bash">ps -eLf | wc -l</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="ps">ps</button></div></th>
+                <tr data-tags="プロセス|プロセスの確認|ps|wc">
+                    <th scope="row" class="name"><pre><code class="language-bash">ps -eLf | wc -l</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="プロセスの確認">プロセスの確認</button></div></th>
                     <td>スレッド総数</td>
-                    <td>見出し行を含むので、実際は1少ない</td>
+                    <td>見出し行を含むので、実際は1少ない
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>部分</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>ps -eLf</code></td><td>全プロセスを、スレッドごと(<code>-L</code>)に、フル形式(<code>-f</code>)で表示する</td></tr>
+        <tr><td><code>wc -l</code></td><td>行数を数える</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="プロセス|top">
-                    <th scope="row" class="name"><pre><code class="language-bash">top</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="top">top</button></div></th>
-                    <td>リアルタイムでプロセス・リソースを監視</td>
+                <tr data-tags="プロセス|リアルタイム監視|top">
+                    <th scope="row" class="name"><pre><code class="language-bash">top</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="リアルタイム監視">リアルタイム監視</button></div></th>
+                    <td>リアルタイムでプロセス・リソースを監視する</td>
                     <td><code>q</code> で終了
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-d [秒]</code></td><td>更新の間隔を指定する</td></tr>
+        <tr><td><code>-b</code></td><td>バッチモード(非対話)で出力する(ファイルへの保存・パイプ向け)</td></tr>
+        <tr><td><code>-n [回数]</code></td><td>指定した回数だけ更新して終了する(<code>-b</code> と組み合わせる)</td></tr>
+        <tr><td><code>-o [フィールド]</code></td><td>指定したフィールドで並べ替えて起動する(例: <code>%MEM</code>)</td></tr>
+        <tr><td><code>-u [ユーザー名]</code></td><td>指定したユーザーのプロセスだけ表示する</td></tr>
+        <tr><td><code>-p [PID]</code></td><td>指定した PID だけ監視する</td></tr>
+        <tr><td><code>-H</code></td><td>スレッド単位で表示する</td></tr>
+    </tbody>
+</table></div>
 <div class="machine-state-nested"><table>
     <thead>
         <tr><th>キー(<code>top</code> の起動中に押す)</th><th>動作</th></tr>
@@ -411,53 +1930,37 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>q</code></td><td>終了</td></tr>
     </tbody>
 </table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>top</code></td><td>リアルタイムで監視する</td></tr>
+        <tr><td><code>top -d 1</code></td><td>更新間隔を1秒に変更</td></tr>
+        <tr><td><code>top -b -n 1</code></td><td>バッチモード(非対話)で1回だけ出力</td></tr>
+        <tr><td><code>top -o %MEM</code></td><td>メモリ使用率順でソートして起動</td></tr>
+        <tr><td><code>top -u [ユーザー名]</code></td><td>指定ユーザーのプロセスのみ表示</td></tr>
+        <tr><td><code>top -p [PID]</code></td><td>指定PIDのみ監視</td></tr>
+        <tr><td><code>top -H -p [PID]</code></td><td>指定PIDのスレッド単位で表示</td></tr>
+    </tbody>
+</table></div></td>
                 </tr>
-                <tr data-tags="プロセス|top">
-                    <th scope="row" class="name"><pre><code class="language-bash">top -d [秒]</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="top">top</button></div></th>
-                    <td>[秒]間隔でプロセス・リソースを監視</td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                </tr>
-                <tr data-tags="プロセス|top">
-                    <th scope="row" class="name"><pre><code class="language-bash">top -d 1</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="top">top</button></div></th>
-                    <td>更新間隔を1秒に変更</td>
-                    <td>上の <code>-d [秒]</code> の例</td>
-                </tr>
-                <tr data-tags="プロセス|top">
-                    <th scope="row" class="name"><pre><code class="language-bash">top -b -n 1</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="top">top</button></div></th>
-                    <td>バッチモード(非対話)で1回だけ出力</td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                </tr>
-                <tr data-tags="プロセス|top">
-                    <th scope="row" class="name"><pre><code class="language-bash">top -o [フィールド]</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="top">top</button></div></th>
-                    <td>[フィールド]でソートして起動</td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                </tr>
-                <tr data-tags="プロセス|top">
-                    <th scope="row" class="name"><pre><code class="language-bash">top -o %MEM</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="top">top</button></div></th>
-                    <td>メモリ使用率順でソートして起動</td>
-                    <td>上の <code>-o [フィールド]</code> の例</td>
-                </tr>
-                <tr data-tags="プロセス|top">
-                    <th scope="row" class="name"><pre><code class="language-bash">top -u [ユーザー名]</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="top">top</button></div></th>
-                    <td>指定ユーザーのプロセスのみ表示</td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                </tr>
-                <tr data-tags="プロセス|top">
-                    <th scope="row" class="name"><pre><code class="language-bash">top -p [PID]</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="top">top</button></div></th>
-                    <td>指定PIDのみ監視</td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                </tr>
-                <tr data-tags="プロセス|top">
-                    <th scope="row" class="name"><pre><code class="language-bash">top -H -p [PID]</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="top">top</button></div></th>
-                    <td>指定PIDのスレッド単位で表示</td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                </tr>
-                <tr data-tags="プロセス|top|CPU|負荷">
-                    <th scope="row" class="name"><pre><code class="language-bash">top -b -n 1 | head -n 3 | tail -n 1</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="top">top</button><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="負荷">負荷</button></div></th>
+                <tr data-tags="プロセス|リアルタイム監視|CPU|負荷|head|tail|top">
+                    <th scope="row" class="name"><pre><code class="language-bash">top -b -n 1 | head -n 3 | tail -n 1</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="プロセス">プロセス</button><button type="button" class="tag badge text-bg-secondary" data-tag="リアルタイム監視">リアルタイム監視</button><button type="button" class="tag badge text-bg-secondary" data-tag="CPU">CPU</button><button type="button" class="tag badge text-bg-secondary" data-tag="負荷">負荷</button></div></th>
                     <td><code>%Cpu</code> の行だけを取り出す
 <div class="machine-state-nested">出力例<br>
 <pre><code class="language-bash">%Cpu(s):  0.0 us, 25.0 sy,  0.0 ni, 75.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st</code></pre></div></td>
                     <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>部分</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>top -b -n 1</code></td><td>バッチモードで、1回だけ出力する</td></tr>
+        <tr><td><code>head -n 3</code></td><td>先頭の3行だけを残す</td></tr>
+        <tr><td><code>tail -n 1</code></td><td>その最後の1行(3行目 = <code>%Cpu</code> の行)だけを残す</td></tr>
+    </tbody>
+</table></div>
+<div class="machine-state-nested"><table>
     <thead>
         <tr><th>項目</th><th>意味</th></tr>
     </thead>
@@ -472,6 +1975,7 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><td><code>st</code></td><td>仮想環境でホストに奪われた時間</td></tr>
     </tbody>
 </table></div></td>
+                    <td><span class="text-body-tertiary">—</span></td>
                 </tr>
             </tbody>
         </table>

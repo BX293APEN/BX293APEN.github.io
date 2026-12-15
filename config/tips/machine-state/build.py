@@ -125,8 +125,10 @@ class TableMD2HTML:
     | 決まり | 内容 |
     |---|---|
     | 項目にするもの | 列のセルの文字列(`` `…` ``・`**…**` は外した表示用の文字列) |
+    | 1セルに複数 | `LISTBOX_SEP`(`<br>`・`,`・`、`)で区切ると、1つのセルに複数の項目を書ける。例: `awk, sed`(コマンドを組み合わせた行) |
     | 項目にしないもの | セルが `-` または空の行(その行は、その列では何も追加しない) |
-    | 項目の並び | 最初に出てきた順。複数の列を渡したときも、1つのリストボックスにまとめる |
+    | 項目の並び | `LISTBOX_SORT` が `True`(既定)なら、アルファベット順(大文字・小文字を区別しない)。`False` なら、最初に出てきた順。複数の列を渡したときも、1つのリストボックスにまとめる |
+    | 見出しの文字 | リストボックスの左の文字。`set_listbox` の `label`。なければ列名を `・` でつないだもの |
     | 同じ文字列 | 1つの項目にまとめる(同じ文字列の行は、すべて絞り込みに残る) |
     | 行・タグとの関係 | 項目の文字列は、行の `data-tags` にだけ加わる(行のバッジ・上部のタグボタンには出さない) |
     | 名前の重複 | 見出し・用語タグ・特徴のタグ名と同じ文字列、または `\|` を含む文字列はエラー |
@@ -193,7 +195,7 @@ class TableMD2HTML:
 
     | 決まり | 内容 |
     |---|---|
-    | 区切り | キーは `;` で区切る(`:` の左がキー、右が値) |
+    | 区切り | キーは `;` で区切る(`:` の左がキー、右が値)。ただし、`into` の値に `;` を含められる(`; col:` `; at:` の前の `;` だけが区切りになる。例: `into: awk '{print $1; exit}'; col: 備考`) |
     | 包み方 | 差し込む HTML は `<div class="__ID__-nested">…</div>` で包まれる(CSS が、入れ子の表の見た目を整える) |
     | 先頭の内容 | 最初の指示コメントより前には、通常のコメント以外を書けない(書き忘れの検出) |
     | 空の断片 | 指示コメントの後ろに HTML がないとエラー |
@@ -208,7 +210,10 @@ class TableMD2HTML:
     # | `TAG_COL` | `"タグ"` | タグを書く列の名前。`get_column` に1つだけ含め、1列目にはしない |
     # | `FRAG_DIRECTIVE` | 正規表現 | 差し込み指示コメント(`<!-- into: … -->`) |
     # | `FRAG_AT` | `("end", "start")` | 差し込む位置(既存の内容の後ろ・前) |
+    # | `FRAG_SPLIT` | 正規表現 | 差し込み指示コメントの、キーの区切り(`; col:` `; at:` の前の `;` だけ。`into` の値の `;` は区切りにしない) |
     # | `CLASS_SEP` | `" > "` | 経路の表示用の区切り(エラーメッセージ用) |
+    # | `LISTBOX_SEP` | 正規表現 | リストボックスの列の、1セル内の項目の区切り(`<br>`・`,`・`、`) |
+    # | `LISTBOX_SORT` | `True` | リストボックスの項目を、アルファベット順(大文字・小文字を区別しない)に並べるか |
     #
     # 差し込む HTML を包む `<div>` のクラス名は `self.frag_class`(`{ID}-nested`)。
     CSS_SUFFIX = "-style.css"
@@ -216,7 +221,10 @@ class TableMD2HTML:
     TAG_COL = "タグ"
     FRAG_DIRECTIVE = re.compile(r"<!--\s*into\s*:(.+?)-->", re.S)
     FRAG_AT = ("end", "start")
+    FRAG_SPLIT = re.compile(r";(?=\s*(?:col|at)\s*:)")
     CLASS_SEP = " > "
+    LISTBOX_SEP = re.compile(r"<br\s*/?>|[,、]")
+    LISTBOX_SORT = True
 
     # ## 見出しと用語タグの設定
     #
@@ -246,6 +254,7 @@ class TableMD2HTML:
         app_id=None,
         columns=None,
         listbox=None,
+        listbox_label=None,
         features=(),
         feature_check=None,
         clean_ng=None,
@@ -268,6 +277,7 @@ class TableMD2HTML:
         | `app_id` | `str` または `None` | `None` | ID。`None` なら最初の `#` の見出しから決める(クラスの説明の「ID の決まり」を参照) |
         | `columns` | `list[str]` または `None` | `None` | 表の列名のリスト。渡すと `get_column` を呼ぶ |
         | `listbox` | `list[str]` または `None` | `None` | リストボックスに入れる列名のリスト。渡すと `set_listbox` を呼ぶ(`columns` も必要) |
+        | `listbox_label` | `str` または `None` | `None` | リストボックスの左に出す文字(`set_listbox` の `label`)。`None` なら列名 |
         | `features` | `tuple[str, ...]` | `()` | `タグ` 列に書ける特徴タグ名。上部のボタン・行のタグは、この順に並ぶ |
         | `feature_check` | `dict` または `None` | `None` | 特徴タグの確認規則(`check_tags` を参照) |
         | `clean_ng` | `str` または `None` | `None` | 残っていてはいけない文字列の正規表現(`check_clean` を参照)。`None` なら確認しない |
@@ -297,6 +307,7 @@ class TableMD2HTML:
         self.listbox_seen = set() # 表の見出し行に実際にあったリストボックスの列名(`parse` が設定)
         self.listbox_cols = []    # リストボックスに入れる列名(`set_listbox` が設定)
         self.listbox_idx = []     # `listbox_cols` の添字(`set_listbox` が設定)
+        self.listbox_label = None # リストボックスの左に出す文字(`set_listbox` が設定。`None` なら列名)
         self.rows = 0
         self.heads = []           # 見出しと用語タグの経路(表のない見出しも含む)の出現順のリスト(`parse` が設定)
         self.head_names = set()   # 見出しの名前(用語タグを除く)(`parse` が設定)
@@ -310,7 +321,7 @@ class TableMD2HTML:
         if columns is not None:
             self.get_column(columns)
         if listbox:
-            self.set_listbox(listbox)   # `columns` がないときは、ここでエラーになる
+            self.set_listbox(listbox, listbox_label)   # `columns` がないときは、ここでエラーになる
 
     def _path(self, p):
         """
@@ -472,10 +483,10 @@ class TableMD2HTML:
         self.columns, self.base_cols = cols, list(cols)
         self.tag_idx = cols.index(self.TAG_COL)
         self.body_cols = [c for i, c in enumerate(cols) if i not in (0, self.tag_idx)]
-        self.listbox_cols, self.listbox_idx = [], []
+        self.listbox_cols, self.listbox_idx, self.listbox_label = [], [], None
         return list(cols)
 
-    def set_listbox(self, columns):
+    def set_listbox(self, columns, label=None):
         """
         ## リストボックスに入れたい列を設定する
 
@@ -486,9 +497,10 @@ class TableMD2HTML:
         渡した列は、表ごとに、あってもなくてもよい(`parse` が確認する)。
         `get_column` にない列名を渡してもエラーにしない(表にあれば読み、どの表にもなければ `build` が警告する)。
 
-        | 引数 | 型 | 説明 |
-        |---|---|---|
-        | `columns` | `list[str]` | リストボックスに入れる列名のリスト。例: `[\"リストボックス\"]` |
+        | 引数 | 型 | 既定値 | 説明 |
+        |---|---|---|---|
+        | `columns` | `list[str]` | (なし) | リストボックスに入れる列名のリスト。例: `[\"リストボックス\"]` |
+        | `label` | `str` または `None` | `None` | リストボックスの左に出す文字。例: `\"コマンド\"`。`None` なら列名を `・` でつないだもの |
 
         | 戻り値 | 型 | 説明 |
         |---|---|---|
@@ -498,6 +510,7 @@ class TableMD2HTML:
         |---|---|---|
         | `self.listbox_cols` | `list[str]` | リストボックスに入れる列名 |
         | `self.listbox_idx` | `list[int]` | `self.listbox_cols` の添字 |
+        | `self.listbox_label` | `str` または `None` | リストボックスの左に出す文字 |
         | `self.columns` | `list[str]` | `get_column` の列 + `get_column` にないリストボックスの列(末尾に足す) |
         | `self.body_cols` | `list[str]` | リストボックスの列を除いた列名にする |
 
@@ -519,6 +532,7 @@ class TableMD2HTML:
         # `get_column` にない列名は、表にあれば読む列として末尾に足す(表ごとに、あってもなくてもよい列になる)
         self.columns = self.base_cols + [c for c in cols if c not in self.base_cols]
         self.listbox_cols = cols
+        self.listbox_label = label
         self.listbox_idx = [self.columns.index(c) for c in cols]
         self.body_cols = [c for i, c in enumerate(self.columns)
                           if i not in (0, self.tag_idx, *self.listbox_idx)]
@@ -979,7 +993,7 @@ class TableMD2HTML:
                 raise ValueError(f"{name}: 最初の指示コメント(<!-- into: … -->)より前に、内容があります")
             for i, m in enumerate(marks):
                 where = f"{name} {text.count(chr(10), 0, m.start()) + 1}行目"
-                parts = [s.strip() for s in m.group(1).split(";")]
+                parts = [s.strip() for s in self.FRAG_SPLIT.split(m.group(1))]   # `into` の値の中の `;` は区切りにしない
                 opt = {"col": self.body_cols[0] if self.body_cols else "", "at": "end"}
                 for s in parts[1:]:
                     k, sep, v = s.partition(":")
@@ -1048,6 +1062,7 @@ class TableMD2HTML:
         ## 行のセルから、リストボックスに入れる項目を取り出す
 
         `set_listbox` で渡した列のセルを、列の順に見る。セルが `-` または空なら、その列では何も追加しない。
+        1つのセルに、`LISTBOX_SEP`(`<br>`・`,`・`、`)で区切って複数の項目を書ける(例: `awk, sed`)。
 
         | 引数 | 型 | 説明 |
         |---|---|---|
@@ -1056,7 +1071,7 @@ class TableMD2HTML:
 
         | 戻り値 | 型 | 説明 |
         |---|---|---|
-        | 項目のリスト | `list[str]` | 表示用の文字列(`` `…` ``・`**…**` を外したもの)。同じ文字列は1つにまとめる。なければ空リスト |
+        | 項目のリスト | `list[str]` | 表示用の文字列(`` `…` ``・`**…**` を外したもの)。同じ文字列は1つにまとめる(並べ替えは `listbox_html`)。なければ空リスト |
 
         | 例外 | 条件 |
         |---|---|
@@ -1064,16 +1079,17 @@ class TableMD2HTML:
         """
         items = []
         for i in self.listbox_idx:
-            text = self.plain(self.md_inline(cells[i]))
-            if text in ("", "-"):
-                continue
-            if "|" in text or text in self.path_of or text in self.terms or text in self.feature:
-                raise ValueError(
-                    f"{self.plain(self.md_inline(cells[0]))}({os.path.basename(self.src)} {no}行目): "
-                    f"列 {self.columns[i]!r} の {text!r} は、リストボックスの項目にできません"
-                    f"(見出し・用語タグ・特徴のタグ名と同じ、または | を含む)")
-            if text not in items:
-                items.append(text)
+            for part in self.LISTBOX_SEP.split(cells[i]):      # 区切りは、HTML タグを除く前に見る(`<br>` を使うため)
+                text = self.plain(self.md_inline(part))
+                if text in ("", "-"):
+                    continue
+                if "|" in text or text in self.path_of or text in self.terms or text in self.feature:
+                    raise ValueError(
+                        f"{self.plain(self.md_inline(cells[0]))}({os.path.basename(self.src)} {no}行目): "
+                        f"列 {self.columns[i]!r} の {text!r} は、リストボックスの項目にできません"
+                        f"(見出し・用語タグ・特徴のタグ名と同じ、または | を含む)")
+                if text not in items:
+                    items.append(text)
         return items
 
     def listbox_html(self, items):
@@ -1087,13 +1103,15 @@ class TableMD2HTML:
         | `<option>` | 内容 |
         |---|---|
         | 先頭 | 「指定なし」(`value` は空。選ぶと絞り込みを解除する) |
-        | それ以降 | 項目の文字列(`value` も同じ。JavaScript が、これをタグ名として使う)。最初に出てきた順で、重複なし |
+        | それ以降 | 項目の文字列(`value` も同じ。JavaScript が、これをタグ名として使う)。重複なし。`LISTBOX_SORT` が `True` ならアルファベット順(大文字・小文字を区別しない)、`False` なら最初に出てきた順 |
 
         | 戻り値 | 型 | 説明 |
         |---|---|---|
         | HTML | `str` | `<select>` を含むブロック。項目が1つもなければ空文字列 |
         """
         names = list(dict.fromkeys(x for row in items for x in row))
+        if self.LISTBOX_SORT:
+            names.sort(key=lambda n: (n.casefold(), n))
         if not names:
             return ""
         esc = html.escape
@@ -1102,7 +1120,7 @@ class TableMD2HTML:
         return (
             f"""\
 <div class="pt-3 d-flex flex-wrap gap-2 align-items-center mb-1">
-            <label for="{sid}" class="me-1">{esc("・".join(self.listbox_cols))}</label>
+            <label for="{sid}" class="me-1">{esc(self.listbox_label or "・".join(self.listbox_cols))}</label>
             <select id="{sid}" class="form-select form-select-sm w-auto">
                 <option value="">指定なし</option>
 {opts}
@@ -1412,13 +1430,30 @@ class TableMD2HTML:
         return path
 
 
+# ## 変換する Markdown と、入れ子の表の断片
+#
+# | Markdown | 断片 HTML | 内容 |
+# |---|---|---|
+# | `machine-state.md` | `nested.html` | Linux の状態の確認 |
+# | `windows.md` | `windows-nested.html` | Windows の状態の確認(別の表) |
+#
+# 複数の `.md` があるため、`src` を明示する(`find_src` は `.md` が1つだけのときに使う)。
+TARGETS = [
+    ("machine-state.md", "nested.html"),
+]
+
+
 if __name__ == "__main__":
-    conv = TableMD2HTML(name_lang="bash", features=("Windows用",))      # このフォルダの .md を自動で読み込む(1つだけある前提)
-    conv.get_column(["ターミナル", "説明", "備考", "タグ"])         # `machine-state.md` の表の見出し行と同じ列にする
-    # conv.set_listbox(["リストボックス"])                          # この列は表に出さず、上部のリストボックスにする(`-`・空は追加しない)
-    conv.add_element("nested.html")                                 # コマンドの出力の一覧(STAT・操作キー・`%Cpu` の項目など)を、備考の列に入れ子の表として入れ込む
-    # conv.add_element(into="penapi_add(a, b)", html="<table>…</table>", col="説明")   # HTML の直接指定
-    conv.save()
+    convs = []
+    for src, nested in TARGETS:
+        conv = TableMD2HTML(src=src, name_lang="bash")
+        conv.get_column(["ターミナル", "説明", "備考", "使用例", "タグ"])   # 表の見出し行と同じ列にする(リストボックスの列は、下の `set_listbox` で足す)
+        conv.set_listbox(["リストボックス"], label="コマンド")            # この列は表に出さず、上部のリストボックスにする(`-`・空は追加しない。複数は `, ` 区切り。アルファベット順)
+        conv.add_element(nested)                                        # オプションの説明・使用例・コマンドの出力の項目などを、備考・使用例の列に入れ子の表として入れ込む
+        # conv.add_element(into="penapi_add(a, b)", html="<table>…</table>", col="説明")   # HTML の直接指定
+        conv.save()
+        convs.append(conv)
 
     if "y" in input("プレビュー？[y/n] : "):
-        conv.save_preview()
+        for conv in convs:
+            conv.save_preview()
