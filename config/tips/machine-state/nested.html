@@ -319,6 +319,14 @@
         <tr><td><code>grep -i [文字列] [ファイル]</code></td><td>大文字・小文字を区別せず探す</td></tr>
         <tr><td><code>grep -E 'a|b' [ファイル]</code></td><td><code>a</code> または <code>b</code> を含む行を表示</td></tr>
         <tr><td><code>grep -c [文字列] [ファイル]</code></td><td>一致した行の数を表示</td></tr>
+        <tr><td><code>grep -q [文字列] [ファイル]</code></td><td>何も表示せず、見つかったかどうかだけを終了ステータスで返す(<code>if</code> や <code>&amp;&amp;</code> <code>||</code> と組み合わせる)</td></tr>
+        <tr><td><code>if grep -q root /etc/passwd; then echo found; fi</code></td><td><code>root</code> が見つかったときだけ、<code>found</code> を表示する</td></tr>
+        <tr><td><code>grep -rn [文字列] [フォルダ]</code></td><td>フォルダの中のファイルを探し、ファイル名と行番号つきで表示する</td></tr>
+        <tr><td><code>grep -rl [文字列] [フォルダ]</code></td><td>含むファイルの名前だけを表示する</td></tr>
+        <tr><td><code>grep -C 2 [文字列] [ファイル]</code></td><td>一致した行の前後2行も表示する</td></tr>
+        <tr><td><code>grep -o '[0-9]\+' [ファイル]</code></td><td>一致した部分だけを取り出す(ここでは数字の並び)</td></tr>
+        <tr><td><code>grep -v '^#' [ファイル]</code></td><td><code>#</code> で始まる行(コメント)を除いて表示する</td></tr>
+        <tr><td><code>grep -rn --include='*.sh' [文字列] .</code></td><td><code>.sh</code> のファイルだけを対象に探す</td></tr>
     </tbody>
 </table>
 
@@ -337,7 +345,20 @@
         <tr><td><code>-w</code></td><td>単語として一致したものだけを対象にする</td></tr>
         <tr><td><code>-E</code></td><td>拡張正規表現(<code>a|b</code> など)を使う</td></tr>
         <tr><td><code>-F</code></td><td>正規表現ではなく、文字列そのものとして探す</td></tr>
-        <tr><td><code>-r</code></td><td>フォルダの中のファイルも、すべて探す</td></tr>
+        <tr><td><code>-r</code></td><td>フォルダの中のファイルも、すべて探す(シンボリックリンクもたどるなら <code>-R</code>)</td></tr>
+        <tr><td><code>-q</code></td><td>何も表示しない(静かに実行する)。見つかれば終了ステータス <code>0</code>、なければ <code>1</code>(エラーは <code>2</code>)<br>最初の1件で探すのをやめるので、大きいファイルでも速い<br><code>if</code> の条件など、有無の判定だけが欲しいときに使う</td></tr>
+        <tr><td><code>-s</code></td><td>存在しない・読めないファイルのエラーメッセージを表示しない</td></tr>
+        <tr><td><code>-l</code></td><td>一致した行ではなく、一致したファイルの名前だけを表示する(<code>-L</code> は、一致しなかったファイル)</td></tr>
+        <tr><td><code>-o</code></td><td>行全体ではなく、一致した部分だけを表示する</td></tr>
+        <tr><td><code>-x</code></td><td>行全体が一致したものだけを対象にする</td></tr>
+        <tr><td><code>-m [件数]</code></td><td>指定した件数だけ一致したら、探すのをやめる</td></tr>
+        <tr><td><code>-e [パターン]</code></td><td>パターンを指定する(複数回書くと OR。<code>-</code> で始まる文字列を探すときにも使う)</td></tr>
+        <tr><td><code>-f [ファイル]</code></td><td>パターンを、ファイルから1行ずつ読み込む</td></tr>
+        <tr><td><code>-A [行数]</code> <code>-B [行数]</code> <code>-C [行数]</code></td><td>一致した行の、後(After)・前(Before)・前後(Context)の行も表示する</td></tr>
+        <tr><td><code>-H</code> <code>-h</code></td><td>ファイル名を付けて表示する(<code>-H</code>)・付けずに表示する(<code>-h</code>)<br>ファイルが複数のときは、何も付けなくても <code>-H</code> になる</td></tr>
+        <tr><td><code>--include='[パターン]'</code> <code>--exclude='[パターン]'</code></td><td><code>-r</code> のとき、対象にする・除くファイル名を指定する<br><code>--exclude-dir=[フォルダ]</code> で、フォルダを除く</td></tr>
+        <tr><td><code>--color=auto</code></td><td>一致した部分に色を付ける(多くの環境では、<code>grep</code> が既定で <code>auto</code> のエイリアスになっている)</td></tr>
+        <tr><td><code>-P</code></td><td>Perl 互換の正規表現を使う(<code>\d</code> や先読みが使える。GNU grep のみ)</td></tr>
     </tbody>
 </table>
 
