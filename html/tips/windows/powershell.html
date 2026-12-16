@@ -127,8 +127,8 @@
             <div class="me-1">分類</div>
             <div>
                 <div class="pb-4">
-                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="汎用コマンド">汎用コマンド <span class="badge text-bg-light">76</span></button>
-                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="実行環境・ヘルプ">実行環境・ヘルプ <span class="badge text-bg-light">15</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="共通パラメータ">共通パラメータ <span class="badge text-bg-light">3</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="演算子">演算子 <span class="badge text-bg-light">13</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="比較・論理演算子">比較・論理演算子 <span class="badge text-bg-light">15</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="変数・文字列">変数・文字列 <span class="badge text-bg-light">17</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="計算・出力">計算・出力 <span class="badge text-bg-light">6</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="制御構文">制御構文 <span class="badge text-bg-light">7</span></button></div></div>
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="汎用コマンド">汎用コマンド <span class="badge text-bg-light">77</span></button>
+                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="実行環境・ヘルプ">実行環境・ヘルプ <span class="badge text-bg-light">15</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="共通パラメータ">共通パラメータ <span class="badge text-bg-light">3</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="演算子">演算子 <span class="badge text-bg-light">14</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="比較・論理演算子">比較・論理演算子 <span class="badge text-bg-light">15</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="変数・文字列">変数・文字列 <span class="badge text-bg-light">17</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="計算・出力">計算・出力 <span class="badge text-bg-light">6</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="制御構文">制御構文 <span class="badge text-bg-light">7</span></button></div></div>
                 </div>
                 <div class="pb-4">
                     <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="ファイル・フォルダ">ファイル・フォルダ <span class="badge text-bg-light">58</span></button>
@@ -422,6 +422,12 @@
                     <td>コマンドを、成否に関係なく順番に実行する(区切り)</td>
                     <td>1行に複数のコマンドを書くときに使う<br><code>&amp;&amp;</code> と違い、前のコマンドが失敗しても次を実行する</td>
                     <td><code>Get-Date; Get-Location</code></td>
+                </tr>
+                <tr data-tags="汎用コマンド|演算子">
+                    <th scope="row" class="name"><code>`</code><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button></div></th>
+                    <td>バッククォート: 行末に書いて、コマンドを次の行に続ける(行の継続)</td>
+                    <td><code>`</code> の直後には、何も書かない(空白があると、続きにならずエラーになる)<br>キーボードは <code>Shift</code> + <code>@</code>(日本語配列)<br>bash の <code>\</code> に当たる(PowerShell では <code>\</code> ではない)<br><code>|</code> <code>,</code> <code>(</code> <code>{</code> の行末は、<code>`</code> がなくても次の行に続く</td>
+                    <td><code>Get-ChildItem C:\Windows `</code><br><code>    -Filter *.exe</code></td>
                 </tr>
                 <tr data-tags="汎用コマンド|演算子">
                     <th scope="row" class="name"><pre><code class="language-bash">&amp;</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button></div></th>

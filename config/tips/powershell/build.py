@@ -115,6 +115,7 @@ class TableMD2HTML:
     | `#用語` | 1列目の先頭に `#` を付けた行(例: `#現金出納帳`) | その用語が、見出しと同じようにタグ(用語タグ)になる |
     | 表 | `get_column` で設定した列。1行目(見出し行)は列名と一致していなければエラー。区切り行(`\| --- \|`)は読み飛ばす | 1つの表にまとめる |
     | `` `コード` `` | セル内のバッククォート | `<code>コード</code>`(中身は HTML エスケープ) |
+    | ```` `` コード `` ```` | セル内のダブルバッククォート | `<code>コード</code>`(中身にバッククォートを含められる。前後の空白1つずつは除く) |
     | `**強調**` | セル内の強調 | `<strong>強調</strong>` |
 
     ## リストボックスの決まり
@@ -942,6 +943,7 @@ class TableMD2HTML:
         | 書き方 | 変換後 | 補足 |
         |---|---|---|
         | `` `x` `` | `<code>x</code>` | 中身は HTML エスケープする。中の `**` は強調にしない |
+        | ```` `` x `` ```` | `<code>x</code>` | 中身にバッククォートを含めるときの書き方(前後の空白1つずつは除く)。例: ```` `` ` `` ```` は、バッククォート1文字のコード |
         | `**x**` | `<strong>x</strong>` | バッククォートの外だけ |
 
         | 引数 | 型 | 説明 |
@@ -953,9 +955,11 @@ class TableMD2HTML:
         | HTML | `str` | 変換後の文字列 |
         """
         bold = lambda t: re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
-        parts = re.split(r"(`[^`\n]+`)", s)
+        parts = re.split(r"(``[^\n]+?``(?!`)|`[^`\n]+`)", s)
+        # ダブルバッククォートは、前後の空白を1つずつ除く(中のバッククォートが端に来るときの書き方)
+        code = lambda p: p[2:-2].strip(" ") if p.startswith("``") else p[1:-1]
         return "".join(
-            f"<code>{html.escape(p[1:-1], quote=False)}</code>" if i % 2 else bold(p)
+            f"<code>{html.escape(code(p), quote=False)}</code>" if i % 2 else bold(p)
             for i, p in enumerate(parts))
 
     def load_fragments(self):

@@ -80,8 +80,8 @@
             <div class="me-1">分類</div>
             <div>
                 <div class="pb-4">
-                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="汎用コマンド">汎用コマンド <span class="badge text-bg-light">53</span></button>
-                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="演算子">演算子 <span class="badge text-bg-light">18</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理 <span class="badge text-bg-light">14</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="計算・出力">計算・出力 <span class="badge text-bg-light">2</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="制御構文">制御構文 <span class="badge text-bg-light">3</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="ファイル・フォルダ操作">ファイル・フォルダ操作 <span class="badge text-bg-light">8</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="ユーザー・権限">ユーザー・権限 <span class="badge text-bg-light">8</span></button></div></div>
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="汎用コマンド">汎用コマンド <span class="badge text-bg-light">54</span></button>
+                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="演算子">演算子 <span class="badge text-bg-light">19</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理 <span class="badge text-bg-light">14</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="計算・出力">計算・出力 <span class="badge text-bg-light">2</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="制御構文">制御構文 <span class="badge text-bg-light">3</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="ファイル・フォルダ操作">ファイル・フォルダ操作 <span class="badge text-bg-light">8</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="ユーザー・権限">ユーザー・権限 <span class="badge text-bg-light">8</span></button></div></div>
                 </div>
                 <div class="pb-4">
                     <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="システム">システム <span class="badge text-bg-light">9</span></button>
@@ -226,6 +226,12 @@
         <tr><td><code>grep -q root /etc/passwd || echo none</code></td><td>見つからなかったときだけ、<code>none</code> を表示する</td></tr>
     </tbody>
 </table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|演算子">
+                    <th scope="row" class="name"><pre><code class="language-bash">\</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button></div></th>
+                    <td>行末に書いて、コマンドを次の行に続ける(行の継続)</td>
+                    <td><code>\</code> の直後には、何も書かない(空白があると、続きにならない)<br>長いコマンドを、複数行に分けて読みやすくするときに使う<br><code>|</code> <code>&amp;&amp;</code> <code>||</code> の行末は、<code>\</code> がなくても次の行に続く<br>PowerShell の行の継続は、<code>\</code> ではなくバッククォート</td>
+                    <td><code>ls -l \</code><br><code>/etc</code></td>
                 </tr>
                 <tr data-tags="汎用コマンド|演算子">
                     <th scope="row" class="name"><pre><code class="language-bash">&gt;</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button></div></th>
