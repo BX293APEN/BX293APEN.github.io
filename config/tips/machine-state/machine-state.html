@@ -654,17 +654,17 @@
         <tr><th>オプション</th><th>意味</th></tr>
     </thead>
     <tbody>
-        <tr><td><code>[フォルダ]</code></td><td>探し始める場所(最初に書く)。<code>.</code> は今のフォルダ</td></tr>
+        <tr><td><code>[フォルダ]</code></td><td>探し始める場所(最初に書く)<br><code>.</code> は今のフォルダ</td></tr>
         <tr><td><code>-name '[パターン]'</code></td><td>名前で探す(<code>*</code> などを使うときは、<code>'…'</code> で囲む)</td></tr>
         <tr><td><code>-iname '[パターン]'</code></td><td>大文字・小文字を区別せずに、名前で探す</td></tr>
         <tr><td><code>-type f</code></td><td>種類で絞る(<code>f</code>: ファイル、<code>d</code>: フォルダ、<code>l</code>: シンボリックリンク)</td></tr>
-        <tr><td><code>-size +[サイズ]</code></td><td>サイズで絞る(<code>+</code>: より大きい、<code>-</code>: より小さい。単位は <code>k</code> <code>M</code> <code>G</code>)</td></tr>
+        <tr><td><code>-size +[サイズ]</code></td><td>サイズで絞る(単位は <code>k</code> <code>M</code> <code>G</code>)<ul><li><code>+</code>: より大きい</li><li><code>-</code>: より小さい</li></ul></td></tr>
         <tr><td><code>-mtime -[日数]</code></td><td>更新日時で絞る(<code>-1</code>: 24時間以内、<code>+7</code>: 8日以上前)<br>分単位は <code>-mmin</code></td></tr>
         <tr><td><code>-maxdepth [数]</code></td><td>潜るフォルダの深さの上限(ほかの条件より前に書く)</td></tr>
         <tr><td><code>-empty</code></td><td>空のファイル・フォルダだけ</td></tr>
         <tr><td><code>-user [ユーザー名]</code></td><td>持ち主で絞る</td></tr>
         <tr><td><code>-not [条件]</code></td><td>条件に合わないものだけ(<code>!</code> も同じ)</td></tr>
-        <tr><td><code>-o</code></td><td>または(OR)。条件を複数書くと、何もなければ AND になる<br>例: <code>\( -name '*.jpg' -o -name '*.png' \)</code></td></tr>
+        <tr><td><code>-o</code></td><td>または(OR)<br>条件を複数書くと、何もなければ AND になる<br>例: <code>\( -name '*.jpg' -o -name '*.png' \)</code></td></tr>
         <tr><td><code>-exec [コマンド] {} \;</code></td><td>見つけたものごとに、コマンドを実行する(<code>{}</code> が見つけたファイル名)</td></tr>
         <tr><td><code>-exec [コマンド] {} +</code></td><td>見つけたものをまとめて、コマンドに渡す(速い)</td></tr>
         <tr><td><code>-delete</code></td><td>見つけたものを削除する<br>元に戻せないので、先に <code>-delete</code> なしで一覧を確認する</td></tr>
@@ -706,19 +706,19 @@
         <tr><td><code>-E</code></td><td>拡張正規表現(<code>a|b</code> など)を使う</td></tr>
         <tr><td><code>-F</code></td><td>正規表現ではなく、文字列そのものとして探す</td></tr>
         <tr><td><code>-r</code></td><td>フォルダの中のファイルも、すべて探す(シンボリックリンクもたどるなら <code>-R</code>)</td></tr>
-        <tr><td><code>-q</code></td><td>何も表示しない(静かに実行する)。見つかれば終了ステータス <code>0</code>、なければ <code>1</code>(エラーは <code>2</code>)<br>最初の1件で探すのをやめるので、大きいファイルでも速い<br><code>if</code> の条件など、有無の判定だけが欲しいときに使う</td></tr>
+        <tr><td><code>-q</code></td><td>何も表示しない(静かに実行する)<br>見つかれば終了ステータス <code>0</code>、なければ <code>1</code>(エラーは <code>2</code>)<br>最初の1件で探すのをやめるので、大きいファイルでも速い<br><code>if</code> の条件など、有無の判定だけが欲しいときに使う</td></tr>
         <tr><td><code>-s</code></td><td>存在しない・読めないファイルのエラーメッセージを表示しない</td></tr>
         <tr><td><code>-l</code></td><td>一致した行ではなく、一致したファイルの名前だけを表示する(<code>-L</code> は、一致しなかったファイル)</td></tr>
         <tr><td><code>-o</code></td><td>行全体ではなく、一致した部分だけを表示する</td></tr>
         <tr><td><code>-x</code></td><td>行全体が一致したものだけを対象にする</td></tr>
         <tr><td><code>-m [件数]</code></td><td>指定した件数だけ一致したら、探すのをやめる</td></tr>
-        <tr><td><code>-e [パターン]</code></td><td>パターンを指定する(複数回書くと OR。<code>-</code> で始まる文字列を探すときにも使う)</td></tr>
+        <tr><td><code>-e [パターン]</code></td><td>パターンを指定する(複数回書くと OR)<br><code>-</code> で始まる文字列を探すときにも使う</td></tr>
         <tr><td><code>-f [ファイル]</code></td><td>パターンを、ファイルから1行ずつ読み込む</td></tr>
         <tr><td><code>-A [行数]</code> <code>-B [行数]</code> <code>-C [行数]</code></td><td>一致した行の、後(After)・前(Before)・前後(Context)の行も表示する</td></tr>
         <tr><td><code>-H</code> <code>-h</code></td><td>ファイル名を付けて表示する(<code>-H</code>)・付けずに表示する(<code>-h</code>)<br>ファイルが複数のときは、何も付けなくても <code>-H</code> になる</td></tr>
         <tr><td><code>--include='[パターン]'</code> <code>--exclude='[パターン]'</code></td><td><code>-r</code> のとき、対象にする・除くファイル名を指定する<br><code>--exclude-dir=[フォルダ]</code> で、フォルダを除く</td></tr>
         <tr><td><code>--color=auto</code></td><td>一致した部分に色を付ける(多くの環境では、<code>grep</code> が既定で <code>auto</code> のエイリアスになっている)</td></tr>
-        <tr><td><code>-P</code></td><td>Perl 互換の正規表現を使う(<code>\d</code> や先読みが使える。GNU grep のみ)</td></tr>
+        <tr><td><code>-P</code></td><td>Perl 互換の正規表現を使う(<code>\d</code> や先読みが使える)<br>※GNU grep のみ</td></tr>
     </tbody>
 </table></div></td>
                     <td><div class="machine-state-nested"><table>
@@ -786,7 +786,7 @@
     </thead>
     <tbody>
         <tr><td><code>UTF-8</code></td><td>Linux で標準的な文字コード</td></tr>
-        <tr><td><code>CP932</code></td><td>Windows の日本語(Shift_JIS の Microsoft 拡張。<code>①</code> や <code>㈱</code> などを含む)</td></tr>
+        <tr><td><code>CP932</code></td><td>Windows の日本語<br>Shift_JIS の Microsoft 拡張<br>(<code>①</code> や <code>㈱</code> などを含む)</td></tr>
         <tr><td><code>SHIFT_JIS</code></td><td>標準の Shift_JIS(Windows のファイルは、<code>CP932</code> を使うほうが文字化けしにくい)</td></tr>
         <tr><td><code>EUC-JP</code></td><td>日本語の古い UNIX 系で使われた文字コード</td></tr>
     </tbody>
@@ -1266,7 +1266,7 @@ done</code></pre></div></td>
         <tr><td><code>-u</code></td><td>コピー元のほうが新しいときだけ、コピーする</td></tr>
         <tr><td><code>-v</code></td><td>コピーしたものを、1つずつ表示する</td></tr>
         <tr><td><code>-p</code></td><td>権限・所有者・更新日時を、そのまま引き継ぐ</td></tr>
-        <tr><td><code>-a</code></td><td>構成をそのまま、丸ごとコピーする(<code>-r</code> + <code>-p</code> + リンクもそのまま。バックアップ向き)</td></tr>
+        <tr><td><code>-a</code></td><td>構成をそのまま、丸ごとコピーする(<code>-r</code> + <code>-p</code> + リンクもそのまま)<br>バックアップ向き</td></tr>
     </tbody>
 </table></div></td>
                     <td><div class="machine-state-nested"><table>
@@ -1549,7 +1549,7 @@ done</code></pre></div></td>
     </thead>
     <tbody>
         <tr><td><code>su</code></td><td>root に切り替える(環境は、元のユーザーのまま)</td></tr>
-        <tr><td><code>su -</code></td><td>ログインし直した状態で切り替える(ホーム・<code>PATH</code> などの環境も、切り替え先のものになる。<code>-l</code> と同じ)</td></tr>
+        <tr><td><code>su -</code></td><td>ログインし直した状態で切り替える(ホーム・<code>PATH</code> などの環境も、切り替え先のものになる)<br><code>-l</code> と同じ</td></tr>
         <tr><td><code>su [ユーザー]</code></td><td>指定したユーザーに切り替える(<code>su - [ユーザー]</code> で、環境も切り替える)</td></tr>
         <tr><td><code>-c '[コマンド]'</code></td><td>そのユーザーとして、1コマンドだけ実行する</td></tr>
         <tr><td><code>-s [シェル]</code></td><td>使うシェルを指定する(<code>nologin</code> のユーザーに切り替えるときなど)</td></tr>
@@ -1579,7 +1579,7 @@ done</code></pre></div></td>
     <tbody>
         <tr><td><code>-u [ユーザー]</code></td><td>root ではなく、そのユーザーとして実行する</td></tr>
         <tr><td><code>-i</code></td><td>root(<code>-u</code> 指定時はそのユーザー)のログインシェルを起動する(<code>exit</code> で戻る)</td></tr>
-        <tr><td><code>-s</code></td><td>今のシェルを、root 権限で起動する(環境は引き継ぐ。<code>-i</code> との違い)</td></tr>
+        <tr><td><code>-s</code></td><td>今のシェルを、root 権限で起動する(環境は引き継ぐ)<br>環境を引き継ぐ点が <code>-i</code> との違い</td></tr>
         <tr><td><code>-l</code></td><td>自分に許可されているコマンドを、一覧表示する</td></tr>
         <tr><td><code>-v</code></td><td>パスワードを入力して、認証の有効時間(既定は約15分)を延ばす</td></tr>
         <tr><td><code>-k</code></td><td>認証の記録を破棄する(次の <code>sudo</code> で、またパスワードを聞かれる)</td></tr>
@@ -2664,7 +2664,7 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
     </thead>
     <tbody>
         <tr><td><code>kill [PID]</code></td><td>プロセスに、終了を求める(<code>SIGTERM</code>)</td></tr>
-        <tr><td><code>kill -9 [PID]</code></td><td>プロセスを強制終了する(<code>SIGKILL</code>。後片付けをさせないので、最後の手段)</td></tr>
+        <tr><td><code>kill -9 [PID]</code></td><td>プロセスを強制終了する(<code>SIGKILL</code>)<br>後片付けをさせないので、最後の手段</td></tr>
         <tr><td><code>kill -HUP [PID]</code></td><td>設定ファイルの再読み込みを求める(対応しているデーモンの場合)</td></tr>
         <tr><td><code>kill -0 [PID]</code></td><td>何も送らず、プロセスがあるかだけ確認する(結果は <code>echo $?</code>)</td></tr>
         <tr><td><code>kill -l</code></td><td>シグナルの名前と番号の一覧</td></tr>
@@ -2682,7 +2682,7 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><th>オプション</th><th>意味</th></tr>
     </thead>
     <tbody>
-        <tr><td><code>-[シグナル]</code></td><td>送るシグナル(<code>kill</code> と同じ。例: <code>-9</code>・<code>-HUP</code>)</td></tr>
+        <tr><td><code>-[シグナル]</code></td><td>送るシグナル(<code>kill</code> と同じ)<br>例: <code>-9</code>・<code>-HUP</code></td></tr>
         <tr><td><code>-x</code></td><td>名前が完全に一致するものだけ</td></tr>
         <tr><td><code>-f</code></td><td>プロセス名ではなく、コマンドライン全体と比べる</td></tr>
         <tr><td><code>-u [ユーザー名]</code></td><td>指定したユーザーのプロセスだけ</td></tr>
@@ -2712,7 +2712,7 @@ rx_compressed  rx_fifo_errors  rx_nohandler      tx_bytes           tx_errors   
         <tr><th>オプション</th><th>意味</th></tr>
     </thead>
     <tbody>
-        <tr><td><code>-[シグナル]</code></td><td>送るシグナル(<code>-9</code> など)。<code>-s [シグナル]</code> でも指定できる</td></tr>
+        <tr><td><code>-[シグナル]</code></td><td>送るシグナル(<code>-9</code> など)<br><code>-s [シグナル]</code> でも指定できる</td></tr>
         <tr><td><code>-i</code></td><td>終了させる前に、1つずつ確認する</td></tr>
         <tr><td><code>-u [ユーザー名]</code></td><td>指定したユーザーのプロセスだけ</td></tr>
         <tr><td><code>-w</code></td><td>対象がすべて終了するまで待つ</td></tr>
