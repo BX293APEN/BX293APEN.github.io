@@ -19,3 +19,5 @@
 *.ico binary
 *.mp3 binary
 *.mp4 binary
+*.tar.gz binary
+*.ttf binary
