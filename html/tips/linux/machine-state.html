@@ -618,15 +618,19 @@
                 </tr>
                 <tr data-tags="汎用コマンド|ファイル・テキスト処理|delta">
                     <th scope="row" class="name"><pre><code class="language-bash">delta</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理</button></div></th>
-                    <td><code>diff</code> や <code>git diff</code> の出力を、色付き・行番号つきで見やすく表示する</td>
-                    <td>パッケージ <code>git-delta</code> が必要(コマンド名は <code>delta</code>)<br><code>--side-by-side</code> で左右に並べて表示する<br><code>less</code> のように1画面ずつ表示される(<code>q</code> で終了)
+                    <td><code>diff</code> や <code>git diff</code> の出力を、色付き・行番号つきで見やすく表示する
+<div class="machine-state-nested"><pre><code class="language-bash">~/.gitconfig
+[delta]
+    side-by-side = true</code></pre>
+<code>~/.gitconfig</code> の <code>[delta]</code> に <code>side-by-side = true</code> と書くと、毎回付けなくても左右表示になる</div></td>
+                    <td>パッケージ <code>git-delta</code> が必要(コマンド名は <code>delta</code>)<br><code>-s</code>(<code>--side-by-side</code>)で左右に並べて表示する(行番号も出る)<br><code>less</code> のように1画面ずつ表示される(<code>q</code> で終了)
 <div class="machine-state-nested"><table>
     <thead>
         <tr><th>オプション</th><th>意味</th></tr>
     </thead>
     <tbody>
-        <tr><td><code>--side-by-side</code></td><td>変更前を左、変更後を右に並べて表示する</td></tr>
-        <tr><td><code>-n</code> / <code>--line-numbers</code></td><td>行番号を表示する</td></tr>
+        <tr><td><code>-s</code> / <code>--side-by-side</code></td><td>変更前を左、変更後を右に並べて表示する(行番号も出る)</td></tr>
+        <tr><td><code>-n</code> / <code>--line-numbers</code></td><td>行番号を表示する(通常表示で足したいとき用)<br><code>-s</code> では最初から出る</td></tr>
         <tr><td><code>--paging=never</code></td><td>1画面ずつ表示せず、そのまま出力する</td></tr>
     </tbody>
 </table></div></td>
@@ -638,6 +642,7 @@
         <tr><td><code>diff -u [変更前ファイル] [変更後ファイル] | delta</code></td><td>差分を、色付きで見やすく表示</td></tr>
         <tr><td><code>diff -u [変更前ファイル] [変更後ファイル] | delta --side-by-side</code></td><td>差分を、左右に並べて表示</td></tr>
         <tr><td><code>git diff | delta</code></td><td>git の差分を見やすく表示</td></tr>
+        <tr><td><code>delta -s [ファイル1] [ファイル2]</code></td><td>2つのファイルを、直接比べて左右に表示(内部で <code>git diff --no-index</code> を使うため <code>git</code> が必要)</td></tr>
     </tbody>
 </table></div></td>
                 </tr>
@@ -661,7 +666,7 @@
                 <tr data-tags="汎用コマンド|ファイル・テキスト処理|delta|diff">
                     <th scope="row" class="name"><pre><code class="language-bash">diff -u [変更前ファイル] [変更後ファイル] | delta --side-by-side</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理</button></div></th>
                     <td>変更前後の差分を、左右に並べて色付きで表示する(<code>diff -u</code> の出力を <code>delta</code> で整形)</td>
-                    <td>パッケージ <code>git-delta</code> が必要(コマンド名は <code>delta</code>)<br>毎回書くのが長いときは、<code>.bashrc</code> に関数として登録する(下の表)
+                    <td>パッケージ <code>git-delta</code> が必要(コマンド名は <code>delta</code>)<br>毎回書くのが長いときは、<code>.bashrc</code> に関数として登録する(下の表)<br><code>delta [ファイル1] [ファイル2]</code> でも差分は出せるが、内部で <code>git diff --no-index</code> を使うため <code>git</code> が必要(そのため <code>diff -u</code> 経由にしている)
 <div class="machine-state-nested"><table>
     <thead>
         <tr><th>関数にする方法</th><th>内容</th></tr>
@@ -682,7 +687,14 @@
             </td>
         </tr>
     </tbody>
-</table></div></td>
+</table>
+
+<br>
+注釈<br>
+<code>delta -s "$1" "$2"</code> と書けば <code>diff -u</code> は不要<br>
+ただし内部で <code>git diff --no-index</code> を使うため、<code>git</code> が必要になる<br>
+<code>git</code> に依存しないよう、<code>command diff -u</code> の出力を <code>delta</code> に渡している<br>
+<code>~/.gitconfig</code> に <code>side-by-side = true</code> があれば、<code>--side-by-side</code> は省略できる</div></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
                 <tr data-tags="汎用コマンド|ファイル・テキスト処理|dos2unix">

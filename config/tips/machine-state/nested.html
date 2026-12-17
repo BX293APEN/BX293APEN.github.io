@@ -236,6 +236,14 @@
 
 
 
+<!-- into: delta; col: 説明 -->
+<pre><code class="language-bash">~/.gitconfig
+[delta]
+    side-by-side = true</code></pre>
+<code>~/.gitconfig</code> の <code>[delta]</code> に <code>side-by-side = true</code> と書くと、毎回付けなくても左右表示になる
+
+
+
 <!-- into: delta; col: 使用例 -->
 <table>
     <thead>
@@ -245,6 +253,7 @@
         <tr><td><code>diff -u [変更前ファイル] [変更後ファイル] | delta</code></td><td>差分を、色付きで見やすく表示</td></tr>
         <tr><td><code>diff -u [変更前ファイル] [変更後ファイル] | delta --side-by-side</code></td><td>差分を、左右に並べて表示</td></tr>
         <tr><td><code>git diff | delta</code></td><td>git の差分を見やすく表示</td></tr>
+        <tr><td><code>delta -s [ファイル1] [ファイル2]</code></td><td>2つのファイルを、直接比べて左右に表示(内部で <code>git diff --no-index</code> を使うため <code>git</code> が必要)</td></tr>
     </tbody>
 </table>
 
@@ -256,8 +265,8 @@
         <tr><th>オプション</th><th>意味</th></tr>
     </thead>
     <tbody>
-        <tr><td><code>--side-by-side</code></td><td>変更前を左、変更後を右に並べて表示する</td></tr>
-        <tr><td><code>-n</code> / <code>--line-numbers</code></td><td>行番号を表示する</td></tr>
+        <tr><td><code>-s</code> / <code>--side-by-side</code></td><td>変更前を左、変更後を右に並べて表示する(行番号も出る)</td></tr>
+        <tr><td><code>-n</code> / <code>--line-numbers</code></td><td>行番号を表示する(通常表示で足したいとき用)<br><code>-s</code> では最初から出る</td></tr>
         <tr><td><code>--paging=never</code></td><td>1画面ずつ表示せず、そのまま出力する</td></tr>
     </tbody>
 </table>
@@ -301,6 +310,13 @@
         </tr>
     </tbody>
 </table>
+
+<br>
+注釈<br>
+<code>delta -s "$1" "$2"</code> と書けば <code>diff -u</code> は不要<br>
+ただし内部で <code>git diff --no-index</code> を使うため、<code>git</code> が必要になる<br>
+<code>git</code> に依存しないよう、<code>command diff -u</code> の出力を <code>delta</code> に渡している<br>
+<code>~/.gitconfig</code> に <code>side-by-side = true</code> があれば、<code>--side-by-side</code> は省略できる
 
 
 
