@@ -26,7 +26,9 @@
                 <option value="chmod">chmod</option>
                 <option value="chown">chown</option>
                 <option value="cp">cp</option>
+                <option value="delta">delta</option>
                 <option value="df">df</option>
+                <option value="diff">diff</option>
                 <option value="dos2unix">dos2unix</option>
                 <option value="echo">echo</option>
                 <option value="ethtool">ethtool</option>
@@ -80,8 +82,8 @@
             <div class="me-1">分類</div>
             <div>
                 <div class="pb-4">
-                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="汎用コマンド">汎用コマンド <span class="badge text-bg-light">54</span></button>
-                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="演算子">演算子 <span class="badge text-bg-light">19</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理 <span class="badge text-bg-light">14</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="計算・出力">計算・出力 <span class="badge text-bg-light">2</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="制御構文">制御構文 <span class="badge text-bg-light">3</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="ファイル・フォルダ操作">ファイル・フォルダ操作 <span class="badge text-bg-light">8</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="ユーザー・権限">ユーザー・権限 <span class="badge text-bg-light">8</span></button></div></div>
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="汎用コマンド">汎用コマンド <span class="badge text-bg-light">57</span></button>
+                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="演算子">演算子 <span class="badge text-bg-light">19</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理 <span class="badge text-bg-light">17</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="計算・出力">計算・出力 <span class="badge text-bg-light">2</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="制御構文">制御構文 <span class="badge text-bg-light">3</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="ファイル・フォルダ操作">ファイル・フォルダ操作 <span class="badge text-bg-light">8</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="ユーザー・権限">ユーザー・権限 <span class="badge text-bg-light">8</span></button></div></div>
                 </div>
                 <div class="pb-4">
                     <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="システム">システム <span class="badge text-bg-light">9</span></button>
@@ -613,6 +615,75 @@
         <tr><td><code>cat [ファイル1] [ファイル2]</code></td><td>2つのファイルをつなげて表示</td></tr>
     </tbody>
 </table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|ファイル・テキスト処理|delta">
+                    <th scope="row" class="name"><pre><code class="language-bash">delta</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理</button></div></th>
+                    <td><code>diff</code> や <code>git diff</code> の出力を、色付き・行番号つきで見やすく表示する</td>
+                    <td>パッケージ <code>git-delta</code> が必要(コマンド名は <code>delta</code>)<br><code>--side-by-side</code> で左右に並べて表示する<br><code>less</code> のように1画面ずつ表示される(<code>q</code> で終了)
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>--side-by-side</code></td><td>変更前を左、変更後を右に並べて表示する</td></tr>
+        <tr><td><code>-n</code> / <code>--line-numbers</code></td><td>行番号を表示する</td></tr>
+        <tr><td><code>--paging=never</code></td><td>1画面ずつ表示せず、そのまま出力する</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>使用例</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>diff -u [変更前ファイル] [変更後ファイル] | delta</code></td><td>差分を、色付きで見やすく表示</td></tr>
+        <tr><td><code>diff -u [変更前ファイル] [変更後ファイル] | delta --side-by-side</code></td><td>差分を、左右に並べて表示</td></tr>
+        <tr><td><code>git diff | delta</code></td><td>git の差分を見やすく表示</td></tr>
+    </tbody>
+</table></div></td>
+                </tr>
+                <tr data-tags="汎用コマンド|ファイル・テキスト処理|diff">
+                    <th scope="row" class="name"><pre><code class="language-bash">diff</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理</button></div></th>
+                    <td>2つのファイルの違いを表示する</td>
+                    <td>違いがあると終了ステータスが <code>1</code>、同じなら <code>0</code><br><code>-u</code> を付けると、変更前後が <code>-</code> <code>+</code> で分かる形(unified 形式)になる
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>オプション</th><th>意味</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>-u</code></td><td>変更前後の差分を、unified 形式(<code>-</code> が削除、<code>+</code> が追加)で表示する</td></tr>
+        <tr><td><code>-y</code></td><td>2つのファイルを、左右に並べて表示する</td></tr>
+        <tr><td><code>-r</code></td><td>フォルダを、中身まで再帰的に比べる</td></tr>
+        <tr><td><code>-q</code></td><td>違いがあるかどうかだけを表示する</td></tr>
+    </tbody>
+</table></div></td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="汎用コマンド|ファイル・テキスト処理|delta|diff">
+                    <th scope="row" class="name"><pre><code class="language-bash">diff -u [変更前ファイル] [変更後ファイル] | delta --side-by-side</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理</button></div></th>
+                    <td>変更前後の差分を、左右に並べて色付きで表示する(<code>diff -u</code> の出力を <code>delta</code> で整形)</td>
+                    <td>パッケージ <code>git-delta</code> が必要(コマンド名は <code>delta</code>)<br>毎回書くのが長いときは、<code>.bashrc</code> に関数として登録する(下の表)
+<div class="machine-state-nested"><table>
+    <thead>
+        <tr><th>関数にする方法</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+                <code>~/.bashrc</code> に追記
+<pre><code class="language-bash">diff() {
+  command diff -u "$1" "$2" | delta --side-by-side
+}</code></pre>
+            </td>
+            <td>
+                追記後、<code>source ~/.bashrc</code> で反映する<br>
+                使い方: <code>diff [変更前ファイル] [変更後ファイル]</code><br>
+                関数の中の <code>diff</code> は、<code>command</code> を付けて呼ぶ(付けないと、自分自身を呼び続けて止まらなくなる)<br>
+                素の <code>diff</code> に戻したいときは、<code>command diff</code> と書く
+            </td>
+        </tr>
+    </tbody>
+</table></div></td>
+                    <td><span class="text-body-tertiary">—</span></td>
                 </tr>
                 <tr data-tags="汎用コマンド|ファイル・テキスト処理|dos2unix">
                     <th scope="row" class="name"><pre><code class="language-bash">dos2unix</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="汎用コマンド">汎用コマンド</button><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・テキスト処理">ファイル・テキスト処理</button></div></th>
