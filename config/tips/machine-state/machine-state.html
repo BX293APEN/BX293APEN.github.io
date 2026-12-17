@@ -690,11 +690,18 @@
 </table>
 
 <br>
-注釈<br>
-<code>delta -s "$1" "$2"</code> と書けば <code>diff -u</code> は不要<br>
-ただし内部で <code>git diff --no-index</code> を使うため、<code>git</code> が必要になる<br>
-<code>git</code> に依存しないよう、<code>command diff -u</code> の出力を <code>delta</code> に渡している<br>
-<code>~/.gitconfig</code> に <code>side-by-side = true</code> があれば、<code>--side-by-side</code> は省略できる</div></td>
+<b>※注意</b><br>
+<ul>
+    <li>
+        <code>delta -s "$1" "$2"</code> と書けば <code>diff -u</code> は不要 (但し内部で <code>git diff --no-index</code> を使うため、<code>git</code> が必要になる)
+    </li>
+    <li>
+        <code>git</code> に依存しないよう、<code>command diff -u</code> の出力を <code>delta</code> に渡している
+    </li>
+    <li>
+        <code>~/.gitconfig</code> に <code>side-by-side = true</code> があれば、<code>--side-by-side</code> は省略できる
+    </li>
+</ul></div></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
                 <tr data-tags="汎用コマンド|ファイル・テキスト処理|dos2unix">
