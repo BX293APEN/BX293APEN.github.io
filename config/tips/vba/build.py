@@ -146,7 +146,7 @@ class TableMD2HTML:
     |---|---|
     | 項目にするもの | 列のセルの文字列(`` `…` ``・`**…**` は外した表示用の文字列) |
     | 項目にしないもの | セルが `-` または空の行(その行は、その列では何も追加しない) |
-    | 項目の並び | 最初に出てきた順。複数の列を渡したときも、1つのリストボックスにまとめる |
+    | 項目の並び | 記号 → アルファベット(大文字・小文字は区別しない)→ 日本語の順。複数の列を渡したときも、1つのリストボックスにまとめる |
     | 同じ文字列 | 1つの項目にまとめる(同じ文字列の行は、すべて絞り込みに残る) |
     | 行・タグとの関係 | 項目の文字列は、行の `data-tags` にだけ加わる(行のバッジ・上部のタグボタンには出さない) |
     | 名前の重複 | 見出し・用語タグ・特徴のタグ名と同じ文字列、または `\|` を含む文字列はエラー |
@@ -1438,6 +1438,26 @@ class TableMD2HTML:
                 items.append(text)
         return items
 
+    @staticmethod
+    def listbox_key(name):
+        """
+        ## リストボックスの項目を並べるときの、並べ替えのキーを返す
+
+        先頭の1文字で、記号・数字(0)→ 英字(1)→ 日本語などの英字以外の文字(2)の順に分ける。
+        同じ分類の中は、大文字・小文字を区別せず、文字コード順に並べる。
+
+        | 引数 | 型 | 説明 |
+        |---|---|---|
+        | `name` | `str` | 項目の文字列 |
+
+        | 戻り値 | 型 | 説明 |
+        |---|---|---|
+        | キー | `tuple` | `sorted` / `list.sort` の `key` に渡す値 |
+        """
+        c = name[:1]
+        kind = 1 if ("a" <= c.lower() <= "z") else (0 if c.isascii() else 2)
+        return (kind, name.casefold(), name)
+
     def listbox_html(self, items):
         """
         ## 上部のリストボックス(`<select>`)を作る
@@ -1449,13 +1469,14 @@ class TableMD2HTML:
         | `<option>` | 内容 |
         |---|---|
         | 先頭 | 「指定なし」(`value` は空。選ぶと絞り込みを解除する) |
-        | それ以降 | 項目の文字列(`value` も同じ。JavaScript が、これをタグ名として使う)。最初に出てきた順で、重複なし |
+        | それ以降 | 項目の文字列(`value` も同じ。JavaScript が、これをタグ名として使う)。記号 → アルファベット → 日本語の順(`listbox_key`)で、重複なし |
 
         | 戻り値 | 型 | 説明 |
         |---|---|---|
         | HTML | `str` | `<select>` を含むブロック。項目が1つもなければ空文字列 |
         """
         names = list(dict.fromkeys(x for row in items for x in row))
+        names.sort(key=self.listbox_key)   # 記号 → アルファベット → 日本語など
         if not names:
             return ""
         esc = html.escape
@@ -1811,6 +1832,7 @@ if __name__ == "__main__":
     )   # このフォルダの .md を自動で読み込む(1つだけある前提)
     conv.get_column(["関数など", "説明", "メソッド", "説明", "使用例", "タグ"])
     conv.set_listbox(["リストボックス"])   # 表の列としては出さず、上部のリストボックスにする
+    conv.add_note("VBAの説明", "ABOUT")     # `## VBAの説明` の下を、template.html の __ABOUT__ に注釈として入れる
     conv.add_note("凡例", "TYPES")          # `## 凡例` の下を、template.html の __TYPES__ に注釈として入れる
     conv.merge_same(2)                       # 1列目が同じ行が続くとき、「関数など」「説明」をセル結合(メソッド以降は分ける)
     conv.allow_other_tables()                # 列構成の違う表(データ型・優先順位)は、見出しごとに1行にまとめる
