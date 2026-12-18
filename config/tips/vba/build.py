@@ -153,7 +153,8 @@ class TableMD2HTML:
     | 項目の並び | 記号 → アルファベット(大文字・小文字は区別しない)→ 日本語の順。複数の列を渡したときも、1つのリストボックスにまとめる |
     | 同じ文字列 | 1つの項目にまとめる(同じ文字列の行は、すべて絞り込みに残る) |
     | 行・タグとの関係 | 項目の文字列は、行の `data-tags` にだけ加わる(行のバッジ・上部のタグボタンには出さない) |
-    | 名前の重複 | 見出し・用語タグ・特徴のタグ名と同じ文字列、または `\|` を含む文字列はエラー |
+    | 名前の重複 | 見出し・特徴のタグ名と同じ文字列、または `\|` を含む文字列はエラー。用語タグ(`Err` など)と同じ文字列は許可する(下の「用語タグとの関係」) |
+    | 用語タグとの関係 | メソッドのある行は、項目にオブジェクト名(`Err` `Range` など。1列目の名前)を書く。選ぶと、そのオブジェクトの行(メソッド・プロパティ)がすべて残る。`If` `Dim` などメソッドのない行は、これまでどおり構文の名前を書く |
     | 列の条件 | 1列目と `タグ` 列は指定できない。同じ列を2回は渡せない |
     | 表ごとの違い | 渡した列は、表ごとにあってもなくてもよい(ない表の行は、その列が空として扱われ、項目に入らない)。並びも表ごとに自由 |
     | `get_column` にない列 | 渡してもエラーにしない。表にあれば読む。どの表にもなければ、`build` が警告する(列名の誤字の検出) |
@@ -1492,18 +1493,18 @@ class TableMD2HTML:
 
         | 例外 | 条件 |
         |---|---|
-        | `ValueError` | 項目が、見出し・用語タグ・特徴のタグ名と同じ、または `|` を含む |
+        | `ValueError` | 項目が、見出し・特徴のタグ名と同じ、または `|` を含む |
         """
         items = []
         for i in self.listbox_idx:
             text = self.plain(self.md_inline(cells[i]))
             if text in ("", "-"):
                 continue
-            if "|" in text or text in self.path_of or text in self.terms or text in self.feature:
+            if "|" in text or (text in self.path_of and text not in self.terms) or text in self.feature:
                 raise ValueError(
                     f"{self.plain(self.md_inline(cells[0]))}({os.path.basename(self.src)} {no}行目): "
                     f"列 {self.columns[i]!r} の {text!r} は、リストボックスの項目にできません"
-                    f"(見出し・用語タグ・特徴のタグ名と同じ、または | を含む)")
+                    f"(見出し・特徴のタグ名と同じ、または | を含む)")
             if text not in items:
                 items.append(text)
         return items
