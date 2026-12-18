@@ -1921,12 +1921,12 @@ if __name__ == "__main__":
         },
     )   # このフォルダの .md を自動で読み込む(1つだけある前提)
     conv.get_column(["関数など", "説明", "メソッド", "説明", "使用例", "タグ"])
-    conv.set_listbox(["リストボックス"])   # 表の列としては出さず、上部のリストボックスにする
-    conv.add_note("VBAの説明", "ABOUT")     # `## VBAの説明` の下を、template.html の __ABOUT__ に注釈として入れる
-    conv.add_note("凡例", "TYPES")          # `## 凡例` の下を、template.html の __TYPES__ に注釈として入れる
-    conv.merge_same(2)                       # 1列目が同じ行が続くとき、「関数など」「説明」をセル結合(メソッド以降は分ける)
-    conv.allow_other_tables()                # 列構成の違う表(データ型・優先順位)は、見出しごとに1行にまとめる
-    conv.set_code_lang("vba")                # コードブロックを `<pre><code class="language-vba">` にする(highlight.js + highlightjs-vba 用)
+    conv.set_listbox(["リストボックス"])                        # 表の列としては出さず、上部のリストボックスにする
+    conv.add_note("VBAの説明", "ABOUT", show_title=False)       # `## VBAの説明` の下を、template.html の __ABOUT__ に注釈として入れる
+    conv.add_note("凡例", "TYPES")                              # `## 凡例` の下を、template.html の __TYPES__ に注釈として入れる
+    conv.merge_same(2)                                          # 1列目が同じ行が続くとき、「関数など」「説明」をセル結合(メソッド以降は分ける)
+    conv.allow_other_tables()                                   # 列構成の違う表(データ型・優先順位)は、見出しごとに1行にまとめる
+    conv.set_code_lang("vba")                                   # コードブロックを `<pre><code class="language-vba">` にする(highlight.js + highlightjs-vba 用)
     conv.save()
 
     if "y" in input("プレビュー？[y/n] : "):
