@@ -98,7 +98,7 @@ class TableMD2HTML:
     | `check_clean` | 残っていてはいけない文字列(`clean_ng`)がないか確認する |
     | `check_tags` | 特徴タグが、他の列の内容と食い違っていないか確認する(食い違いは警告) |
     | `md_inline` | セル内の Markdown(`**…**`・`` `…` ``・```` ```…``` ````)を HTML にする。HTML で書かれた `<pre>`・`<code>` はそのまま残す |
-    | `add_note` | 見出しの下(例: `## 型表記`)を、表の行にせず、HTML テンプレートのプレースホルダ(例: `__TYPES__`)に注釈として入れる設定 |
+    | `add_note` | 見出しの下(例: `## 型表記`)を、表の行にせず、HTML テンプレートのプレースホルダ(例: `__TYPES__`)に注釈として入れる設定。`show_title=False` で見出しの名前を出さない |
     | `merge_same` | 1列目が同じ名前の続く行を、先頭の列(例: 関数など・説明)だけセル結合する設定 |
     | `allow_other_tables` | 列構成の違う表(型の一覧・優先順位など)を、エラーにせず、見出しごとに1行にまとめる設定 |
     | `blocks_html` / `table_html` / `note_html` | 注釈・まとめた行に使う、Markdown(文・表・箇条書き・コードブロック)から HTML への変換 |
@@ -134,7 +134,7 @@ class TableMD2HTML:
     | `**強調**` | セル内の強調(コードを囲んでもよい) | `<strong>強調</strong>` |
     | ```` ```言語<br>行1<br>行2``` ```` | セル内のコードブロック(改行は `<br>`。1行だけなら行内のコード) | `<pre><code>…</code></pre>` |
     | `<pre><code>…</code></pre>` | HTML で書かれたコードブロック(中の `` ` `` や `**` は変換しない。`<`・`&` は `&lt;`・`&amp;` で書く) | そのまま |
-    | `## 型表記` など(`add_note`) | 見出しの下の説明文・表・箇条書き・コードブロックは、注釈として HTML にする | 表の行・タグにはならない。テンプレートの `__プレースホルダ__` に入る |
+    | `## 型表記` など(`add_note`) | 見出しの下の説明文・表・箇条書き・コードブロックは、注釈として HTML にする | 表の行・タグにはならない。テンプレートの `__プレースホルダ__` に入る。見出しの名前は、既定では太字で先頭に付く(`show_title=False` で付けない) |
     | 列構成の違う表(`allow_other_tables`) | その見出しの下の内容を、全列を結合した1行にする | 見出しの名前が1列目に出る。見出しの分類タグで絞り込める |
 
     ## リストボックスの決まり
@@ -171,7 +171,7 @@ class TableMD2HTML:
     | `__LISTBOX__` | 上部のリストボックス(`set_listbox` を呼ばなければ空) | HTML テンプレート |
     | `__FILTERS__` | 上部のタグボタン群 | HTML テンプレート |
     | `__ROWS__` | 表の行(`<tr>` の並び) | HTML テンプレート |
-    | `__TYPES__` など(`add_note` で決めた名前) | 注釈の見出しの下を HTML にしたもの | HTML テンプレート(注釈を出したい場所) |
+    | `__TYPES__` など(`add_note` で決めた名前) | 注釈の見出しの下を HTML にしたもの(見出しの名前の太字は、`show_title=False` なら付かない) | HTML テンプレート(注釈を出したい場所) |
 
     置換は1回で行うので、Markdown の中に `__ROWS__` などの文字列があっても、置き換えられない。
 
@@ -325,6 +325,7 @@ class TableMD2HTML:
         self.warnings = []        # 警告のリスト(`build` が設定。`save_html` が表示)
         self.nested = 0           # セルに入れ込んだ断片の数(`inject` が設定)
         self.notes = {}           # 注釈にする見出しの名前 → プレースホルダ名(`add_note` が設定)
+        self.note_show = {}       # 注釈にする見出しの名前 → 見出しの名前(タイトル)を表示するか(`add_note` が設定)
         self.note_lines = {}      # 注釈にする見出しの名前 → その見出しの下の行(`parse` が設定)
         self.merge = 0            # 先頭から何列を、同じ名前の行でセル結合するか(`merge_same` が設定。0なら結合しない)
         self.ditto = "〃"         # 結合した行の「同上」の印(`merge_same` が設定)
@@ -546,22 +547,24 @@ class TableMD2HTML:
                           if i not in (0, self.tag_idx, *self.listbox_idx)]
         return list(cols)
 
-    def add_note(self, heading, placeholder):
+    def add_note(self, heading, placeholder, show_title=True):
         """
         ## 見出しの下の内容を、注釈として HTML テンプレートのプレースホルダに入れ込むよう設定する
 
         Markdown の見出し(`##` など。名前が `heading` と同じもの)の下を、表の行・タグにはせず、
         説明文・表・箇条書き・コードブロックとして HTML にして、テンプレートの `__プレースホルダ__` に差し込む。
-        見出しの名前は、差し込む HTML の先頭に太字で付く。`build` の前に呼ぶ(何回でも呼べる)。
+        見出しの名前は、既定では差し込む HTML の先頭に太字で付く(`show_title=False` なら付けない)。
+        `build` の前に呼ぶ(何回でも呼べる)。
 
-        | 引数 | 型 | 説明 |
-        |---|---|---|
-        | `heading` | `str` | 注釈にする見出しの名前(`#` を除く) |
-        | `placeholder` | `str` | テンプレートのプレースホルダ名(`__` なし。英大文字だけ。例: `TYPES` → `__TYPES__`) |
+        | 引数 | 型 | 既定値 | 説明 |
+        |---|---|---|---|
+        | `heading` | `str` | (必須) | 注釈にする見出しの名前(`#` を除く) |
+        | `placeholder` | `str` | (必須) | テンプレートのプレースホルダ名(`__` なし。英大文字だけ。例: `TYPES` → `__TYPES__`) |
+        | `show_title` | `bool` | `True` | `True` なら見出しの名前を太字で先頭に付ける。`False` なら付けず、見出しの下の内容だけを差し込む |
 
         | 例外 | 条件 |
         |---|---|
-        | `ValueError` | 見出しが空、プレースホルダ名が英大文字だけでない、同じ見出し・プレースホルダを2回渡した、または既存のプレースホルダ(`ID` `TITLE` `NAME` `HEAD` `LISTBOX` `FILTERS` `ROWS`)と同じ |
+        | `ValueError` | 見出しが空、プレースホルダ名が英大文字だけでない、同じ見出し・プレースホルダを2回渡した、既存のプレースホルダ(`ID` `TITLE` `NAME` `HEAD` `LISTBOX` `FILTERS` `ROWS`)と同じ、または `show_title` が `bool` でない |
         """
         heading, placeholder = str(heading).strip(), str(placeholder).strip()
         if not heading:
@@ -571,7 +574,10 @@ class TableMD2HTML:
             raise ValueError(f"add_note: プレースホルダ名 {placeholder!r} は使えません(英大文字だけ。既存の名前とは別にする)")
         if heading in self.notes or placeholder in self.notes.values():
             raise ValueError(f"add_note: {heading!r} / {placeholder!r} が重複しています")
+        if not isinstance(show_title, bool):
+            raise ValueError(f"add_note: show_title は True か False にしてください: {show_title!r}")
         self.notes[heading] = placeholder
+        self.note_show[heading] = show_title
 
     def merge_same(self, count=2, ditto="〃"):
         """
@@ -741,9 +747,11 @@ class TableMD2HTML:
 
         | 戻り値 | 型 | 説明 |
         |---|---|---|
-        | HTML | `str` | 見出しの名前(太字)と、`blocks_html` の結果 |
+        | HTML | `str` | 見出しの名前(太字)と、`blocks_html` の結果。`add_note` で `show_title=False` にした見出しは、見出しの名前を付けず `blocks_html` の結果だけ |
         """
         body = self.blocks_html(self.note_lines.get(heading, []))
+        if not self.note_show.get(heading, True):
+            return body
         return f'<div class="fw-bold mb-1">{html.escape(heading)}</div>\n{body}'
 
     def groups_of(self, rows):
@@ -1831,11 +1839,11 @@ if __name__ == "__main__":
         },
     )   # このフォルダの .md を自動で読み込む(1つだけある前提)
     conv.get_column(["関数など", "説明", "メソッド", "説明", "使用例", "タグ"])
-    conv.set_listbox(["リストボックス"])   # 表の列としては出さず、上部のリストボックスにする
-    conv.add_note("VBAの説明", "ABOUT")     # `## VBAの説明` の下を、template.html の __ABOUT__ に注釈として入れる
-    conv.add_note("凡例", "TYPES")          # `## 凡例` の下を、template.html の __TYPES__ に注釈として入れる
-    conv.merge_same(2)                       # 1列目が同じ行が続くとき、「関数など」「説明」をセル結合(メソッド以降は分ける)
-    conv.allow_other_tables()                # 列構成の違う表(データ型・優先順位)は、見出しごとに1行にまとめる
+    conv.set_listbox(["リストボックス"])                        # 表の列としては出さず、上部のリストボックスにする
+    conv.add_note("VBAの説明", "ABOUT", show_title=False)       # `## VBAの説明` の下を、template.html の __ABOUT__ に注釈として入れる
+    conv.add_note("凡例", "TYPES")                              # `## 凡例` の下を、template.html の __TYPES__ に注釈として入れる
+    conv.merge_same(2)                                          # 1列目が同じ行が続くとき、「関数など」「説明」をセル結合(メソッド以降は分ける)
+    conv.allow_other_tables()                                   # 列構成の違う表(データ型・優先順位)は、見出しごとに1行にまとめる
     conv.save()
 
     if "y" in input("プレビュー？[y/n] : "):
