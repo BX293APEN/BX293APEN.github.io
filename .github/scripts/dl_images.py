@@ -198,6 +198,10 @@ if __name__ == "__main__":
             "source": "https://opengraph.github.com/1/BX293APEN/Gentoo_Docker",
             "targetDir": "/img/linuxMemo",
         },
+        {
+            "source": "https://opengraph.github.com/1/niXman/mingw-builds-binaries",
+            "targetDir": "/img/C",
+        },
     ]
 
     DownloadImage(DL_IMAGE).run()
