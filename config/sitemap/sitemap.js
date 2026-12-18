@@ -108,6 +108,10 @@ let sitemap = [
         "word" : ["EMBEDDEDC"]
     },
     {
+        "href" : "/html/tips/macro/excel-vba.html",
+        "word" : ["excelvba"]
+    },
+    {
         "href" : "/html/tips/linux/network.html",
         "word" : ["ネットワーク", "network", "firewall", "nat", "iptables", "nftables", "nmtuinmcli"]
     },

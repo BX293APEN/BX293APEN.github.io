@@ -1,6 +1,6 @@
 # sitemap
 
-`model/` 内の JS から抽出した href の一覧 (71 件)。
+`model/` 内の JS から抽出した href の一覧 (73 件)。
 
 | href | 出典 | キー名 | ページ |
 | --- | --- | --- | --- |
@@ -47,6 +47,7 @@
 | /html/tips/linuxMemo.html | model/tips/linuxMemoTips.js:6 | - | 1 |
 | /html/tips/linuxMemo.html | model/tips/tips.js:37 | linuxTipMemo | 1 |
 | /html/tips/linuxMemo/repo.html | model/tips/linuxMemoTips.js:10 | - | 2 |
+| /html/tips/macro/excel-vba.html | model/tips/macroTips.js:10 | - | 2 |
 | /html/tips/python.html | model/tips/tips.js:45 | pythonTip | 1 |
 | /html/tips/server.html | model/tips/serverTips.js:6 | - | 1 |
 | /html/tips/server.html | model/tips/tips.js:89 | serverTip | 1 |
@@ -62,6 +63,7 @@
 | /html/tips/server/ntp.html | model/tips/serverTips.js:23 | - | 5 |
 | /html/tips/server/vnc.html | model/tips/serverTips.js:27 | - | 6 |
 | /html/tips/server/zabbix.html | model/tips/serverTips.js:39 | - | 9 |
+| /html/tips/teraterm.html | model/tips/macroTips.js:6 | - | 1 |
 | /html/tips/teraterm.html | model/tips/tips.js:103 | teratermTip | 1 |
 | /html/tips/visualstudio.html | model/tips/tips.js:53 | visualstudioTip | 1 |
 | /html/tips/windows.html | model/tips/tips.js:82 | windowsTip | 1 |
