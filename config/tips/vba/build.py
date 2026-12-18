@@ -9,6 +9,7 @@ import re, html, os, sys
 # | `__CSS__` | CSS のファイル名 |
 # | `__JS__` | JavaScript のファイル名 |
 # | `__FRAGMENT__` | `build` の結果(HTML の断片) |
+# | `__HIGHLIGHT__` | `set_code_lang` を呼んだときだけ、highlight.js(CDN)と、その言語定義・テーマ・起動の記述が入る。呼ばなければ空 |
 PREVIEW = r"""<!doctype html>
 <html lang="ja">
 <head>
@@ -17,6 +18,7 @@ PREVIEW = r"""<!doctype html>
 <title>__TITLE__(確認用)</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="__CSS__" rel="stylesheet">
+__HIGHLIGHT__
 <script>
 // 確認用: 計算式(TeX)を MathJax で描画する(本番ページ側の仕組みがある場合は不要)
 window.MathJax = { tex: { inlineMath: [], displayMath: [['\\\\[', '\\\\]']] } };
@@ -99,6 +101,8 @@ class TableMD2HTML:
     | `check_tags` | 特徴タグが、他の列の内容と食い違っていないか確認する(食い違いは警告) |
     | `md_inline` | セル内の Markdown(`**…**`・`` `…` ``・```` ```…``` ````)を HTML にする。HTML で書かれた `<pre>`・`<code>` はそのまま残す |
     | `add_note` | 見出しの下(例: `## 型表記`)を、表の行にせず、HTML テンプレートのプレースホルダ(例: `__TYPES__`)に注釈として入れる設定。`show_title=False` で見出しの名前を出さない |
+    | `set_code_lang` | コードブロックを `<pre><code class="language-xxx">` にする設定(highlight.js 用)。`<pre>` 内の `<br>` は改行にする |
+    | `code_blocks` | HTML 内の `<pre><code>` に、`class="language-xxx"` を付ける(`build` が呼ぶ) |
     | `merge_same` | 1列目が同じ名前の続く行を、先頭の列(例: 関数など・説明)だけセル結合する設定 |
     | `allow_other_tables` | 列構成の違う表(型の一覧・優先順位など)を、エラーにせず、見出しごとに1行にまとめる設定 |
     | `blocks_html` / `table_html` / `note_html` | 注釈・まとめた行に使う、Markdown(文・表・箇条書き・コードブロック)から HTML への変換 |
@@ -133,7 +137,7 @@ class TableMD2HTML:
     | `` `コード` `` | セル内のバッククォート | `<code>コード</code>`(中身は HTML エスケープ) |
     | `**強調**` | セル内の強調(コードを囲んでもよい) | `<strong>強調</strong>` |
     | ```` ```言語<br>行1<br>行2``` ```` | セル内のコードブロック(改行は `<br>`。1行だけなら行内のコード) | `<pre><code>…</code></pre>` |
-    | `<pre><code>…</code></pre>` | HTML で書かれたコードブロック(中の `` ` `` や `**` は変換しない。`<`・`&` は `&lt;`・`&amp;` で書く) | そのまま |
+    | `<pre><code>…</code></pre>` | HTML で書かれたコードブロック(中の `` ` `` や `**` は変換しない。`<`・`&` は `&lt;`・`&amp;` で書く) | そのまま(`set_code_lang` を呼んだときは、`class` の追加と `<br>` の改行化だけ行う) |
     | `## 型表記` など(`add_note`) | 見出しの下の説明文・表・箇条書き・コードブロックは、注釈として HTML にする | 表の行・タグにはならない。テンプレートの `__プレースホルダ__` に入る。見出しの名前は、既定では太字で先頭に付く(`show_title=False` で付けない) |
     | 列構成の違う表(`allow_other_tables`) | その見出しの下の内容を、全列を結合した1行にする | 見出しの名前が1列目に出る。見出しの分類タグで絞り込める |
 
@@ -325,6 +329,7 @@ class TableMD2HTML:
         self.warnings = []        # 警告のリスト(`build` が設定。`save_html` が表示)
         self.nested = 0           # セルに入れ込んだ断片の数(`inject` が設定)
         self.notes = {}           # 注釈にする見出しの名前 → プレースホルダ名(`add_note` が設定)
+        self.code_lang = None     # コードブロック(`<pre><code>`)に付ける言語名(`set_code_lang` が設定。`None` なら `class` を付けない)
         self.note_show = {}       # 注釈にする見出しの名前 → 見出しの名前(タイトル)を表示するか(`add_note` が設定)
         self.note_lines = {}      # 注釈にする見出しの名前 → その見出しの下の行(`parse` が設定)
         self.merge = 0            # 先頭から何列を、同じ名前の行でセル結合するか(`merge_same` が設定。0なら結合しない)
@@ -546,6 +551,63 @@ class TableMD2HTML:
         self.body_cols = [c for i, c in enumerate(self.columns)
                           if i not in (0, self.tag_idx, *self.listbox_idx)]
         return list(cols)
+
+    # `<pre>` の中の `<code>`(属性があってもよい)。1: `<pre ...>`、2: 間の空白、3: `<code>` の属性、4: 中身、5: `</code>` のあと
+    PRE_CODE = re.compile(r"(<pre\b[^>]*>)(\s*)<code(\s[^>]*)?>(.*?)</code>(\s*</pre>)", re.S | re.I)
+
+    def set_code_lang(self, lang="vba"):
+        """
+        ## コードブロックを `<pre><code class="language-xxx">` にするよう設定する
+
+        highlight.js(例: highlightjs-vba)で色付けするため、`build` の結果のすべての `<pre><code>` に、
+        `class="language-xxx"` を付ける。Markdown の ```` ``` ```` のコードブロックも、HTML で書かれた `<pre><code>` も対象。
+        行内のコード(`<pre>` の外の `<code>`)には付けない。`build` の前に呼ぶ。
+
+        | 引数 | 型 | 既定値 | 説明 |
+        |---|---|---|---|
+        | `lang` | `str` または `None` | `"vba"` | 言語名(英数字・`_`・`+`・`-`)。例: `"vba"` → `class="language-vba"`。`None`・空なら何もしない(既定の動作) |
+
+        | 変換の決まり | 内容 |
+        |---|---|
+        | `class` の追加 | `<code>` に `class` がなければ付ける。すでに `class` がある `<code>`(例: `<code class="language-text">`)は、そのまま(ブロックごとに言語を変えられる) |
+        | `<br>` | `<pre>` の中の `<br>` は、改行(`\\n`)に変える。highlight.js は `<br>` タグを読まず、改行が消えるため |
+        | 表示への影響 | 改行の見た目は同じ(`white-space: pre-wrap` のため)。検索は、改行を空白として扱う |
+
+        | 例外 | 条件 |
+        |---|---|
+        | `ValueError` | `lang` が文字列でない、または使えない文字を含む |
+        """
+        if not lang:
+            self.code_lang = None
+            return None
+        if not isinstance(lang, str) or not re.fullmatch(r"[A-Za-z0-9_+-]+", lang):
+            raise ValueError(f"set_code_lang: 言語名 {lang!r} は使えません(英数字・_・+・- だけ)")
+        self.code_lang = lang
+        return lang
+
+    def code_blocks(self, text):
+        """
+        ## HTML 内の `<pre><code>` に、`class="language-xxx"` を付ける(`set_code_lang` の設定を使う)
+
+        | 引数 | 型 | 説明 |
+        |---|---|---|
+        | `text` | `str` | HTML |
+
+        | 戻り値 | 型 | 説明 |
+        |---|---|---|
+        | HTML | `str` | 変換後。`set_code_lang` を呼んでいなければ、`text` のまま |
+        """
+        if not self.code_lang:
+            return text
+
+        def sub(m):
+            attrs = m.group(3) or ""
+            if not re.search(r"\bclass\s*=", attrs, re.I):
+                attrs += f' class="language-{self.code_lang}"'
+            body = re.sub(r"<br\s*/?>", "\n", m.group(4), flags=re.I)
+            return f"{m.group(1)}{m.group(2)}<code{attrs}>{body}</code>{m.group(5)}"
+
+        return self.PRE_CODE.sub(sub, text)
 
     def add_note(self, heading, placeholder, show_title=True):
         """
@@ -1732,7 +1794,7 @@ class TableMD2HTML:
         vals.update({ph: self.note_html(t) for t, ph in self.notes.items()})   # 注釈(`add_note`)
         left = sorted(set(re.findall(r"__([A-Z]+)__", self.template)) - set(vals) - {"ID"})
         self.warnings += [f"テンプレートの __{x}__ に対応する内容がありません(add_note で設定してください)" for x in left]
-        out = self.fill(self.template, vals)
+        out = self.code_blocks(self.fill(self.template, vals))   # `<pre><code>` に `class="language-xxx"`(`set_code_lang`)
         return re.sub(r"\r?\n", "\r\n", out)
 
     def save_html(self):
@@ -1786,6 +1848,25 @@ class TableMD2HTML:
         """
         return [self.save_html(), self.save_css(), self.save_js()]
 
+    # 確認用ページに入れる highlight.js(`set_code_lang` を呼んだときだけ)。言語定義は、VBA 以外なら標準の言語を使う
+    HLJS_CORE = "https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build"
+    HLJS_VBA = "https://unpkg.com/highlightjs-vba/dist/vba.min.js"
+
+    def highlight_head(self):
+        """
+        ## 確認用ページの `<head>` に入れる、highlight.js の読み込みと起動を返す
+
+        | 戻り値 | 型 | 説明 |
+        |---|---|---|
+        | HTML | `str` | `set_code_lang` を呼んでいなければ `""`。呼んでいれば、テーマ CSS・本体・VBA の言語定義(`defer`)と、読み込み後の `hljs.highlightAll()` |
+        """
+        if not self.code_lang:
+            return ""
+        lang_js = f'\n<script defer src="{self.HLJS_VBA}"></script>' if self.code_lang == "vba" else ""
+        return (f'<link href="{self.HLJS_CORE}/styles/github.min.css" rel="stylesheet">\n'
+                f'<script defer src="{self.HLJS_CORE}/highlight.min.js"></script>{lang_js}\n'
+                "<script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>")
+
     def save_preview(self):
         """
         ## 確認用ページ(Bootstrap CDN + CSS + JS + MathJax CDN 込み)を書き出す
@@ -1804,6 +1885,7 @@ class TableMD2HTML:
             "TITLE": html.escape(self.title or self.app_id),
             "CSS": os.path.basename(self.out_css),
             "JS": os.path.basename(self.out_js),
+            "HIGHLIGHT": self.highlight_head(),
         })
         with open(path, "w", encoding="utf-8") as f:
             f.write(page.replace("\0", body))
@@ -1839,11 +1921,12 @@ if __name__ == "__main__":
         },
     )   # このフォルダの .md を自動で読み込む(1つだけある前提)
     conv.get_column(["関数など", "説明", "メソッド", "説明", "使用例", "タグ"])
-    conv.set_listbox(["リストボックス"])                        # 表の列としては出さず、上部のリストボックスにする
-    conv.add_note("VBAの説明", "ABOUT", show_title=False)       # `## VBAの説明` の下を、template.html の __ABOUT__ に注釈として入れる
-    conv.add_note("凡例", "TYPES")                              # `## 凡例` の下を、template.html の __TYPES__ に注釈として入れる
-    conv.merge_same(2)                                          # 1列目が同じ行が続くとき、「関数など」「説明」をセル結合(メソッド以降は分ける)
-    conv.allow_other_tables()                                   # 列構成の違う表(データ型・優先順位)は、見出しごとに1行にまとめる
+    conv.set_listbox(["リストボックス"])   # 表の列としては出さず、上部のリストボックスにする
+    conv.add_note("VBAの説明", "ABOUT")     # `## VBAの説明` の下を、template.html の __ABOUT__ に注釈として入れる
+    conv.add_note("凡例", "TYPES")          # `## 凡例` の下を、template.html の __TYPES__ に注釈として入れる
+    conv.merge_same(2)                       # 1列目が同じ行が続くとき、「関数など」「説明」をセル結合(メソッド以降は分ける)
+    conv.allow_other_tables()                # 列構成の違う表(データ型・優先順位)は、見出しごとに1行にまとめる
+    conv.set_code_lang("vba")                # コードブロックを `<pre><code class="language-vba">` にする(highlight.js + highlightjs-vba 用)
     conv.save()
 
     if "y" in input("プレビュー？[y/n] : "):

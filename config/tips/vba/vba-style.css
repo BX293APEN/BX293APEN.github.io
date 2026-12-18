@@ -170,6 +170,8 @@ HTML の後ろにあるぶん前面に描かれて、スクロールしたとき
 | その表の `th`, `td` | `min-width` | `0` | 外の表の列幅(`17rem`)を打ち消す |
 | `.VBA-note thead th` | `position` | `static` | 注釈の見出しを固定しない(外の表の見出しにかぶさらないようにする) |
 | `pre` | `margin` / `white-space` | `0` / `pre-wrap` | 下の余白で行が間延びしない・長い行が横に切れず折り返す(インデントは残る) |
+| `pre` | `background` / `padding` / `border-radius` | `var(--bs-secondary-bg)` / `.25rem .5rem` / `.25rem` | コードブロックの背景をグレーにする。Bootstrap の変数なので、ダークモードでも暗いグレーになる |
+| `pre code.hljs` | `padding` / `background` | `0` / `transparent` | highlight.js のテーマが付ける余白・背景色を打ち消し、背景は `pre` のグレーに任せる(色付けは `.hljs-*` のテーマに任せる) |
 */
 #VBA-app .VBA-note table,
 #VBA-app .VBA-ref table,
@@ -214,6 +216,14 @@ HTML の後ろにあるぶん前面に描かれて、スクロールしたとき
   font-size: .9em;
   white-space: pre-wrap;                         /* インデントは残し、長い行は折り返す(1列目の幅 15rem で切れないように) */
   overflow-wrap: anywhere;
+  overflow: visible;
+  padding: .25rem .5rem;
+  border-radius: .25rem;
+  background: var(--bs-secondary-bg);            /* コードブロックの背景(グレー)。ダークモードは Bootstrap が暗いグレーにする */
+}
+#VBA-app pre code.hljs {
+  padding: 0;                                    /* highlight.js のテーマの余白(1em)を打ち消す */
+  background: transparent;                       /* テーマの背景色を打ち消す(背景は上の `pre` のグレー) */
   overflow: visible;
 }
 #VBA-app .VBA-note p {

@@ -20,7 +20,9 @@
         <div id="styleList"></div>
         <link href="/css/tips/vba-style.css" rel="stylesheet">
 
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+        <link href="/css/github.min.css" rel="stylesheet">
+
+        <link href="/css/all.min.css" rel="stylesheet">
         <link href="/css/loading.css" rel="stylesheet">
         <div class="loading-container" id="loadingScreen">
             <div class="loading"></div>
@@ -76,8 +78,21 @@
         <script src="/view/createTable.js"></script>
         <script src="/view/pagination.js"></script>
         <script src="/view/createTable.js"></script>
+        <script src="/view/lang/vba.min.js"></script>
         <script>
-            hljs.highlightAll();
+
+            window.addEventListener(
+                'load',
+                () => {
+                    setTimeout(
+                        () => {
+                            hljs.highlightAll()
+                        },
+                        300
+                    );
+                }
+            );
+            
             embedded_html("/template/styleConfig.html", "styleList");
             embedded_html("/template/header.html", "header-contents");
             embedded_html("/template/footer.html", "footer-contents");

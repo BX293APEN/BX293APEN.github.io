@@ -11,11 +11,13 @@
 
 ## VBAの説明
 
-VBA(Visual Basic for Applications)とは、Excel などの操作を自動化する仕組み(マクロ)を記述するプログラミング言語である
-ソースコードは VBE(Visual Basic Editor)で書く
-Excel では「開発」タブの「Visual Basic」ボタン、または Alt + F11 で起動する
-実行時の文字列は Unicode(UTF-16)で処理される
-ソースコードの保存や .bas などへのエクスポートは、OS の標準の文字コード(日本語環境では Shift_JIS)になる
+### 概要
+
+- VBA(Visual Basic for Applications)とは、Excel などの操作を自動化する仕組み(マクロ)を記述するプログラミング言語である
+- ソースコードは VBE(Visual Basic Editor)で書く
+- Excel では「開発」タブの「Visual Basic」ボタン、または Alt + F11 で起動する
+- 実行時の文字列は Unicode(UTF-16)で処理される
+- ソースコードの保存や .bas などへのエクスポートは、OS の標準の文字コード(日本語環境では Shift_JIS)になる
 
 ## 凡例
 
