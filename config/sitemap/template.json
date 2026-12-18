@@ -279,5 +279,9 @@
     {
         "href" : "/html/tips/windows/ps1.html",
         "word" : ["powershell", "pwsh", "ps1"]
+    },
+    {
+        "href" : "/html/tips/macro/excel-vba.html",
+        "word" : ["excel", "vba", "macro", "マクロ"]
     }
 ]

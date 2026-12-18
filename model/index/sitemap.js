@@ -109,7 +109,7 @@ let sitemap = [
     },
     {
         "href" : "/html/tips/macro/excel-vba.html",
-        "word" : ["excelvba"]
+        "word" : ["excel", "vba", "macro", "マクロ"]
     },
     {
         "href" : "/html/tips/linux/network.html",
