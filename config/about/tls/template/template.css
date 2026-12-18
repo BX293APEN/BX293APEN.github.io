@@ -202,7 +202,7 @@ PC(マウス操作・広い画面)では、タイトル列(`.name`)を左に固�
 | 列 | 内容 | 幅 |
 |---|---|---|
 | 2 | 変更点 | `24rem` |
-| 3 | 認証手順 | `100rem`(最小 `80rem`。受信後の処理を広げるため) |
+| 3 | 認証手順 | `120rem`(最小 `100rem`。受信後の処理を広げ、内部処理の結合セルがはみ出さないようにするため) |
 | 4 | 暗号スイート | `24rem` |
 | 5 | 利用可能暗号形式 | `24rem` |
 | 6 | 利用状況 | `10rem` |
@@ -211,7 +211,7 @@ PC(マウス操作・広い画面)では、タイトル列(`.name`)を左に固�
 | 9 | 公開年 | `8rem` |
 */
 #__APP_ID__ .scroller > table > thead > tr > th:nth-child(2) { width: 24rem; }
-#__APP_ID__ .scroller > table > thead > tr > th:nth-child(3) { width: 100rem; min-width: 80rem; }
+#__APP_ID__ .scroller > table > thead > tr > th:nth-child(3) { width: 120rem; min-width: 100rem; }
 #__APP_ID__ .scroller > table > thead > tr > th:nth-child(4) { width: 24rem; }
 #__APP_ID__ .scroller > table > thead > tr > th:nth-child(5) { width: 24rem; }
 #__APP_ID__ .scroller > table > thead > tr > th:nth-child(6) { width: 10rem; min-width: 10rem; }

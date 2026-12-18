@@ -164,7 +164,7 @@ sequenceDiagram
 
     %% ## Phase 0: 事前準備
     rect rgb(240, 240, 240)
-        Note over C,S: 0. 事前準備<br/>サーバ: 秘密鍵・サーバ証明書(CA署名済み)を配置<br/>クライアント: ルートCAをトラストストアに保持
+        Note over C,S: 0. 事前準備 サーバ: 秘密鍵・サーバ証明書(CA署名済み)を配置 クライアント: ルートCAをトラストストアに保持
     end
 
     %% ## Phase 1: TCP 3-way Handshake
@@ -180,22 +180,22 @@ sequenceDiagram
     rect rgb(235, 255, 235)
         Note over C,S: SSL 2.0 ハンドシェイク
 
-        C->>S: 1. CLIENT-HELLO<br/>(バージョン / CIPHER-SPECS / SESSION-ID / CHALLENGE)
-        S->>C: 2. SERVER-HELLO<br/>(サーバ証明書 / CIPHER-SPECS / CONNECTION-ID)
+        C->>S: 1. CLIENT-HELLO (バージョン / CIPHER-SPECS / SESSION-ID / CHALLENGE)
+        S->>C: 2. SERVER-HELLO (サーバ証明書 / CIPHER-SPECS / CONNECTION-ID)
 
-        Note left of C: 3. 証明書を検証<br/>(署名・有効期限・ホスト名)
+        Note left of C: 3. 証明書を検証 (署名・有効期限・ホスト名)
         Note left of C: 4. MASTER-KEYを生成(乱数)
 
-        C->>S: 5. CLIENT-MASTER-KEY<br/>(選択した暗号仕様 / MASTER-KEYをサーバ公開鍵でRSA暗号化)
+        C->>S: 5. CLIENT-MASTER-KEY (選択した暗号仕様 / MASTER-KEYをサーバ公開鍵でRSA暗号化)
 
-        Note left of C: 6. MASTER-KEY + CHALLENGE + CONNECTION-ID<br/>→ セッション鍵(MD5)
-        Note right of S: 7. MASTER-KEY + CHALLENGE + CONNECTION-ID<br/>→ セッション鍵(MD5)
+        Note left of C: 6. MASTER-KEY + CHALLENGE + CONNECTION-ID → セッション鍵(MD5)
+        Note right of S: 7. MASTER-KEY + CHALLENGE + CONNECTION-ID → セッション鍵(MD5)
 
-        S->>C: 8. SERVER-VERIFY<br/>(CHALLENGEを暗号化して返す)
-        C->>S: 9. CLIENT-FINISHED<br/>(CONNECTION-IDを暗号化して返す)
-        S->>C: 10. SERVER-FINISHED<br/>(SESSION-ID)
+        S->>C: 8. SERVER-VERIFY (CHALLENGEを暗号化して返す)
+        C->>S: 9. CLIENT-FINISHED (CONNECTION-IDを暗号化して返す)
+        S->>C: 10. SERVER-FINISHED (SESSION-ID)
 
-        Note over C,S: 8・9 の照合で鍵共有の成否を確認<br/>(ハンドシェイク全体のハッシュ検証はない)
+        Note over C,S: 8・9 の照合で鍵共有の成否を確認 (ハンドシェイク全体のハッシュ検証はない)
     end
 
     %% ## Phase 3: Application Data
@@ -206,7 +206,7 @@ sequenceDiagram
 
     %% ## Phase 4: SSL 切断
     rect rgb(245, 235, 255)
-        Note over C,S: SSL 2.0には切断通知(close_notify)がない<br/>(TCPの切断のみ<br/>切断の偽装を検知できない)
+        Note over C,S: SSL 2.0には切断通知(close_notify)がない (TCPの切断のみ 切断の偽装を検知できない)
     end
 
     %% ## Phase 5: TCP 4-way 切断
@@ -217,7 +217,7 @@ sequenceDiagram
         Note over S: サーバ側の残データを送信し終えてから FIN を送る
         S->>C: FIN (seq=v)
         C->>S: ACK (ack=v+1)
-        Note left of C: TIME_WAIT<br/>(一定時間待機後にクローズ)
+        Note left of C: TIME_WAIT (一定時間待機後にクローズ)
         Note over C,S: TCPコネクション切断
     end
 
@@ -441,7 +441,7 @@ sequenceDiagram
 
     %% ## Phase 0: 事前準備
     rect rgb(240, 240, 240)
-        Note over C,S: 0. 事前準備<br/>サーバ: 秘密鍵・サーバ証明書(CA署名済み)を配置<br/>クライアント: ルートCAをトラストストアに保持
+        Note over C,S: 0. 事前準備 サーバ: 秘密鍵・サーバ証明書(CA署名済み)を配置 クライアント: ルートCAをトラストストアに保持
     end
 
     %% ## Phase 1: TCP 3-way Handshake
@@ -457,29 +457,29 @@ sequenceDiagram
     rect rgb(235, 255, 235)
         Note over C,S: SSL 3.0 フルハンドシェイク
 
-        C->>S: 1. ClientHello<br/>(SSLバージョン / 暗号スイート一覧 / Client Random)
-        S->>C: 2. ServerHello<br/>(SSLバージョン / 暗号スイート / Server Random)
-        S->>C: 3. Certificate<br/>(サーバ証明書・公開鍵)
+        C->>S: 1. ClientHello (SSLバージョン / 暗号スイート一覧 / Client Random)
+        S->>C: 2. ServerHello (SSLバージョン / 暗号スイート / Server Random)
+        S->>C: 3. Certificate (サーバ証明書・公開鍵)
 
         opt 鍵交換方式によって送信(例: DHE)
-            S->>C: 4. ServerKeyExchange<br/>(鍵交換の追加パラメータ + 署名)
+            S->>C: 4. ServerKeyExchange (鍵交換の追加パラメータ + 署名)
         end
 
         S->>C: 5. ServerHelloDone
 
-        Note left of C: 6. 証明書を検証<br/>(署名・有効期限・ホスト名・信頼チェーン)
+        Note left of C: 6. 証明書を検証 (署名・有効期限・ホスト名・信頼チェーン)
 
-        Note left of C: 7. プリマスタシークレットを生成<br/>(RSA: 乱数48バイト / DHE: DH共有秘密)
+        Note left of C: 7. プリマスタシークレットを生成 (RSA: 乱数48バイト / DHE: DH共有秘密)
 
-        C->>S: 8. ClientKeyExchange<br/>(プリマスタシークレットを公開鍵等で暗号化)
+        C->>S: 8. ClientKeyExchange (プリマスタシークレットを公開鍵等で暗号化)
 
-        Note left of C: 9. プリマスタシークレット + Client/Server Random<br/>→ マスターシークレット → セッション鍵
-        Note right of S: 10. プリマスタシークレット + Client/Server Random<br/>→ マスターシークレット → セッション鍵
+        Note left of C: 9. プリマスタシークレット + Client/Server Random → マスターシークレット → セッション鍵
+        Note right of S: 10. プリマスタシークレット + Client/Server Random → マスターシークレット → セッション鍵
 
         C->>S: 11. ChangeCipherSpec
-        C->>S: 12. Finished<br/>(ハンドシェイク全体のハッシュを暗号化)
+        C->>S: 12. Finished (ハンドシェイク全体のハッシュを暗号化)
         S->>C: 13. ChangeCipherSpec
-        S->>C: 14. Finished<br/>(ハンドシェイク全体のハッシュを暗号化)
+        S->>C: 14. Finished (ハンドシェイク全体のハッシュを暗号化)
 
         Note over C,S: 12・14 の受信後に相互にFinishedを検証し、改ざんがないことを確認
     end
@@ -493,8 +493,8 @@ sequenceDiagram
     %% ## Phase 4: SSL 切断
     rect rgb(245, 235, 255)
         Note over C,S: SSL 切断(クライアントから切断する例)
-        C->>S: close_notify (Alert)<br/>(以降このSSLセッションでは送信しない通知)
-        S->>C: close_notify (Alert)<br/>(切断通知に対する応答)
+        C->>S: close_notify (Alert) (以降このSSLセッションでは送信しない通知)
+        S->>C: close_notify (Alert) (切断通知に対する応答)
         Note over C,S: SSLセッション終了(セッション鍵は破棄)
     end
 
@@ -506,7 +506,7 @@ sequenceDiagram
         Note over S: サーバ側の残データを送信し終えてから FIN を送る
         S->>C: FIN (seq=v)
         C->>S: ACK (ack=v+1)
-        Note left of C: TIME_WAIT<br/>(一定時間待機後にクローズ)
+        Note left of C: TIME_WAIT (一定時間待機後にクローズ)
         Note over C,S: TCPコネクション切断
     end
 
@@ -769,7 +769,7 @@ sequenceDiagram
 
     %% ## Phase 0: 事前準備
     rect rgb(240, 240, 240)
-        Note over C,S: 0. 事前準備<br/>サーバ: 秘密鍵・サーバ証明書(CA署名済み)を配置<br/>クライアント: ルートCAをトラストストアに保持
+        Note over C,S: 0. 事前準備 サーバ: 秘密鍵・サーバ証明書(CA署名済み)を配置 クライアント: ルートCAをトラストストアに保持
     end
 
     %% ## Phase 1: TCP 3-way Handshake
@@ -785,29 +785,29 @@ sequenceDiagram
     rect rgb(235, 255, 235)
         Note over C,S: TLS 1.0 フルハンドシェイク
 
-        C->>S: 1. ClientHello<br/>(TLSバージョン / 暗号スイート一覧 / Client Random)
-        S->>C: 2. ServerHello<br/>(TLSバージョン / 暗号スイート / Server Random)
-        S->>C: 3. Certificate<br/>(サーバ証明書・公開鍵)
+        C->>S: 1. ClientHello (TLSバージョン / 暗号スイート一覧 / Client Random)
+        S->>C: 2. ServerHello (TLSバージョン / 暗号スイート / Server Random)
+        S->>C: 3. Certificate (サーバ証明書・公開鍵)
 
         opt 鍵交換方式によって送信(例: ECDHE)
-            S->>C: 4. ServerKeyExchange<br/>(鍵交換の追加パラメータ + 署名)
+            S->>C: 4. ServerKeyExchange (鍵交換の追加パラメータ + 署名)
         end
 
         S->>C: 5. ServerHelloDone
 
-        Note left of C: 6. 証明書を検証<br/>(署名・有効期限・ホスト名・信頼チェーン)
+        Note left of C: 6. 証明書を検証 (署名・有効期限・ホスト名・信頼チェーン)
 
-        Note left of C: 7. プリマスタシークレットを生成<br/>(RSA: 乱数48バイト / ECDHE: ECDH共有秘密)
+        Note left of C: 7. プリマスタシークレットを生成 (RSA: 乱数48バイト / ECDHE: ECDH共有秘密)
 
-        C->>S: 8. ClientKeyExchange<br/>(プリマスタシークレットを公開鍵等で暗号化)
+        C->>S: 8. ClientKeyExchange (プリマスタシークレットを公開鍵等で暗号化)
 
-        Note left of C: 9. プリマスタシークレット + Client/Server Random<br/>→ マスターシークレット → セッション鍵
-        Note right of S: 10. プリマスタシークレット + Client/Server Random<br/>→ マスターシークレット → セッション鍵
+        Note left of C: 9. プリマスタシークレット + Client/Server Random → マスターシークレット → セッション鍵
+        Note right of S: 10. プリマスタシークレット + Client/Server Random → マスターシークレット → セッション鍵
 
         C->>S: 11. ChangeCipherSpec
-        C->>S: 12. Finished<br/>(ハンドシェイク全体のハッシュを暗号化)
+        C->>S: 12. Finished (ハンドシェイク全体のハッシュを暗号化)
         S->>C: 13. ChangeCipherSpec
-        S->>C: 14. Finished<br/>(ハンドシェイク全体のハッシュを暗号化)
+        S->>C: 14. Finished (ハンドシェイク全体のハッシュを暗号化)
 
         Note over C,S: 12・14 の受信後に相互にFinishedを検証し、改ざんがないことを確認
     end
@@ -821,8 +821,8 @@ sequenceDiagram
     %% ## Phase 4: TLS 切断
     rect rgb(245, 235, 255)
         Note over C,S: TLS 切断(クライアントから切断する例)
-        C->>S: close_notify (Alert)<br/>(以降このTLSセッションでは送信しない通知)
-        S->>C: close_notify (Alert)<br/>(切断通知に対する応答)
+        C->>S: close_notify (Alert) (以降このTLSセッションでは送信しない通知)
+        S->>C: close_notify (Alert) (切断通知に対する応答)
         Note over C,S: TLSセッション終了(セッション鍵は破棄)
     end
 
@@ -834,7 +834,7 @@ sequenceDiagram
         Note over S: サーバ側の残データを送信し終えてから FIN を送る
         S->>C: FIN (seq=v)
         C->>S: ACK (ack=v+1)
-        Note left of C: TIME_WAIT<br/>(一定時間待機後にクローズ)
+        Note left of C: TIME_WAIT (一定時間待機後にクローズ)
         Note over C,S: TCPコネクション切断
     end
 
@@ -1131,7 +1131,7 @@ sequenceDiagram
 
     %% ## Phase 0: 事前準備
     rect rgb(240, 240, 240)
-        Note over C,S: 0. 事前準備<br/>サーバ: 秘密鍵・サーバ証明書(CA署名済み)を配置<br/>クライアント: ルートCAをトラストストアに保持
+        Note over C,S: 0. 事前準備 サーバ: 秘密鍵・サーバ証明書(CA署名済み)を配置 クライアント: ルートCAをトラストストアに保持
     end
 
     %% ## Phase 1: TCP 3-way Handshake
@@ -1147,29 +1147,29 @@ sequenceDiagram
     rect rgb(235, 255, 235)
         Note over C,S: TLS 1.1 フルハンドシェイク
 
-        C->>S: 1. ClientHello<br/>(TLSバージョン / 暗号スイート一覧 / Client Random)
-        S->>C: 2. ServerHello<br/>(TLSバージョン / 暗号スイート / Server Random)
-        S->>C: 3. Certificate<br/>(サーバ証明書・公開鍵)
+        C->>S: 1. ClientHello (TLSバージョン / 暗号スイート一覧 / Client Random)
+        S->>C: 2. ServerHello (TLSバージョン / 暗号スイート / Server Random)
+        S->>C: 3. Certificate (サーバ証明書・公開鍵)
 
         opt 鍵交換方式によって送信(例: ECDHE)
-            S->>C: 4. ServerKeyExchange<br/>(鍵交換の追加パラメータ + 署名)
+            S->>C: 4. ServerKeyExchange (鍵交換の追加パラメータ + 署名)
         end
 
         S->>C: 5. ServerHelloDone
 
-        Note left of C: 6. 証明書を検証<br/>(署名・有効期限・ホスト名・信頼チェーン)
+        Note left of C: 6. 証明書を検証 (署名・有効期限・ホスト名・信頼チェーン)
 
-        Note left of C: 7. プリマスタシークレットを生成<br/>(RSA: 乱数48バイト / ECDHE: ECDH共有秘密)
+        Note left of C: 7. プリマスタシークレットを生成 (RSA: 乱数48バイト / ECDHE: ECDH共有秘密)
 
-        C->>S: 8. ClientKeyExchange<br/>(プリマスタシークレットを公開鍵等で暗号化)
+        C->>S: 8. ClientKeyExchange (プリマスタシークレットを公開鍵等で暗号化)
 
-        Note left of C: 9. プリマスタシークレット + Client/Server Random<br/>→ マスターシークレット → セッション鍵
-        Note right of S: 10. プリマスタシークレット + Client/Server Random<br/>→ マスターシークレット → セッション鍵
+        Note left of C: 9. プリマスタシークレット + Client/Server Random → マスターシークレット → セッション鍵
+        Note right of S: 10. プリマスタシークレット + Client/Server Random → マスターシークレット → セッション鍵
 
         C->>S: 11. ChangeCipherSpec
-        C->>S: 12. Finished<br/>(ハンドシェイク全体のハッシュを暗号化)
+        C->>S: 12. Finished (ハンドシェイク全体のハッシュを暗号化)
         S->>C: 13. ChangeCipherSpec
-        S->>C: 14. Finished<br/>(ハンドシェイク全体のハッシュを暗号化)
+        S->>C: 14. Finished (ハンドシェイク全体のハッシュを暗号化)
 
         Note over C,S: 12・14 の受信後に相互にFinishedを検証し、改ざんがないことを確認
     end
@@ -1183,8 +1183,8 @@ sequenceDiagram
     %% ## Phase 4: TLS 切断
     rect rgb(245, 235, 255)
         Note over C,S: TLS 切断(クライアントから切断する例)
-        C->>S: close_notify (Alert)<br/>(以降このTLSセッションでは送信しない通知)
-        S->>C: close_notify (Alert)<br/>(切断通知に対する応答)
+        C->>S: close_notify (Alert) (以降このTLSセッションでは送信しない通知)
+        S->>C: close_notify (Alert) (切断通知に対する応答)
         Note over C,S: TLSセッション終了(セッション鍵は破棄)
     end
 
@@ -1196,7 +1196,7 @@ sequenceDiagram
         Note over S: サーバ側の残データを送信し終えてから FIN を送る
         S->>C: FIN (seq=v)
         C->>S: ACK (ack=v+1)
-        Note left of C: TIME_WAIT<br/>(一定時間待機後にクローズ)
+        Note left of C: TIME_WAIT (一定時間待機後にクローズ)
         Note over C,S: TCPコネクション切断
     end
 
@@ -1476,7 +1476,7 @@ sequenceDiagram
 
     %% ## Phase 0: 事前準備
     rect rgb(240, 240, 240)
-        Note over C,S: 0. 事前準備<br/>サーバ: 秘密鍵・サーバ証明書(CA署名済み)を配置<br/>クライアント: ルートCAをトラストストアに保持
+        Note over C,S: 0. 事前準備 サーバ: 秘密鍵・サーバ証明書(CA署名済み)を配置 クライアント: ルートCAをトラストストアに保持
     end
 
     %% ## Phase 1: TCP 3-way Handshake
@@ -1492,29 +1492,29 @@ sequenceDiagram
     rect rgb(235, 255, 235)
         Note over C,S: TLS 1.2 フルハンドシェイク
 
-        C->>S: 1. ClientHello<br/>(TLSバージョン / 暗号スイート一覧 / Client Random)
-        S->>C: 2. ServerHello<br/>(TLSバージョン / 暗号スイート / Server Random)
-        S->>C: 3. Certificate<br/>(サーバ証明書・公開鍵)
+        C->>S: 1. ClientHello (TLSバージョン / 暗号スイート一覧 / Client Random)
+        S->>C: 2. ServerHello (TLSバージョン / 暗号スイート / Server Random)
+        S->>C: 3. Certificate (サーバ証明書・公開鍵)
 
         opt 鍵交換方式によって送信(例: ECDHE)
-            S->>C: 4. ServerKeyExchange<br/>(鍵交換の追加パラメータ + 署名)
+            S->>C: 4. ServerKeyExchange (鍵交換の追加パラメータ + 署名)
         end
 
         S->>C: 5. ServerHelloDone
 
-        Note left of C: 6. 証明書を検証<br/>(署名・有効期限・ホスト名・信頼チェーン)
+        Note left of C: 6. 証明書を検証 (署名・有効期限・ホスト名・信頼チェーン)
 
-        Note left of C: 7. プリマスタシークレットを生成<br/>(RSA: 乱数48バイト / ECDHE: ECDH共有秘密)
+        Note left of C: 7. プリマスタシークレットを生成 (RSA: 乱数48バイト / ECDHE: ECDH共有秘密)
 
-        C->>S: 8. ClientKeyExchange<br/>(プリマスタシークレットを公開鍵等で暗号化)
+        C->>S: 8. ClientKeyExchange (プリマスタシークレットを公開鍵等で暗号化)
 
-        Note left of C: 9. プリマスタシークレット + Client/Server Random<br/>→ マスターシークレット → セッション鍵
-        Note right of S: 10. プリマスタシークレット + Client/Server Random<br/>→ マスターシークレット → セッション鍵
+        Note left of C: 9. プリマスタシークレット + Client/Server Random → マスターシークレット → セッション鍵
+        Note right of S: 10. プリマスタシークレット + Client/Server Random → マスターシークレット → セッション鍵
 
         C->>S: 11. ChangeCipherSpec
-        C->>S: 12. Finished<br/>(ハンドシェイク全体のハッシュを暗号化)
+        C->>S: 12. Finished (ハンドシェイク全体のハッシュを暗号化)
         S->>C: 13. ChangeCipherSpec
-        S->>C: 14. Finished<br/>(ハンドシェイク全体のハッシュを暗号化)
+        S->>C: 14. Finished (ハンドシェイク全体のハッシュを暗号化)
 
         Note over C,S: 12・14 の受信後に相互にFinishedを検証し、改ざんがないことを確認
     end
@@ -1528,8 +1528,8 @@ sequenceDiagram
     %% ## Phase 4: TLS 切断
     rect rgb(245, 235, 255)
         Note over C,S: TLS 切断(クライアントから切断する例)
-        C->>S: close_notify (Alert)<br/>(以降このTLSセッションでは送信しない通知)
-        S->>C: close_notify (Alert)<br/>(切断通知に対する応答)
+        C->>S: close_notify (Alert) (以降このTLSセッションでは送信しない通知)
+        S->>C: close_notify (Alert) (切断通知に対する応答)
         Note over C,S: TLSセッション終了(セッション鍵は破棄)
     end
 
@@ -1541,7 +1541,7 @@ sequenceDiagram
         Note over S: サーバ側の残データを送信し終えてから FIN を送る
         S->>C: FIN (seq=v)
         C->>S: ACK (ack=v+1)
-        Note left of C: TIME_WAIT<br/>(一定時間待機後にクローズ)
+        Note left of C: TIME_WAIT (一定時間待機後にクローズ)
         Note over C,S: TCPコネクション切断
     end
 
@@ -2005,7 +2005,7 @@ sequenceDiagram
 
     %% ## Phase 0: 事前準備
     rect rgb(240, 240, 240)
-        Note over C,S: 0. 事前準備<br/>サーバ: 秘密鍵・サーバ証明書(CA署名済み)を配置<br/>クライアント: ルートCAをトラストストアに保持
+        Note over C,S: 0. 事前準備 サーバ: 秘密鍵・サーバ証明書(CA署名済み)を配置 クライアント: ルートCAをトラストストアに保持
     end
 
     %% ## Phase 1: TCP 3-way Handshake
@@ -2022,9 +2022,9 @@ sequenceDiagram
         Note over C,S: TLS 1.3 ハンドシェイク(1-RTT)
 
         Note left of C: 1. ECDHE一時鍵ペアを生成
-        C->>S: 2. ClientHello<br/>(supported_versions / 暗号スイート一覧 / key_share / signature_algorithms)
-        Note right of S: 3. サーバ一時鍵ペアを生成<br/>→ ECDHE共有秘密を計算
-        S->>C: 4. ServerHello<br/>(暗号スイート / key_share)
+        C->>S: 2. ClientHello (supported_versions / 暗号スイート一覧 / key_share / signature_algorithms)
+        Note right of S: 3. サーバ一時鍵ペアを生成 → ECDHE共有秘密を計算
+        S->>C: 4. ServerHello (暗号スイート / key_share)
         Note left of C: 5. ECDHE共有秘密を計算
         Note right of S: 6. 共有秘密 → ハンドシェイク鍵を導出
         Note left of C: 7. 共有秘密 → ハンドシェイク鍵を導出
@@ -2036,17 +2036,17 @@ sequenceDiagram
         end
 
         S->>C: 9. EncryptedExtensions
-        S->>C: 10. Certificate<br/>(サーバ証明書チェーン)
-        S->>C: 11. CertificateVerify<br/>(サーバ秘密鍵による署名)
-        S->>C: 12. Finished<br/>(ハンドシェイク全体のHMAC)
+        S->>C: 10. Certificate (サーバ証明書チェーン)
+        S->>C: 11. CertificateVerify (サーバ秘密鍵による署名)
+        S->>C: 12. Finished (ハンドシェイク全体のHMAC)
 
         Note right of S: 13. アプリケーション鍵を導出
-        Note left of C: 14. 証明書・署名・Finishedを検証後<br/>アプリケーション鍵を導出
+        Note left of C: 14. 証明書・署名・Finishedを検証後 アプリケーション鍵を導出
 
-        C->>S: 15. Finished<br/>(ハンドシェイク全体のHMAC)
+        C->>S: 15. Finished (ハンドシェイク全体のHMAC)
 
         opt チケット発行(任意)
-            S->>C: 16. NewSessionTicket<br/>(再開用PSK)
+            S->>C: 16. NewSessionTicket (再開用PSK)
         end
 
         Note over C,S: 12・15 の受信後に相互にFinishedを検証し、改ざんがないことを確認
@@ -2061,8 +2061,8 @@ sequenceDiagram
     %% ## Phase 4: TLS 切断
     rect rgb(245, 235, 255)
         Note over C,S: TLS 切断(クライアントから切断する例)
-        C->>S: close_notify (Alert)<br/>(以降このTLSセッションでは送信しない通知)
-        S->>C: close_notify (Alert)<br/>(切断通知<br/>応答は必須ではない)
+        C->>S: close_notify (Alert) (以降このTLSセッションでは送信しない通知)
+        S->>C: close_notify (Alert) (切断通知 応答は必須ではない)
         Note over C,S: TLSセッション終了(トラフィック鍵は破棄)
     end
 
@@ -2074,7 +2074,7 @@ sequenceDiagram
         Note over S: サーバ側の残データを送信し終えてから FIN を送る
         S->>C: FIN (seq=v)
         C->>S: ACK (ack=v+1)
-        Note left of C: TIME_WAIT<br/>(一定時間待機後にクローズ)
+        Note left of C: TIME_WAIT (一定時間待機後にクローズ)
         Note over C,S: TCPコネクション切断
     end
 
@@ -2367,37 +2367,37 @@ sequenceDiagram
 
                                                 %% ## Phase 0: 事前準備
                                                 rect rgb(240, 240, 240)
-                                                    Note over C,S: 0. 事前準備<br/>サーバ: 秘密鍵・サーバ証明書(CA署名済み)を配置<br/>クライアント: ルートCAをトラストストアに保持
+                                                    Note over C,S: 0. 事前準備 サーバ: 秘密鍵・サーバ証明書(CA署名済み)を配置 クライアント: ルートCAをトラストストアに保持
                                                 end
 
                                                 %% ## Phase 1: DTLS 1.0 Handshake
                                                 rect rgb(235, 255, 235)
-                                                    Note over C,S: UDPのためTCP 3ウェイハンドシェイクは無い<br/>DTLS 1.0 ハンドシェイク(クッキー交換 + 2-RTT)
+                                                    Note over C,S: UDPのためTCP 3ウェイハンドシェイクは無い DTLS 1.0 ハンドシェイク(クッキー交換 + 2-RTT)
 
-                                                    C->>S: 1. ClientHello<br/>(cookie 空 / 暗号スイート一覧 / 拡張)
-                                                    S->>C: 2. HelloVerifyRequest<br/>(cookie)
-                                                    Note right of S: サーバは状態を持たない<br/>(クッキーは送信元IP等から計算)
-                                                    C->>S: 3. ClientHello<br/>(同じ内容 + cookie)
-                                                    Note right of S: 4. クッキーを検証<br/>→ 送信元IPが本物と確認できたら処理を開始
+                                                    C->>S: 1. ClientHello (cookie 空 / 暗号スイート一覧 / 拡張)
+                                                    S->>C: 2. HelloVerifyRequest (cookie)
+                                                    Note right of S: サーバは状態を持たない (クッキーは送信元IP等から計算)
+                                                    C->>S: 3. ClientHello (同じ内容 + cookie)
+                                                    Note right of S: 4. クッキーを検証 → 送信元IPが本物と確認できたら処理を開始
 
                                                     S->>C: 5. ServerHello
-                                                    S->>C: 6. Certificate<br/>(サーバ証明書チェーン)
-                                                    S->>C: 7. ServerKeyExchange<br/>(ECDHE公開鍵 + サーバ秘密鍵による署名)
+                                                    S->>C: 6. Certificate (サーバ証明書チェーン)
+                                                    S->>C: 7. ServerKeyExchange (ECDHE公開鍵 + サーバ秘密鍵による署名)
                                                     opt クライアント認証を要求する場合
                                                         S->>C: 8. CertificateRequest
                                                     end
                                                     S->>C: 9. ServerHelloDone
 
-                                                    Note left of C: 10. 証明書・署名を検証<br/>→ ECDHE共有秘密 → マスターシークレット → 鍵を導出
+                                                    Note left of C: 10. 証明書・署名を検証 → ECDHE共有秘密 → マスターシークレット → 鍵を導出
 
-                                                    C->>S: 11. ClientKeyExchange<br/>(ECDHE公開鍵)
+                                                    C->>S: 11. ClientKeyExchange (ECDHE公開鍵)
                                                     C->>S: 12. ChangeCipherSpec
-                                                    C->>S: 13. Finished<br/>ハンドシェイク全体のハッシュ<br/>(暗号化して送信)
+                                                    C->>S: 13. Finished ハンドシェイク全体のハッシュ (暗号化して送信)
 
-                                                    Note right of S: 14. ECDHE共有秘密 → マスターシークレット → 鍵を導出<br/>→ Finishedを検証
+                                                    Note right of S: 14. ECDHE共有秘密 → マスターシークレット → 鍵を導出 → Finishedを検証
 
                                                     S->>C: 15. ChangeCipherSpec
-                                                    S->>C: 16. Finished<br/>ハンドシェイク全体のハッシュ<br/>(暗号化して送信)
+                                                    S->>C: 16. Finished ハンドシェイク全体のハッシュ (暗号化して送信)
 
                                                     Note over C,S: 各メッセージの束(フライト)は、応答が届かなければタイマーで再送する
                                                 end
@@ -2411,8 +2411,8 @@ sequenceDiagram
                                                 %% ## Phase 3: DTLS 切断
                                                 rect rgb(245, 235, 255)
                                                     Note over C,S: DTLS 切断(クライアントから切断する例)
-                                                    C->>S: close_notify (Alert)<br/>(以降このセッションでは送信しない通知)
-                                                    S->>C: close_notify (Alert)<br/>(応答は必須ではない)
+                                                    C->>S: close_notify (Alert) (以降このセッションでは送信しない通知)
+                                                    S->>C: close_notify (Alert) (応答は必須ではない)
                                                     Note over C,S: DTLSセッション終了(鍵は破棄)
                                                 end
 
@@ -2719,37 +2719,37 @@ extensions</code></pre></td><td>各フィールドに格納されていた値を
 
                                                 %% ## Phase 0: 事前準備
                                                 rect rgb(240, 240, 240)
-                                                    Note over C,S: 0. 事前準備<br/>サーバ: 秘密鍵・サーバ証明書(CA署名済み)を配置<br/>クライアント: ルートCAをトラストストアに保持
+                                                    Note over C,S: 0. 事前準備 サーバ: 秘密鍵・サーバ証明書(CA署名済み)を配置 クライアント: ルートCAをトラストストアに保持
                                                 end
 
                                                 %% ## Phase 1: DTLS 1.2 Handshake
                                                 rect rgb(235, 255, 235)
-                                                    Note over C,S: UDPのためTCP 3ウェイハンドシェイクは無い<br/>DTLS 1.2 ハンドシェイク(クッキー交換 + 2-RTT)
+                                                    Note over C,S: UDPのためTCP 3ウェイハンドシェイクは無い DTLS 1.2 ハンドシェイク(クッキー交換 + 2-RTT)
 
-                                                    C->>S: 1. ClientHello<br/>(cookie 空 / 暗号スイート一覧 / 拡張)
-                                                    S->>C: 2. HelloVerifyRequest<br/>(cookie)
-                                                    Note right of S: サーバは状態を持たない<br/>(クッキーは送信元IP等から計算)
-                                                    C->>S: 3. ClientHello<br/>(同じ内容 + cookie)
-                                                    Note right of S: 4. クッキーを検証<br/>→ 送信元IPが本物と確認できたら処理を開始
+                                                    C->>S: 1. ClientHello (cookie 空 / 暗号スイート一覧 / 拡張)
+                                                    S->>C: 2. HelloVerifyRequest (cookie)
+                                                    Note right of S: サーバは状態を持たない (クッキーは送信元IP等から計算)
+                                                    C->>S: 3. ClientHello (同じ内容 + cookie)
+                                                    Note right of S: 4. クッキーを検証 → 送信元IPが本物と確認できたら処理を開始
 
                                                     S->>C: 5. ServerHello
-                                                    S->>C: 6. Certificate<br/>(サーバ証明書チェーン)
-                                                    S->>C: 7. ServerKeyExchange<br/>(ECDHE公開鍵 + サーバ秘密鍵による署名)
+                                                    S->>C: 6. Certificate (サーバ証明書チェーン)
+                                                    S->>C: 7. ServerKeyExchange (ECDHE公開鍵 + サーバ秘密鍵による署名)
                                                     opt クライアント認証を要求する場合
                                                         S->>C: 8. CertificateRequest
                                                     end
                                                     S->>C: 9. ServerHelloDone
 
-                                                    Note left of C: 10. 証明書・署名を検証<br/>→ ECDHE共有秘密 → マスターシークレット → 鍵を導出
+                                                    Note left of C: 10. 証明書・署名を検証 → ECDHE共有秘密 → マスターシークレット → 鍵を導出
 
-                                                    C->>S: 11. ClientKeyExchange<br/>(ECDHE公開鍵)
+                                                    C->>S: 11. ClientKeyExchange (ECDHE公開鍵)
                                                     C->>S: 12. ChangeCipherSpec
-                                                    C->>S: 13. Finished<br/>ハンドシェイク全体のハッシュ<br/>(暗号化して送信)
+                                                    C->>S: 13. Finished ハンドシェイク全体のハッシュ (暗号化して送信)
 
-                                                    Note right of S: 14. ECDHE共有秘密 → マスターシークレット → 鍵を導出<br/>→ Finishedを検証
+                                                    Note right of S: 14. ECDHE共有秘密 → マスターシークレット → 鍵を導出 → Finishedを検証
 
                                                     S->>C: 15. ChangeCipherSpec
-                                                    S->>C: 16. Finished<br/>ハンドシェイク全体のハッシュ<br/>(暗号化して送信)
+                                                    S->>C: 16. Finished ハンドシェイク全体のハッシュ (暗号化して送信)
 
                                                     Note over C,S: 各メッセージの束(フライト)は、応答が届かなければタイマーで再送する
                                                 end
@@ -2763,8 +2763,8 @@ extensions</code></pre></td><td>各フィールドに格納されていた値を
                                                 %% ## Phase 3: DTLS 切断
                                                 rect rgb(245, 235, 255)
                                                     Note over C,S: DTLS 切断(クライアントから切断する例)
-                                                    C->>S: close_notify (Alert)<br/>(以降このセッションでは送信しない通知)
-                                                    S->>C: close_notify (Alert)<br/>(応答は必須ではない)
+                                                    C->>S: close_notify (Alert) (以降このセッションでは送信しない通知)
+                                                    S->>C: close_notify (Alert) (応答は必須ではない)
                                                     Note over C,S: DTLSセッション終了(鍵は破棄)
                                                 end
 
@@ -3110,38 +3110,38 @@ extensions</code></pre></td><td>各フィールドに格納されていた値を
 
                                                 %% ## Phase 0: 事前準備
                                                 rect rgb(240, 240, 240)
-                                                    Note over C,S: 0. 事前準備<br/>サーバ: 秘密鍵・サーバ証明書(CA署名済み)を配置<br/>クライアント: ルートCAをトラストストアに保持
+                                                    Note over C,S: 0. 事前準備 サーバ: 秘密鍵・サーバ証明書(CA署名済み)を配置 クライアント: ルートCAをトラストストアに保持
                                                 end
 
                                                 %% ## Phase 1: DTLS 1.3 Handshake
                                                 rect rgb(235, 255, 235)
-                                                    Note over C,S: UDPのためTCP 3ウェイハンドシェイクは無い<br/>DTLS 1.3 ハンドシェイク(1-RTT)
+                                                    Note over C,S: UDPのためTCP 3ウェイハンドシェイクは無い DTLS 1.3 ハンドシェイク(1-RTT)
 
                                                     Note left of C: 1. ECDHE一時鍵ペアを生成
-                                                    C->>S: 2. ClientHello<br/>(supported_versions / 暗号スイート一覧 / key_share / signature_algorithms / connection_id)
+                                                    C->>S: 2. ClientHello (supported_versions / 暗号スイート一覧 / key_share / signature_algorithms / connection_id)
 
                                                     opt サーバが送信元IPの確認を求める場合
-                                                        S->>C: 3. HelloRetryRequest<br/>(cookie)
-                                                        Note right of S: サーバは状態を持たない<br/>(クッキーはClientHelloのハッシュと送信元IP等から計算)
-                                                        C->>S: 4. ClientHello<br/>(同じ内容 + cookie)
+                                                        S->>C: 3. HelloRetryRequest (cookie)
+                                                        Note right of S: サーバは状態を持たない (クッキーはClientHelloのハッシュと送信元IP等から計算)
+                                                        C->>S: 4. ClientHello (同じ内容 + cookie)
                                                     end
 
-                                                    Note right of S: 5. サーバ一時鍵ペアを生成<br/>→ ECDHE共有秘密を計算
-                                                    S->>C: 6. ServerHello<br/>(暗号スイート / key_share)
-                                                    Note over C,S: 7. 共有秘密 → ハンドシェイク鍵を導出(両者)<br/>ここから先はハンドシェイク鍵で暗号化(epoch 2)
+                                                    Note right of S: 5. サーバ一時鍵ペアを生成 → ECDHE共有秘密を計算
+                                                    S->>C: 6. ServerHello (暗号スイート / key_share)
+                                                    Note over C,S: 7. 共有秘密 → ハンドシェイク鍵を導出(両者) ここから先はハンドシェイク鍵で暗号化(epoch 2)
 
-                                                    S->>C: 8. EncryptedExtensions<br/>(connection_id 等)
-                                                    S->>C: 9. Certificate<br/>(サーバ証明書チェーン)
-                                                    S->>C: 10. CertificateVerify<br/>(サーバ秘密鍵による署名)
-                                                    S->>C: 11. Finished<br/>(ハンドシェイク全体のHMAC)
+                                                    S->>C: 8. EncryptedExtensions (connection_id 等)
+                                                    S->>C: 9. Certificate (サーバ証明書チェーン)
+                                                    S->>C: 10. CertificateVerify (サーバ秘密鍵による署名)
+                                                    S->>C: 11. Finished (ハンドシェイク全体のHMAC)
 
-                                                    Note over C,S: 12. アプリケーション鍵を導出(epoch 3)<br/>クライアントは証明書・署名・Finishedを検証後に導出
+                                                    Note over C,S: 12. アプリケーション鍵を導出(epoch 3) クライアントは証明書・署名・Finishedを検証後に導出
 
-                                                    C->>S: 13. Finished<br/>(ハンドシェイク全体のHMAC)
-                                                    S->>C: 14. ACK<br/>(クライアントのフライトを受信したことの通知)
+                                                    C->>S: 13. Finished (ハンドシェイク全体のHMAC)
+                                                    S->>C: 14. ACK (クライアントのフライトを受信したことの通知)
 
                                                     opt チケット発行(任意)
-                                                        S->>C: 15. NewSessionTicket<br/>(再開用PSK)
+                                                        S->>C: 15. NewSessionTicket (再開用PSK)
                                                     end
 
                                                     Note over C,S: 各メッセージの束(フライト)は、ACKまたは次のフライトが届かなければタイマーで再送する
@@ -3156,8 +3156,8 @@ extensions</code></pre></td><td>各フィールドに格納されていた値を
                                                 %% ## Phase 3: DTLS 切断
                                                 rect rgb(245, 235, 255)
                                                     Note over C,S: DTLS 切断(クライアントから切断する例)
-                                                    C->>S: close_notify (Alert)<br/>(以降このセッションでは送信しない通知)
-                                                    S->>C: close_notify (Alert)<br/>(応答は必須ではない)
+                                                    C->>S: close_notify (Alert) (以降このセッションでは送信しない通知)
+                                                    S->>C: close_notify (Alert) (応答は必須ではない)
                                                     Note over C,S: DTLSセッション終了(鍵は破棄)
                                                 end
 
