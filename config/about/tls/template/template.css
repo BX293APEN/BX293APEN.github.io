@@ -202,7 +202,7 @@ PC(マウス操作・広い画面)では、タイトル列(`.name`)を左に固�
 | 列 | 内容 | 幅 |
 |---|---|---|
 | 2 | 変更点 | `24rem` |
-| 3 | 認証手順 | `24rem` |
+| 3 | 認証手順 | `100rem`(最小 `80rem`。受信後の処理を広げるため) |
 | 4 | 暗号スイート | `24rem` |
 | 5 | 利用可能暗号形式 | `24rem` |
 | 6 | 利用状況 | `10rem` |
@@ -211,13 +211,36 @@ PC(マウス操作・広い画面)では、タイトル列(`.name`)を左に固�
 | 9 | 公開年 | `8rem` |
 */
 #__APP_ID__ .scroller > table > thead > tr > th:nth-child(2) { width: 24rem; }
-#__APP_ID__ .scroller > table > thead > tr > th:nth-child(3) { width: 48rem; min-width: 36rem; }
+#__APP_ID__ .scroller > table > thead > tr > th:nth-child(3) { width: 100rem; min-width: 80rem; }
 #__APP_ID__ .scroller > table > thead > tr > th:nth-child(4) { width: 24rem; }
 #__APP_ID__ .scroller > table > thead > tr > th:nth-child(5) { width: 24rem; }
 #__APP_ID__ .scroller > table > thead > tr > th:nth-child(6) { width: 10rem; min-width: 10rem; }
 #__APP_ID__ .scroller > table > thead > tr > th:nth-child(7) { width: 60rem; }
 #__APP_ID__ .scroller > table > thead > tr > th:nth-child(8) { width: 24rem; }
 #__APP_ID__ .scroller > table > thead > tr > th:nth-child(9) { width: 8rem;  min-width: 8rem; }
+
+/* ## 認証手順の入れ子の表の列幅
+
+受信後の処理は文が長く、すぐ折り返して読みにくいため、最後の列を広く取る。
+`td:nth-child(3)` は、行の先頭の `th`(バージョン)を数えた3番目、つまり「認証手順」のセル。
+
+| 列 | 内容 | 幅 |
+|---|---|---|
+| 1 | ステップ | `10rem` |
+| 2 | 送信者 | `6rem` |
+| 3 | 受信者 | `6rem` |
+| 4 | 送信物 | `18rem` |
+| 5 | 格納場所 | `16rem` |
+| 6 | 受信後の処理 | `44rem` |
+*/
+#__APP_ID__ .scroller > table > tbody > tr > td:nth-child(3) > table { table-layout: fixed; }
+#__APP_ID__ .scroller > table > tbody > tr > td:nth-child(3) > table > thead > tr > th:nth-child(1) { width: 10rem; }
+#__APP_ID__ .scroller > table > tbody > tr > td:nth-child(3) > table > thead > tr > th:nth-child(2) { width: 6rem; }
+#__APP_ID__ .scroller > table > tbody > tr > td:nth-child(3) > table > thead > tr > th:nth-child(3) { width: 6rem; }
+#__APP_ID__ .scroller > table > tbody > tr > td:nth-child(3) > table > thead > tr > th:nth-child(4) { width: 18rem; }
+#__APP_ID__ .scroller > table > tbody > tr > td:nth-child(3) > table > thead > tr > th:nth-child(5) { width: 16rem; }
+#__APP_ID__ .scroller > table > tbody > tr > td:nth-child(3) > table > thead > tr > th:nth-child(6) { width: 44rem; }
+#__APP_ID__ .scroller > table > tbody > tr > td:nth-child(3) > table pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 #__APP_ID__ td table {
   width: 100%;
