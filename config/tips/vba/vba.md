@@ -29,6 +29,7 @@ Excel のオブジェクトは、`Workbooks(string bookName)` → `Worksheets(st
 CreateObject で作るオブジェクト(fso・sh など)も、Dim と Set から書いている
 Sub / Function を含む使用例と、Option Explicit / Public / Private / Type / Enum の使用例は、モジュールの直下(Sub の外)に貼り付ける
 それ以外の使用例は、Sub の中に貼り付ける
+Excel のセルは、ブック → ワークシート → セル範囲 → 値 の順にたどって指定する(例: `Workbooks(bookName).Worksheets(sheetName).Range(cell).Value`)
 
 ## VBAの説明
 
@@ -37,7 +38,6 @@ VBA(Visual Basic for Applications)とは、Excel などの操作を自動化す�
 Excel では「開発」タブの「Visual Basic」ボタン、または Alt + F11 で起動する
 実行時の文字列は Unicode(UTF-16)で処理される
 ソースコードの保存や .bas などへのエクスポートは、OS の標準の文字コード(日本語環境では Shift_JIS)になる
-Excel のセルは、ブック → ワークシート → セル範囲 → 値 の順にたどって指定する(例: `Workbooks(bookName).Worksheets(sheetName).Range(cell).Value`)
 
 ## 凡例
 

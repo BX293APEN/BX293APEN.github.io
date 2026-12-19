@@ -2085,17 +2085,23 @@
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><ul><li>例: 普通預金A銀行 普通預金B銀行</li><li>A銀行からB銀行へ預替え: (借)普通預金B銀行 / (貸)普通預金A銀行</li></ul></td>
                 </tr>
+                <tr data-tags="取引の処理|現金と預金|計算式あり">
+                    <th scope="row" class="name">利息<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="現金と預金">現金と預金</button><button type="button" class="tag badge text-bg-secondary" data-tag="計算式あり">計算式あり</button></div></th>
+                    <td>金銭を貸し借りした対価として 元本(その時点の残高)に対して一定の割合で支払う(受け取る)金額</td>
+                    <td><div class="boki-formula">\[\begin{flalign}& 日割り利息 = 元本 \times 年利率 \times \dfrac{日数}{365} &\end{flalign}\]</div><div class="boki-formula">\[\begin{flalign}& 月割り利息 = 元本 \times 年利率 \times \dfrac{月数}{12} &\end{flalign}\]</div></td>
+                    <td><ul><li>貸主(受取側): 受取利息(収益)</li><li>借主(支払側): 支払利息(費用)</li><li>日割り利息: 期間を日数で数えるとき</li><li>月割り利息: 期間を月数で数えるとき</li><li>分割返済で元本が変わったら 変わった時点で期間を分けて計算する</li></ul></td>
+                </tr>
                 <tr data-tags="取引の処理|現金と預金">
-                    <th scope="row" class="name">利息<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="現金と預金">現金と預金</button></div></th>
-                    <td>金銭を貸し借りした対価として 元本に対して一定の割合で支払う(受け取る)金額</td>
+                    <th scope="row" class="name">元本(がんぽん)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="現金と預金">現金と預金</button></div></th>
+                    <td>利息を計算するもとになる 貸し借りしている金額</td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><ul><li>貸主(受取側): 受取利息(収益)</li><li>借主(支払側): 支払利息(費用)</li><li>計算は 貸付金や借入金の利息 を参照</li></ul></td>
+                    <td><ul><li>分割で返済(回収)すると 返済した分だけ元本は減る</li><li>利息は その時点の元本残高に対して計算する</li><li>貸主: 貸付金の残高 / 借主: 借入金の残高</li></ul></td>
                 </tr>
                 <tr data-tags="取引の処理|現金と預金|計算式あり">
                     <th scope="row" class="name">年利率<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="現金と預金">現金と預金</button><button type="button" class="tag badge text-bg-secondary" data-tag="計算式あり">計算式あり</button></div></th>
                     <td>元本に対する1年分の利息の割合</td>
                     <td><div class="boki-formula">\[\begin{flalign}& 年利率 = \dfrac{1年分の利息}{元本} &\end{flalign}\]</div></td>
-                    <td><ul><li>月割りで計算するときは 月数/12 をかける</li><li>日割りで計算するときは 日数/365 をかける (問題の指示に従う)</li></ul></td>
+                    <td>利息の計算は 利息 を参照</td>
                 </tr>
                 <tr data-tags="取引の処理|現金と預金|計算式あり">
                     <th scope="row" class="name">単利<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="現金と預金">現金と預金</button><button type="button" class="tag badge text-bg-secondary" data-tag="計算式あり">計算式あり</button></div></th>
@@ -2114,12 +2120,6 @@
                     <td>年2回(6か月ごと)に支払う(受け取る)利息</td>
                     <td><div class="boki-formula">\[\begin{flalign}& 半年利息 = 元本 \times 年利率 \times \dfrac{6}{12} &\end{flalign}\]</div></td>
                     <td><ul><li>年利率の半分を6か月分としてかける</li><li>国債や社債などの公社債は 年2回払いが一般的</li></ul></td>
-                </tr>
-                <tr data-tags="取引の処理|現金と預金|計算式あり">
-                    <th scope="row" class="name">貸付金や借入金の利息(かしつけきんやかりいれきんのりそく)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="現金と預金">現金と預金</button><button type="button" class="tag badge text-bg-secondary" data-tag="計算式あり">計算式あり</button></div></th>
-                    <td>元本に年利率と期間をかけて計算</td>
-                    <td><div class="boki-formula">\[\begin{flalign}& 利息 = 元本 \times 年利率 \times \dfrac{月数}{12} &\end{flalign}\]</div></td>
-                    <td><span class="text-body-tertiary">—</span></td>
                 </tr>
                 <tr data-tags="取引の処理|手形と電子記録債権債務">
                     <th scope="row" class="name">約束手形<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="手形と電子記録債権債務">手形と電子記録債権債務</button></div></th>

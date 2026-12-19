@@ -420,12 +420,12 @@
 | 普通預金の取引 | 預入 引出し 利息の入金を記帳 | - | <ul><li>預入: (借)普通預金 / (貸)現金</li></ul> | 仕訳あり |
 | 口座振替や振込 | 預金口座を通した支払いや入金 | - | <ul><li>支払: (借)買掛金等 / (貸)普通預金</li><li>入金: (借)普通預金 / (貸)売掛金等</li></ul> | 仕訳あり |
 | 複数口座の管理 | 複数の銀行に口座がある場合は 銀行名を付けた勘定科目で区別する | - | <ul><li>例: 普通預金A銀行 普通預金B銀行</li><li>A銀行からB銀行へ預替え: (借)普通預金B銀行 / (貸)普通預金A銀行</li></ul> | 仕訳あり |
-| 利息 | 金銭を貸し借りした対価として 元本に対して一定の割合で支払う(受け取る)金額 | - | <ul><li>貸主(受取側): 受取利息(収益)</li><li>借主(支払側): 支払利息(費用)</li><li>計算は 貸付金や借入金の利息 を参照</li></ul> | - |
-| 年利率 | 元本に対する1年分の利息の割合 | <div class="boki-formula">\[\begin{flalign}& 年利率 = \dfrac{1年分の利息}{元本} &\end{flalign}\]</div> | <ul><li>月割りで計算するときは 月数/12 をかける</li><li>日割りで計算するときは 日数/365 をかける (問題の指示に従う)</li></ul> | 計算式あり |
+| 利息 | 金銭を貸し借りした対価として 元本(その時点の残高)に対して一定の割合で支払う(受け取る)金額 | <div class="boki-formula">\[\begin{flalign}& 日割り利息 = 元本 \times 年利率 \times \dfrac{日数}{365} &\end{flalign}\]</div><div class="boki-formula">\[\begin{flalign}& 月割り利息 = 元本 \times 年利率 \times \dfrac{月数}{12} &\end{flalign}\]</div> | <ul><li>貸主(受取側): 受取利息(収益)</li><li>借主(支払側): 支払利息(費用)</li><li>日割り利息: 期間を日数で数えるとき</li><li>月割り利息: 期間を月数で数えるとき</li><li>分割返済で元本が変わったら 変わった時点で期間を分けて計算する</li></ul> | 計算式あり |
+| 元本(がんぽん) | 利息を計算するもとになる 貸し借りしている金額 | - | <ul><li>分割で返済(回収)すると 返済した分だけ元本は減る</li><li>利息は その時点の元本残高に対して計算する</li><li>貸主: 貸付金の残高 / 借主: 借入金の残高</li></ul> | - |
+| 年利率 | 元本に対する1年分の利息の割合 | <div class="boki-formula">\[\begin{flalign}& 年利率 = \dfrac{1年分の利息}{元本} &\end{flalign}\]</div> | 利息の計算は 利息 を参照 | 計算式あり |
 | 単利 | 元本だけに利息が付く計算方法 | <div class="boki-formula">\[\begin{flalign}& 利息 = 元本 \times 年利率 \times 年数 &\end{flalign}\]</div><div class="boki-formula">\[\begin{flalign}& 元利合計 = 元本 + 利息 &\end{flalign}\]</div> | <ul><li>利息を元本に組み入れない</li><li>毎年の利息は同じ金額</li><li>特に指示がなければ 単利で計算する</li></ul> | 計算式あり |
 | 複利 | 利息を元本に組み入れ 利息にも利息が付く計算方法 | <div class="boki-formula">\[\begin{flalign}& 元利合計 = 元本 \times (1 + 年利率)^{年数} &\end{flalign}\]</div><div class="boki-formula">\[\begin{flalign}& 利息 = 元本 \times \left\{(1 + 年利率)^{年数} - 1\right\} &\end{flalign}\]</div> | <ul><li>利払いのたびに元本が増える</li><li>同じ年利率なら 期間が1年を超えると単利より利息が多くなる</li></ul> | 計算式あり |
 | 半年利息 | 年2回(6か月ごと)に支払う(受け取る)利息 | <div class="boki-formula">\[\begin{flalign}& 半年利息 = 元本 \times 年利率 \times \dfrac{6}{12} &\end{flalign}\]</div> | <ul><li>年利率の半分を6か月分としてかける</li><li>国債や社債などの公社債は 年2回払いが一般的</li></ul> | 計算式あり |
-| 貸付金や借入金の利息(かしつけきんやかりいれきんのりそく) | 元本に年利率と期間をかけて計算 | <div class="boki-formula">\[\begin{flalign}& 利息 = 元本 \times 年利率 \times \dfrac{月数}{12} &\end{flalign}\]</div> | - | 計算式あり |
 
 ### 手形と電子記録債権債務
 
