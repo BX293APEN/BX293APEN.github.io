@@ -305,7 +305,11 @@ End Function</code></pre><div class="tags"><button type="button" class="tag badg
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><pre><code class="language-vba">Function Add(a As Long, b As Long) As Long
     Add = a + b
-End Function</code></pre></td>
+End Function
+
+Sub Main()
+    MsgBox Add(1, 2)  ' 3
+End Sub</code></pre></td>
                 </tr>
                 <tr data-tags="宣言・プロシージャ|Dim">
                     <th scope="row" class="name"><pre><code class="language-vba">Dim name As type</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="宣言・プロシージャ">宣言・プロシージャ</button></div></th>
@@ -327,7 +331,10 @@ Dim s As String, d As Date</code></pre></td>
                     <td>配列のサイズを変更する(Preserveで既存の値を保持)</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">ReDim Preserve a(1 To 20)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim a() As Long  ' 動的配列(サイズは後で決める)
+
+ReDim a(1 To 10)
+ReDim Preserve a(1 To 20)</code></pre></td>
                 </tr>
                 <tr data-tags="宣言・プロシージャ|定数・リテラル|Const">
                     <th scope="row" class="name"><pre><code class="language-vba">Const name As type = value</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="宣言・プロシージャ">宣言・プロシージャ</button><button type="button" class="tag badge text-bg-secondary" data-tag="定数・リテラル">定数・リテラル</button></div></th>
@@ -341,42 +348,60 @@ Dim s As String, d As Date</code></pre></td>
                     <td>全モジュールから参照できる変数を宣言する</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">Public g_count As Long</code></pre></td>
+                    <td><pre><code class="language-vba">' モジュールの先頭(Sub の外)に書く
+Public g_count As Long</code></pre></td>
                 </tr>
                 <tr data-tags="宣言・プロシージャ|Private">
                     <th scope="row" class="name"><pre><code class="language-vba">Private name As type</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="宣言・プロシージャ">宣言・プロシージャ</button></div></th>
                     <td>モジュール内のみで参照できる変数を宣言する</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">Private m_count As Long</code></pre></td>
+                    <td><pre><code class="language-vba">' モジュールの先頭(Sub の外)に書く
+Private m_count As Long</code></pre></td>
                 </tr>
                 <tr data-tags="宣言・プロシージャ|Option Explicit">
                     <th scope="row" class="name"><pre><code class="language-vba">Option Explicit</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="宣言・プロシージャ">宣言・プロシージャ</button></div></th>
                     <td>変数宣言を強制する(モジュール先頭に記述)</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">Option Explicit</code></pre></td>
+                    <td><pre><code class="language-vba">' モジュールの先頭(Sub の外)に書く
+Option Explicit</code></pre></td>
                 </tr>
                 <tr data-tags="宣言・プロシージャ|Call">
                     <th scope="row" class="name"><pre><code class="language-vba">Call name(arg)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="宣言・プロシージャ">宣言・プロシージャ</button></div></th>
                     <td>プロシージャを呼び出す(Callは省略可)</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">Call Hello("VBA")</code></pre></td>
+                    <td><pre><code class="language-vba">Sub Hello(ByVal name As String)
+    MsgBox "Hello, " &amp; name
+End Sub
+
+Sub Main()
+    Call Hello("VBA")
+End Sub</code></pre></td>
                 </tr>
                 <tr data-tags="宣言・プロシージャ|Exit Sub">
                     <th scope="row" class="name"><pre><code class="language-vba">Exit Sub</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="宣言・プロシージャ">宣言・プロシージャ</button></div></th>
                     <td>Subを途中で抜ける</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">If n = 0 Then Exit Sub</code></pre></td>
+                    <td><pre><code class="language-vba">Sub Main()
+    Dim n As Long
+    n = 0
+
+    If n = 0 Then Exit Sub
+    MsgBox "n は 0 ではありません"
+End Sub</code></pre></td>
                 </tr>
                 <tr data-tags="宣言・プロシージャ|Exit Function">
                     <th scope="row" class="name"><pre><code class="language-vba">Exit Function</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="宣言・プロシージャ">宣言・プロシージャ</button></div></th>
                     <td>Functionを途中で抜ける</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">If n = 0 Then Exit Function</code></pre></td>
+                    <td><pre><code class="language-vba">Function Half(n As Long) As Long
+    If n = 0 Then Exit Function
+    Half = n \ 2
+End Function</code></pre></td>
                 </tr>
                 <tr data-tags="宣言・プロシージャ|ブロック構文|Type">
                     <th scope="row" class="name"><pre><code class="language-vba">Type name
@@ -390,8 +415,12 @@ End Type</code></pre><div class="tags"><button type="button" class="tag badge te
     Age As Long
 End Type
 
-Dim p As Person
-p.Name = "Taro"</code></pre></td>
+Sub Main()
+    Dim p As Person
+
+    p.Name = "Taro"
+    p.Age = 20
+End Sub</code></pre></td>
                 </tr>
                 <tr data-tags="宣言・プロシージャ|定数・リテラル|ブロック構文|Enum">
                     <th scope="row" class="name"><pre><code class="language-vba">Enum name
@@ -404,7 +433,14 @@ End Enum</code></pre><div class="tags"><button type="button" class="tag badge te
     Red = 1
     Green = 2
     Blue = 3
-End Enum</code></pre></td>
+End Enum
+
+Sub Main()
+    Dim c As Color
+
+    c = Green
+    MsgBox c  ' 2
+End Sub</code></pre></td>
                 </tr>
                 <tr data-tags="条件分岐|ブロック構文|If">
                     <th scope="row" class="name"><pre><code class="language-vba">If cond Then
@@ -413,7 +449,11 @@ End If</code></pre><div class="tags"><button type="button" class="tag badge text
                     <td>条件が真のとき処理する</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">If n &gt; 0 Then
+                    <td><pre><code class="language-vba">Dim n As Long
+Dim s As String
+n = 5
+
+If n &gt; 0 Then
     s = "正"
 End If</code></pre></td>
                 </tr>
@@ -426,7 +466,11 @@ End If</code></pre><div class="tags"><button type="button" class="tag badge text
                     <td>条件の真偽で処理を分ける</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">If n &gt; 0 Then
+                    <td><pre><code class="language-vba">Dim n As Long
+Dim s As String
+n = 5
+
+If n &gt; 0 Then
     s = "正"
 Else
     s = "負または0"
@@ -443,7 +487,11 @@ End If</code></pre><div class="tags"><button type="button" class="tag badge text
                     <td>複数の条件で処理を分ける</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">If n &gt; 0 Then
+                    <td><pre><code class="language-vba">Dim n As Long
+Dim s As String
+n = 5
+
+If n &gt; 0 Then
     s = "正"
 ElseIf n &lt; 0 Then
     s = "負"
@@ -456,7 +504,11 @@ End If</code></pre></td>
                     <td>1行で書く条件分岐(End If不要)</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">If n &gt; 0 Then s = "正"</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Long
+Dim s As String
+n = 5
+
+If n &gt; 0 Then s = "正"</code></pre></td>
                 </tr>
                 <tr data-tags="条件分岐|ブロック構文|Select Case">
                     <th scope="row" class="name"><pre><code class="language-vba">Select Case expr
@@ -468,7 +520,11 @@ End Select</code></pre><div class="tags"><button type="button" class="tag badge 
                     <td>値に応じて処理を分ける</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">Select Case n
+                    <td><pre><code class="language-vba">Dim n As Long
+Dim s As String
+n = 3
+
+Select Case n
     Case 1
         s = "one"
     Case 2 To 5
@@ -486,7 +542,11 @@ Next i</code></pre><div class="tags"><button type="button" class="tag badge text
                     <td>回数を指定して繰り返す</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">For i = 1 To 10
+                    <td><pre><code class="language-vba">Dim i As Long
+Dim total As Long
+total = 0
+
+For i = 1 To 10
     total = total + i
 Next i</code></pre></td>
                 </tr>
@@ -497,7 +557,9 @@ Next item</code></pre><div class="tags"><button type="button" class="tag badge t
                     <td>コレクション・配列の要素を順に処理する</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">For Each c In Range("A1:A10")
+                    <td><pre><code class="language-vba">Dim c As Range
+
+For Each c In Range("A1:A10")
     Debug.Print c.Value
 Next c</code></pre></td>
                 </tr>
@@ -508,7 +570,10 @@ Loop</code></pre><div class="tags"><button type="button" class="tag badge text-b
                     <td>条件が真の間繰り返す(前判定)</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">Do While i &lt;= 10
+                    <td><pre><code class="language-vba">Dim i As Long
+i = 1
+
+Do While i &lt;= 10
     i = i + 1
 Loop</code></pre></td>
                 </tr>
@@ -519,7 +584,10 @@ Loop</code></pre><div class="tags"><button type="button" class="tag badge text-b
                     <td>条件が真になるまで繰り返す(前判定)</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">Do Until i &gt; 10
+                    <td><pre><code class="language-vba">Dim i As Long
+i = 1
+
+Do Until i &gt; 10
     i = i + 1
 Loop</code></pre></td>
                 </tr>
@@ -530,7 +598,10 @@ Loop While cond</code></pre><div class="tags"><button type="button" class="tag b
                     <td>条件が真の間繰り返す(後判定・最低1回実行)</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">Do
+                    <td><pre><code class="language-vba">Dim i As Long
+i = 1
+
+Do
     i = i + 1
 Loop While i &lt;= 10</code></pre></td>
                 </tr>
@@ -541,7 +612,10 @@ Wend</code></pre><div class="tags"><button type="button" class="tag badge text-b
                     <td>条件が真の間繰り返す(旧式・Doを推奨)</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">While i &lt;= 10
+                    <td><pre><code class="language-vba">Dim i As Long
+i = 1
+
+While i &lt;= 10
     i = i + 1
 Wend</code></pre></td>
                 </tr>
@@ -550,35 +624,52 @@ Wend</code></pre></td>
                     <td>Forループを抜ける</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">If c.Value = "" Then Exit For</code></pre></td>
+                    <td><pre><code class="language-vba">Dim c As Range
+
+For Each c In Range("A1:A10")
+    If c.Value = "" Then Exit For  ' 空白のセルで繰り返しを抜ける
+Next c</code></pre></td>
                 </tr>
                 <tr data-tags="繰り返し|Exit Do">
                     <th scope="row" class="name"><pre><code class="language-vba">Exit Do</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="繰り返し">繰り返し</button></div></th>
                     <td>Doループを抜ける</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">If i &gt; 5 Then Exit Do</code></pre></td>
+                    <td><pre><code class="language-vba">Dim i As Long
+i = 1
+
+Do
+    i = i + 1
+    If i &gt; 5 Then Exit Do
+Loop</code></pre></td>
                 </tr>
                 <tr data-tags="オブジェクト操作(構文)|Set">
                     <th scope="row" class="name"><pre><code class="language-vba">Set name = object</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="オブジェクト操作(構文)">オブジェクト操作(構文)</button></div></th>
                     <td>オブジェクト参照を代入する</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">Set ws = ThisWorkbook.Worksheets(1)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim ws As Worksheet
+
+Set ws = ThisWorkbook.Worksheets(1)</code></pre></td>
                 </tr>
                 <tr data-tags="オブジェクト操作(構文)|Set...New">
                     <th scope="row" class="name"><pre><code class="language-vba">Set name = New type</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="オブジェクト操作(構文)">オブジェクト操作(構文)</button></div></th>
                     <td>クラスの新しいインスタンスを生成する</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">Set col = New Collection</code></pre></td>
+                    <td><pre><code class="language-vba">Dim col As Collection
+
+Set col = New Collection</code></pre></td>
                 </tr>
                 <tr data-tags="オブジェクト操作(構文)|Set...Nothing">
                     <th scope="row" class="name"><pre><code class="language-vba">Set name = Nothing</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="オブジェクト操作(構文)">オブジェクト操作(構文)</button></div></th>
                     <td>オブジェクト参照を解放する</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">Set ws = Nothing</code></pre></td>
+                    <td><pre><code class="language-vba">Dim ws As Worksheet
+Set ws = ThisWorkbook.Worksheets(1)
+
+Set ws = Nothing</code></pre></td>
                 </tr>
                 <tr data-tags="オブジェクト操作(構文)|ブロック構文|With">
                     <th scope="row" class="name"><pre><code class="language-vba">With object
@@ -597,7 +688,12 @@ End With</code></pre></td>
                     <td>オブジェクトの型を判定する</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">If TypeOf obj Is Range Then</code></pre></td>
+                    <td><pre><code class="language-vba">Dim obj As Object
+Set obj = Range("A1")
+
+If TypeOf obj Is Range Then
+    MsgBox "Range です"
+End If</code></pre></td>
                 </tr>
                 <tr data-tags="エラー処理|On Error Resume Next">
                     <th scope="row" class="name"><pre><code class="language-vba">On Error Resume Next</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="エラー処理">エラー処理</button></div></th>
@@ -611,11 +707,15 @@ End With</code></pre></td>
                     <td>エラー時に指定ラベルへ移動する</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">On Error GoTo ErrHandler
-...
-Exit Sub
+                    <td><pre><code class="language-vba">Sub Main()
+    Dim n As Long
+
+    On Error GoTo ErrHandler
+    n = 1 / 0  ' 0 で除算するとエラーになる
+    Exit Sub
 ErrHandler:
-    MsgBox Err.Description, vbCritical</code></pre></td>
+    MsgBox Err.Description, vbCritical
+End Sub</code></pre></td>
                 </tr>
                 <tr data-tags="エラー処理|On Error GoTo 0">
                     <th scope="row" class="name"><pre><code class="language-vba">On Error GoTo 0</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="エラー処理">エラー処理</button></div></th>
@@ -629,17 +729,30 @@ ErrHandler:
                     <td rowspan="4" data-merge>エラー情報オブジェクト</td>
                     <td><pre><code class="language-vba">Number</code></pre></td>
                     <td>エラー番号(プロパティ)</td>
-                    <td><pre><code class="language-vba">n = Err.Number</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Long
+
+On Error Resume Next
+n = 1 / 0  ' 0 で除算するとエラーになる
+n = Err.Number  ' 11</code></pre></td>
                 </tr>
                 <tr data-tags="エラー処理|Err|プロパティ|Err" data-group="g1">
                     <td><pre><code class="language-vba">Description</code></pre></td>
                     <td>エラーの説明(プロパティ)</td>
-                    <td><pre><code class="language-vba">s = Err.Description</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Long
+Dim s As String
+
+On Error Resume Next
+n = 1 / 0  ' 0 で除算するとエラーになる
+s = Err.Description  ' エラーの説明文</code></pre></td>
                 </tr>
                 <tr data-tags="エラー処理|Err|Err" data-group="g1">
                     <td><pre><code class="language-vba">Clear()</code></pre></td>
                     <td>エラー情報をクリアする</td>
-                    <td><pre><code class="language-vba">Err.Clear</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Long
+
+On Error Resume Next
+n = 1 / 0  ' 0 で除算するとエラーになる
+Err.Clear  ' エラー情報を消す</code></pre></td>
                 </tr>
                 <tr data-tags="エラー処理|Err|省略可能な引数|Err" data-group="g1">
                     <td><pre><code class="language-vba">Raise(int, [string], [string])</code></pre></td>
@@ -651,126 +764,188 @@ ErrHandler:
                     <td>加算</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">n = 7 + 3  ' 10</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Long
+
+n = 7 + 3  ' 10</code></pre></td>
                 </tr>
                 <tr data-tags="演算子|算術演算子(四則演算を含む)|-(減算)">
                     <th scope="row" class="name"><pre><code class="language-vba">-</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button><button type="button" class="tag badge text-bg-secondary" data-tag="算術演算子(四則演算を含む)">算術演算子(四則演算を含む)</button></div></th>
                     <td>減算</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">n = 7 - 3  ' 4</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Long
+
+n = 7 - 3  ' 4</code></pre></td>
                 </tr>
                 <tr data-tags="演算子|算術演算子(四則演算を含む)|*(乗算)">
                     <th scope="row" class="name"><pre><code class="language-vba">*</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button><button type="button" class="tag badge text-bg-secondary" data-tag="算術演算子(四則演算を含む)">算術演算子(四則演算を含む)</button></div></th>
                     <td>乗算</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">n = 7 * 3  ' 21</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Long
+
+n = 7 * 3  ' 21</code></pre></td>
                 </tr>
                 <tr data-tags="演算子|算術演算子(四則演算を含む)|/(除算)">
                     <th scope="row" class="name"><pre><code class="language-vba">/</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button><button type="button" class="tag badge text-bg-secondary" data-tag="算術演算子(四則演算を含む)">算術演算子(四則演算を含む)</button></div></th>
                     <td>除算(結果は小数)</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">n = 7 / 2  ' 3.5</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Double
+
+n = 7 / 2  ' 3.5</code></pre></td>
                 </tr>
                 <tr data-tags="演算子|算術演算子(四則演算を含む)|\(整数除算)">
                     <th scope="row" class="name"><pre><code class="language-vba">\</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button><button type="button" class="tag badge text-bg-secondary" data-tag="算術演算子(四則演算を含む)">算術演算子(四則演算を含む)</button></div></th>
                     <td>整数除算(商の整数部)</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">n = 7 \ 2  ' 3</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Long
+
+n = 7 \ 2  ' 3</code></pre></td>
                 </tr>
                 <tr data-tags="演算子|算術演算子(四則演算を含む)|Mod">
                     <th scope="row" class="name"><pre><code class="language-vba">Mod</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button><button type="button" class="tag badge text-bg-secondary" data-tag="算術演算子(四則演算を含む)">算術演算子(四則演算を含む)</button></div></th>
                     <td>剰余</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">n = 7 Mod 2  ' 1</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Long
+
+n = 7 Mod 2  ' 1</code></pre></td>
                 </tr>
                 <tr data-tags="演算子|算術演算子(四則演算を含む)|^(べき乗)">
                     <th scope="row" class="name"><pre><code class="language-vba">^</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button><button type="button" class="tag badge text-bg-secondary" data-tag="算術演算子(四則演算を含む)">算術演算子(四則演算を含む)</button></div></th>
                     <td>べき乗</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">n = 2 ^ 3  ' 8</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Long
+
+n = 2 ^ 3  ' 8</code></pre></td>
                 </tr>
                 <tr data-tags="演算子|算術演算子(四則演算を含む)|-(単項)">
                     <th scope="row" class="name"><pre><code class="language-vba">-(単項)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button><button type="button" class="tag badge text-bg-secondary" data-tag="算術演算子(四則演算を含む)">算術演算子(四則演算を含む)</button></div></th>
                     <td>符号を反転する</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">n = -n</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Long
+n = 5
+
+n = -n  ' -5</code></pre></td>
                 </tr>
                 <tr data-tags="演算子|算術演算子(四則演算を含む)|=(代入)">
                     <th scope="row" class="name"><pre><code class="language-vba">=</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button><button type="button" class="tag badge text-bg-secondary" data-tag="算術演算子(四則演算を含む)">算術演算子(四則演算を含む)</button></div></th>
                     <td>代入(VBAには += などの複合代入はない)</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">n = n + 1</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Long
+n = 1
+
+n = n + 1  ' 2</code></pre></td>
                 </tr>
                 <tr data-tags="演算子|比較演算子|=(等しい)">
                     <th scope="row" class="name"><pre><code class="language-vba">=</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button><button type="button" class="tag badge text-bg-secondary" data-tag="比較演算子">比較演算子</button></div></th>
                     <td>等しい</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">ok = (a = b)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim a As Long, b As Long
+Dim ok As Boolean
+a = 1
+b = 2
+
+ok = (a = b)  ' False</code></pre></td>
                 </tr>
                 <tr data-tags="演算子|比較演算子|&lt;&gt;(等しくない)">
                     <th scope="row" class="name"><pre><code class="language-vba">&lt;&gt;</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button><button type="button" class="tag badge text-bg-secondary" data-tag="比較演算子">比較演算子</button></div></th>
                     <td>等しくない</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">ok = (a &lt;&gt; b)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim a As Long, b As Long
+Dim ok As Boolean
+a = 1
+b = 2
+
+ok = (a &lt;&gt; b)  ' True</code></pre></td>
                 </tr>
                 <tr data-tags="演算子|比較演算子|&lt;(より小さい)">
                     <th scope="row" class="name"><pre><code class="language-vba">&lt;</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button><button type="button" class="tag badge text-bg-secondary" data-tag="比較演算子">比較演算子</button></div></th>
                     <td>より小さい</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">ok = (a &lt; b)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim a As Long, b As Long
+Dim ok As Boolean
+a = 1
+b = 2
+
+ok = (a &lt; b)  ' True</code></pre></td>
                 </tr>
                 <tr data-tags="演算子|比較演算子|&gt;(より大きい)">
                     <th scope="row" class="name"><pre><code class="language-vba">&gt;</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button><button type="button" class="tag badge text-bg-secondary" data-tag="比較演算子">比較演算子</button></div></th>
                     <td>より大きい</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">ok = (a &gt; b)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim a As Long, b As Long
+Dim ok As Boolean
+a = 1
+b = 2
+
+ok = (a &gt; b)  ' False</code></pre></td>
                 </tr>
                 <tr data-tags="演算子|比較演算子|&lt;=(以下)">
                     <th scope="row" class="name"><pre><code class="language-vba">&lt;=</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button><button type="button" class="tag badge text-bg-secondary" data-tag="比較演算子">比較演算子</button></div></th>
                     <td>以下</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">ok = (a &lt;= b)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim a As Long, b As Long
+Dim ok As Boolean
+a = 1
+b = 2
+
+ok = (a &lt;= b)  ' True</code></pre></td>
                 </tr>
                 <tr data-tags="演算子|比較演算子|&gt;=(以上)">
                     <th scope="row" class="name"><pre><code class="language-vba">&gt;=</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button><button type="button" class="tag badge text-bg-secondary" data-tag="比較演算子">比較演算子</button></div></th>
                     <td>以上</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">ok = (a &gt;= b)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim a As Long, b As Long
+Dim ok As Boolean
+a = 1
+b = 2
+
+ok = (a &gt;= b)  ' False</code></pre></td>
                 </tr>
                 <tr data-tags="演算子|比較演算子|文字列|Like">
                     <th scope="row" class="name"><pre><code class="language-vba">Like</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button><button type="button" class="tag badge text-bg-secondary" data-tag="比較演算子">比較演算子</button><button type="button" class="tag badge text-bg-secondary" data-tag="文字列">文字列</button></div></th>
                     <td>パターン一致(<code>*</code> 任意の文字列 / <code>?</code> 任意の1文字 / <code>#</code> 数字 / <code>[ ]</code> 文字集合)</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">ok = "ABC" Like "A*"</code></pre></td>
+                    <td><pre><code class="language-vba">Dim ok As Boolean
+
+ok = "ABC" Like "A*"  ' True</code></pre></td>
                 </tr>
                 <tr data-tags="演算子|比較演算子|オブジェクト操作(構文)|Is">
                     <th scope="row" class="name"><pre><code class="language-vba">Is</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button><button type="button" class="tag badge text-bg-secondary" data-tag="比較演算子">比較演算子</button><button type="button" class="tag badge text-bg-secondary" data-tag="オブジェクト操作(構文)">オブジェクト操作(構文)</button></div></th>
                     <td>オブジェクト参照が同じか比較する</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">If obj Is Nothing Then</code></pre></td>
+                    <td><pre><code class="language-vba">Dim obj As Object  ' まだ Set していない
+
+If obj Is Nothing Then
+    MsgBox "未設定です"
+End If</code></pre></td>
                 </tr>
                 <tr data-tags="演算子|論理演算子・文字列連結|And">
                     <th scope="row" class="name"><pre><code class="language-vba">And</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button><button type="button" class="tag badge text-bg-secondary" data-tag="論理演算子・文字列連結">論理演算子・文字列連結</button></div></th>
                     <td>論理積(整数に使うとビット演算)</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">ok = (a &gt; 0) And (b &gt; 0)
+                    <td><pre><code class="language-vba">Dim a As Long, b As Long
+Dim ok As Boolean
+Dim n As Long
+a = 1
+b = 2
+
+ok = (a &gt; 0) And (b &gt; 0)  ' True
 n = 12 And 10  ' 8</code></pre></td>
                 </tr>
                 <tr data-tags="演算子|論理演算子・文字列連結|Or">
@@ -778,7 +953,13 @@ n = 12 And 10  ' 8</code></pre></td>
                     <td>論理和(整数に使うとビット演算)</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">ok = (a &gt; 0) Or (b &gt; 0)
+                    <td><pre><code class="language-vba">Dim a As Long, b As Long
+Dim ok As Boolean
+Dim n As Long
+a = 1
+b = 2
+
+ok = (a &gt; 0) Or (b &gt; 0)  ' True
 n = 12 Or 10  ' 14</code></pre></td>
                 </tr>
                 <tr data-tags="演算子|論理演算子・文字列連結|Not">
@@ -786,42 +967,65 @@ n = 12 Or 10  ' 14</code></pre></td>
                     <td>論理否定</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">ok = Not (a &gt; 0)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim a As Long
+Dim ok As Boolean
+a = 1
+
+ok = Not (a &gt; 0)  ' False</code></pre></td>
                 </tr>
                 <tr data-tags="演算子|論理演算子・文字列連結|Xor">
                     <th scope="row" class="name"><pre><code class="language-vba">Xor</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button><button type="button" class="tag badge text-bg-secondary" data-tag="論理演算子・文字列連結">論理演算子・文字列連結</button></div></th>
                     <td>排他的論理和</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">ok = (a &gt; 0) Xor (b &gt; 0)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim a As Long, b As Long
+Dim ok As Boolean
+a = 1
+b = -1
+
+ok = (a &gt; 0) Xor (b &gt; 0)  ' True</code></pre></td>
                 </tr>
                 <tr data-tags="演算子|論理演算子・文字列連結|Eqv">
                     <th scope="row" class="name"><pre><code class="language-vba">Eqv</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button><button type="button" class="tag badge text-bg-secondary" data-tag="論理演算子・文字列連結">論理演算子・文字列連結</button></div></th>
                     <td>論理等価</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">ok = (a &gt; 0) Eqv (b &gt; 0)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim a As Long, b As Long
+Dim ok As Boolean
+a = 1
+b = -1
+
+ok = (a &gt; 0) Eqv (b &gt; 0)  ' False</code></pre></td>
                 </tr>
                 <tr data-tags="演算子|論理演算子・文字列連結|Imp">
                     <th scope="row" class="name"><pre><code class="language-vba">Imp</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button><button type="button" class="tag badge text-bg-secondary" data-tag="論理演算子・文字列連結">論理演算子・文字列連結</button></div></th>
                     <td>論理包含</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">ok = (a &gt; 0) Imp (b &gt; 0)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim a As Long, b As Long
+Dim ok As Boolean
+a = 1
+b = -1
+
+ok = (a &gt; 0) Imp (b &gt; 0)  ' False</code></pre></td>
                 </tr>
                 <tr data-tags="演算子|論理演算子・文字列連結|文字列|&amp;(文字列連結)">
                     <th scope="row" class="name"><pre><code class="language-vba">&amp;</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="演算子">演算子</button><button type="button" class="tag badge text-bg-secondary" data-tag="論理演算子・文字列連結">論理演算子・文字列連結</button><button type="button" class="tag badge text-bg-secondary" data-tag="文字列">文字列</button></div></th>
                     <td>文字列を連結する</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">s = "A" &amp; "B"  ' "AB"</code></pre></td>
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = "A" &amp; "B"  ' "AB"</code></pre></td>
                 </tr>
                 <tr data-tags="コメント・記法|&#x27;(コメント)">
                     <th scope="row" class="name"><pre><code class="language-vba">'</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="コメント・記法">コメント・記法</button></div></th>
                     <td>コメント(行頭・行末に書ける)</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">' これはコメント
+                    <td><pre><code class="language-vba">Dim n As Long
+
+' これはコメント
 n = 1  ' 行末コメント</code></pre></td>
                 </tr>
                 <tr data-tags="コメント・記法|Rem">
@@ -836,7 +1040,9 @@ n = 1  ' 行末コメント</code></pre></td>
                     <td>行継続(長い文を複数行に分ける)</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">s = "a" &amp; _
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = "a" &amp; _
     "b" &amp; _
     "c"</code></pre></td>
                 </tr>
@@ -845,217 +1051,290 @@ n = 1  ' 行末コメント</code></pre></td>
                     <td>複数の文を1行に書く</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">a = 1: b = 2</code></pre></td>
+                    <td><pre><code class="language-vba">Dim a As Long, b As Long
+
+a = 1: b = 2</code></pre></td>
                 </tr>
                 <tr data-tags="コメント・記法|#date#(日付リテラル)">
                     <th scope="row" class="name"><pre><code class="language-vba">#date#</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="コメント・記法">コメント・記法</button></div></th>
                     <td>日付リテラル(月/日/年の順)</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">d = #12/18/2026#</code></pre></td>
+                    <td><pre><code class="language-vba">Dim d As Date
+
+d = #12/18/2026#</code></pre></td>
                 </tr>
                 <tr data-tags="コメント・記法|&amp;H(16進数)">
                     <th scope="row" class="name"><pre><code class="language-vba">&amp;H</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="コメント・記法">コメント・記法</button></div></th>
                     <td>16進数リテラル</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">n = &amp;HFF  ' 255</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Long
+
+n = &amp;HFF  ' 255</code></pre></td>
                 </tr>
                 <tr data-tags="コメント・記法|エラー処理|label:">
                     <th scope="row" class="name"><pre><code class="language-vba">label:</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="コメント・記法">コメント・記法</button><button type="button" class="tag badge text-bg-secondary" data-tag="エラー処理">エラー処理</button></div></th>
                     <td>ラベルを定義する(GoTo / On Error GoToの移動先)</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">ErrHandler:</code></pre></td>
+                    <td><pre><code class="language-vba">Sub Main()
+    GoTo Done
+    MsgBox "ここは実行されない"
+Done:  ' ラベルは行頭に書き、末尾に : を付ける
+    MsgBox "Done まで移動した"
+End Sub</code></pre></td>
                 </tr>
                 <tr data-tags="コメント・記法|GoTo">
                     <th scope="row" class="name"><pre><code class="language-vba">GoTo label</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="コメント・記法">コメント・記法</button></div></th>
                     <td>指定ラベルへ移動する</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">GoTo Done</code></pre></td>
+                    <td><pre><code class="language-vba">Sub Main()
+    Dim i As Long
+    i = 0
+
+Retry:
+    i = i + 1
+    If i &lt; 3 Then GoTo Retry  ' Retry に戻る
+    MsgBox i  ' 3
+End Sub</code></pre></td>
                 </tr>
                 <tr data-tags="定数・リテラル|True / False">
                     <th scope="row" class="name"><pre><code class="language-vba">True / False</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="定数・リテラル">定数・リテラル</button></div></th>
                     <td>真 / 偽</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">ok = True</code></pre></td>
+                    <td><pre><code class="language-vba">Dim ok As Boolean
+
+ok = True</code></pre></td>
                 </tr>
                 <tr data-tags="定数・リテラル|オブジェクト操作(構文)|Nothing">
                     <th scope="row" class="name"><pre><code class="language-vba">Nothing</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="定数・リテラル">定数・リテラル</button><button type="button" class="tag badge text-bg-secondary" data-tag="オブジェクト操作(構文)">オブジェクト操作(構文)</button></div></th>
                     <td>オブジェクト参照が空であることを示す</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">Set obj = Nothing</code></pre></td>
+                    <td><pre><code class="language-vba">Dim obj As Object
+
+Set obj = Nothing</code></pre></td>
                 </tr>
                 <tr data-tags="定数・リテラル|Empty">
                     <th scope="row" class="name"><pre><code class="language-vba">Empty</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="定数・リテラル">定数・リテラル</button></div></th>
                     <td>変数が未初期化(Variant)</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">v = Empty</code></pre></td>
+                    <td><pre><code class="language-vba">Dim v As Variant
+
+v = Empty</code></pre></td>
                 </tr>
                 <tr data-tags="定数・リテラル|Null">
                     <th scope="row" class="name"><pre><code class="language-vba">Null</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="定数・リテラル">定数・リテラル</button></div></th>
                     <td>有効なデータがない(Variant)</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">v = Null</code></pre></td>
+                    <td><pre><code class="language-vba">Dim v As Variant
+
+v = Null</code></pre></td>
                 </tr>
                 <tr data-tags="定数・リテラル|文字列|vbCrLf">
                     <th scope="row" class="name"><pre><code class="language-vba">vbCrLf</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="定数・リテラル">定数・リテラル</button><button type="button" class="tag badge text-bg-secondary" data-tag="文字列">文字列</button></div></th>
                     <td>改行(CR + LF)</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">s = "1行目" &amp; vbCrLf &amp; "2行目"</code></pre></td>
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = "1行目" &amp; vbCrLf &amp; "2行目"</code></pre></td>
                 </tr>
                 <tr data-tags="定数・リテラル|文字列|vbTab">
                     <th scope="row" class="name"><pre><code class="language-vba">vbTab</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="定数・リテラル">定数・リテラル</button><button type="button" class="tag badge text-bg-secondary" data-tag="文字列">文字列</button></div></th>
                     <td>タブ文字</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">s = "A" &amp; vbTab &amp; "B"</code></pre></td>
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = "A" &amp; vbTab &amp; "B"</code></pre></td>
                 </tr>
                 <tr data-tags="定数・リテラル|文字列|vbNullString">
                     <th scope="row" class="name"><pre><code class="language-vba">vbNullString</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="定数・リテラル">定数・リテラル</button><button type="button" class="tag badge text-bg-secondary" data-tag="文字列">文字列</button></div></th>
                     <td>空文字列(長さ0)</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">s = vbNullString</code></pre></td>
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = vbNullString</code></pre></td>
                 </tr>
                 <tr data-tags="文字列|Len">
                     <th scope="row" class="name"><pre><code class="language-vba">Len(string s)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="文字列">文字列</button></div></th>
                     <td>文字列sの文字数を数えて戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>s</code></td><td><code>string</code></td><td>長さを調べる文字列</td></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>文字数</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">n = Len("ABC")  ' 3</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Long
+
+n = Len("ABC")  ' 3</code></pre></td>
                 </tr>
                 <tr data-tags="文字列|Left">
                     <th scope="row" class="name"><pre><code class="language-vba">Left(string s, int n)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="文字列">文字列</button></div></th>
                     <td>文字列sの先頭からn文字を取り出して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>s</code></td><td><code>string</code></td><td>対象の文字列</td></tr><tr><td><code>n</code></td><td><code>int</code></td><td>取り出す文字数</td></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>先頭からn文字の文字列</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">s = Left("ABCDE", 2)  ' "AB"</code></pre></td>
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = Left("ABCDE", 2)  ' "AB"</code></pre></td>
                 </tr>
                 <tr data-tags="文字列|Right">
                     <th scope="row" class="name"><pre><code class="language-vba">Right(string s, int n)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="文字列">文字列</button></div></th>
                     <td>文字列sの末尾からn文字を取り出して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>s</code></td><td><code>string</code></td><td>対象の文字列</td></tr><tr><td><code>n</code></td><td><code>int</code></td><td>取り出す文字数</td></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>末尾からn文字の文字列</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">s = Right("ABCDE", 2)  ' "DE"</code></pre></td>
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = Right("ABCDE", 2)  ' "DE"</code></pre></td>
                 </tr>
                 <tr data-tags="文字列|省略可能な引数|Mid">
                     <th scope="row" class="name"><pre><code class="language-vba">Mid(string s, int start, [int n])</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="文字列">文字列</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
                     <td>文字列sのstart文字目からn文字を取り出して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>s</code></td><td><code>string</code></td><td>対象の文字列</td></tr><tr><td><code>start</code></td><td><code>int</code></td><td>取り出しを始める位置(1始まり)</td></tr><tr><td><code>n</code></td><td><code>int</code></td><td>取り出す文字数(省略時は最後まで)</td></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>取り出した文字列</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">s = Mid("ABCDE", 2, 3)  ' "BCD"</code></pre></td>
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = Mid("ABCDE", 2, 3)  ' "BCD"</code></pre></td>
                 </tr>
                 <tr data-tags="文字列|省略可能な引数|InStr">
                     <th scope="row" class="name"><pre><code class="language-vba">InStr([int start], string s1, string s2, [int compare])</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="文字列">文字列</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
                     <td>文字列s1の中からs2を探して、見つかった位置を戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>start</code></td><td><code>int</code></td><td>検索を始める位置(省略時は1)</td></tr><tr><td><code>s1</code></td><td><code>string</code></td><td>検索される文字列</td></tr><tr><td><code>s2</code></td><td><code>string</code></td><td>探す文字列</td></tr><tr><td><code>compare</code></td><td><code>int</code></td><td>比較方法(0=大文字小文字を区別(デフォルト 省略時) / 1=区別しない)</td></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>見つかった位置(1始まり / 見つからなければ0)</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">p = InStr("ABCDE", "CD")  ' 3</code></pre></td>
+                    <td><pre><code class="language-vba">Dim p As Long
+
+p = InStr("ABCDE", "CD")  ' 3</code></pre></td>
                 </tr>
                 <tr data-tags="文字列|省略可能な引数|Replace">
                     <th scope="row" class="name"><pre><code class="language-vba">Replace(string expression, string find, string replace, [int start], [int count], [int compare])</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="文字列">文字列</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
                     <td>文字列expressionの中のfindをreplaceに置換して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>expression</code></td><td><code>string</code></td><td>対象の文字列</td></tr><tr><td><code>find</code></td><td><code>string</code></td><td>探す文字列</td></tr><tr><td><code>replace</code></td><td><code>string</code></td><td>置換後の文字列</td></tr><tr><td><code>start</code></td><td><code>int</code></td><td>処理を始める位置(省略時は1 / 戻り値はこの位置以降の文字列になる)</td></tr><tr><td><code>count</code></td><td><code>int</code></td><td>置換する回数(省略時は-1=すべて)</td></tr><tr><td><code>compare</code></td><td><code>int</code></td><td>比較方法(0=大文字小文字を区別(デフォルト 省略時) / 1=区別しない)</td></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>置換後の文字列</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">s = Replace("a-b", "-", "_")  ' "a_b"</code></pre></td>
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = Replace("a-b", "-", "_")  ' "a_b"</code></pre></td>
                 </tr>
                 <tr data-tags="文字列|Trim">
                     <th scope="row" class="name"><pre><code class="language-vba">Trim(string s)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="文字列">文字列</button></div></th>
                     <td>文字列sの前後の空白を除去して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>s</code></td><td><code>string</code></td><td>対象の文字列</td></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>前後の空白を除いた文字列</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">s = Trim("  AB  ")  ' "AB"</code></pre></td>
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = Trim("  AB  ")  ' "AB"</code></pre></td>
                 </tr>
                 <tr data-tags="文字列|配列|省略可能な引数|Split">
                     <th scope="row" class="name"><pre><code class="language-vba">Split(string expression, [string delimiter], [int limit], [int compare])</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="文字列">文字列</button><button type="button" class="tag badge text-bg-secondary" data-tag="配列">配列</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
                     <td>文字列expressionをdelimiterで分割して配列とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>expression</code></td><td><code>string</code></td><td>分割する文字列</td></tr><tr><td><code>delimiter</code></td><td><code>string</code></td><td>区切り文字(省略時は半角スペース)</td></tr><tr><td><code>limit</code></td><td><code>int</code></td><td>分割数の上限(省略時は-1=無制限)</td></tr><tr><td><code>compare</code></td><td><code>int</code></td><td>比較方法(0=大文字小文字を区別(デフォルト 省略時) / 1=区別しない)</td></tr><tr><td><code>戻り値</code></td><td><code>string()</code></td><td>分割した文字列の配列(0始まり)</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">a = Split("a,b,c", ",")</code></pre></td>
+                    <td><pre><code class="language-vba">Dim a() As String
+
+a = Split("a,b,c", ",")</code></pre></td>
                 </tr>
                 <tr data-tags="文字列|配列|省略可能な引数|Join">
                     <th scope="row" class="name"><pre><code class="language-vba">Join(array sourcearray, [string delimiter])</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="文字列">文字列</button><button type="button" class="tag badge text-bg-secondary" data-tag="配列">配列</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
                     <td>配列sourcearrayの要素をdelimiterで連結して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>sourcearray</code></td><td><code>array</code></td><td>連結する文字列の1次元配列</td></tr><tr><td><code>delimiter</code></td><td><code>string</code></td><td>要素の間に入れる区切り文字(省略時は半角スペース)</td></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>連結した文字列</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">s = Join(a, "/")  ' "a/b/c"</code></pre></td>
+                    <td><pre><code class="language-vba">Dim a As Variant
+Dim s As String
+a = Array("a", "b", "c")
+
+s = Join(a, "/")  ' "a/b/c"</code></pre></td>
                 </tr>
                 <tr data-tags="文字列|UCase">
                     <th scope="row" class="name"><pre><code class="language-vba">UCase(string s)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="文字列">文字列</button></div></th>
                     <td>文字列sを大文字に変換して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>s</code></td><td><code>string</code></td><td>対象の文字列</td></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>大文字にした文字列</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">s = UCase("abc")  ' "ABC"</code></pre></td>
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = UCase("abc")  ' "ABC"</code></pre></td>
                 </tr>
                 <tr data-tags="文字列|LCase">
                     <th scope="row" class="name"><pre><code class="language-vba">LCase(string s)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="文字列">文字列</button></div></th>
                     <td>文字列sを小文字に変換して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>s</code></td><td><code>string</code></td><td>対象の文字列</td></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>小文字にした文字列</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">s = LCase("ABC")  ' "abc"</code></pre></td>
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = LCase("ABC")  ' "abc"</code></pre></td>
                 </tr>
                 <tr data-tags="文字列|数値|日付・時刻|省略可能な引数|Format">
                     <th scope="row" class="name"><pre><code class="language-vba">Format(variant expression, [string format])</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="文字列">文字列</button><button type="button" class="tag badge text-bg-secondary" data-tag="数値">数値</button><button type="button" class="tag badge text-bg-secondary" data-tag="日付・時刻">日付・時刻</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
                     <td>値expressionをformatの書式にして文字列とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>expression</code></td><td><code>variant</code></td><td>書式化する値</td></tr><tr><td><code>format</code></td><td><code>string</code></td><td>書式文字列(例: #,##0.0 / yyyy/mm/dd)</td></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>書式化した文字列</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">s = Format(1234.5, "#,##0.0")  ' "1,234.5"</code></pre></td>
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = Format(1234.5, "#,##0.0")  ' "1,234.5"</code></pre></td>
                 </tr>
                 <tr data-tags="文字列|StrConv">
                     <th scope="row" class="name"><pre><code class="language-vba">StrConv(string s, int conversion)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="文字列">文字列</button></div></th>
                     <td>文字列sをconversionの種類で変換して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>s</code></td><td><code>string</code></td><td>対象の文字列</td></tr><tr><td><code>conversion</code></td><td><code>int</code></td><td>変換の種類(vbUpperCase=1 / vbLowerCase=2 / vbProperCase=3 / vbWide=4 / vbNarrow=8 / vbKatakana=16 / vbHiragana=32)</td></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>変換後の文字列</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">s = StrConv("ABC", vbWide)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = StrConv("ABC", vbWide)</code></pre></td>
                 </tr>
                 <tr data-tags="数値|Abs">
                     <th scope="row" class="name"><pre><code class="language-vba">Abs(float number)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="数値">数値</button></div></th>
                     <td>数値numberの符号を除いて絶対値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>number</code></td><td><code>float</code></td><td>対象の数値</td></tr><tr><td><code>戻り値</code></td><td><code>float</code></td><td>絶対値</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">n = Abs(-5)  ' 5</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Double
+
+n = Abs(-5)  ' 5</code></pre></td>
                 </tr>
                 <tr data-tags="数値|Int">
                     <th scope="row" class="name"><pre><code class="language-vba">Int(float number)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="数値">数値</button></div></th>
                     <td>数値numberの小数点以下を切り捨てて(負数は小さい方へ)戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>number</code></td><td><code>float</code></td><td>対象の数値</td></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>切り捨てた整数</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">n = Int(-2.5)  ' -3</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Double
+
+n = Int(-2.5)  ' -3</code></pre></td>
                 </tr>
                 <tr data-tags="数値|Fix">
                     <th scope="row" class="name"><pre><code class="language-vba">Fix(float number)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="数値">数値</button></div></th>
                     <td>数値numberの小数点以下を0方向に切り捨てて戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>number</code></td><td><code>float</code></td><td>対象の数値</td></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>切り捨てた整数</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">n = Fix(-2.5)  ' -2</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Double
+
+n = Fix(-2.5)  ' -2</code></pre></td>
                 </tr>
                 <tr data-tags="数値|省略可能な引数|Round">
                     <th scope="row" class="name"><pre><code class="language-vba">Round(float expression, [int numdecimalplaces])</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="数値">数値</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
                     <td>数値expressionを指定桁で丸めて(銀行丸め)戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>expression</code></td><td><code>float</code></td><td>対象の数値</td></tr><tr><td><code>numdecimalplaces</code></td><td><code>int</code></td><td>小数点以下の桁数(省略時は0)</td></tr><tr><td><code>戻り値</code></td><td><code>float</code></td><td>丸めた数値</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">n = Round(2.5)  ' 2</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Double
+
+n = Round(2.5)  ' 2</code></pre></td>
                 </tr>
                 <tr data-tags="数値|Sqr">
                     <th scope="row" class="name"><pre><code class="language-vba">Sqr(float number)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="数値">数値</button></div></th>
                     <td>数値numberの平方根を求めて戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>number</code></td><td><code>float</code></td><td>0以上の数値</td></tr><tr><td><code>戻り値</code></td><td><code>float</code></td><td>平方根</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">n = Sqr(16)  ' 4</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Double
+
+n = Sqr(16)  ' 4</code></pre></td>
                 </tr>
                 <tr data-tags="数値|省略可能な引数|Rnd">
                     <th scope="row" class="name"><pre><code class="language-vba">Rnd([float number])</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="数値">数値</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
                     <td>乱数を生成して戻り値とする(事前にRandomizeで初期化する)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>number</code></td><td><code>float</code></td><td>乱数の選び方(省略時は次の乱数 / 負数なら同じ値を毎回返す)</td></tr><tr><td><code>戻り値</code></td><td><code>float</code></td><td>0以上1未満の乱数</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">Randomize
+                    <td><pre><code class="language-vba">Dim n As Long
+
+Randomize
 n = Int(Rnd * 6) + 1</code></pre></td>
                 </tr>
                 <tr data-tags="日付・時刻|Now">
@@ -1063,196 +1342,265 @@ n = Int(Rnd * 6) + 1</code></pre></td>
                     <td>現在の日時を戻り値とする</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">d = Now</code></pre></td>
+                    <td><pre><code class="language-vba">Dim d As Date
+
+d = Now</code></pre></td>
                 </tr>
                 <tr data-tags="日付・時刻|Date">
                     <th scope="row" class="name"><pre><code class="language-vba">Date</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="日付・時刻">日付・時刻</button></div></th>
                     <td>現在の日付を戻り値とする</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">d = Date</code></pre></td>
+                    <td><pre><code class="language-vba">Dim d As Date
+
+d = Date</code></pre></td>
                 </tr>
                 <tr data-tags="日付・時刻|Time">
                     <th scope="row" class="name"><pre><code class="language-vba">Time</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="日付・時刻">日付・時刻</button></div></th>
                     <td>現在の時刻を戻り値とする</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">t = Time</code></pre></td>
+                    <td><pre><code class="language-vba">Dim t As Date
+
+t = Time</code></pre></td>
                 </tr>
                 <tr data-tags="日付・時刻|Timer">
                     <th scope="row" class="name"><pre><code class="language-vba">Timer</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="日付・時刻">日付・時刻</button></div></th>
                     <td>午前0時からの経過秒数を戻り値とする</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">t = Timer</code></pre></td>
+                    <td><pre><code class="language-vba">Dim t As Double
+
+t = Timer</code></pre></td>
                 </tr>
                 <tr data-tags="日付・時刻|Year">
                     <th scope="row" class="name"><pre><code class="language-vba">Year(date date)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="日付・時刻">日付・時刻</button></div></th>
                     <td>日付dateから年を取り出して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>date</code></td><td><code>date</code></td><td>対象の日付</td></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>年</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">y = Year(Date)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim y As Long
+
+y = Year(Date)</code></pre></td>
                 </tr>
                 <tr data-tags="日付・時刻|Month">
                     <th scope="row" class="name"><pre><code class="language-vba">Month(date date)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="日付・時刻">日付・時刻</button></div></th>
                     <td>日付dateから月を取り出して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>date</code></td><td><code>date</code></td><td>対象の日付</td></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>月(1～12)</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">m = Month(Date)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim m As Long
+
+m = Month(Date)</code></pre></td>
                 </tr>
                 <tr data-tags="日付・時刻|Day">
                     <th scope="row" class="name"><pre><code class="language-vba">Day(date date)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="日付・時刻">日付・時刻</button></div></th>
                     <td>日付dateから日を取り出して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>date</code></td><td><code>date</code></td><td>対象の日付</td></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>日(1～31)</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">d = Day(Date)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim d As Long
+
+d = Day(Date)</code></pre></td>
                 </tr>
                 <tr data-tags="日付・時刻|DateAdd">
                     <th scope="row" class="name"><pre><code class="language-vba">DateAdd(string interval, int number, date date)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="日付・時刻">日付・時刻</button></div></th>
                     <td>日付dateにnumber個分のintervalを加算して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>interval</code></td><td><code>string</code></td><td>加算する単位(yyyy=年 / q=四半期 / m=月 / d=日 / w=曜日 / ww=週 / h=時 / n=分 / s=秒)</td></tr><tr><td><code>number</code></td><td><code>int</code></td><td>加算する数(負数で減算)</td></tr><tr><td><code>date</code></td><td><code>date</code></td><td>基準になる日付</td></tr><tr><td><code>戻り値</code></td><td><code>date</code></td><td>加算後の日付</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">d = DateAdd("m", 1, Date)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim d As Date
+
+d = DateAdd("m", 1, Date)</code></pre></td>
                 </tr>
                 <tr data-tags="日付・時刻|省略可能な引数|DateDiff">
                     <th scope="row" class="name"><pre><code class="language-vba">DateDiff(string interval, date date1, date date2, [int firstdayofweek], [int firstweekofyear])</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="日付・時刻">日付・時刻</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
                     <td>日付date1とdate2の差をintervalの単位で求めて戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>interval</code></td><td><code>string</code></td><td>差を求める単位(DateAddのintervalと同じ)</td></tr><tr><td><code>date1</code></td><td><code>date</code></td><td>開始の日付</td></tr><tr><td><code>date2</code></td><td><code>date</code></td><td>終了の日付</td></tr><tr><td><code>firstdayofweek</code></td><td><code>int</code></td><td>週の開始曜日(省略時は日曜=1)</td></tr><tr><td><code>firstweekofyear</code></td><td><code>int</code></td><td>年の第1週の決め方(省略時は1月1日を含む週=1)</td></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>差(date2がdate1より後なら正)</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">n = DateDiff("d", d1, d2)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim d1 As Date, d2 As Date
+Dim n As Long
+d1 = #12/1/2026#
+d2 = #12/18/2026#
+
+n = DateDiff("d", d1, d2)  ' 17</code></pre></td>
                 </tr>
                 <tr data-tags="日付・時刻|DateSerial">
                     <th scope="row" class="name"><pre><code class="language-vba">DateSerial(int year, int month, int day)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="日付・時刻">日付・時刻</button></div></th>
                     <td>年・月・日から日付を作って戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>year</code></td><td><code>int</code></td><td>年</td></tr><tr><td><code>month</code></td><td><code>int</code></td><td>月</td></tr><tr><td><code>day</code></td><td><code>int</code></td><td>日</td></tr><tr><td><code>戻り値</code></td><td><code>date</code></td><td>作成した日付</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">d = DateSerial(2026, 12, 18)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim d As Date
+
+d = DateSerial(2026, 12, 18)</code></pre></td>
                 </tr>
                 <tr data-tags="日付・時刻|省略可能な引数|Weekday">
                     <th scope="row" class="name"><pre><code class="language-vba">Weekday(date date, [int firstdayofweek])</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="日付・時刻">日付・時刻</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
                     <td>日付dateの曜日を数値にして戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>date</code></td><td><code>date</code></td><td>対象の日付</td></tr><tr><td><code>firstdayofweek</code></td><td><code>int</code></td><td>週の開始曜日(省略時は日曜=1)</td></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>曜日(1=日曜 ～ 7=土曜)</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">w = Weekday(Date)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim w As Long
+
+w = Weekday(Date)</code></pre></td>
                 </tr>
                 <tr data-tags="型変換・判定|数値|CInt">
                     <th scope="row" class="name"><pre><code class="language-vba">CInt(variant expression)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="型変換・判定">型変換・判定</button><button type="button" class="tag badge text-bg-secondary" data-tag="数値">数値</button></div></th>
                     <td>値expressionを整数型(Integer)に変換して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>expression</code></td><td><code>variant</code></td><td>変換する値</td></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>整数(Integer)に変換した値</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">n = CInt("12")</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Long
+
+n = CInt("12")</code></pre></td>
                 </tr>
                 <tr data-tags="型変換・判定|数値|CLng">
                     <th scope="row" class="name"><pre><code class="language-vba">CLng(variant expression)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="型変換・判定">型変換・判定</button><button type="button" class="tag badge text-bg-secondary" data-tag="数値">数値</button></div></th>
                     <td>値expressionを長整数型(Long)に変換して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>expression</code></td><td><code>variant</code></td><td>変換する値</td></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>長整数(Long)に変換した値</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">n = CLng("100000")</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Long
+
+n = CLng("100000")</code></pre></td>
                 </tr>
                 <tr data-tags="型変換・判定|数値|CDbl">
                     <th scope="row" class="name"><pre><code class="language-vba">CDbl(variant expression)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="型変換・判定">型変換・判定</button><button type="button" class="tag badge text-bg-secondary" data-tag="数値">数値</button></div></th>
                     <td>値expressionを倍精度浮動小数点型(Double)に変換して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>expression</code></td><td><code>variant</code></td><td>変換する値</td></tr><tr><td><code>戻り値</code></td><td><code>float</code></td><td>倍精度(Double)に変換した値</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">n = CDbl("3.14")</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Double
+
+n = CDbl("3.14")</code></pre></td>
                 </tr>
                 <tr data-tags="型変換・判定|文字列|CStr">
                     <th scope="row" class="name"><pre><code class="language-vba">CStr(variant expression)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="型変換・判定">型変換・判定</button><button type="button" class="tag badge text-bg-secondary" data-tag="文字列">文字列</button></div></th>
                     <td>値expressionを文字列型に変換して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>expression</code></td><td><code>variant</code></td><td>変換する値</td></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>文字列に変換した値</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">s = CStr(123)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = CStr(123)</code></pre></td>
                 </tr>
                 <tr data-tags="型変換・判定|日付・時刻|CDate">
                     <th scope="row" class="name"><pre><code class="language-vba">CDate(variant expression)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="型変換・判定">型変換・判定</button><button type="button" class="tag badge text-bg-secondary" data-tag="日付・時刻">日付・時刻</button></div></th>
                     <td>値expressionを日付型に変換して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>expression</code></td><td><code>variant</code></td><td>変換する値</td></tr><tr><td><code>戻り値</code></td><td><code>date</code></td><td>日付に変換した値</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">d = CDate("2026/12/18")</code></pre></td>
+                    <td><pre><code class="language-vba">Dim d As Date
+
+d = CDate("2026/12/18")</code></pre></td>
                 </tr>
                 <tr data-tags="型変換・判定|数値|IsNumeric">
                     <th scope="row" class="name"><pre><code class="language-vba">IsNumeric(variant expression)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="型変換・判定">型変換・判定</button><button type="button" class="tag badge text-bg-secondary" data-tag="数値">数値</button></div></th>
                     <td>値expressionが数値として扱えるか判定して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>expression</code></td><td><code>variant</code></td><td>変換する値</td></tr><tr><td><code>戻り値</code></td><td><code>bool</code></td><td>数値として扱えればTrue</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">ok = IsNumeric("12")</code></pre></td>
+                    <td><pre><code class="language-vba">Dim ok As Boolean
+
+ok = IsNumeric("12")</code></pre></td>
                 </tr>
                 <tr data-tags="型変換・判定|日付・時刻|IsDate">
                     <th scope="row" class="name"><pre><code class="language-vba">IsDate(variant expression)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="型変換・判定">型変換・判定</button><button type="button" class="tag badge text-bg-secondary" data-tag="日付・時刻">日付・時刻</button></div></th>
                     <td>値expressionが日付として扱えるか判定して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>expression</code></td><td><code>variant</code></td><td>変換する値</td></tr><tr><td><code>戻り値</code></td><td><code>bool</code></td><td>日付として扱えればTrue</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">ok = IsDate("2026/12/18")</code></pre></td>
+                    <td><pre><code class="language-vba">Dim ok As Boolean
+
+ok = IsDate("2026/12/18")</code></pre></td>
                 </tr>
                 <tr data-tags="型変換・判定|IsEmpty">
                     <th scope="row" class="name"><pre><code class="language-vba">IsEmpty(variant expression)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="型変換・判定">型変換・判定</button></div></th>
                     <td>変数expressionが未初期化か判定して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>expression</code></td><td><code>variant</code></td><td>判定する変数</td></tr><tr><td><code>戻り値</code></td><td><code>bool</code></td><td>未初期化ならTrue</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">ok = IsEmpty(v)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim v As Variant  ' 何も代入していない
+Dim ok As Boolean
+
+ok = IsEmpty(v)  ' True</code></pre></td>
                 </tr>
                 <tr data-tags="型変換・判定|IsNull">
                     <th scope="row" class="name"><pre><code class="language-vba">IsNull(variant expression)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="型変換・判定">型変換・判定</button></div></th>
                     <td>値expressionがNullか判定して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>expression</code></td><td><code>variant</code></td><td>判定する値</td></tr><tr><td><code>戻り値</code></td><td><code>bool</code></td><td>NullならTrue</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">ok = IsNull(v)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim v As Variant
+Dim ok As Boolean
+v = Null
+
+ok = IsNull(v)  ' True</code></pre></td>
                 </tr>
                 <tr data-tags="型変換・判定|IsArray">
                     <th scope="row" class="name"><pre><code class="language-vba">IsArray(variant varname)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="型変換・判定">型変換・判定</button></div></th>
                     <td>変数varnameが配列か判定して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>varname</code></td><td><code>variant</code></td><td>判定する変数</td></tr><tr><td><code>戻り値</code></td><td><code>bool</code></td><td>配列ならTrue</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">ok = IsArray(a)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim a As Variant
+Dim ok As Boolean
+a = Array(1, 2, 3)
+
+ok = IsArray(a)  ' True</code></pre></td>
                 </tr>
                 <tr data-tags="型変換・判定|IsError">
                     <th scope="row" class="name"><pre><code class="language-vba">IsError(variant expression)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="型変換・判定">型変換・判定</button></div></th>
                     <td>値expressionがエラー値か判定して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>expression</code></td><td><code>variant</code></td><td>判定する値</td></tr><tr><td><code>戻り値</code></td><td><code>bool</code></td><td>エラー値ならTrue</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">ok = IsError(Range("A1").Value)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim ok As Boolean
+
+ok = IsError(Range("A1").Value)</code></pre></td>
                 </tr>
                 <tr data-tags="型変換・判定|TypeName">
                     <th scope="row" class="name"><pre><code class="language-vba">TypeName(variant varname)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="型変換・判定">型変換・判定</button></div></th>
                     <td>変数varnameの型名を調べて文字列として戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>varname</code></td><td><code>variant</code></td><td>型を調べる変数</td></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>型名</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">s = TypeName(123)  ' "Integer"</code></pre></td>
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = TypeName(123)  ' "Integer"</code></pre></td>
                 </tr>
                 <tr data-tags="配列|可変長引数|Array">
                     <th scope="row" class="name"><pre><code class="language-vba">Array(variant arglist, ...)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="配列">配列</button><button type="button" class="tag badge text-bg-secondary" data-tag="可変長引数">可変長引数</button></div></th>
                     <td>指定した値を並べてVariant配列とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>arglist</code></td><td><code>variant</code></td><td>配列に入れる値(複数指定可)</td></tr><tr><td><code>戻り値</code></td><td><code>variant</code></td><td>作成した配列(0始まり)</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">a = Array(1, 2, 3)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim a As Variant
+
+a = Array(1, 2, 3)</code></pre></td>
                 </tr>
                 <tr data-tags="配列|省略可能な引数|LBound">
                     <th scope="row" class="name"><pre><code class="language-vba">LBound(array arrayname, [int dimension])</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="配列">配列</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
                     <td>配列arraynameの下限の添字を調べて戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>arrayname</code></td><td><code>array</code></td><td>対象の配列</td></tr><tr><td><code>dimension</code></td><td><code>int</code></td><td>調べる次元(省略時は1)</td></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>下限の添字</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">i = LBound(a)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim a As Variant
+Dim i As Long
+a = Array(1, 2, 3)
+
+i = LBound(a)  ' 0</code></pre></td>
                 </tr>
                 <tr data-tags="配列|省略可能な引数|UBound">
                     <th scope="row" class="name"><pre><code class="language-vba">UBound(array arrayname, [int dimension])</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="配列">配列</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
                     <td>配列arraynameの上限の添字を調べて戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>arrayname</code></td><td><code>array</code></td><td>対象の配列</td></tr><tr><td><code>dimension</code></td><td><code>int</code></td><td>調べる次元(省略時は1)</td></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>上限の添字</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">i = UBound(a)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim a As Variant
+Dim i As Long
+a = Array(1, 2, 3)
+
+i = UBound(a)  ' 2</code></pre></td>
                 </tr>
                 <tr data-tags="配列|文字列|省略可能な引数|Filter">
                     <th scope="row" class="name"><pre><code class="language-vba">Filter(array sourcearray, string match, [bool include], [int compare])</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="配列">配列</button><button type="button" class="tag badge text-bg-secondary" data-tag="文字列">文字列</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
                     <td>配列sourcearrayからmatchを含む要素を抽出して配列とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>sourcearray</code></td><td><code>array</code></td><td>検索対象の文字列配列(1次元)</td></tr><tr><td><code>match</code></td><td><code>string</code></td><td>探す文字列</td></tr><tr><td><code>include</code></td><td><code>bool</code></td><td>True=含む要素を抽出 / False=含まない要素を抽出(省略時はTrue)</td></tr><tr><td><code>compare</code></td><td><code>int</code></td><td>比較方法(0=大文字小文字を区別(デフォルト 省略時) / 1=区別しない)</td></tr><tr><td><code>戻り値</code></td><td><code>string()</code></td><td>抽出した要素の配列</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">b = Filter(a, "x")</code></pre></td>
+                    <td><pre><code class="language-vba">Dim a As Variant, b As Variant
+a = Array("xa", "yb", "xc")
+
+b = Filter(a, "x")  ' "xa" と "xc" の配列</code></pre></td>
                 </tr>
                 <tr data-tags="入出力・ダイアログ|省略可能な引数|MsgBox">
                     <th scope="row" class="name"><pre><code class="language-vba">MsgBox(string prompt, [int buttons], [string title], [string helpfile], [int context])</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="入出力・ダイアログ">入出力・ダイアログ</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
                     <td>メッセージボックスを表示し、押されたボタンを返す<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>prompt</code></td><td><code>string</code></td><td>表示するメッセージ</td></tr><tr><td><code>buttons</code></td><td><code>int</code></td><td>ボタン・アイコン等の組み合わせ(各グループから1つずつ <code>Or</code> で結合する)<br><table><tr><th>グループ</th><th>定数</th><th>値</th><th>説明</th></tr><tr><td rowspan="6">ボタンの種類</td><td><code>vbOKOnly</code></td><td>0</td><td>[OK]</td></tr><tr><td><code>vbOKCancel</code></td><td>1</td><td>[OK] [キャンセル]</td></tr><tr><td><code>vbAbortRetryIgnore</code></td><td>2</td><td>[中止] [再試行] [無視]</td></tr><tr><td><code>vbYesNoCancel</code></td><td>3</td><td>[はい] [いいえ] [キャンセル]</td></tr><tr><td><code>vbYesNo</code></td><td>4</td><td>[はい] [いいえ]</td></tr><tr><td><code>vbRetryCancel</code></td><td>5</td><td>[再試行] [キャンセル]</td></tr><tr><td rowspan="4">アイコンの種類</td><td><code>vbCritical</code></td><td>16</td><td>停止アイコン(エラー表示向け)</td></tr><tr><td><code>vbQuestion</code></td><td>32</td><td>疑問符アイコン</td></tr><tr><td><code>vbExclamation</code></td><td>48</td><td>警告アイコン</td></tr><tr><td><code>vbInformation</code></td><td>64</td><td>情報アイコン</td></tr><tr><td rowspan="4">既定のボタン</td><td><code>vbDefaultButton1</code></td><td>0</td><td>1番目のボタン</td></tr><tr><td><code>vbDefaultButton2</code></td><td>256</td><td>2番目のボタン</td></tr><tr><td><code>vbDefaultButton3</code></td><td>512</td><td>3番目のボタン</td></tr><tr><td><code>vbDefaultButton4</code></td><td>768</td><td>4番目のボタン(Helpボタン時)</td></tr><tr><td rowspan="2">モーダル</td><td><code>vbApplicationModal</code></td><td>0</td><td>アプリケーションモーダル</td></tr><tr><td><code>vbSystemModal</code></td><td>4096</td><td>システムモーダル(最前面)</td></tr><tr><td rowspan="4">その他</td><td><code>vbMsgBoxHelpButton</code></td><td>16384</td><td>Helpボタンを追加</td></tr><tr><td><code>vbMsgBoxSetForeground</code></td><td>65536</td><td>最前面ウィンドウに設定</td></tr><tr><td><code>vbMsgBoxRight</code></td><td>524288</td><td>テキストを右揃え</td></tr><tr><td><code>vbMsgBoxRtlReading</code></td><td>1048576</td><td>右から左の読み順</td></tr></table></td></tr><tr><td><code>title</code></td><td><code>string</code></td><td>タイトルバーの文字列(省略時はアプリケーション名)</td></tr><tr><td><code>helpfile</code></td><td><code>string</code></td><td>ヘルプファイル名</td></tr><tr><td><code>context</code></td><td><code>int</code></td><td>ヘルプのコンテキスト番号(helpfileとセットで指定)</td></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>押されたボタン<br><table><tr><th>定数</th><th>値</th><th>押されたボタン</th></tr><tr><td><code>vbOK</code></td><td>1</td><td>OK</td></tr><tr><td><code>vbCancel</code></td><td>2</td><td>キャンセル</td></tr><tr><td><code>vbAbort</code></td><td>3</td><td>中止</td></tr><tr><td><code>vbRetry</code></td><td>4</td><td>再試行</td></tr><tr><td><code>vbIgnore</code></td><td>5</td><td>無視</td></tr><tr><td><code>vbYes</code></td><td>6</td><td>はい</td></tr><tr><td><code>vbNo</code></td><td>7</td><td>いいえ</td></tr></table></td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">' エラー表示
+                    <td><pre><code class="language-vba">Dim ret As Long
+
+' エラー表示
 MsgBox "処理に失敗しました", vbCritical, "エラー"
 
 ' 確認(既定は「いいえ」)
@@ -1270,7 +1618,9 @@ MsgBox "1行目" &amp; vbCrLf &amp; "2行目"</code></pre></td>
                     <td>入力ダイアログを表示し、入力された文字列を返す<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>prompt</code></td><td><code>string</code></td><td>表示するメッセージ</td></tr><tr><td><code>title</code></td><td><code>string</code></td><td>タイトルバーの文字列(省略時はアプリケーション名)</td></tr><tr><td><code>default</code></td><td><code>string</code></td><td>入力欄の初期値</td></tr><tr><td><code>xpos</code></td><td><code>int</code></td><td>ダイアログの左端位置(twip単位)</td></tr><tr><td><code>ypos</code></td><td><code>int</code></td><td>ダイアログの上端位置(twip単位)</td></tr><tr><td><code>helpfile</code></td><td><code>string</code></td><td>ヘルプファイル名</td></tr><tr><td><code>context</code></td><td><code>int</code></td><td>ヘルプのコンテキスト番号(helpfileとセットで指定)</td></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>入力された文字列(キャンセル時は空文字列)</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">s = InputBox("名前は?", "入力", "山田")
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = InputBox("名前は?", "入力", "山田")
 If s = "" Then Exit Sub  ' キャンセルまたは空入力</code></pre></td>
                 </tr>
                 <tr data-tags="入出力・ダイアログ|Debug|可変長引数|Debug">
@@ -1278,20 +1628,27 @@ If s = "" Then Exit Sub  ' キャンセルまたは空入力</code></pre></td>
                     <td>デバッグ出力オブジェクト</td>
                     <td><pre><code class="language-vba">Print variant outputlist, ...</code></pre></td>
                     <td>値outputlistをイミディエイトウィンドウに出力する<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>outputlist</code></td><td><code>variant</code></td><td>出力する値(複数指定可 / ;で連結 / ,でタブ区切り)</td></tr></table></td>
-                    <td><pre><code class="language-vba">Debug.Print "値=" &amp; n</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Long
+n = 5
+
+Debug.Print "値=" &amp; n</code></pre></td>
                 </tr>
                 <tr data-tags="入出力・ダイアログ|Excel オブジェクト操作|Application|省略可能な引数|Application" data-group="g2">
                     <th scope="row" class="name" rowspan="3" data-merge><pre><code class="language-vba">Application</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="入出力・ダイアログ">入出力・ダイアログ</button><button type="button" class="tag badge text-bg-secondary" data-tag="Excel オブジェクト操作">Excel オブジェクト操作</button><button type="button" class="tag badge text-bg-success" data-tag="Application">Application</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
                     <td rowspan="3" data-merge>Excelアプリケーション</td>
                     <td><pre><code class="language-vba">InputBox(string Prompt, [string Title], [variant Default], [int Left], [int Top], [string HelpFile], [int HelpContextID], [int Type])</code></pre></td>
                     <td>型を指定できる入力ダイアログを表示し、入力値を返す<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Prompt</code></td><td><code>string</code></td><td>表示するメッセージ</td></tr><tr><td><code>Title</code></td><td><code>string</code></td><td>タイトルバーの文字列</td></tr><tr><td><code>Default</code></td><td><code>variant</code></td><td>入力欄の初期値</td></tr><tr><td><code>Left</code></td><td><code>int</code></td><td>ダイアログの左端位置(ポイント単位)</td></tr><tr><td><code>Top</code></td><td><code>int</code></td><td>ダイアログの上端位置(ポイント単位)</td></tr><tr><td><code>HelpFile</code></td><td><code>string</code></td><td>ヘルプファイル名</td></tr><tr><td><code>HelpContextID</code></td><td><code>int</code></td><td>ヘルプのコンテキスト番号</td></tr><tr><td><code>Type</code></td><td><code>int</code></td><td>入力値の型(合計して複数指定も可)<table><tr><th>値</th><th>入力の種類</th></tr><tr><td>0</td><td>数式</td></tr><tr><td>1</td><td>数値</td></tr><tr><td>2</td><td>文字列</td></tr><tr><td>4</td><td>論理値</td></tr><tr><td>8</td><td>セル参照(Range / 代入にはSetが必要)</td></tr><tr><td>16</td><td>エラー値</td></tr><tr><td>64</td><td>値の配列</td></tr></table></td></tr><tr><td><code>戻り値</code></td><td><code>variant</code></td><td>入力値(キャンセル時は False)</td></tr></table></td>
-                    <td><pre><code class="language-vba">v = Application.InputBox("数値を入力", "入力", Type:=1)
+                    <td><pre><code class="language-vba">Dim v As Variant
+
+v = Application.InputBox("数値を入力", "入力", Type:=1)
 If VarType(v) = vbBoolean Then Exit Sub  ' キャンセル</code></pre></td>
                 </tr>
                 <tr data-tags="入出力・ダイアログ|Excel オブジェクト操作|Application|ファイル・フォルダ|省略可能な引数|Application" data-group="g2">
                     <td><pre><code class="language-vba">GetOpenFilename([string FileFilter], [int FilterIndex], [string Title], [string ButtonText], [bool MultiSelect])</code></pre></td>
                     <td>ファイル選択ダイアログを表示し、選ばれたファイルのパスを戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>FileFilter</code></td><td><code>string</code></td><td>ファイルの種類フィルタ(表示名,*.xlsx の形式 / 複数はカンマ区切り)</td></tr><tr><td><code>FilterIndex</code></td><td><code>int</code></td><td>既定で選ぶフィルタの番号</td></tr><tr><td><code>Title</code></td><td><code>string</code></td><td>ダイアログのタイトル</td></tr><tr><td><code>ButtonText</code></td><td><code>string</code></td><td>ボタンの文字列(Macのみ / Windowsでは無視)</td></tr><tr><td><code>MultiSelect</code></td><td><code>bool</code></td><td>Trueで複数ファイルを選択可(省略時はFalse)</td></tr><tr><td><code>戻り値</code></td><td><code>variant</code></td><td>選択したファイルのパス(複数選択時は配列 / キャンセル時はFalse)</td></tr></table></td>
-                    <td><pre><code class="language-vba">f = Application.GetOpenFilename("Excelファイル,*.xlsx")</code></pre></td>
+                    <td><pre><code class="language-vba">Dim f As Variant
+
+f = Application.GetOpenFilename("Excelファイル,*.xlsx")</code></pre></td>
                 </tr>
                 <tr data-tags="入出力・ダイアログ|Excel オブジェクト操作|Application|ファイル・フォルダ|Application" data-group="g2">
                     <td><pre><code class="language-vba">FileDialog(int fileDialogType)</code></pre></td>
@@ -1303,14 +1660,20 @@ If VarType(v) = vbBoolean Then Exit Sub  ' キャンセル</code></pre></td>
                     <td>パスpathnameに一致するファイル・フォルダを探して、その名前を戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>pathname</code></td><td><code>string</code></td><td>ファイル・フォルダのパス(ワイルドカード可 / 省略時は前回の続きを返す)</td></tr><tr><td><code>attributes</code></td><td><code>int</code></td><td>検索対象の属性(省略時は通常ファイルのみ / vbDirectory=16でフォルダも対象)</td></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>見つかった名前(なければ空文字列)</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">If Dir("C:\a.txt") &lt;&gt; "" Then</code></pre></td>
+                    <td><pre><code class="language-vba">If Dir("C:\a.txt") &lt;&gt; "" Then
+    MsgBox "ファイルがあります"
+End If</code></pre></td>
                 </tr>
                 <tr data-tags="ファイル・フォルダ|Open">
                     <th scope="row" class="name"><pre><code class="language-vba">Open string pathname For Input As #int filenumber</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・フォルダ">ファイル・フォルダ</button></div></th>
                     <td>ファイルpathnameを開いて、番号filenumberで操作できるようにする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>pathname</code></td><td><code>string</code></td><td>開くファイルのパス</td></tr><tr><td><code>filenumber</code></td><td><code>int</code></td><td>ファイル番号(1～511 / FreeFileで空き番号を取得可)</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">Open "C:\a.txt" For Input As #1</code></pre></td>
+                    <td><pre><code class="language-vba">Dim txt As String
+
+Open "C:\a.txt" For Input As #1
+Line Input #1, txt  ' 1行読み込む
+Close #1</code></pre></td>
                 </tr>
                 <tr data-tags="ファイル・フォルダ|Kill">
                     <th scope="row" class="name"><pre><code class="language-vba">Kill string pathname</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・フォルダ">ファイル・フォルダ</button></div></th>
@@ -1338,41 +1701,64 @@ If VarType(v) = vbBoolean Then Exit Sub  ' キャンセル</code></pre></td>
                     <td>環境変数expressionの値を調べて戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>expression</code></td><td><code>variant</code></td><td>環境変数名(文字列)または番号(数値)</td></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>環境変数の値</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">s = Environ("USERNAME")</code></pre></td>
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = Environ("USERNAME")</code></pre></td>
                 </tr>
                 <tr data-tags="ファイル・フォルダ|FileSystemObject|FileSystemObject" data-group="g3">
                     <th scope="row" class="name" rowspan="5" data-merge><pre><code class="language-vba">FileSystemObject</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・フォルダ">ファイル・フォルダ</button><button type="button" class="tag badge text-bg-success" data-tag="FileSystemObject">FileSystemObject</button></div></th>
                     <td rowspan="5" data-merge>ファイル操作オブジェクト(CreateObject(&quot;Scripting.FileSystemObject&quot;)で生成)</td>
                     <td><pre><code class="language-vba">FileExists(string filespec)</code></pre></td>
                     <td>ファイルfilespecが存在するか確認して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>filespec</code></td><td><code>string</code></td><td>確認するファイルのパス</td></tr><tr><td><code>戻り値</code></td><td><code>bool</code></td><td>存在すればTrue</td></tr></table></td>
-                    <td><pre><code class="language-vba">ok = fso.FileExists("C:\a.txt")</code></pre></td>
+                    <td><pre><code class="language-vba">Dim fso As Object
+Dim ok As Boolean
+Set fso = CreateObject("Scripting.FileSystemObject")
+
+ok = fso.FileExists("C:\a.txt")</code></pre></td>
                 </tr>
                 <tr data-tags="ファイル・フォルダ|FileSystemObject|省略可能な引数|FileSystemObject" data-group="g3">
                     <td><pre><code class="language-vba">OpenTextFile(string filename, [int iomode], [bool create], [int format])</code></pre></td>
                     <td>ファイルfilenameをiomodeで開いてTextStreamとする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>filename</code></td><td><code>string</code></td><td>開くファイルのパス</td></tr><tr><td><code>iomode</code></td><td><code>int</code></td><td>開き方(1=読み取り(デフォルト 省略時) / 2=書き込み / 8=追記)</td></tr><tr><td><code>create</code></td><td><code>bool</code></td><td>存在しないとき作成するか(省略時はFalse)</td></tr><tr><td><code>format</code></td><td><code>int</code></td><td>文字コード(0=ASCII(デフォルト 省略時) / -1=Unicode / -2=システム既定)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>TextStreamオブジェクト</td></tr></table></td>
-                    <td><pre><code class="language-vba">Set ts = fso.OpenTextFile("C:\a.txt", 1)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim fso As Object, ts As Object
+Dim txt As String
+Set fso = CreateObject("Scripting.FileSystemObject")
+
+Set ts = fso.OpenTextFile("C:\a.txt", 1)  ' 1=読み取り
+txt = ts.ReadAll
+ts.Close</code></pre></td>
                 </tr>
                 <tr data-tags="ファイル・フォルダ|FileSystemObject|省略可能な引数|FileSystemObject" data-group="g3">
                     <td><pre><code class="language-vba">DeleteFile(string filespec, [bool force])</code></pre></td>
                     <td>ファイルfilespecを削除する<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>filespec</code></td><td><code>string</code></td><td>削除するファイルのパス(ワイルドカード可)</td></tr><tr><td><code>force</code></td><td><code>bool</code></td><td>読み取り専用も削除するか(省略時はFalse)</td></tr></table></td>
-                    <td><pre><code class="language-vba">fso.DeleteFile "C:\a.txt"</code></pre></td>
+                    <td><pre><code class="language-vba">Dim fso As Object
+Set fso = CreateObject("Scripting.FileSystemObject")
+
+fso.DeleteFile "C:\a.txt"</code></pre></td>
                 </tr>
                 <tr data-tags="ファイル・フォルダ|FileSystemObject|FileSystemObject" data-group="g3">
                     <td><pre><code class="language-vba">CreateFolder(string foldername)</code></pre></td>
                     <td>パスfoldernameのフォルダを作成して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>foldername</code></td><td><code>string</code></td><td>作成するフォルダのパス</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>Folderオブジェクト</td></tr></table></td>
-                    <td><pre><code class="language-vba">fso.CreateFolder "C:\work"</code></pre></td>
+                    <td><pre><code class="language-vba">Dim fso As Object
+Set fso = CreateObject("Scripting.FileSystemObject")
+
+fso.CreateFolder "C:\work"</code></pre></td>
                 </tr>
                 <tr data-tags="ファイル・フォルダ|FileSystemObject|省略可能な引数|FileSystemObject" data-group="g3">
                     <td><pre><code class="language-vba">CopyFile(string source, string destination, [bool overwritefiles])</code></pre></td>
                     <td>ファイルsourceをdestinationへコピーする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>source</code></td><td><code>string</code></td><td>コピー元のファイルパス(ワイルドカード可)</td></tr><tr><td><code>destination</code></td><td><code>string</code></td><td>コピー先のパス</td></tr><tr><td><code>overwritefiles</code></td><td><code>bool</code></td><td>既存ファイルを上書きするか(省略時はTrue)</td></tr></table></td>
-                    <td><pre><code class="language-vba">fso.CopyFile "C:\a.txt", "C:\b.txt"</code></pre></td>
+                    <td><pre><code class="language-vba">Dim fso As Object
+Set fso = CreateObject("Scripting.FileSystemObject")
+
+fso.CopyFile "C:\a.txt", "C:\b.txt"</code></pre></td>
                 </tr>
                 <tr data-tags="Excel オブジェクト操作|Range|省略可能な引数|Range" data-group="g4">
                     <th scope="row" class="name" rowspan="9" data-merge><pre><code class="language-vba">Range</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="Excel オブジェクト操作">Excel オブジェクト操作</button><button type="button" class="tag badge text-bg-success" data-tag="Range">Range</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
                     <td rowspan="9" data-merge>セル範囲オブジェクト</td>
                     <td><pre><code class="language-vba">Find(variant What, [object After], [int LookIn], [int LookAt], [int SearchOrder], [int SearchDirection], [bool MatchCase], [bool MatchByte], [bool SearchFormat])</code></pre></td>
                     <td>範囲の中からWhatを探して、見つかったセルを戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>What</code></td><td><code>variant</code></td><td>検索する値</td></tr><tr><td><code>After</code></td><td><code>object</code></td><td>このセルの次から検索を始める(1セルのRange / 省略時は範囲の左上)</td></tr><tr><td><code>LookIn</code></td><td><code>int</code></td><td>検索対象(xlFormulas=-4123 / xlValues=-4163 / xlComments=-4144)</td></tr><tr><td><code>LookAt</code></td><td><code>int</code></td><td>一致方法(xlWhole=1 完全一致 / xlPart=2 部分一致)</td></tr><tr><td><code>SearchOrder</code></td><td><code>int</code></td><td>検索の順序(xlByRows=1 行方向 / xlByColumns=2 列方向)</td></tr><tr><td><code>SearchDirection</code></td><td><code>int</code></td><td>検索の向き(xlNext=1 / xlPrevious=2)</td></tr><tr><td><code>MatchCase</code></td><td><code>bool</code></td><td>大文字小文字を区別するか(省略時はFalse)</td></tr><tr><td><code>MatchByte</code></td><td><code>bool</code></td><td>全角半角を区別するか(2バイト言語のみ有効)</td></tr><tr><td><code>SearchFormat</code></td><td><code>bool</code></td><td>書式で検索するか</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>最初に見つかったセル(Range / なければNothing)</td></tr></table></td>
-                    <td><pre><code class="language-vba">Set c = Range("A:A").Find("abc", LookIn:=xlValues, LookAt:=xlWhole)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim c As Range
+
+Set c = Range("A:A").Find("abc", LookIn:=xlValues, LookAt:=xlWhole)</code></pre></td>
                 </tr>
                 <tr data-tags="Excel オブジェクト操作|Range|省略可能な引数|Range" data-group="g4">
                     <td><pre><code class="language-vba">Replace(string What, string Replacement, [int LookAt], [int SearchOrder], [bool MatchCase], [bool MatchByte], [bool SearchFormat], [bool ReplaceFormat])</code></pre></td>
@@ -1392,7 +1778,9 @@ If VarType(v) = vbBoolean Then Exit Sub  ' キャンセル</code></pre></td>
                 <tr data-tags="Excel オブジェクト操作|Range|Range" data-group="g4">
                     <td><pre><code class="language-vba">End(int Direction)</code></pre></td>
                     <td>範囲の先頭セルからDirection方向のデータの端へ移動して、そのセルを戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Direction</code></td><td><code>int</code></td><td>移動する方向(xlUp=-4162 / xlDown=-4121 / xlToLeft=-4159 / xlToRight=-4161)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>移動先の端のセル(Range)</td></tr></table></td>
-                    <td><pre><code class="language-vba">r = Cells(Rows.Count, 1).End(xlUp).Row</code></pre></td>
+                    <td><pre><code class="language-vba">Dim r As Long
+
+r = Cells(Rows.Count, 1).End(xlUp).Row</code></pre></td>
                 </tr>
                 <tr data-tags="Excel オブジェクト操作|Range|省略可能な引数|Range" data-group="g4">
                     <td><pre><code class="language-vba">Sort([object Key1], [int Order1], [object Key2], [variant Type], [int Order2], [object Key3], [int Order3], [int Header], [int OrderCustom], [bool MatchCase], [int Orientation], [int SortMethod], [int DataOption1], [int DataOption2], [int DataOption3])</code></pre></td>
@@ -1426,7 +1814,9 @@ If VarType(v) = vbBoolean Then Exit Sub  ' キャンセル</code></pre></td>
                     <td>ブックコレクション</td>
                     <td><pre><code class="language-vba">Open(string FileName, [int UpdateLinks], [bool ReadOnly], [int Format], [string Password], [string WriteResPassword], [bool IgnoreReadOnlyRecommended], [int Origin], [string Delimiter], [bool Editable], [bool Notify], [int Converter], [bool AddToMru], [bool Local], [int CorruptLoad])</code></pre></td>
                     <td>ファイルFileNameをブックとして開いて戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>FileName</code></td><td><code>string</code></td><td>開くファイルのパス</td></tr><tr><td><code>UpdateLinks</code></td><td><code>int</code></td><td>外部参照の更新方法(0=更新しない / 3=更新する)</td></tr><tr><td><code>ReadOnly</code></td><td><code>bool</code></td><td>読み取り専用で開くか</td></tr><tr><td><code>Format</code></td><td><code>int</code></td><td>テキストファイルの区切り文字(1=タブ / 2=カンマ / 3=スペース / 4=セミコロン / 5=なし / 6=指定)</td></tr><tr><td><code>Password</code></td><td><code>string</code></td><td>ブックを開くパスワード</td></tr><tr><td><code>WriteResPassword</code></td><td><code>string</code></td><td>書き込み保護のパスワード</td></tr><tr><td><code>IgnoreReadOnlyRecommended</code></td><td><code>bool</code></td><td>読み取り専用推奨のメッセージを無視するか</td></tr><tr><td><code>Origin</code></td><td><code>int</code></td><td>テキストファイルの文字コード・OS(xlWindows=2 など)</td></tr><tr><td><code>Delimiter</code></td><td><code>string</code></td><td>Formatが6のときの区切り文字</td></tr><tr><td><code>Editable</code></td><td><code>bool</code></td><td>Excel 4.0アドインを編集可能にするか(旧形式)</td></tr><tr><td><code>Notify</code></td><td><code>bool</code></td><td>読み取り専用で開いたとき通知を受けるか</td></tr><tr><td><code>Converter</code></td><td><code>int</code></td><td>最初に試すファイルコンバーターの番号</td></tr><tr><td><code>AddToMru</code></td><td><code>bool</code></td><td>最近使ったファイルに追加するか</td></tr><tr><td><code>Local</code></td><td><code>bool</code></td><td>Excelの言語設定でファイルを開くか</td></tr><tr><td><code>CorruptLoad</code></td><td><code>int</code></td><td>破損ファイルの開き方(xlNormalLoad=0 / xlRepairFile=1 / xlExtractData=2)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>開いたWorkbook</td></tr></table></td>
-                    <td><pre><code class="language-vba">Set wb = Workbooks.Open("C:\a.xlsx", ReadOnly:=True)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim wb As Workbook
+
+Set wb = Workbooks.Open("C:\a.xlsx", ReadOnly:=True)</code></pre></td>
                 </tr>
                 <tr data-tags="Excel オブジェクト操作|Workbook|ファイル・フォルダ|省略可能な引数|Workbook" data-group="g5">
                     <th scope="row" class="name" rowspan="2" data-merge><pre><code class="language-vba">Workbook</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="Excel オブジェクト操作">Excel オブジェクト操作</button><button type="button" class="tag badge text-bg-success" data-tag="Workbook">Workbook</button><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・フォルダ">ファイル・フォルダ</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
@@ -1438,19 +1828,34 @@ If VarType(v) = vbBoolean Then Exit Sub  ' キャンセル</code></pre></td>
                 <tr data-tags="Excel オブジェクト操作|Workbook|省略可能な引数|Workbook" data-group="g5">
                     <td><pre><code class="language-vba">Close([bool SaveChanges], [string Filename], [bool RouteWorkbook])</code></pre></td>
                     <td>ブックを閉じる(SaveChangesで保存の有無を指定)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>SaveChanges</code></td><td><code>bool</code></td><td>Trueで保存して閉じる / Falseで保存せず閉じる(省略時は確認ダイアログ)</td></tr><tr><td><code>Filename</code></td><td><code>string</code></td><td>保存するときのファイルパス</td></tr><tr><td><code>RouteWorkbook</code></td><td><code>bool</code></td><td>回覧先へ送るか(回覧設定時のみ)</td></tr></table></td>
-                    <td><pre><code class="language-vba">wb.Close SaveChanges:=False</code></pre></td>
+                    <td><pre><code class="language-vba">Dim wb As Workbook
+Set wb = Workbooks.Open("C:\a.xlsx")
+
+wb.Close SaveChanges:=False</code></pre></td>
                 </tr>
                 <tr data-tags="Excel オブジェクト操作|Application|可変長引数|Application" data-group="g6">
                     <th scope="row" class="name" rowspan="3" data-merge><pre><code class="language-vba">Application</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="Excel オブジェクト操作">Excel オブジェクト操作</button><button type="button" class="tag badge text-bg-success" data-tag="Application">Application</button><button type="button" class="tag badge text-bg-secondary" data-tag="可変長引数">可変長引数</button></div></th>
                     <td rowspan="3" data-merge>Excelアプリケーション</td>
                     <td><pre><code class="language-vba">Run(string Macro, variant Arg, ...)</code></pre></td>
                     <td>マクロMacroに引数Argを渡して実行する<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Macro</code></td><td><code>string</code></td><td>実行するマクロ名(Module1.Macro1 や 'Book.xlsm'!Macro1 の形式も可)</td></tr><tr><td><code>Arg</code></td><td><code>variant</code></td><td>マクロに渡す引数(最大30個)</td></tr><tr><td><code>戻り値</code></td><td><code>variant</code></td><td>マクロの戻り値</td></tr></table></td>
-                    <td><pre><code class="language-vba">Application.Run "Macro1"</code></pre></td>
+                    <td><pre><code class="language-vba">Sub Macro1()
+    MsgBox "Macro1 を実行した"
+End Sub
+
+Sub Main()
+    Application.Run "Macro1"
+End Sub</code></pre></td>
                 </tr>
                 <tr data-tags="Excel オブジェクト操作|Application|日付・時刻|省略可能な引数|Application" data-group="g6">
                     <td><pre><code class="language-vba">OnTime(date EarliestTime, string Procedure, [date LatestTime], [bool Schedule])</code></pre></td>
                     <td>時刻EarliestTimeにマクロProcedureを実行するよう予約する<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>EarliestTime</code></td><td><code>date</code></td><td>マクロを実行する時刻</td></tr><tr><td><code>Procedure</code></td><td><code>string</code></td><td>実行するマクロ名</td></tr><tr><td><code>LatestTime</code></td><td><code>date</code></td><td>実行できる最も遅い時刻(省略時は無期限)</td></tr><tr><td><code>Schedule</code></td><td><code>bool</code></td><td>Trueで予約 / Falseで予約解除(省略時はTrue)</td></tr></table></td>
-                    <td><pre><code class="language-vba">Application.OnTime Now + TimeValue("00:00:10"), "Macro1"</code></pre></td>
+                    <td><pre><code class="language-vba">Sub Macro1()
+    MsgBox "10秒後に実行した"
+End Sub
+
+Sub Main()
+    Application.OnTime Now + TimeValue("00:00:10"), "Macro1"
+End Sub</code></pre></td>
                 </tr>
                 <tr data-tags="Excel オブジェクト操作|Application|日付・時刻|Application" data-group="g6">
                     <td><pre><code class="language-vba">Wait(date Time)</code></pre></td>
@@ -1462,82 +1867,116 @@ If VarType(v) = vbBoolean Then Exit Sub  ' キャンセル</code></pre></td>
                     <td rowspan="9" data-merge>ワークシート関数の呼び出し</td>
                     <td><pre><code class="language-vba">Sum(variant Arg1, ...)</code></pre></td>
                     <td>引数の値を合計して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Arg1</code></td><td><code>variant</code></td><td>合計する数値またはRange(最大30個)</td></tr><tr><td><code>戻り値</code></td><td><code>float</code></td><td>合計</td></tr></table></td>
-                    <td><pre><code class="language-vba">s = WorksheetFunction.Sum(Range("A1:A10"))</code></pre></td>
+                    <td><pre><code class="language-vba">Dim s As Double
+
+s = WorksheetFunction.Sum(Range("A1:A10"))</code></pre></td>
                 </tr>
                 <tr data-tags="Excel オブジェクト操作|WorksheetFunction|数値|可変長引数|WorksheetFunction" data-group="g7">
                     <td><pre><code class="language-vba">Average(variant Arg1, ...)</code></pre></td>
                     <td>引数の値の平均を求めて戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Arg1</code></td><td><code>variant</code></td><td>平均する数値またはRange(最大30個)</td></tr><tr><td><code>戻り値</code></td><td><code>float</code></td><td>平均</td></tr></table></td>
-                    <td><pre><code class="language-vba">a = WorksheetFunction.Average(Range("A1:A10"))</code></pre></td>
+                    <td><pre><code class="language-vba">Dim a As Double
+
+a = WorksheetFunction.Average(Range("A1:A10"))</code></pre></td>
                 </tr>
                 <tr data-tags="Excel オブジェクト操作|WorksheetFunction|数値|可変長引数|WorksheetFunction" data-group="g7">
                     <td><pre><code class="language-vba">Max(variant Arg1, ...)</code></pre></td>
                     <td>引数の値の最大値を求めて戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Arg1</code></td><td><code>variant</code></td><td>対象の数値またはRange(最大30個)</td></tr><tr><td><code>戻り値</code></td><td><code>float</code></td><td>最大値</td></tr></table></td>
-                    <td><pre><code class="language-vba">m = WorksheetFunction.Max(Range("A1:A10"))</code></pre></td>
+                    <td><pre><code class="language-vba">Dim m As Double
+
+m = WorksheetFunction.Max(Range("A1:A10"))</code></pre></td>
                 </tr>
                 <tr data-tags="Excel オブジェクト操作|WorksheetFunction|数値|可変長引数|WorksheetFunction" data-group="g7">
                     <td><pre><code class="language-vba">Min(variant Arg1, ...)</code></pre></td>
                     <td>引数の値の最小値を求めて戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Arg1</code></td><td><code>variant</code></td><td>対象の数値またはRange(最大30個)</td></tr><tr><td><code>戻り値</code></td><td><code>float</code></td><td>最小値</td></tr></table></td>
-                    <td><pre><code class="language-vba">m = WorksheetFunction.Min(Range("A1:A10"))</code></pre></td>
+                    <td><pre><code class="language-vba">Dim m As Double
+
+m = WorksheetFunction.Min(Range("A1:A10"))</code></pre></td>
                 </tr>
                 <tr data-tags="Excel オブジェクト操作|WorksheetFunction|数値|WorksheetFunction" data-group="g7">
                     <td><pre><code class="language-vba">Round(float Arg1, int Arg2)</code></pre></td>
                     <td>数値Arg1をArg2桁で四捨五入して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Arg1</code></td><td><code>float</code></td><td>丸める数値</td></tr><tr><td><code>Arg2</code></td><td><code>int</code></td><td>丸める桁数(0=整数 / 正=小数点以下 / 負=整数部)</td></tr><tr><td><code>戻り値</code></td><td><code>float</code></td><td>四捨五入した数値</td></tr></table></td>
-                    <td><pre><code class="language-vba">n = WorksheetFunction.Round(2.5, 0)  ' 3</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Double
+
+n = WorksheetFunction.Round(2.5, 0)  ' 3</code></pre></td>
                 </tr>
                 <tr data-tags="Excel オブジェクト操作|WorksheetFunction|文字列|WorksheetFunction" data-group="g7">
                     <td><pre><code class="language-vba">Trim(string Arg1)</code></pre></td>
                     <td>文字列Arg1の前後の空白を除き、連続する空白を1つにして戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Arg1</code></td><td><code>string</code></td><td>対象の文字列</td></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>空白を整えた文字列</td></tr></table></td>
-                    <td><pre><code class="language-vba">s = WorksheetFunction.Trim("a   b")  ' "a b"</code></pre></td>
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = WorksheetFunction.Trim("a   b")  ' "a b"</code></pre></td>
                 </tr>
                 <tr data-tags="Excel オブジェクト操作|WorksheetFunction|省略可能な引数|WorksheetFunction" data-group="g7">
                     <td><pre><code class="language-vba">VLookup(variant Arg1, object Arg2, int Arg3, [bool Arg4])</code></pre></td>
                     <td>範囲Arg2の左端列からArg1を探して、同じ行のArg3列目の値を戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Arg1</code></td><td><code>variant</code></td><td>探す値(検索値)</td></tr><tr><td><code>Arg2</code></td><td><code>object</code></td><td>検索範囲のRange(左端の列でArg1を探す)</td></tr><tr><td><code>Arg3</code></td><td><code>int</code></td><td>戻り値を取り出す列の番号(検索範囲の左端=1)</td></tr><tr><td><code>Arg4</code></td><td><code>bool</code></td><td>False=完全一致 / True=近似一致(省略時はTrue)</td></tr><tr><td><code>戻り値</code></td><td><code>variant</code></td><td>見つかった行のArg3列の値</td></tr></table></td>
-                    <td><pre><code class="language-vba">v = WorksheetFunction.VLookup(k, Range("A:B"), 2, False)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim k As String
+Dim v As Variant
+k = "abc"
+
+v = WorksheetFunction.VLookup(k, Range("A:B"), 2, False)</code></pre></td>
                 </tr>
                 <tr data-tags="Excel オブジェクト操作|WorksheetFunction|WorksheetFunction" data-group="g7">
                     <td><pre><code class="language-vba">CountIf(object Arg1, variant Arg2)</code></pre></td>
                     <td>範囲Arg1のうち条件Arg2に一致するセルを数えて戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Arg1</code></td><td><code>object</code></td><td>数える範囲のRange</td></tr><tr><td><code>Arg2</code></td><td><code>variant</code></td><td>数える条件(値または >10 のような式)</td></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>条件に一致するセルの数</td></tr></table></td>
-                    <td><pre><code class="language-vba">n = WorksheetFunction.CountIf(Range("A:A"), "x")</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Long
+
+n = WorksheetFunction.CountIf(Range("A:A"), "x")</code></pre></td>
                 </tr>
                 <tr data-tags="Excel オブジェクト操作|WorksheetFunction|数値|WorksheetFunction" data-group="g7">
                     <td><pre><code class="language-vba">RandBetween(int Arg1, int Arg2)</code></pre></td>
                     <td>Arg1からArg2の範囲の整数乱数を生成して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Arg1</code></td><td><code>int</code></td><td>乱数の最小値</td></tr><tr><td><code>Arg2</code></td><td><code>int</code></td><td>乱数の最大値</td></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>Arg1以上Arg2以下の整数</td></tr></table></td>
-                    <td><pre><code class="language-vba">n = WorksheetFunction.RandBetween(1, 6)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Long
+
+n = WorksheetFunction.RandBetween(1, 6)</code></pre></td>
                 </tr>
                 <tr data-tags="その他|IIf">
                     <th scope="row" class="name"><pre><code class="language-vba">IIf(bool Expr, variant TruePart, variant FalsePart)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="その他">その他</button></div></th>
                     <td>条件Exprを判定して、真ならTruePart、偽ならFalsePartを戻り値とする(両方の式が評価される)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Expr</code></td><td><code>bool</code></td><td>判定する条件式</td></tr><tr><td><code>TruePart</code></td><td><code>variant</code></td><td>Exprが真のときの値</td></tr><tr><td><code>FalsePart</code></td><td><code>variant</code></td><td>Exprが偽のときの値</td></tr><tr><td><code>戻り値</code></td><td><code>variant</code></td><td>TruePartまたはFalsePart</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">s = IIf(n &gt; 0, "正", "負")</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Long
+Dim s As String
+n = 5
+
+s = IIf(n &gt; 0, "正", "負")</code></pre></td>
                 </tr>
                 <tr data-tags="その他|可変長引数|Choose">
                     <th scope="row" class="name"><pre><code class="language-vba">Choose(int Index, variant Choice, ...)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="その他">その他</button><button type="button" class="tag badge text-bg-secondary" data-tag="可変長引数">可変長引数</button></div></th>
                     <td>Index番目の選択肢Choiceを選んで戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Index</code></td><td><code>int</code></td><td>選ぶ位置(1始まり)</td></tr><tr><td><code>Choice</code></td><td><code>variant</code></td><td>選択肢の値(複数指定可)</td></tr><tr><td><code>戻り値</code></td><td><code>variant</code></td><td>Index番目の選択肢</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">s = Choose(2, "a", "b", "c")  ' "b"</code></pre></td>
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = Choose(2, "a", "b", "c")  ' "b"</code></pre></td>
                 </tr>
                 <tr data-tags="その他|可変長引数|Switch">
                     <th scope="row" class="name"><pre><code class="language-vba">Switch(variant expr, ...)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="その他">その他</button><button type="button" class="tag badge text-bg-secondary" data-tag="可変長引数">可変長引数</button></div></th>
                     <td>条件を先頭から判定して、最初に真になった条件の値を戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>expr</code></td><td><code>variant</code></td><td>条件式と値の組を交互に並べる(expr1, value1, expr2, value2, ...)</td></tr><tr><td><code>戻り値</code></td><td><code>variant</code></td><td>最初に真になった条件に対応する値</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">s = Switch(n &lt; 0, "負", n = 0, "零", n &gt; 0, "正")</code></pre></td>
+                    <td><pre><code class="language-vba">Dim n As Long
+Dim s As String
+n = 0
+
+s = Switch(n &lt; 0, "負", n = 0, "零", n &gt; 0, "正")</code></pre></td>
                 </tr>
                 <tr data-tags="その他|オブジェクト操作(構文)|省略可能な引数|CreateObject">
                     <th scope="row" class="name"><pre><code class="language-vba">CreateObject(string class, [string servername])</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="その他">その他</button><button type="button" class="tag badge text-bg-secondary" data-tag="オブジェクト操作(構文)">オブジェクト操作(構文)</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
                     <td>クラスclassのCOMオブジェクトを生成して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>class</code></td><td><code>string</code></td><td>生成するオブジェクトのクラス名(アプリ名.オブジェクト名)</td></tr><tr><td><code>servername</code></td><td><code>string</code></td><td>オブジェクトを作成するリモートサーバー名</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>生成したオブジェクト</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">Set fso = CreateObject("Scripting.FileSystemObject")</code></pre></td>
+                    <td><pre><code class="language-vba">Dim fso As Object
+
+Set fso = CreateObject("Scripting.FileSystemObject")</code></pre></td>
                 </tr>
                 <tr data-tags="その他|オブジェクト操作(構文)|省略可能な引数|GetObject">
                     <th scope="row" class="name"><pre><code class="language-vba">GetObject([string pathname], [string class])</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="その他">その他</button><button type="button" class="tag badge text-bg-secondary" data-tag="オブジェクト操作(構文)">オブジェクト操作(構文)</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
                     <td>既存のCOMオブジェクトを取得して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>pathname</code></td><td><code>string</code></td><td>開くファイルのパス(省略時はclassの実行中インスタンス)</td></tr><tr><td><code>class</code></td><td><code>string</code></td><td>オブジェクトのクラス名(アプリ名.オブジェクト名)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>取得したオブジェクト</td></tr></table></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><pre><code class="language-vba">Set xl = GetObject(, "Excel.Application")</code></pre></td>
+                    <td><pre><code class="language-vba">Dim xl As Object  ' Excel が起動している必要がある
+
+Set xl = GetObject(, "Excel.Application")</code></pre></td>
                 </tr>
                 <tr data-tags="その他|省略可能な引数|Shell">
                     <th scope="row" class="name"><pre><code class="language-vba">Shell(string pathname, [int windowstyle])</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="その他">その他</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
@@ -1558,7 +1997,11 @@ If VarType(v) = vbBoolean Then Exit Sub  ' キャンセル</code></pre></td>
                     <td>シェルオブジェクト(CreateObject(&quot;WScript.Shell&quot;)で生成)</td>
                     <td><pre><code class="language-vba">Run(string strCommand, [int intWindowStyle], [bool bWaitOnReturn])</code></pre></td>
                     <td>コマンドstrCommandを実行する(bWaitOnReturnで終了待ちを指定)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>strCommand</code></td><td><code>string</code></td><td>実行するコマンド(引数も続けて書ける)</td></tr><tr><td><code>intWindowStyle</code></td><td><code>int</code></td><td>ウィンドウの表示(0=非表示 / 1=通常(デフォルト 省略時) / 2=最小化 / 3=最大化)</td></tr><tr><td><code>bWaitOnReturn</code></td><td><code>bool</code></td><td>終了まで待機するか(省略時はFalse)</td></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>プログラムの終了コード(bWaitOnReturnがTrueのとき)</td></tr></table></td>
-                    <td><pre><code class="language-vba">ret = sh.Run("notepad.exe", 1, True)</code></pre></td>
+                    <td><pre><code class="language-vba">Dim sh As Object
+Dim ret As Long
+Set sh = CreateObject("WScript.Shell")
+
+ret = sh.Run("notepad.exe", 1, True)  ' メモ帳を閉じるまで待つ。ret は終了コード</code></pre></td>
                 </tr>
             </tbody>
         </table>
