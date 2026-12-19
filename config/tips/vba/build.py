@@ -104,9 +104,11 @@ class TableMD2HTML:
     | `set_code_lang` | コードブロックを `<pre><code class="language-xxx">` にする設定(highlight.js 用)。`<pre>` 内の `<br>` は改行にする |
     | `code_blocks` | HTML 内の `<pre><code>` に、`class="language-xxx"` を付ける(`build` が呼ぶ) |
     | `merge_same` | 1列目が同じ名前の続く行を、先頭の列(例: 関数など・説明)だけセル結合する設定 |
+    | `merge_ditto` | 指定した列(例: 使用例)で、セルが `〃` の行を、上の行のセルとセル結合する設定 |
+    | `ditto_cols` | `merge_ditto` で指定した列の名前を、表に出す列の中での位置にする |
     | `allow_other_tables` | 列構成の違う表(型の一覧・優先順位など)を、エラーにせず、見出しごとに1行にまとめる設定 |
     | `blocks_html` / `table_html` / `note_html` | 注釈・まとめた行に使う、Markdown(文・表・箇条書き・コードブロック)から HTML への変換 |
-    | `groups_of` | セル結合する行(同じ名前の続く行)を見つけ、行ごとの指示を返す |
+    | `groups_of` | セル結合する行(同じ名前の続く行・`〃` の行)を見つけ、行ごと・列ごとの指示を返す |
     | `add_element` | 表のセルにネストして入れ込む HTML を、後から追加する |
     | `load_fragments` | 追加された断片(ファイル・文字列)を、差し込みの1件ずつに分ける |
     | `inject` | 断片を、指示された行・列のセルにネストして入れ込む |
@@ -140,6 +142,7 @@ class TableMD2HTML:
     | `<pre><code>…</code></pre>` | HTML で書かれたコードブロック(中の `` ` `` や `**` は変換しない。`<`・`&` は `&lt;`・`&amp;` で書く) | そのまま(`set_code_lang` を呼んだときは、`class` の追加と `<br>` の改行化だけ行う) |
     | `## 型表記` など(`add_note`) | 見出しの下の説明文・表・箇条書き・コードブロックは、注釈として HTML にする | 表の行・タグにはならない。テンプレートの `__プレースホルダ__` に入る。見出しの名前は、既定では太字で先頭に付く(`show_title=False` で付けない) |
     | 列構成の違う表(`allow_other_tables`) | その見出しの下の内容を、全列を結合した1行にする | 見出しの名前が1列目に出る。見出しの分類タグで絞り込める |
+    | `〃`(`merge_ditto`) | `merge_ditto` で指定した列のセルに、`〃` だけを書く | 上の行のセル(`〃` でない、いちばん近い行)と結合して1つのセルになる。上の行と Markdown の行が連続し、見出しの経路も同じでなければエラー |
 
     ## リストボックスの決まり
 
@@ -334,7 +337,8 @@ class TableMD2HTML:
         self.note_show = {}       # 注釈にする見出しの名前 → 見出しの名前(タイトル)を表示するか(`add_note` が設定)
         self.note_lines = {}      # 注釈にする見出しの名前 → その見出しの下の行(`parse` が設定)
         self.merge = 0            # 先頭から何列を、同じ名前の行でセル結合するか(`merge_same` が設定。0なら結合しない)
-        self.ditto = "〃"         # 結合した行の「同上」の印(`merge_same` が設定)
+        self.ditto = "〃"         # 結合した行の「同上」の印(`merge_same` が設定。`merge_ditto` も同じ印を使う)
+        self.ditto_names = []     # `〃` で結合する列の名前(`merge_ditto` が設定。`get_column` で空に戻る)
         self.other_tables = False # 列構成の違う表を、エラーにせず1行にまとめるか(`allow_other_tables` が設定)
         self.prev = PREVIEW        # 確認用ページのひな形(ファイル先頭の `PREVIEW`)
         if columns is not None:
@@ -481,6 +485,7 @@ class TableMD2HTML:
         | `self.tag_idx` | `int` | `TAG_COL` の添字 |
         | `self.body_cols` | `list[str]` | 1列目と `TAG_COL` とリストボックスの列を除いた列名(断片を入れ込める列) |
         | `self.listbox_cols` / `self.listbox_idx` | `list` | 空にする(列が変わるため、`set_listbox` をやり直す) |
+        | `self.ditto_names` | `list[str]` | 空にする(列が変わるため、`merge_ditto` をやり直す) |
 
         | 例外 | 条件 |
         |---|---|
@@ -502,6 +507,7 @@ class TableMD2HTML:
         self.tag_idx = cols.index(self.TAG_COL) if self.TAG_COL in cols else -1   # タグ列がなければ -1(見出しの分類タグだけ使う)
         self.body_cols = [c for i, c in enumerate(cols) if i not in (0, self.tag_idx)]
         self.listbox_cols, self.listbox_idx = [], []
+        self.ditto_names = []
         return list(cols)
 
     def set_listbox(self, columns):
@@ -650,6 +656,7 @@ class TableMD2HTML:
         残りの列(メソッド名・説明・使用例など)は、行ごとに分けたままにする。
         結合しない行(2行目以降)の、結合する列の内容は捨てる(`ditto`・`-`・空以外で、1行目と違う内容があれば警告する)。
         絞り込みで一部の行が隠れても、見えている最初の行にセルが移って結合し直される(`template.js`)。
+        先頭以外の列(例: 使用例)を結合したいときは `merge_ditto` を使う。
 
         | 引数 | 型 | 既定値 | 説明 |
         |---|---|---|---|
@@ -676,6 +683,80 @@ class TableMD2HTML:
             raise ValueError(f"merge_same: count={count} が、表に出す列の数({len(self.shown(self.columns))})より多いです")
         self.merge, self.ditto = count, ditto
         return count
+
+    def merge_ditto(self, columns):
+        """
+        ## 指定した列で、セルが `〃` の行を、上の行のセルとセル結合するよう設定する
+
+        `merge_same` は、1列目が同じ行が続くときに、先頭の列だけを結合する。
+        この設定は、それ以外の列(例: 使用例)を対象にする。結合する行は、1列目の名前ではなく、セルに書いた印で決める。
+        指定した列のセルに、`self.ditto`(既定は `〃`。`merge_same` の引数 `ditto` で変えられる)だけを書いた行は、上の行のセルと結合する。
+        上の行も `〃` のときは、さらに上へつながる(`〃` でない、いちばん近い行のセルが、結合したセルの内容になる)。
+        `get_column`(と `set_listbox`)のあと、`build` の前に呼ぶ(何回呼んでも、最後に渡したものになる)。
+
+        | 引数 | 型 | 説明 |
+        |---|---|---|
+        | `columns` | `list[str]` | 結合する列の名前のリスト。表に出す列の名前で指定する(例: `["使用例"]`)。空のリストを渡すと、結合をやめる |
+
+        | 戻り値 | 型 | 説明 |
+        |---|---|---|
+        | 列名のリスト | `list[str]` | 設定した列名(コピー) |
+
+        | 結合する条件 | 内容 |
+        |---|---|
+        | 続いている | `〃` の行が、上の行と Markdown の行番号が連続している(同じ表の中) |
+        | 同じ分類 | 見出しの経路が同じ |
+        | 1列目 | 上の行と同じ名前でなくてもよい |
+        | 他の列 | 結合しない列は、行ごとのまま(同じ行に、`merge_same` の結合が重なってもよい) |
+
+        | 設定する属性 | 型 | 説明 |
+        |---|---|---|
+        | `self.ditto_names` | `list[str]` | 結合する列の名前(列の位置は、`ditto_cols` がそのつど調べる) |
+
+        | 例外 | 条件 |
+        |---|---|
+        | `ValueError` | `get_column` がまだ呼ばれていない |
+        | `ValueError` | リストでない、1列目の指定、表に出す列にない名前、同じ名前の列が2つ以上ある(`説明` など)、同じ列の重複 |
+
+        結合先がない `〃`(上の行がない・行が離れている・分類が違う)と、`merge_same` で結合する列との重複は、`build` のときにエラーにする。
+        """
+        if not columns:
+            self.ditto_names = []
+            return []
+        self._need_columns()
+        if not isinstance(columns, (list, tuple)):
+            raise ValueError("merge_ditto: 列名のリストを渡してください")
+        names = [str(c).strip() for c in columns]
+        shown = self.shown(self.columns)
+        for n in names:
+            if n == shown[0]:
+                raise ValueError(f"merge_ditto: 1列目 {n!r} は指定できません(1列目は merge_same で結合します)")
+            if shown.count(n) != 1:
+                raise ValueError(
+                    f"merge_ditto: 列 {n!r} が、表に出す列に {shown.count(n)} 個あります(1個だけの名前で指定してください): {shown}")
+        dup = sorted({n for n in names if names.count(n) > 1})
+        if dup:
+            raise ValueError(f"merge_ditto: 列名が重複しています: {dup}")
+        self.ditto_names = names
+        return list(names)
+
+    def ditto_cols(self):
+        """
+        ## `merge_ditto` で指定した列の名前を、表に出す列の中での位置にする
+
+        | 戻り値 | 型 | 説明 |
+        |---|---|---|
+        | 位置のリスト | `list[int]` | `shown` の結果の中での位置(`merge_ditto` で渡した順。1列目が 0) |
+
+        | 例外 | 条件 |
+        |---|---|
+        | `ValueError` | 列の名前が、表に出す列になくなった(`merge_ditto` のあとに `set_listbox` などで列を変えたとき) |
+        """
+        shown = self.shown(self.columns)
+        miss = [n for n in self.ditto_names if shown.count(n) != 1]
+        if miss:
+            raise ValueError(f"merge_ditto: 列 {miss} が、表に出す列にありません(merge_ditto は、列を決めたあとに呼んでください)")
+        return [shown.index(n) for n in self.ditto_names]
 
     def allow_other_tables(self, on=True):
         """
@@ -825,7 +906,14 @@ class TableMD2HTML:
 
     def groups_of(self, rows):
         """
-        ## 同じ名前の続く行を見つけて、セル結合(`merge_same`)の指示を行ごとに返す
+        ## セル結合の指示を、行ごと・列ごとに返す
+
+        次の2つの結合を見つけて、1つの指示にまとめる。2つは同じ行に重なってよい(例: 先頭2列は1列目が同じ行すべて、使用例は一部の行だけ)。
+
+        | 結合 | 設定 | 結合する行 | 結合する列 | グループ名 |
+        |---|---|---|---|---|
+        | 同じ名前の続く行 | `merge_same` | 1列目が同じ行が続く | 先頭から `self.merge` 列 | `g1` `g2` … |
+        | `〃` の行 | `merge_ditto` | 指定した列のセルが `〃` の行を、上の行につなげる | 指定した列(列ごとに別のグループ) | `d1` `d2` … |
 
         | 引数 | 型 | 説明 |
         |---|---|---|
@@ -833,39 +921,84 @@ class TableMD2HTML:
 
         | 戻り値 | 型 | 説明 |
         |---|---|---|
-        | 指示のリスト | `list` | `rows` と同じ並び。結合しない行は `None`、結合する行は `{"id": グループ名, "first": 先頭の行か, "span": 行数}` |
+        | 指示のリスト | `list[dict[int, dict]]` | `rows` と同じ並び。行ごとに、`shown` の結果の中での列の位置 → 指示。結合しない行は空の `dict` |
 
-        結合の条件は `merge_same` を参照。2行目以降の、結合する列の内容が1行目と違えば、`self.warnings` に警告を足す。
+        | 指示のキー | 型 | 説明 |
+        |---|---|---|
+        | `id` | `str` | グループ名(`g1` `d1` など) |
+        | `first` | `bool` | グループの先頭の行か(先頭の行だけがセルを出す) |
+        | `span` | `int` | グループの行数(`rowspan` になる) |
+
+        結合の条件は `merge_same` と `merge_ditto` を参照。
+        `merge_same` では、2行目以降の、結合する列の内容が1行目と違えば、`self.warnings` に警告を足す。
+
+        | 例外 | 条件 |
+        |---|---|
+        | `ValueError` | `〃` の結合先がない(上の行がない・行が離れている・見出しの経路が違う・`RefRow` の行) |
+        | `ValueError` | `merge_ditto` の列が、`merge_same` で結合する先頭の列と重なっている |
         """
-        out = [None] * len(rows)
-        if self.merge < 1:
-            return out
-        key = lambda c: self.plain(self.md_inline(self.shown(c)[0]))
-        runs, cur = [], []
-        for i, (no, c, path) in enumerate(rows):
-            ok = (cur and not isinstance(c, RefRow) and not isinstance(rows[cur[-1]][1], RefRow)
-                  and no == rows[cur[-1]][0] + 1 and path == rows[cur[-1]][2]
-                  and key(c) not in ("", "-") and key(c) == key(rows[cur[-1]][1]))
-            if ok:
-                cur.append(i)
-            else:
-                if cur:
-                    runs.append(cur)
-                cur = [i]
-        if cur:
-            runs.append(cur)
-        for g, run in enumerate(r for r in runs if len(r) > 1):
-            first = self.shown(rows[run[0]][1])
-            for k, i in enumerate(run):
-                out[i] = {"id": f"g{g + 1}", "first": k == 0, "span": len(run)}
-                if k == 0:
+        out = [{} for _ in rows]
+        base = os.path.basename(self.src)
+        text = lambda c, j: self.plain(self.md_inline(self.shown(c)[j]))
+        dcols = self.ditto_cols()
+        both = sorted(set(range(self.merge)) & set(dcols))
+        if both:
+            raise ValueError(
+                f"merge_ditto: 列 {[self.shown(self.columns)[j] for j in both]} は、merge_same({self.merge}) で結合する先頭の列と重なっています")
+        if self.merge >= 1:
+            key = lambda c: text(c, 0)
+            runs, cur = [], []
+            for i, (no, c, path) in enumerate(rows):
+                ok = (cur and not isinstance(c, RefRow) and not isinstance(rows[cur[-1]][1], RefRow)
+                      and no == rows[cur[-1]][0] + 1 and path == rows[cur[-1]][2]
+                      and key(c) not in ("", "-") and key(c) == key(rows[cur[-1]][1]))
+                if ok:
+                    cur.append(i)
+                else:
+                    if cur:
+                        runs.append(cur)
+                    cur = [i]
+            if cur:
+                runs.append(cur)
+            for g, run in enumerate(r for r in runs if len(r) > 1):
+                first = self.shown(rows[run[0]][1])
+                for k, i in enumerate(run):
+                    for j in range(self.merge):
+                        out[i][j] = {"id": f"g{g + 1}", "first": k == 0, "span": len(run)}
+                    if k == 0:
+                        continue
+                    for j in range(1, self.merge):
+                        v = text(rows[i][1], j)
+                        if v not in ("", "-", self.ditto) and v != self.plain(self.md_inline(first[j])):
+                            self.warnings.append(
+                                f"{key(rows[i][1])}({base} {rows[i][0]}行目): "
+                                f"セル結合で、{j + 1}列目の内容 {v!r} を捨てます(1行目と違います)")
+        n = 0
+        for j in dcols:
+            runs, cur = [], []
+            for i, (no, c, path) in enumerate(rows):
+                if isinstance(c, RefRow):
+                    if cur:
+                        runs.append(cur)
+                    cur = []
                     continue
-                for j in range(1, self.merge):
-                    v = self.plain(self.md_inline(self.shown(rows[i][1])[j]))
-                    if v not in ("", "-", self.ditto) and v != self.plain(self.md_inline(first[j])):
-                        self.warnings.append(
-                            f"{key(rows[i][1])}({os.path.basename(self.src)} {rows[i][0]}行目): "
-                            f"セル結合で、{j + 1}列目の内容 {v!r} を捨てます(1行目と違います)")
+                if text(c, j) != self.ditto:
+                    if cur:
+                        runs.append(cur)
+                    cur = [i]
+                    continue
+                last = rows[cur[-1]] if cur else None
+                if not (last and no == last[0] + 1 and path == last[2]):
+                    raise ValueError(
+                        f"{text(c, 0)}({base} {no}行目): 列 {self.shown(self.columns)[j]!r} の {self.ditto!r} の"
+                        f"結合先(上の行のセル)がありません(上の行がない・行が離れている・見出しが違う)")
+                cur.append(i)
+            if cur:
+                runs.append(cur)
+            for run in (r for r in runs if len(r) > 1):
+                n += 1
+                for k, i in enumerate(run):
+                    out[i][j] = {"id": f"d{n}", "first": k == 0, "span": len(run)}
         return out
 
     def _need_columns(self):
@@ -1580,13 +1713,14 @@ class TableMD2HTML:
         | `cells` | `list[str]` | (なし) | 列数ぶんのセル(`タグ` 列は `tags` に反映済みなので使わない)。`RefRow` なら、1列目以外を結合した1つのセルにする |
         | `tags` | `list[str]` | (なし) | この行のタグ(分類+特徴)。バッジになり、`data-tags` にも入る |
         | `extra` | `list[str]` | `()` | バッジにしないタグ(リストボックスの項目)。`data-tags` にだけ入る |
-        | `group` | `dict` または `None` | `None` | セル結合の指示(`groups_of`)。`None` なら結合しない |
+        | `group` | `dict[int, dict]` または `None` | `None` | セル結合の指示(`groups_of` の1行ぶん。列の位置 → 指示)。`None` や空なら結合しない |
 
         | セル結合 | 内容 |
         |---|---|
-        | 先頭の行 | 先頭の `self.merge` 列のセルに `rowspan`(行数)と `data-merge` を付ける |
-        | 2行目以降 | 先頭の `self.merge` 列のセルを出さない |
-        | 結合する行すべて | `tr` に `data-group`(グループ名)を付ける。絞り込みで行が隠れたとき、`template.js` が結合し直す |
+        | グループの先頭の行 | 結合する列のセルに、`rowspan`(行数)と `data-merge`(グループ名)を付ける |
+        | 2行目以降 | 結合する列のセルを出さない |
+        | 結合する行すべて | `tr` に `data-group`(グループ名。複数あれば空白区切り)を付ける。絞り込みで行が隠れたとき、`template.js` が結合し直す |
+        | 結合する行のセルすべて | `data-col`(`shown` の結果の中での列の位置)を付ける。`template.js` が、移したセルを元の列の位置に戻すのに使う |
 
         | バッジの色 | 対象 |
         |---|---|
@@ -1604,7 +1738,9 @@ class TableMD2HTML:
         badges = "".join(
             f'<button type="button" class="tag badge text-bg-{"success" if t in self.terms else "secondary"}" data-tag="{esc(t)}">{esc(t)}</button>'
             for t in tags)
-        attrs = f'data-tags="{esc("|".join([*tags, *extra]))}"' + (f' data-group="{group["id"]}"' if group else "")
+        group = {} if isinstance(cells, RefRow) else (group or {})
+        ids = list(dict.fromkeys(g["id"] for g in group.values()))   # この行が属するグループ(出現順)
+        attrs = f'data-tags="{esc("|".join([*tags, *extra]))}"' + (f' data-group="{" ".join(ids)}"' if ids else "")
         if isinstance(cells, RefRow):
             return (
                 f"""\
@@ -1613,19 +1749,21 @@ class TableMD2HTML:
                     <td colspan="{max(len(shown) - 1, 1)}" class="{self.app_id}-ref">{cells.html}</td>
                 </tr>"""
             )
-        n = max(self.merge, 1) if group else 1            # 結合する先頭の列数(結合しない行は1列目だけ)
-        span = f' rowspan="{group["span"]}" data-merge' if group and group["first"] else ""
+        tds = []
+        for j, c in enumerate(shown):
+            g = group.get(j)
+            if g and not g["first"]:
+                continue                                   # 結合した列は、先頭の行のセルが受け持つ
+            attr = (f' rowspan="{g["span"]}" data-merge="{g["id"]}"' if g else "") + (f' data-col="{j}"' if ids else "")
+            if j == 0:
+                tds.append(f'<th scope="row" class="name"{attr}>{self.md_inline(c)}<div class="tags">{badges}</div></th>')
+            else:
+                tds.append(cell(c, attr))
         indent = "\n                    "
-        if group and not group["first"]:
-            lead = []                                      # 結合した列は、先頭の行のセルが受け持つ
-        else:
-            lead = [f'<th scope="row" class="name"{span}>{self.md_inline(shown[0])}<div class="tags">{badges}</div></th>']
-            lead += [cell(c, span) for c in shown[1:n]]
-        tds = indent.join(lead + [cell(c) for c in shown[n:]])
         return (
             f"""\
                 <tr {attrs}>
-                    {tds}
+                    {indent.join(tds)}
                 </tr>"""
         )
 
@@ -1934,6 +2072,7 @@ if __name__ == "__main__":
     conv.add_note("VBAの説明", "ABOUT", show_title=False)       # `## VBAの説明` の下を、template.html の __ABOUT__ に注釈として入れる
     conv.add_note("凡例", "TYPES")                              # `## 凡例` の下を、template.html の __TYPES__ に注釈として入れる
     conv.merge_same(2)                                          # 1列目が同じ行が続くとき、「関数など」「説明」をセル結合(メソッド以降は分ける)
+    conv.merge_ditto(["使用例"])                                 # 「使用例」のセルが `〃` の行は、上の行の使用例とセル結合する(例: ie.Navigate〜ie.Visible)
     conv.allow_other_tables()                                   # 列構成の違う表(データ型・優先順位)は、見出しごとに1行にまとめる
     conv.set_code_lang("vba")                                   # コードブロックを `<pre><code class="language-vba">` にする(highlight.js + highlightjs-vba 用)
     conv.save()
