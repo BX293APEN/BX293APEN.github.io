@@ -3,7 +3,7 @@
 </h2>
 <div id="VBA-app" class="py-3">
     <div class="mb-3 pb-2 VBA-note">
-        <p class="mb-1">VBA(Visual Basic for Applications)とは、Excel などの操作を自動化する仕組み(マクロ)を記述するプログラミング言語である<br>ソースコードは VBE(Visual Basic Editor)で書く<br>Excel では「開発」タブの「Visual Basic」ボタン、または Alt + F11 で起動する<br>実行時の文字列は Unicode(UTF-16)で処理される<br>ソースコードの保存や .bas などへのエクスポートは、OS の標準の文字コード(日本語環境では Shift_JIS)になる</p>
+        <p class="mb-1">VBA(Visual Basic for Applications)とは、Excel などの操作を自動化する仕組み(マクロ)を記述するプログラミング言語である<br>ソースコードは VBE(Visual Basic Editor)で書く<br>Excel では「開発」タブの「Visual Basic」ボタン、または Alt + F11 で起動する<br>実行時の文字列は Unicode(UTF-16)で処理される<br>ソースコードの保存や .bas などへのエクスポートは、OS の標準の文字コード(日本語環境では Shift_JIS)になる<br>Excel のセルは、ブック → ワークシート → セル範囲 → 値 の順にたどって指定する(例: <code>Workbooks(bookName).Worksheets(sheetName).Range(cell).Value</code>)</p>
     </div>
 
     <div class="mb-3 pb-2 VBA-note">
@@ -54,6 +54,9 @@
                 <option value="Abs">Abs</option>
                 <option value="And">And</option>
                 <option value="Application">Application</option>
+                <option value="Application.FileDialog">Application.FileDialog</option>
+                <option value="Application.GetOpenFilename">Application.GetOpenFilename</option>
+                <option value="Application.InputBox">Application.InputBox</option>
                 <option value="Array">Array</option>
                 <option value="Call">Call</option>
                 <option value="CDate">CDate</option>
@@ -95,16 +98,20 @@
                 <option value="Function">Function</option>
                 <option value="GetObject">GetObject</option>
                 <option value="GoTo">GoTo</option>
+                <option value="HTMLDocument">HTMLDocument</option>
                 <option value="If">If</option>
                 <option value="If TypeOf">If TypeOf</option>
                 <option value="If(1行)">If(1行)</option>
                 <option value="If...Else">If...Else</option>
                 <option value="If...ElseIf">If...ElseIf</option>
+                <option value="IHTMLElement">IHTMLElement</option>
+                <option value="IHTMLElementCollection">IHTMLElementCollection</option>
                 <option value="IIf">IIf</option>
                 <option value="Imp">Imp</option>
                 <option value="InputBox">InputBox</option>
                 <option value="InStr">InStr</option>
                 <option value="Int">Int</option>
+                <option value="InternetExplorer.Application">InternetExplorer.Application</option>
                 <option value="Is">Is</option>
                 <option value="IsArray">IsArray</option>
                 <option value="IsDate">IsDate</option>
@@ -168,7 +175,6 @@
                 <option value="Weekday">Weekday</option>
                 <option value="While">While</option>
                 <option value="With">With</option>
-                <option value="Workbook">Workbook</option>
                 <option value="Workbooks">Workbooks</option>
                 <option value="WorksheetFunction">WorksheetFunction</option>
                 <option value="Worksheets">Worksheets</option>
@@ -242,8 +248,16 @@
                     <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-success" data-tag="FileSystemObject">FileSystemObject <span class="badge text-bg-light">5</span></button></div></div>
                 </div>
                 <div class="pb-4">
-                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="Excel オブジェクト操作">Excel オブジェクト操作 <span class="badge text-bg-light">28</span></button>
-                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-success" data-tag="Range">Range <span class="badge text-bg-light">9</span></button> <button type="button" class="btn btn-sm btn-outline-success" data-tag="Worksheets">Worksheets <span class="badge text-bg-light">1</span></button> <button type="button" class="btn btn-sm btn-outline-success" data-tag="Workbooks">Workbooks <span class="badge text-bg-light">1</span></button> <button type="button" class="btn btn-sm btn-outline-success" data-tag="Workbook">Workbook <span class="badge text-bg-light">2</span></button> <button type="button" class="btn btn-sm btn-outline-success" data-tag="Application">Application <span class="badge text-bg-light">6</span></button> <button type="button" class="btn btn-sm btn-outline-success" data-tag="WorksheetFunction">WorksheetFunction <span class="badge text-bg-light">9</span></button></div></div>
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="Excel オブジェクト操作">Excel オブジェクト操作 <span class="badge text-bg-light">83</span></button>
+                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="Application">Application <span class="badge text-bg-light">17</span></button></div><div><button type="button" class="btn btn-sm btn-outline-primary" data-tag="Workbooks">Workbooks <span class="badge text-bg-light">57</span></button>
+<div class="ps-3 pt-1"><div><button type="button" class="btn btn-sm btn-outline-primary" data-tag="Worksheets">Worksheets <span class="badge text-bg-light">49</span></button>
+<div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="Range">Range <span class="badge text-bg-light">38</span></button></div></div></div></div></div><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="WorksheetFunction">WorksheetFunction <span class="badge text-bg-light">9</span></button></div></div>
+                </div>
+                <div class="pb-4">
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="Internet Explorer 操作">Internet Explorer 操作 <span class="badge text-bg-light">26</span></button>
+                    <div class="ps-3 pt-1"><div><button type="button" class="btn btn-sm btn-outline-primary" data-tag="InternetExplorer.Application">InternetExplorer.Application <span class="badge text-bg-light">26</span></button>
+<div class="ps-3 pt-1"><div><button type="button" class="btn btn-sm btn-outline-primary" data-tag="HTMLDocument">HTMLDocument <span class="badge text-bg-light">15</span></button>
+<div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="IHTMLElement">IHTMLElement <span class="badge text-bg-light">6</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="IHTMLElementCollection">IHTMLElementCollection <span class="badge text-bg-light">2</span></button></div></div></div></div></div></div>
                 </div>
                 <div class="pb-4">
                     <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="その他">その他 <span class="badge text-bg-light">8</span></button>
@@ -256,7 +270,7 @@
             <div>
                 <button type="button" class="btn btn-sm btn-outline-primary" data-tag="省略可能な引数">
                     省略可能な引数 
-                    <span class="badge text-bg-light">38</span>
+                    <span class="badge text-bg-light">54</span>
                 </button>
                 <button type="button" class="btn btn-sm btn-outline-primary" data-tag="可変長引数">
                     可変長引数 
@@ -268,7 +282,7 @@
                 </button>
                 <button type="button" class="btn btn-sm btn-outline-primary" data-tag="プロパティ">
                     プロパティ 
-                    <span class="badge text-bg-light">3</span>
+                    <span class="badge text-bg-light">55</span>
                 </button>
                 
             </div>
@@ -1633,8 +1647,8 @@ n = 5
 
 Debug.Print "値=" &amp; n</code></pre></td>
                 </tr>
-                <tr data-tags="入出力・ダイアログ|Excel オブジェクト操作|Application|省略可能な引数|Application" data-group="g2">
-                    <th scope="row" class="name" rowspan="3" data-merge><pre><code class="language-vba">Application</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="入出力・ダイアログ">入出力・ダイアログ</button><button type="button" class="tag badge text-bg-secondary" data-tag="Excel オブジェクト操作">Excel オブジェクト操作</button><button type="button" class="tag badge text-bg-success" data-tag="Application">Application</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
+                <tr data-tags="入出力・ダイアログ|Excel オブジェクト操作|Application|省略可能な引数|Application.InputBox" data-group="g2">
+                    <th scope="row" class="name" rowspan="3" data-merge><pre><code class="language-vba">Application</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="入出力・ダイアログ">入出力・ダイアログ</button><button type="button" class="tag badge text-bg-secondary" data-tag="Excel オブジェクト操作">Excel オブジェクト操作</button><button type="button" class="tag badge text-bg-secondary" data-tag="Application">Application</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
                     <td rowspan="3" data-merge>Excelアプリケーション</td>
                     <td><pre><code class="language-vba">InputBox(string Prompt, [string Title], [variant Default], [int Left], [int Top], [string HelpFile], [int HelpContextID], [int Type])</code></pre></td>
                     <td>型を指定できる入力ダイアログを表示し、入力値を返す<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Prompt</code></td><td><code>string</code></td><td>表示するメッセージ</td></tr><tr><td><code>Title</code></td><td><code>string</code></td><td>タイトルバーの文字列</td></tr><tr><td><code>Default</code></td><td><code>variant</code></td><td>入力欄の初期値</td></tr><tr><td><code>Left</code></td><td><code>int</code></td><td>ダイアログの左端位置(ポイント単位)</td></tr><tr><td><code>Top</code></td><td><code>int</code></td><td>ダイアログの上端位置(ポイント単位)</td></tr><tr><td><code>HelpFile</code></td><td><code>string</code></td><td>ヘルプファイル名</td></tr><tr><td><code>HelpContextID</code></td><td><code>int</code></td><td>ヘルプのコンテキスト番号</td></tr><tr><td><code>Type</code></td><td><code>int</code></td><td>入力値の型(合計して複数指定も可)<table><tr><th>値</th><th>入力の種類</th></tr><tr><td>0</td><td>数式</td></tr><tr><td>1</td><td>数値</td></tr><tr><td>2</td><td>文字列</td></tr><tr><td>4</td><td>論理値</td></tr><tr><td>8</td><td>セル参照(Range / 代入にはSetが必要)</td></tr><tr><td>16</td><td>エラー値</td></tr><tr><td>64</td><td>値の配列</td></tr></table></td></tr><tr><td><code>戻り値</code></td><td><code>variant</code></td><td>入力値(キャンセル時は False)</td></tr></table></td>
@@ -1643,14 +1657,14 @@ Debug.Print "値=" &amp; n</code></pre></td>
 v = Application.InputBox("数値を入力", "入力", Type:=1)
 If VarType(v) = vbBoolean Then Exit Sub  ' キャンセル</code></pre></td>
                 </tr>
-                <tr data-tags="入出力・ダイアログ|Excel オブジェクト操作|Application|ファイル・フォルダ|省略可能な引数|Application" data-group="g2">
+                <tr data-tags="入出力・ダイアログ|Excel オブジェクト操作|Application|ファイル・フォルダ|省略可能な引数|Application.GetOpenFilename" data-group="g2">
                     <td><pre><code class="language-vba">GetOpenFilename([string FileFilter], [int FilterIndex], [string Title], [string ButtonText], [bool MultiSelect])</code></pre></td>
                     <td>ファイル選択ダイアログを表示し、選ばれたファイルのパスを戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>FileFilter</code></td><td><code>string</code></td><td>ファイルの種類フィルタ(表示名,*.xlsx の形式 / 複数はカンマ区切り)</td></tr><tr><td><code>FilterIndex</code></td><td><code>int</code></td><td>既定で選ぶフィルタの番号</td></tr><tr><td><code>Title</code></td><td><code>string</code></td><td>ダイアログのタイトル</td></tr><tr><td><code>ButtonText</code></td><td><code>string</code></td><td>ボタンの文字列(Macのみ / Windowsでは無視)</td></tr><tr><td><code>MultiSelect</code></td><td><code>bool</code></td><td>Trueで複数ファイルを選択可(省略時はFalse)</td></tr><tr><td><code>戻り値</code></td><td><code>variant</code></td><td>選択したファイルのパス(複数選択時は配列 / キャンセル時はFalse)</td></tr></table></td>
                     <td><pre><code class="language-vba">Dim f As Variant
 
 f = Application.GetOpenFilename("Excelファイル,*.xlsx")</code></pre></td>
                 </tr>
-                <tr data-tags="入出力・ダイアログ|Excel オブジェクト操作|Application|ファイル・フォルダ|Application" data-group="g2">
+                <tr data-tags="入出力・ダイアログ|Excel オブジェクト操作|Application|ファイル・フォルダ|Application.FileDialog" data-group="g2">
                     <td><pre><code class="language-vba">FileDialog(int fileDialogType)</code></pre></td>
                     <td>種類fileDialogTypeのダイアログを作って戻り値とする(.Showで表示)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>fileDialogType</code></td><td><code>int</code></td><td>ダイアログの種類(msoFileDialogOpen=1 / msoFileDialogSaveAs=2 / msoFileDialogFilePicker=3 / msoFileDialogFolderPicker=4)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>FileDialogオブジェクト</td></tr></table></td>
                     <td><pre><code class="language-vba">Application.FileDialog(msoFileDialogFolderPicker).Show</code></pre></td>
@@ -1751,91 +1765,9 @@ Set fso = CreateObject("Scripting.FileSystemObject")
 
 fso.CopyFile "C:\a.txt", "C:\b.txt"</code></pre></td>
                 </tr>
-                <tr data-tags="Excel オブジェクト操作|Range|省略可能な引数|Range" data-group="g4">
-                    <th scope="row" class="name" rowspan="9" data-merge><pre><code class="language-vba">Range</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="Excel オブジェクト操作">Excel オブジェクト操作</button><button type="button" class="tag badge text-bg-success" data-tag="Range">Range</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
-                    <td rowspan="9" data-merge>セル範囲オブジェクト</td>
-                    <td><pre><code class="language-vba">Find(variant What, [object After], [int LookIn], [int LookAt], [int SearchOrder], [int SearchDirection], [bool MatchCase], [bool MatchByte], [bool SearchFormat])</code></pre></td>
-                    <td>範囲の中からWhatを探して、見つかったセルを戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>What</code></td><td><code>variant</code></td><td>検索する値</td></tr><tr><td><code>After</code></td><td><code>object</code></td><td>このセルの次から検索を始める(1セルのRange / 省略時は範囲の左上)</td></tr><tr><td><code>LookIn</code></td><td><code>int</code></td><td>検索対象(xlFormulas=-4123 / xlValues=-4163 / xlComments=-4144)</td></tr><tr><td><code>LookAt</code></td><td><code>int</code></td><td>一致方法(xlWhole=1 完全一致 / xlPart=2 部分一致)</td></tr><tr><td><code>SearchOrder</code></td><td><code>int</code></td><td>検索の順序(xlByRows=1 行方向 / xlByColumns=2 列方向)</td></tr><tr><td><code>SearchDirection</code></td><td><code>int</code></td><td>検索の向き(xlNext=1 / xlPrevious=2)</td></tr><tr><td><code>MatchCase</code></td><td><code>bool</code></td><td>大文字小文字を区別するか(省略時はFalse)</td></tr><tr><td><code>MatchByte</code></td><td><code>bool</code></td><td>全角半角を区別するか(2バイト言語のみ有効)</td></tr><tr><td><code>SearchFormat</code></td><td><code>bool</code></td><td>書式で検索するか</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>最初に見つかったセル(Range / なければNothing)</td></tr></table></td>
-                    <td><pre><code class="language-vba">Dim c As Range
-
-Set c = Range("A:A").Find("abc", LookIn:=xlValues, LookAt:=xlWhole)</code></pre></td>
-                </tr>
-                <tr data-tags="Excel オブジェクト操作|Range|省略可能な引数|Range" data-group="g4">
-                    <td><pre><code class="language-vba">Replace(string What, string Replacement, [int LookAt], [int SearchOrder], [bool MatchCase], [bool MatchByte], [bool SearchFormat], [bool ReplaceFormat])</code></pre></td>
-                    <td>範囲の中のWhatをReplacementに置換する<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>What</code></td><td><code>string</code></td><td>置換される文字列</td></tr><tr><td><code>Replacement</code></td><td><code>string</code></td><td>置換後の文字列</td></tr><tr><td><code>LookAt</code></td><td><code>int</code></td><td>一致方法(xlWhole=1 / xlPart=2)</td></tr><tr><td><code>SearchOrder</code></td><td><code>int</code></td><td>検索の順序(xlByRows=1 / xlByColumns=2)</td></tr><tr><td><code>MatchCase</code></td><td><code>bool</code></td><td>大文字小文字を区別するか</td></tr><tr><td><code>MatchByte</code></td><td><code>bool</code></td><td>全角半角を区別するか(2バイト言語のみ有効)</td></tr><tr><td><code>SearchFormat</code></td><td><code>bool</code></td><td>置換元を書式で検索するか</td></tr><tr><td><code>ReplaceFormat</code></td><td><code>bool</code></td><td>置換後に書式も置き換えるか</td></tr><tr><td><code>戻り値</code></td><td><code>bool</code></td><td>置換対象があればTrue</td></tr></table></td>
-                    <td><pre><code class="language-vba">Range("A:A").Replace "旧", "新", xlPart</code></pre></td>
-                </tr>
-                <tr data-tags="Excel オブジェクト操作|Range|省略可能な引数|Range" data-group="g4">
-                    <td><pre><code class="language-vba">Copy([object Destination])</code></pre></td>
-                    <td>範囲をコピーしてDestinationへ貼り付ける<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Destination</code></td><td><code>object</code></td><td>貼り付け先のRange(省略時はクリップボードへコピー)</td></tr></table></td>
-                    <td><pre><code class="language-vba">Range("A1").Copy Range("B1")</code></pre></td>
-                </tr>
-                <tr data-tags="Excel オブジェクト操作|Range|Range" data-group="g4">
-                    <td><pre><code class="language-vba">ClearContents()</code></pre></td>
-                    <td>範囲の値と数式を消去する(書式は残る)</td>
-                    <td><pre><code class="language-vba">Range("A1:B10").ClearContents</code></pre></td>
-                </tr>
-                <tr data-tags="Excel オブジェクト操作|Range|Range" data-group="g4">
-                    <td><pre><code class="language-vba">End(int Direction)</code></pre></td>
-                    <td>範囲の先頭セルからDirection方向のデータの端へ移動して、そのセルを戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Direction</code></td><td><code>int</code></td><td>移動する方向(xlUp=-4162 / xlDown=-4121 / xlToLeft=-4159 / xlToRight=-4161)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>移動先の端のセル(Range)</td></tr></table></td>
-                    <td><pre><code class="language-vba">Dim r As Long
-
-r = Cells(Rows.Count, 1).End(xlUp).Row</code></pre></td>
-                </tr>
-                <tr data-tags="Excel オブジェクト操作|Range|省略可能な引数|Range" data-group="g4">
-                    <td><pre><code class="language-vba">Sort([object Key1], [int Order1], [object Key2], [variant Type], [int Order2], [object Key3], [int Order3], [int Header], [int OrderCustom], [bool MatchCase], [int Orientation], [int SortMethod], [int DataOption1], [int DataOption2], [int DataOption3])</code></pre></td>
-                    <td>範囲をKey1などを基準に並べ替える<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Key1</code></td><td><code>object</code></td><td>最初の並べ替えキー(Range)</td></tr><tr><td><code>Order1</code></td><td><code>int</code></td><td>Key1の順序(xlAscending=1 / xlDescending=2)</td></tr><tr><td><code>Key2</code></td><td><code>object</code></td><td>2番目の並べ替えキー(Range)</td></tr><tr><td><code>Type</code></td><td><code>variant</code></td><td>並べ替える対象(ピボットテーブルのみ)</td></tr><tr><td><code>Order2</code></td><td><code>int</code></td><td>Key2の順序(xlAscending=1 / xlDescending=2)</td></tr><tr><td><code>Key3</code></td><td><code>object</code></td><td>3番目の並べ替えキー(Range)</td></tr><tr><td><code>Order3</code></td><td><code>int</code></td><td>Key3の順序(xlAscending=1 / xlDescending=2)</td></tr><tr><td><code>Header</code></td><td><code>int</code></td><td>見出し行の扱い(xlGuess=0 / xlYes=1 / xlNo=2)</td></tr><tr><td><code>OrderCustom</code></td><td><code>int</code></td><td>ユーザー設定の並べ替え順序の番号</td></tr><tr><td><code>MatchCase</code></td><td><code>bool</code></td><td>大文字小文字を区別するか</td></tr><tr><td><code>Orientation</code></td><td><code>int</code></td><td>並べ替えの向き(xlTopToBottom=1 行単位 / xlLeftToRight=2 列単位)</td></tr><tr><td><code>SortMethod</code></td><td><code>int</code></td><td>日本語の並べ替え方法(xlPinYin=1 / xlStroke=2)</td></tr><tr><td><code>DataOption1</code></td><td><code>int</code></td><td>Key1のデータの扱い(xlSortNormal=0 / xlSortTextAsNumbers=1)</td></tr><tr><td><code>DataOption2</code></td><td><code>int</code></td><td>Key2のデータの扱い</td></tr><tr><td><code>DataOption3</code></td><td><code>int</code></td><td>Key3のデータの扱い</td></tr></table></td>
-                    <td><pre><code class="language-vba">Range("A1:B10").Sort Key1:=Range("A1"), Order1:=xlAscending, Header:=xlYes</code></pre></td>
-                </tr>
-                <tr data-tags="Excel オブジェクト操作|Range|省略可能な引数|Range" data-group="g4">
-                    <td><pre><code class="language-vba">AutoFilter([int Field], [variant Criteria1], [int Operator], [variant Criteria2], [int SubField], [bool VisibleDropDown])</code></pre></td>
-                    <td>範囲のField列をCriteria1の条件で絞り込む<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Field</code></td><td><code>int</code></td><td>フィルタをかける列の番号(範囲内の左から数える)</td></tr><tr><td><code>Criteria1</code></td><td><code>variant</code></td><td>抽出条件(文字列、例: =x / >10)</td></tr><tr><td><code>Operator</code></td><td><code>int</code></td><td>Criteria1とCriteria2の結合(xlAnd=1 / xlOr=2 / xlTop10Items=3 / xlBottom10Items=4 など)</td></tr><tr><td><code>Criteria2</code></td><td><code>variant</code></td><td>2つ目の抽出条件(Operatorと併用)</td></tr><tr><td><code>SubField</code></td><td><code>int</code></td><td>フィルタをかけるデータ型の項目(複合データ型のみ)</td></tr><tr><td><code>VisibleDropDown</code></td><td><code>bool</code></td><td>ドロップダウン矢印を表示するか(省略時はTrue)</td></tr></table></td>
-                    <td><pre><code class="language-vba">Range("A1:B10").AutoFilter Field:=1, Criteria1:="x"</code></pre></td>
-                </tr>
-                <tr data-tags="Excel オブジェクト操作|Range|省略可能な引数|Range" data-group="g4">
-                    <td><pre><code class="language-vba">RemoveDuplicates([variant Columns], [int Header])</code></pre></td>
-                    <td>範囲のColumns列が重複する行を削除する<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Columns</code></td><td><code>variant</code></td><td>重複を判定する列の番号(配列で複数指定可 / 省略時はすべての列)</td></tr><tr><td><code>Header</code></td><td><code>int</code></td><td>見出し行の扱い(xlGuess=0 / xlYes=1 / xlNo=2)</td></tr></table></td>
-                    <td><pre><code class="language-vba">Range("A1:B10").RemoveDuplicates Columns:=1, Header:=xlYes</code></pre></td>
-                </tr>
-                <tr data-tags="Excel オブジェクト操作|Range|プロパティ|Range" data-group="g4">
-                    <td><pre><code class="language-vba">NumberFormat = string</code></pre></td>
-                    <td>セルの表示形式(書式文字列)を設定する(プロパティ)</td>
-                    <td><pre><code class="language-vba">Range("A1").NumberFormat = "#,##0"</code></pre></td>
-                </tr>
-                <tr data-tags="Excel オブジェクト操作|Worksheets|省略可能な引数|Worksheets">
-                    <th scope="row" class="name"><pre><code class="language-vba">Worksheets</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="Excel オブジェクト操作">Excel オブジェクト操作</button><button type="button" class="tag badge text-bg-success" data-tag="Worksheets">Worksheets</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
-                    <td>ワークシートコレクション</td>
-                    <td><pre><code class="language-vba">Add([object Before], [object After], [int Count], [int Type])</code></pre></td>
-                    <td>指定位置に新しいシートを追加して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Before</code></td><td><code>object</code></td><td>このシートの前に追加する(Worksheet)</td></tr><tr><td><code>After</code></td><td><code>object</code></td><td>このシートの後ろに追加する(Worksheet)</td></tr><tr><td><code>Count</code></td><td><code>int</code></td><td>追加する枚数(省略時は1)</td></tr><tr><td><code>Type</code></td><td><code>int</code></td><td>シートの種類(xlWorksheet=-4167(デフォルト 省略時) / xlChart=-4109 など)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>追加したWorksheet</td></tr></table></td>
-                    <td><pre><code class="language-vba">Worksheets.Add After:=Worksheets(1)</code></pre></td>
-                </tr>
-                <tr data-tags="Excel オブジェクト操作|Workbooks|ファイル・フォルダ|省略可能な引数|Workbooks">
-                    <th scope="row" class="name"><pre><code class="language-vba">Workbooks</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="Excel オブジェクト操作">Excel オブジェクト操作</button><button type="button" class="tag badge text-bg-success" data-tag="Workbooks">Workbooks</button><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・フォルダ">ファイル・フォルダ</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
-                    <td>ブックコレクション</td>
-                    <td><pre><code class="language-vba">Open(string FileName, [int UpdateLinks], [bool ReadOnly], [int Format], [string Password], [string WriteResPassword], [bool IgnoreReadOnlyRecommended], [int Origin], [string Delimiter], [bool Editable], [bool Notify], [int Converter], [bool AddToMru], [bool Local], [int CorruptLoad])</code></pre></td>
-                    <td>ファイルFileNameをブックとして開いて戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>FileName</code></td><td><code>string</code></td><td>開くファイルのパス</td></tr><tr><td><code>UpdateLinks</code></td><td><code>int</code></td><td>外部参照の更新方法(0=更新しない / 3=更新する)</td></tr><tr><td><code>ReadOnly</code></td><td><code>bool</code></td><td>読み取り専用で開くか</td></tr><tr><td><code>Format</code></td><td><code>int</code></td><td>テキストファイルの区切り文字(1=タブ / 2=カンマ / 3=スペース / 4=セミコロン / 5=なし / 6=指定)</td></tr><tr><td><code>Password</code></td><td><code>string</code></td><td>ブックを開くパスワード</td></tr><tr><td><code>WriteResPassword</code></td><td><code>string</code></td><td>書き込み保護のパスワード</td></tr><tr><td><code>IgnoreReadOnlyRecommended</code></td><td><code>bool</code></td><td>読み取り専用推奨のメッセージを無視するか</td></tr><tr><td><code>Origin</code></td><td><code>int</code></td><td>テキストファイルの文字コード・OS(xlWindows=2 など)</td></tr><tr><td><code>Delimiter</code></td><td><code>string</code></td><td>Formatが6のときの区切り文字</td></tr><tr><td><code>Editable</code></td><td><code>bool</code></td><td>Excel 4.0アドインを編集可能にするか(旧形式)</td></tr><tr><td><code>Notify</code></td><td><code>bool</code></td><td>読み取り専用で開いたとき通知を受けるか</td></tr><tr><td><code>Converter</code></td><td><code>int</code></td><td>最初に試すファイルコンバーターの番号</td></tr><tr><td><code>AddToMru</code></td><td><code>bool</code></td><td>最近使ったファイルに追加するか</td></tr><tr><td><code>Local</code></td><td><code>bool</code></td><td>Excelの言語設定でファイルを開くか</td></tr><tr><td><code>CorruptLoad</code></td><td><code>int</code></td><td>破損ファイルの開き方(xlNormalLoad=0 / xlRepairFile=1 / xlExtractData=2)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>開いたWorkbook</td></tr></table></td>
-                    <td><pre><code class="language-vba">Dim wb As Workbook
-
-Set wb = Workbooks.Open("C:\a.xlsx", ReadOnly:=True)</code></pre></td>
-                </tr>
-                <tr data-tags="Excel オブジェクト操作|Workbook|ファイル・フォルダ|省略可能な引数|Workbook" data-group="g5">
-                    <th scope="row" class="name" rowspan="2" data-merge><pre><code class="language-vba">Workbook</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="Excel オブジェクト操作">Excel オブジェクト操作</button><button type="button" class="tag badge text-bg-success" data-tag="Workbook">Workbook</button><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・フォルダ">ファイル・フォルダ</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
-                    <td rowspan="2" data-merge>ブックオブジェクト</td>
-                    <td><pre><code class="language-vba">SaveAs([string Filename], [int FileFormat], [string Password], [string WriteResPassword], [bool ReadOnlyRecommended], [bool CreateBackup], [int AccessMode], [int ConflictResolution], [bool AddToMru], [int TextCodepage], [int TextVisualLayout], [bool Local])</code></pre></td>
-                    <td>ブックをFilenameで名前を付けて保存する<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Filename</code></td><td><code>string</code></td><td>保存するファイルのパス</td></tr><tr><td><code>FileFormat</code></td><td><code>int</code></td><td>ファイル形式(xlOpenXMLWorkbook=51 / xlOpenXMLWorkbookMacroEnabled=52 / xlCSV=6 など)</td></tr><tr><td><code>Password</code></td><td><code>string</code></td><td>ブックを開くパスワード</td></tr><tr><td><code>WriteResPassword</code></td><td><code>string</code></td><td>書き込み保護のパスワード</td></tr><tr><td><code>ReadOnlyRecommended</code></td><td><code>bool</code></td><td>読み取り専用を推奨するか</td></tr><tr><td><code>CreateBackup</code></td><td><code>bool</code></td><td>バックアップファイルを作るか</td></tr><tr><td><code>AccessMode</code></td><td><code>int</code></td><td>共有モード(xlNoChange=1 / xlShared=2 / xlExclusive=3)</td></tr><tr><td><code>ConflictResolution</code></td><td><code>int</code></td><td>変更の競合の解決方法(xlUserResolution=1 / xlLocalSessionChanges=2 / xlOtherSessionChanges=3)</td></tr><tr><td><code>AddToMru</code></td><td><code>bool</code></td><td>最近使ったファイルに追加するか</td></tr><tr><td><code>TextCodepage</code></td><td><code>int</code></td><td>テキスト形式で保存するときのコードページ(内部用)</td></tr><tr><td><code>TextVisualLayout</code></td><td><code>int</code></td><td>テキスト形式で保存するときのレイアウト(内部用)</td></tr><tr><td><code>Local</code></td><td><code>bool</code></td><td>Excelの言語設定で保存するか</td></tr></table></td>
-                    <td><pre><code class="language-vba">ThisWorkbook.SaveAs "C:\b.xlsx", xlOpenXMLWorkbook</code></pre></td>
-                </tr>
-                <tr data-tags="Excel オブジェクト操作|Workbook|省略可能な引数|Workbook" data-group="g5">
-                    <td><pre><code class="language-vba">Close([bool SaveChanges], [string Filename], [bool RouteWorkbook])</code></pre></td>
-                    <td>ブックを閉じる(SaveChangesで保存の有無を指定)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>SaveChanges</code></td><td><code>bool</code></td><td>Trueで保存して閉じる / Falseで保存せず閉じる(省略時は確認ダイアログ)</td></tr><tr><td><code>Filename</code></td><td><code>string</code></td><td>保存するときのファイルパス</td></tr><tr><td><code>RouteWorkbook</code></td><td><code>bool</code></td><td>回覧先へ送るか(回覧設定時のみ)</td></tr></table></td>
-                    <td><pre><code class="language-vba">Dim wb As Workbook
-Set wb = Workbooks.Open("C:\a.xlsx")
-
-wb.Close SaveChanges:=False</code></pre></td>
-                </tr>
-                <tr data-tags="Excel オブジェクト操作|Application|可変長引数|Application" data-group="g6">
-                    <th scope="row" class="name" rowspan="3" data-merge><pre><code class="language-vba">Application</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="Excel オブジェクト操作">Excel オブジェクト操作</button><button type="button" class="tag badge text-bg-success" data-tag="Application">Application</button><button type="button" class="tag badge text-bg-secondary" data-tag="可変長引数">可変長引数</button></div></th>
-                    <td rowspan="3" data-merge>Excelアプリケーション</td>
+                <tr data-tags="Excel オブジェクト操作|Application|可変長引数|Application" data-group="g4">
+                    <th scope="row" class="name" rowspan="14" data-merge><pre><code class="language-vba">Application</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="Excel オブジェクト操作">Excel オブジェクト操作</button><button type="button" class="tag badge text-bg-secondary" data-tag="Application">Application</button><button type="button" class="tag badge text-bg-secondary" data-tag="可変長引数">可変長引数</button></div></th>
+                    <td rowspan="14" data-merge>Excelアプリケーション</td>
                     <td><pre><code class="language-vba">Run(string Macro, variant Arg, ...)</code></pre></td>
                     <td>マクロMacroに引数Argを渡して実行する<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Macro</code></td><td><code>string</code></td><td>実行するマクロ名(Module1.Macro1 や 'Book.xlsm'!Macro1 の形式も可)</td></tr><tr><td><code>Arg</code></td><td><code>variant</code></td><td>マクロに渡す引数(最大30個)</td></tr><tr><td><code>戻り値</code></td><td><code>variant</code></td><td>マクロの戻り値</td></tr></table></td>
                     <td><pre><code class="language-vba">Sub Macro1()
@@ -1846,7 +1778,7 @@ Sub Main()
     Application.Run "Macro1"
 End Sub</code></pre></td>
                 </tr>
-                <tr data-tags="Excel オブジェクト操作|Application|日付・時刻|省略可能な引数|Application" data-group="g6">
+                <tr data-tags="Excel オブジェクト操作|Application|日付・時刻|省略可能な引数|Application" data-group="g4">
                     <td><pre><code class="language-vba">OnTime(date EarliestTime, string Procedure, [date LatestTime], [bool Schedule])</code></pre></td>
                     <td>時刻EarliestTimeにマクロProcedureを実行するよう予約する<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>EarliestTime</code></td><td><code>date</code></td><td>マクロを実行する時刻</td></tr><tr><td><code>Procedure</code></td><td><code>string</code></td><td>実行するマクロ名</td></tr><tr><td><code>LatestTime</code></td><td><code>date</code></td><td>実行できる最も遅い時刻(省略時は無期限)</td></tr><tr><td><code>Schedule</code></td><td><code>bool</code></td><td>Trueで予約 / Falseで予約解除(省略時はTrue)</td></tr></table></td>
                     <td><pre><code class="language-vba">Sub Macro1()
@@ -1857,13 +1789,487 @@ Sub Main()
     Application.OnTime Now + TimeValue("00:00:10"), "Macro1"
 End Sub</code></pre></td>
                 </tr>
-                <tr data-tags="Excel オブジェクト操作|Application|日付・時刻|Application" data-group="g6">
+                <tr data-tags="Excel オブジェクト操作|Application|日付・時刻|Application" data-group="g4">
                     <td><pre><code class="language-vba">Wait(date Time)</code></pre></td>
                     <td>時刻Timeになるまで処理を待機する<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Time</code></td><td><code>date</code></td><td>待機を終える時刻</td></tr><tr><td><code>戻り値</code></td><td><code>bool</code></td><td>指定時刻に達したらTrue</td></tr></table></td>
                     <td><pre><code class="language-vba">Application.Wait Now + TimeValue("00:00:03")</code></pre></td>
                 </tr>
-                <tr data-tags="Excel オブジェクト操作|WorksheetFunction|数値|可変長引数|WorksheetFunction" data-group="g7">
-                    <th scope="row" class="name" rowspan="9" data-merge><pre><code class="language-vba">WorksheetFunction</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="Excel オブジェクト操作">Excel オブジェクト操作</button><button type="button" class="tag badge text-bg-success" data-tag="WorksheetFunction">WorksheetFunction</button><button type="button" class="tag badge text-bg-secondary" data-tag="数値">数値</button><button type="button" class="tag badge text-bg-secondary" data-tag="可変長引数">可変長引数</button></div></th>
+                <tr data-tags="Excel オブジェクト操作|Application|プロパティ|Application" data-group="g4">
+                    <td><pre><code class="language-vba">ThisWorkbook</code></pre></td>
+                    <td>マクロが書かれているブックを戻り値とする(読み取り専用のプロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>マクロを実行しているブック(Workbook)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim wb As Workbook
+
+Set wb = ThisWorkbook</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Application|プロパティ|Application" data-group="g4">
+                    <td><pre><code class="language-vba">ActiveWorkbook</code></pre></td>
+                    <td>いまアクティブなブックを戻り値とする(読み取り専用のプロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>アクティブなブック(Workbook)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim wb As Workbook
+
+Set wb = ActiveWorkbook</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Application|プロパティ|Application" data-group="g4">
+                    <td><pre><code class="language-vba">ActiveSheet</code></pre></td>
+                    <td>いまアクティブなシートを戻り値とする(読み取り専用のプロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>アクティブなシート(通常はWorksheet)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = ActiveSheet.Name</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Application|プロパティ|Application" data-group="g4">
+                    <td><pre><code class="language-vba">ActiveCell</code></pre></td>
+                    <td>いまアクティブなセルを戻り値とする(読み取り専用のプロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>アクティブなセル(Range)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim v As Variant
+
+v = ActiveCell.Value</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Application|プロパティ|Application" data-group="g4">
+                    <td><pre><code class="language-vba">Selection</code></pre></td>
+                    <td>いま選択されているオブジェクトを戻り値とする(読み取り専用のプロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>選択中のオブジェクト(セルを選択中ならRange)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = Selection.Address</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Application|プロパティ|Application" data-group="g4">
+                    <td><pre><code class="language-vba">ScreenUpdating</code></pre></td>
+                    <td>画面の描画を行うか取得・設定する(プロパティ / Falseにすると処理が速くなる)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>bool</code></td><td>描画するならTrue</td></tr></table></td>
+                    <td><pre><code class="language-vba">Application.ScreenUpdating = False  ' 描画を止める
+Range("A1").Value = 1
+Application.ScreenUpdating = True  ' 必ず元に戻す</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Application|プロパティ|Application" data-group="g4">
+                    <td><pre><code class="language-vba">DisplayAlerts</code></pre></td>
+                    <td>確認のメッセージを表示するか取得・設定する(プロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>bool</code></td><td>表示するならTrue(Falseにすると、確認なしで既定の動作になる)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Application.DisplayAlerts = False
+Worksheets("Sheet1").Delete
+Application.DisplayAlerts = True  ' 必ず元に戻す</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Application|プロパティ|Application" data-group="g4">
+                    <td><pre><code class="language-vba">EnableEvents</code></pre></td>
+                    <td>イベントを発生させるか取得・設定する(プロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>bool</code></td><td>発生させるならTrue(Falseにすると、Changeなどのイベントが動かない)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Application.EnableEvents = False
+Range("A1").Value = 1  ' Worksheet_Change などのイベントは動かない
+Application.EnableEvents = True  ' 必ず元に戻す</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Application|プロパティ|Application" data-group="g4">
+                    <td><pre><code class="language-vba">Calculation</code></pre></td>
+                    <td>計算方法を取得・設定する(プロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>計算方法(xlCalculationAutomatic=-4105 / xlCalculationManual=-4135 / xlCalculationSemiautomatic=2)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Application.Calculation = xlCalculationManual  ' 自動計算を止める
+Range("A1").Value = 1
+Application.Calculation = xlCalculationAutomatic  ' 必ず元に戻す</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Application|プロパティ|Application" data-group="g4">
+                    <td><pre><code class="language-vba">StatusBar</code></pre></td>
+                    <td>ステータスバーの文字列を取得・設定する(プロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>variant</code></td><td>表示する文字列(Falseを代入すると、元の表示に戻る)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Application.StatusBar = "処理中..."
+Application.StatusBar = False  ' 元に戻す</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Application|Application" data-group="g4">
+                    <td><pre><code class="language-vba">Quit()</code></pre></td>
+                    <td>Excelを終了する(未保存のブックがあると確認のダイアログが出る)</td>
+                    <td><pre><code class="language-vba">Application.Quit</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|ファイル・フォルダ|省略可能な引数|Workbooks" data-group="g5">
+                    <th scope="row" class="name" rowspan="2" data-merge><pre><code class="language-vba">Workbooks</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="Excel オブジェクト操作">Excel オブジェクト操作</button><button type="button" class="tag badge text-bg-secondary" data-tag="Workbooks">Workbooks</button><button type="button" class="tag badge text-bg-secondary" data-tag="ファイル・フォルダ">ファイル・フォルダ</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
+                    <td rowspan="2" data-merge>ブックコレクション</td>
+                    <td><pre><code class="language-vba">Open(string FileName, [int UpdateLinks], [bool ReadOnly], [int Format], [string Password], [string WriteResPassword], [bool IgnoreReadOnlyRecommended], [int Origin], [string Delimiter], [bool Editable], [bool Notify], [int Converter], [bool AddToMru], [bool Local], [int CorruptLoad])</code></pre></td>
+                    <td>ファイルFileNameをブックとして開いて戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>FileName</code></td><td><code>string</code></td><td>開くファイルのパス</td></tr><tr><td><code>UpdateLinks</code></td><td><code>int</code></td><td>外部参照の更新方法(0=更新しない / 3=更新する)</td></tr><tr><td><code>ReadOnly</code></td><td><code>bool</code></td><td>読み取り専用で開くか</td></tr><tr><td><code>Format</code></td><td><code>int</code></td><td>テキストファイルの区切り文字(1=タブ / 2=カンマ / 3=スペース / 4=セミコロン / 5=なし / 6=指定)</td></tr><tr><td><code>Password</code></td><td><code>string</code></td><td>ブックを開くパスワード</td></tr><tr><td><code>WriteResPassword</code></td><td><code>string</code></td><td>書き込み保護のパスワード</td></tr><tr><td><code>IgnoreReadOnlyRecommended</code></td><td><code>bool</code></td><td>読み取り専用推奨のメッセージを無視するか</td></tr><tr><td><code>Origin</code></td><td><code>int</code></td><td>テキストファイルの文字コード・OS(xlWindows=2 など)</td></tr><tr><td><code>Delimiter</code></td><td><code>string</code></td><td>Formatが6のときの区切り文字</td></tr><tr><td><code>Editable</code></td><td><code>bool</code></td><td>Excel 4.0アドインを編集可能にするか(旧形式)</td></tr><tr><td><code>Notify</code></td><td><code>bool</code></td><td>読み取り専用で開いたとき通知を受けるか</td></tr><tr><td><code>Converter</code></td><td><code>int</code></td><td>最初に試すファイルコンバーターの番号</td></tr><tr><td><code>AddToMru</code></td><td><code>bool</code></td><td>最近使ったファイルに追加するか</td></tr><tr><td><code>Local</code></td><td><code>bool</code></td><td>Excelの言語設定でファイルを開くか</td></tr><tr><td><code>CorruptLoad</code></td><td><code>int</code></td><td>破損ファイルの開き方(xlNormalLoad=0 / xlRepairFile=1 / xlExtractData=2)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>開いたWorkbook</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim wb As Workbook
+
+Set wb = Workbooks.Open("C:\a.xlsx", ReadOnly:=True)</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Workbooks" data-group="g5">
+                    <td><pre><code class="language-vba">Add()</code></pre></td>
+                    <td>新しいブックを作って戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>作成したWorkbook</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim wb As Workbook
+
+Set wb = Workbooks.Add</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|プロパティ|Workbooks" data-group="g6">
+                    <th scope="row" class="name" rowspan="7" data-merge><pre><code class="language-vba">Workbooks(string bookName)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="Excel オブジェクト操作">Excel オブジェクト操作</button><button type="button" class="tag badge text-bg-secondary" data-tag="Workbooks">Workbooks</button><button type="button" class="tag badge text-bg-secondary" data-tag="Worksheets">Worksheets</button><button type="button" class="tag badge text-bg-secondary" data-tag="プロパティ">プロパティ</button></div></th>
+                    <td rowspan="7" data-merge>ブックオブジェクト(開いているブックを、ファイル名で指定する)<br>このマクロが入っているブックは ThisWorkbook、アクティブなブックは ActiveWorkbook でも取得できる<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>bookName</code></td><td><code>string</code></td><td>Excelファイル名(例: "a.xlsx" で、拡張子も付ける / 開いているブックだけ指定できる)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>指定したブック(Workbook)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Worksheets(string sheetName)</code></pre></td>
+                    <td>ブック内のワークシートを、シート名で指定して戻り値とする(プロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>sheetName</code></td><td><code>string</code></td><td>ワークシート名(例: "Sheet1")</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>指定したワークシート(Worksheet)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim bookName As String
+Dim sheetName As String
+Dim cell As String
+Dim v As Variant
+bookName = ThisWorkbook.Name  ' ブックのファイル名(ここではこのマクロが入っているブック)
+sheetName = "Sheet1"  ' ワークシート名
+cell = "A1"  ' セルのアドレス
+
+' ブック → ワークシート → セル範囲 → 値 の順にたどる
+v = Workbooks(bookName).Worksheets(sheetName).Range(cell).Value</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|ファイル・フォルダ|省略可能な引数|Workbooks" data-group="g6">
+                    <td><pre><code class="language-vba">SaveAs([string Filename], [int FileFormat], [string Password], [string WriteResPassword], [bool ReadOnlyRecommended], [bool CreateBackup], [int AccessMode], [int ConflictResolution], [bool AddToMru], [int TextCodepage], [int TextVisualLayout], [bool Local])</code></pre></td>
+                    <td>ブックをFilenameで名前を付けて保存する<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Filename</code></td><td><code>string</code></td><td>保存するファイルのパス</td></tr><tr><td><code>FileFormat</code></td><td><code>int</code></td><td>ファイル形式(xlOpenXMLWorkbook=51 / xlOpenXMLWorkbookMacroEnabled=52 / xlCSV=6 など)</td></tr><tr><td><code>Password</code></td><td><code>string</code></td><td>ブックを開くパスワード</td></tr><tr><td><code>WriteResPassword</code></td><td><code>string</code></td><td>書き込み保護のパスワード</td></tr><tr><td><code>ReadOnlyRecommended</code></td><td><code>bool</code></td><td>読み取り専用を推奨するか</td></tr><tr><td><code>CreateBackup</code></td><td><code>bool</code></td><td>バックアップファイルを作るか</td></tr><tr><td><code>AccessMode</code></td><td><code>int</code></td><td>共有モード(xlNoChange=1 / xlShared=2 / xlExclusive=3)</td></tr><tr><td><code>ConflictResolution</code></td><td><code>int</code></td><td>変更の競合の解決方法(xlUserResolution=1 / xlLocalSessionChanges=2 / xlOtherSessionChanges=3)</td></tr><tr><td><code>AddToMru</code></td><td><code>bool</code></td><td>最近使ったファイルに追加するか</td></tr><tr><td><code>TextCodepage</code></td><td><code>int</code></td><td>テキスト形式で保存するときのコードページ(内部用)</td></tr><tr><td><code>TextVisualLayout</code></td><td><code>int</code></td><td>テキスト形式で保存するときのレイアウト(内部用)</td></tr><tr><td><code>Local</code></td><td><code>bool</code></td><td>Excelの言語設定で保存するか</td></tr></table></td>
+                    <td><pre><code class="language-vba">ThisWorkbook.SaveAs "C:\b.xlsx", xlOpenXMLWorkbook</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|省略可能な引数|Workbooks" data-group="g6">
+                    <td><pre><code class="language-vba">Close([bool SaveChanges], [string Filename], [bool RouteWorkbook])</code></pre></td>
+                    <td>ブックを閉じる(SaveChangesで保存の有無を指定)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>SaveChanges</code></td><td><code>bool</code></td><td>Trueで保存して閉じる / Falseで保存せず閉じる(省略時は確認ダイアログ)</td></tr><tr><td><code>Filename</code></td><td><code>string</code></td><td>保存するときのファイルパス</td></tr><tr><td><code>RouteWorkbook</code></td><td><code>bool</code></td><td>回覧先へ送るか(回覧設定時のみ)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim wb As Workbook
+Set wb = Workbooks.Open("C:\a.xlsx")
+
+wb.Close SaveChanges:=False</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Workbooks" data-group="g6">
+                    <td><pre><code class="language-vba">Save()</code></pre></td>
+                    <td>ブックを上書き保存する</td>
+                    <td><pre><code class="language-vba">ThisWorkbook.Save</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|プロパティ|Workbooks" data-group="g6">
+                    <td><pre><code class="language-vba">Name</code></pre></td>
+                    <td>ブックのファイル名を取得する(読み取り専用のプロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>ファイル名(例: a.xlsx)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = ThisWorkbook.Name</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|プロパティ|Workbooks" data-group="g6">
+                    <td><pre><code class="language-vba">Path</code></pre></td>
+                    <td>ブックのあるフォルダのパスを取得する(読み取り専用のプロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>フォルダのパス(末尾に \ は付かない / 未保存のブックは空文字列)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim p As String
+
+p = ThisWorkbook.Path  ' このマクロが入っているブックのフォルダ</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|プロパティ|Workbooks" data-group="g6">
+                    <td><pre><code class="language-vba">FullName</code></pre></td>
+                    <td>ブックのフルパスを取得する(読み取り専用のプロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>フォルダのパスを含むファイル名(例: C:\work\a.xlsx)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = ThisWorkbook.FullName</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|省略可能な引数|Worksheets" data-group="g7">
+                    <th scope="row" class="name" rowspan="3" data-merge><pre><code class="language-vba">Worksheets</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="Excel オブジェクト操作">Excel オブジェクト操作</button><button type="button" class="tag badge text-bg-secondary" data-tag="Workbooks">Workbooks</button><button type="button" class="tag badge text-bg-secondary" data-tag="Worksheets">Worksheets</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
+                    <td rowspan="3" data-merge>ワークシートコレクション</td>
+                    <td><pre><code class="language-vba">Add([object Before], [object After], [int Count], [int Type])</code></pre></td>
+                    <td>指定位置に新しいシートを追加して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Before</code></td><td><code>object</code></td><td>このシートの前に追加する(Worksheet)</td></tr><tr><td><code>After</code></td><td><code>object</code></td><td>このシートの後ろに追加する(Worksheet)</td></tr><tr><td><code>Count</code></td><td><code>int</code></td><td>追加する枚数(省略時は1)</td></tr><tr><td><code>Type</code></td><td><code>int</code></td><td>シートの種類(xlWorksheet=-4167(デフォルト 省略時) / xlChart=-4109 など)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>追加したWorksheet</td></tr></table></td>
+                    <td><pre><code class="language-vba">Worksheets.Add After:=Worksheets(1)</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|プロパティ|Worksheets" data-group="g7">
+                    <td><pre><code class="language-vba">Item(variant Index)</code></pre></td>
+                    <td>シート名または番号でワークシートを戻り値とする(Itemは省略できる: Worksheets(1) / グラフシートも含めるときはSheets)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Index</code></td><td><code>variant</code></td><td>シート名(文字列)またはシートの番号(1始まり)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>ワークシート(Worksheet)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ws As Worksheet
+
+Set ws = Worksheets("Sheet1")</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|プロパティ|Worksheets" data-group="g7">
+                    <td><pre><code class="language-vba">Count</code></pre></td>
+                    <td>ブック内のワークシートの数を取得する(読み取り専用のプロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>ワークシートの数</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim n As Long
+
+n = Worksheets.Count</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|省略可能な引数|プロパティ|Worksheets" data-group="g8">
+                    <th scope="row" class="name" rowspan="7" data-merge><pre><code class="language-vba">Worksheets(string sheetName)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="Excel オブジェクト操作">Excel オブジェクト操作</button><button type="button" class="tag badge text-bg-secondary" data-tag="Workbooks">Workbooks</button><button type="button" class="tag badge text-bg-secondary" data-tag="Worksheets">Worksheets</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button><button type="button" class="tag badge text-bg-secondary" data-tag="プロパティ">プロパティ</button></div></th>
+                    <td rowspan="7" data-merge>ワークシートオブジェクト(ブック内のワークシートを、シート名で指定する)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>sheetName</code></td><td><code>string</code></td><td>ワークシート名(例: "Sheet1")</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>指定したワークシート(Worksheet)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Range(variant Cell1, [variant Cell2])</code></pre></td>
+                    <td>シート上のセル範囲を戻り値とする(プロパティ / シートを省略した Range(&quot;A1&quot;) は、アクティブなシートが対象)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Cell1</code></td><td><code>variant</code></td><td>アドレスを表す文字列(例: "A1" / "A1:C5")、またはRange</td></tr><tr><td><code>Cell2</code></td><td><code>variant</code></td><td>範囲の右下のセル(Cell1の左上のセルと組み合わせて範囲にする)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>セル範囲(Range)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim sheetName As String
+Dim cell As String
+Dim ws As Worksheet
+sheetName = "Sheet1"  ' ワークシート名
+cell = "A1"  ' セルのアドレス
+
+Worksheets(sheetName).Range(cell).Value = 1  ' ワークシート → セル範囲 の順にたどる
+Set ws = Worksheets(sheetName)
+ws.Range(ws.Cells(1, 1), ws.Cells(3, 3)).ClearContents  ' A1:C3 の値を消す</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|省略可能な引数|プロパティ|Worksheets" data-group="g8">
+                    <td><pre><code class="language-vba">Cells([int RowIndex], [int ColumnIndex])</code></pre></td>
+                    <td>シート上の指定した行・列のセルを戻り値とする(プロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>RowIndex</code></td><td><code>int</code></td><td>行番号(1始まり)</td></tr><tr><td><code>ColumnIndex</code></td><td><code>int</code></td><td>列番号(1始まり)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>指定したセル(Range)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ws As Worksheet
+Dim v As Variant
+Set ws = ThisWorkbook.Worksheets(1)
+
+v = ws.Cells(2, 3).Value  ' C2 の値</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|プロパティ|Worksheets" data-group="g8">
+                    <td><pre><code class="language-vba">Name</code></pre></td>
+                    <td>シート名を取得・設定する(プロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>シート名</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ws As Worksheet
+Dim s As String
+Set ws = ThisWorkbook.Worksheets(1)
+
+s = ws.Name  ' シート名を取り出す
+ws.Name = "集計"  ' シート名を変更する</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|プロパティ|Worksheets" data-group="g8">
+                    <td><pre><code class="language-vba">UsedRange</code></pre></td>
+                    <td>データや書式が入っている範囲を戻り値とする(読み取り専用のプロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>使用している範囲(Range)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ws As Worksheet
+Dim n As Long
+Set ws = ThisWorkbook.Worksheets(1)
+
+n = ws.UsedRange.Rows.Count  ' 使用している範囲の行数</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Worksheets" data-group="g8">
+                    <td><pre><code class="language-vba">Activate()</code></pre></td>
+                    <td>シートをアクティブにする</td>
+                    <td><pre><code class="language-vba">Worksheets("Sheet1").Activate</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|省略可能な引数|Worksheets" data-group="g8">
+                    <td><pre><code class="language-vba">Copy([object Before], [object After])</code></pre></td>
+                    <td>シートをコピーして、BeforeまたはAfterの位置に置く<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Before</code></td><td><code>object</code></td><td>このシートの前にコピーする(Worksheet)</td></tr><tr><td><code>After</code></td><td><code>object</code></td><td>このシートの後ろにコピーする(Worksheet)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Worksheets("Sheet1").Copy After:=Worksheets(Worksheets.Count)  ' 末尾にコピーする</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Worksheets" data-group="g8">
+                    <td><pre><code class="language-vba">Delete()</code></pre></td>
+                    <td>シートを削除する(確認のダイアログが出るため、DisplayAlertsをFalseにして抑止する)</td>
+                    <td><pre><code class="language-vba">Application.DisplayAlerts = False
+Worksheets("Sheet1").Delete
+Application.DisplayAlerts = True</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|プロパティ|Range" data-group="g9">
+                    <th scope="row" class="name" rowspan="38" data-merge><pre><code class="language-vba">Range(string cell)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="Excel オブジェクト操作">Excel オブジェクト操作</button><button type="button" class="tag badge text-bg-secondary" data-tag="Workbooks">Workbooks</button><button type="button" class="tag badge text-bg-secondary" data-tag="Worksheets">Worksheets</button><button type="button" class="tag badge text-bg-secondary" data-tag="Range">Range</button><button type="button" class="tag badge text-bg-secondary" data-tag="プロパティ">プロパティ</button></div></th>
+                    <td rowspan="38" data-merge>セル範囲オブジェクト<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>cell</code></td><td><code>string</code></td><td>セルまたはセル範囲のアドレス(例: "A1" / "A1:C5")</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>セル範囲(Range)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Value</code></pre></td>
+                    <td>セルの値を取得・設定する(プロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>variant</code></td><td>セルの値<br>複数のセルを取得すると2次元配列(添字は1始まり)になる</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim bookName As String
+Dim sheetName As String
+Dim cell As String
+Dim v As Variant
+Dim a As Variant
+Dim i As Long
+bookName = ThisWorkbook.Name  ' ブックのファイル名(ここではこのマクロが入っているブック)
+sheetName = "Sheet1"  ' ワークシート名
+cell = "A1"  ' セルのアドレス
+
+' ブック → ワークシート → セル範囲 → 値 の順にたどる
+Workbooks(bookName).Worksheets(sheetName).Range(cell).Value = "abc"  ' 値を書き込む
+v = Workbooks(bookName).Worksheets(sheetName).Range(cell).Value  ' 値を取り出す
+
+a = Workbooks(bookName).Worksheets(sheetName).Range("A1:A3").Value  ' 複数のセルは2次元配列で返る
+For i = 1 To UBound(a, 1)
+    Debug.Print a(i, 1)  ' 1つ目の添字が行、2つ目の添字が列
+Next i</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|プロパティ|Range" data-group="g9">
+                    <td><pre><code class="language-vba">Value2</code></pre></td>
+                    <td>セルの値を取得・設定する(プロパティ / Value と違い、日付・通貨を Date・Currency 型にせず数値のまま扱う)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>variant</code></td><td>セルの値(日付はシリアル値の数値)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim v As Variant
+
+v = Range("A1").Value2  ' 日付のセルでも、日付型ではなくシリアル値の数値で返る</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|プロパティ|Range" data-group="g9">
+                    <td><pre><code class="language-vba">Text</code></pre></td>
+                    <td>セルに表示されている文字列を取得する(読み取り専用のプロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>表示形式を適用した文字列(列幅が足りないと ##### になる)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = Range("A1").Text  ' 表示されているとおりの文字列</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|プロパティ|Range" data-group="g9">
+                    <td><pre><code class="language-vba">Formula</code></pre></td>
+                    <td>セルの数式を取得・設定する(プロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>A1形式の数式(数式でないセルは、値を文字列にしたもの)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim s As String
+
+Range("B1").Formula = "=SUM(A1:A10)"  ' 数式を設定する
+s = Range("B1").Formula  ' "=SUM(A1:A10)"</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|省略可能な引数|プロパティ|Range" data-group="g9">
+                    <td><pre><code class="language-vba">Cells([int RowIndex], [int ColumnIndex])</code></pre></td>
+                    <td>範囲の中のRowIndex行目・ColumnIndex列目のセルを戻り値とする(プロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>RowIndex</code></td><td><code>int</code></td><td>行番号(範囲の先頭の行が1)</td></tr><tr><td><code>ColumnIndex</code></td><td><code>int</code></td><td>列番号(範囲の先頭の列が1)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>指定したセル(Range)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim i As Long
+
+For i = 1 To 5
+    Debug.Print Range("A1:C5").Cells(i, 2).Value  ' 範囲の2列目(B列)を上から順に出力
+Next i</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|省略可能な引数|プロパティ|Range" data-group="g9">
+                    <td><pre><code class="language-vba">Offset([int RowOffset], [int ColumnOffset])</code></pre></td>
+                    <td>範囲を行・列の方向にずらした範囲を戻り値とする(プロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>RowOffset</code></td><td><code>int</code></td><td>下方向にずらす行数(負数で上方向 / 省略時は0)</td></tr><tr><td><code>ColumnOffset</code></td><td><code>int</code></td><td>右方向にずらす列数(負数で左方向 / 省略時は0)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>ずらした範囲(Range)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Range("A1").Offset(1, 2).Value = "x"  ' A1 から下に1・右に2ずらした C2 に書き込む</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|省略可能な引数|プロパティ|Range" data-group="g9">
+                    <td><pre><code class="language-vba">Resize([int RowSize], [int ColumnSize])</code></pre></td>
+                    <td>範囲の左上を基準に、行数・列数を変えた範囲を戻り値とする(プロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>RowSize</code></td><td><code>int</code></td><td>新しい行数(省略時は変更しない)</td></tr><tr><td><code>ColumnSize</code></td><td><code>int</code></td><td>新しい列数(省略時は変更しない)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>大きさを変えた範囲(Range)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Range("A1").Resize(3, 2).Value = 0  ' A1 から3行2列の A1:B3 に 0 を入れる</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|プロパティ|Range" data-group="g9">
+                    <td><pre><code class="language-vba">Row</code></pre></td>
+                    <td>範囲の先頭の行番号を取得する(読み取り専用のプロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>先頭の行番号</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim r As Long
+
+r = Range("C5").Row  ' 5</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|プロパティ|Range" data-group="g9">
+                    <td><pre><code class="language-vba">Column</code></pre></td>
+                    <td>範囲の先頭の列番号を取得する(読み取り専用のプロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>先頭の列番号(A列=1)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim c As Long
+
+c = Range("C5").Column  ' 3</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|省略可能な引数|プロパティ|Range" data-group="g9">
+                    <td><pre><code class="language-vba">Rows([int RowIndex])</code></pre></td>
+                    <td>範囲の行を戻り値とする(プロパティ / .Count で行数)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>RowIndex</code></td><td><code>int</code></td><td>行番号(範囲の先頭の行が1 / 省略時は範囲のすべての行)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>行(Range)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim n As Long
+
+n = Range("A1:C5").Rows.Count  ' 5</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|省略可能な引数|プロパティ|Range" data-group="g9">
+                    <td><pre><code class="language-vba">Columns([int ColumnIndex])</code></pre></td>
+                    <td>範囲の列を戻り値とする(プロパティ / .Count で列数)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>ColumnIndex</code></td><td><code>int</code></td><td>列番号(範囲の先頭の列が1 / 省略時は範囲のすべての列)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>列(Range)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim n As Long
+
+n = Range("A1:C5").Columns.Count  ' 3</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|プロパティ|Range" data-group="g9">
+                    <td><pre><code class="language-vba">Count</code></pre></td>
+                    <td>範囲に含まれるセルの数を取得する(読み取り専用のプロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>セルの数</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim n As Long
+
+n = Range("A1:C5").Count  ' 15</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|省略可能な引数|プロパティ|Range" data-group="g9">
+                    <td><pre><code class="language-vba">Address([bool RowAbsolute], [bool ColumnAbsolute], [int ReferenceStyle], [bool External], [object RelativeTo])</code></pre></td>
+                    <td>範囲のアドレスを文字列にして戻り値とする(プロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>RowAbsolute</code></td><td><code>bool</code></td><td>行を絶対参照($付き)にするか(省略時はTrue)</td></tr><tr><td><code>ColumnAbsolute</code></td><td><code>bool</code></td><td>列を絶対参照($付き)にするか(省略時はTrue)</td></tr><tr><td><code>ReferenceStyle</code></td><td><code>int</code></td><td>参照形式(xlA1=1(デフォルト 省略時) / xlR1C1=-4150)</td></tr><tr><td><code>External</code></td><td><code>bool</code></td><td>ブック名・シート名を付けるか(省略時はFalse)</td></tr><tr><td><code>RelativeTo</code></td><td><code>object</code></td><td>xlR1C1で相対参照にするときの基準のセル(Range)</td></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>アドレスの文字列</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim s As String
+
+s = Range("A1:C5").Address  ' "$A$1:$C$5"
+s = Range("A1:C5").Address(False, False)  ' "A1:C5"</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|プロパティ|Range" data-group="g9">
+                    <td><pre><code class="language-vba">CurrentRegion</code></pre></td>
+                    <td>空白の行・列で囲まれた、連続したデータの範囲を戻り値とする(読み取り専用のプロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>連続したデータの範囲(Range)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim rng As Range
+
+Set rng = Range("A1").CurrentRegion  ' A1 を含む表全体</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|プロパティ|Range" data-group="g9">
+                    <td><pre><code class="language-vba">EntireRow</code></pre></td>
+                    <td>範囲を含む行全体を戻り値とする(読み取り専用のプロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>行全体(Range)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Range("C5").EntireRow.Delete  ' 5行目を行ごと削除する</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|プロパティ|Range" data-group="g9">
+                    <td><pre><code class="language-vba">EntireColumn</code></pre></td>
+                    <td>範囲を含む列全体を戻り値とする(読み取り専用のプロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>列全体(Range)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Range("C5").EntireColumn.Hidden = True  ' C列を非表示にする</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|Range" data-group="g9">
+                    <td><pre><code class="language-vba">End(int Direction)</code></pre></td>
+                    <td>範囲の先頭セルからDirection方向のデータの端へ移動して、そのセルを戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Direction</code></td><td><code>int</code></td><td>移動する方向(xlUp=-4162 / xlDown=-4121 / xlToLeft=-4159 / xlToRight=-4161)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>移動先の端のセル(Range)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim r As Long
+
+r = Cells(Rows.Count, 1).End(xlUp).Row</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|省略可能な引数|Range" data-group="g9">
+                    <td><pre><code class="language-vba">SpecialCells(int Type, [int Value])</code></pre></td>
+                    <td>条件に合うセル(空白・数式・最終セルなど)を戻り値とする(該当するセルがないと実行時エラー1004)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Type</code></td><td><code>int</code></td><td>セルの種類(xlCellTypeBlanks=4 / xlCellTypeConstants=2 / xlCellTypeFormulas=-4123 / xlCellTypeLastCell=11 / xlCellTypeVisible=12)</td></tr><tr><td><code>Value</code></td><td><code>int</code></td><td>TypeがxlCellTypeConstants・xlCellTypeFormulasのときの値の種類(xlNumbers=1 / xlTextValues=2 / xlLogical=4 / xlErrors=16)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>該当するセルの範囲(Range)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim c As Range
+
+On Error Resume Next  ' 該当するセルがないときのエラーを無視する
+Set c = Range("A1:A10").SpecialCells(xlCellTypeBlanks)
+On Error GoTo 0
+
+If c Is Nothing Then MsgBox "空白のセルはありません"</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|省略可能な引数|Range" data-group="g9">
+                    <td><pre><code class="language-vba">Find(variant What, [object After], [int LookIn], [int LookAt], [int SearchOrder], [int SearchDirection], [bool MatchCase], [bool MatchByte], [bool SearchFormat])</code></pre></td>
+                    <td>範囲の中からWhatを探して、見つかったセルを戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>What</code></td><td><code>variant</code></td><td>検索する値</td></tr><tr><td><code>After</code></td><td><code>object</code></td><td>このセルの次から検索を始める(1セルのRange / 省略時は範囲の左上)</td></tr><tr><td><code>LookIn</code></td><td><code>int</code></td><td>検索対象(xlFormulas=-4123 / xlValues=-4163 / xlComments=-4144)</td></tr><tr><td><code>LookAt</code></td><td><code>int</code></td><td>一致方法(xlWhole=1 完全一致 / xlPart=2 部分一致)</td></tr><tr><td><code>SearchOrder</code></td><td><code>int</code></td><td>検索の順序(xlByRows=1 行方向 / xlByColumns=2 列方向)</td></tr><tr><td><code>SearchDirection</code></td><td><code>int</code></td><td>検索の向き(xlNext=1 / xlPrevious=2)</td></tr><tr><td><code>MatchCase</code></td><td><code>bool</code></td><td>大文字小文字を区別するか(省略時はFalse)</td></tr><tr><td><code>MatchByte</code></td><td><code>bool</code></td><td>全角半角を区別するか(2バイト言語のみ有効)</td></tr><tr><td><code>SearchFormat</code></td><td><code>bool</code></td><td>書式で検索するか</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>最初に見つかったセル(Range / なければNothing)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim c As Range
+
+Set c = Range("A:A").Find("abc", LookIn:=xlValues, LookAt:=xlWhole)</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|省略可能な引数|Range" data-group="g9">
+                    <td><pre><code class="language-vba">Replace(string What, string Replacement, [int LookAt], [int SearchOrder], [bool MatchCase], [bool MatchByte], [bool SearchFormat], [bool ReplaceFormat])</code></pre></td>
+                    <td>範囲の中のWhatをReplacementに置換する<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>What</code></td><td><code>string</code></td><td>置換される文字列</td></tr><tr><td><code>Replacement</code></td><td><code>string</code></td><td>置換後の文字列</td></tr><tr><td><code>LookAt</code></td><td><code>int</code></td><td>一致方法(xlWhole=1 / xlPart=2)</td></tr><tr><td><code>SearchOrder</code></td><td><code>int</code></td><td>検索の順序(xlByRows=1 / xlByColumns=2)</td></tr><tr><td><code>MatchCase</code></td><td><code>bool</code></td><td>大文字小文字を区別するか</td></tr><tr><td><code>MatchByte</code></td><td><code>bool</code></td><td>全角半角を区別するか(2バイト言語のみ有効)</td></tr><tr><td><code>SearchFormat</code></td><td><code>bool</code></td><td>置換元を書式で検索するか</td></tr><tr><td><code>ReplaceFormat</code></td><td><code>bool</code></td><td>置換後に書式も置き換えるか</td></tr><tr><td><code>戻り値</code></td><td><code>bool</code></td><td>置換対象があればTrue</td></tr></table></td>
+                    <td><pre><code class="language-vba">Range("A:A").Replace "旧", "新", xlPart</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|Range" data-group="g9">
+                    <td><pre><code class="language-vba">Select()</code></pre></td>
+                    <td>範囲を選択する(通常は選択せず、直接値などを操作するほうが速い)</td>
+                    <td><pre><code class="language-vba">Range("A1:B2").Select</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|省略可能な引数|Range" data-group="g9">
+                    <td><pre><code class="language-vba">Copy([object Destination])</code></pre></td>
+                    <td>範囲をコピーしてDestinationへ貼り付ける<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Destination</code></td><td><code>object</code></td><td>貼り付け先のRange(省略時はクリップボードへコピー)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Range("A1").Copy Range("B1")</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|省略可能な引数|Range" data-group="g9">
+                    <td><pre><code class="language-vba">Cut([object Destination])</code></pre></td>
+                    <td>範囲を切り取ってDestinationへ貼り付ける<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Destination</code></td><td><code>object</code></td><td>貼り付け先のRange(省略時はクリップボードへ切り取り)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Range("A1").Cut Range("B1")</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|省略可能な引数|Range" data-group="g9">
+                    <td><pre><code class="language-vba">PasteSpecial([int Paste], [int Operation], [bool SkipBlanks], [bool Transpose])</code></pre></td>
+                    <td>コピーした内容を、貼り付け方法を指定して範囲に貼り付ける<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Paste</code></td><td><code>int</code></td><td>貼り付ける内容(xlPasteAll=-4104(デフォルト 省略時) / xlPasteValues=-4163 / xlPasteFormulas=-4123 / xlPasteFormats=-4122)</td></tr><tr><td><code>Operation</code></td><td><code>int</code></td><td>貼り付け時の演算(xlNone=-4142(デフォルト 省略時) / xlAdd=2 / xlSubtract=3 / xlMultiply=4 / xlDivide=5)</td></tr><tr><td><code>SkipBlanks</code></td><td><code>bool</code></td><td>空白のセルを貼り付けないか(省略時はFalse)</td></tr><tr><td><code>Transpose</code></td><td><code>bool</code></td><td>行と列を入れ替えるか(省略時はFalse)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Range("A1:A10").Copy
+Range("B1").PasteSpecial Paste:=xlPasteValues  ' 値だけを貼り付ける
+Application.CutCopyMode = False  ' コピー中の点線を消す</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|Range" data-group="g9">
+                    <td><pre><code class="language-vba">ClearContents()</code></pre></td>
+                    <td>範囲の値と数式を消去する(書式は残る)</td>
+                    <td><pre><code class="language-vba">Range("A1:B10").ClearContents</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|Range" data-group="g9">
+                    <td><pre><code class="language-vba">Clear()</code></pre></td>
+                    <td>範囲の値・数式・書式をすべて消去する</td>
+                    <td><pre><code class="language-vba">Range("A1:B10").Clear</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|省略可能な引数|Range" data-group="g9">
+                    <td><pre><code class="language-vba">Delete([int Shift])</code></pre></td>
+                    <td>範囲のセルを削除する<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Shift</code></td><td><code>int</code></td><td>削除後にセルを移動する方向(xlShiftUp=-4162 / xlShiftToLeft=-4159 / 省略時は範囲の形から自動で決まる)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Range("A1:B2").Delete Shift:=xlShiftUp
+Rows(3).Delete  ' 3行目を行ごと削除する</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|省略可能な引数|Range" data-group="g9">
+                    <td><pre><code class="language-vba">Insert([int Shift], [int CopyOrigin])</code></pre></td>
+                    <td>範囲の位置にセルを挿入する<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Shift</code></td><td><code>int</code></td><td>既存のセルを移動する方向(xlShiftDown=-4121 / xlShiftToRight=-4161 / 省略時は範囲の形から自動で決まる)</td></tr><tr><td><code>CopyOrigin</code></td><td><code>int</code></td><td>挿入したセルの書式のコピー元(xlFormatFromLeftOrAbove=0(デフォルト 省略時) / xlFormatFromRightOrBelow=1)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Rows(3).Insert  ' 3行目に空行を挿入する</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|省略可能な引数|Range" data-group="g9">
+                    <td><pre><code class="language-vba">Merge([bool Across])</code></pre></td>
+                    <td>範囲のセルを結合する<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Across</code></td><td><code>bool</code></td><td>True=行ごとに結合 / False=範囲全体を1つに結合(省略時はFalse)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Range("A1:C1").Merge</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|Range" data-group="g9">
+                    <td><pre><code class="language-vba">UnMerge()</code></pre></td>
+                    <td>範囲のセルの結合を解除する</td>
+                    <td><pre><code class="language-vba">Range("A1:C1").UnMerge</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|プロパティ|Range" data-group="g9">
+                    <td><pre><code class="language-vba">NumberFormat</code></pre></td>
+                    <td>セルの表示形式(書式文字列)を取得・設定する(プロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>書式文字列(例: #,##0 / yyyy/mm/dd)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Range("A1").NumberFormat = "#,##0"</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|プロパティ|Range" data-group="g9">
+                    <td><pre><code class="language-vba">Font.Bold</code></pre></td>
+                    <td>セルの文字を太字にするか取得・設定する(プロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>bool</code></td><td>太字ならTrue</td></tr></table></td>
+                    <td><pre><code class="language-vba">Range("A1").Font.Bold = True</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|プロパティ|Range" data-group="g9">
+                    <td><pre><code class="language-vba">Font.Color</code></pre></td>
+                    <td>セルの文字色を取得・設定する(プロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>文字色(RGB関数で作った値、またはvbRedなどの定数)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Range("A1").Font.Color = RGB(255, 0, 0)  ' 赤</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|プロパティ|Range" data-group="g9">
+                    <td><pre><code class="language-vba">Interior.Color</code></pre></td>
+                    <td>セルの背景色を取得・設定する(プロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>背景色(RGB関数で作った値、またはvbYellowなどの定数)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Range("A1").Interior.Color = RGB(255, 255, 0)  ' 黄</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|Range" data-group="g9">
+                    <td><pre><code class="language-vba">AutoFit()</code></pre></td>
+                    <td>列の幅(行の高さ)を、内容に合わせて自動で調整する(列全体・行全体の範囲に使う)</td>
+                    <td><pre><code class="language-vba">Columns("A:C").AutoFit</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|省略可能な引数|Range" data-group="g9">
+                    <td><pre><code class="language-vba">Sort([object Key1], [int Order1], [object Key2], [variant Type], [int Order2], [object Key3], [int Order3], [int Header], [int OrderCustom], [bool MatchCase], [int Orientation], [int SortMethod], [int DataOption1], [int DataOption2], [int DataOption3])</code></pre></td>
+                    <td>範囲をKey1などを基準に並べ替える<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Key1</code></td><td><code>object</code></td><td>最初の並べ替えキー(Range)</td></tr><tr><td><code>Order1</code></td><td><code>int</code></td><td>Key1の順序(xlAscending=1 / xlDescending=2)</td></tr><tr><td><code>Key2</code></td><td><code>object</code></td><td>2番目の並べ替えキー(Range)</td></tr><tr><td><code>Type</code></td><td><code>variant</code></td><td>並べ替える対象(ピボットテーブルのみ)</td></tr><tr><td><code>Order2</code></td><td><code>int</code></td><td>Key2の順序(xlAscending=1 / xlDescending=2)</td></tr><tr><td><code>Key3</code></td><td><code>object</code></td><td>3番目の並べ替えキー(Range)</td></tr><tr><td><code>Order3</code></td><td><code>int</code></td><td>Key3の順序(xlAscending=1 / xlDescending=2)</td></tr><tr><td><code>Header</code></td><td><code>int</code></td><td>見出し行の扱い(xlGuess=0 / xlYes=1 / xlNo=2)</td></tr><tr><td><code>OrderCustom</code></td><td><code>int</code></td><td>ユーザー設定の並べ替え順序の番号</td></tr><tr><td><code>MatchCase</code></td><td><code>bool</code></td><td>大文字小文字を区別するか</td></tr><tr><td><code>Orientation</code></td><td><code>int</code></td><td>並べ替えの向き(xlTopToBottom=1 行単位 / xlLeftToRight=2 列単位)</td></tr><tr><td><code>SortMethod</code></td><td><code>int</code></td><td>日本語の並べ替え方法(xlPinYin=1 / xlStroke=2)</td></tr><tr><td><code>DataOption1</code></td><td><code>int</code></td><td>Key1のデータの扱い(xlSortNormal=0 / xlSortTextAsNumbers=1)</td></tr><tr><td><code>DataOption2</code></td><td><code>int</code></td><td>Key2のデータの扱い</td></tr><tr><td><code>DataOption3</code></td><td><code>int</code></td><td>Key3のデータの扱い</td></tr></table></td>
+                    <td><pre><code class="language-vba">Range("A1:B10").Sort Key1:=Range("A1"), Order1:=xlAscending, Header:=xlYes</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|省略可能な引数|Range" data-group="g9">
+                    <td><pre><code class="language-vba">AutoFilter([int Field], [variant Criteria1], [int Operator], [variant Criteria2], [int SubField], [bool VisibleDropDown])</code></pre></td>
+                    <td>範囲のField列をCriteria1の条件で絞り込む<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Field</code></td><td><code>int</code></td><td>フィルタをかける列の番号(範囲内の左から数える)</td></tr><tr><td><code>Criteria1</code></td><td><code>variant</code></td><td>抽出条件(文字列、例: =x / >10)</td></tr><tr><td><code>Operator</code></td><td><code>int</code></td><td>Criteria1とCriteria2の結合(xlAnd=1 / xlOr=2 / xlTop10Items=3 / xlBottom10Items=4 など)</td></tr><tr><td><code>Criteria2</code></td><td><code>variant</code></td><td>2つ目の抽出条件(Operatorと併用)</td></tr><tr><td><code>SubField</code></td><td><code>int</code></td><td>フィルタをかけるデータ型の項目(複合データ型のみ)</td></tr><tr><td><code>VisibleDropDown</code></td><td><code>bool</code></td><td>ドロップダウン矢印を表示するか(省略時はTrue)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Range("A1:B10").AutoFilter Field:=1, Criteria1:="x"</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|Workbooks|Worksheets|Range|省略可能な引数|Range" data-group="g9">
+                    <td><pre><code class="language-vba">RemoveDuplicates([variant Columns], [int Header])</code></pre></td>
+                    <td>範囲のColumns列が重複する行を削除する<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Columns</code></td><td><code>variant</code></td><td>重複を判定する列の番号(配列で複数指定可 / 省略時はすべての列)</td></tr><tr><td><code>Header</code></td><td><code>int</code></td><td>見出し行の扱い(xlGuess=0 / xlYes=1 / xlNo=2)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Range("A1:B10").RemoveDuplicates Columns:=1, Header:=xlYes</code></pre></td>
+                </tr>
+                <tr data-tags="Excel オブジェクト操作|WorksheetFunction|数値|可変長引数|WorksheetFunction" data-group="g10">
+                    <th scope="row" class="name" rowspan="9" data-merge><pre><code class="language-vba">WorksheetFunction</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="Excel オブジェクト操作">Excel オブジェクト操作</button><button type="button" class="tag badge text-bg-secondary" data-tag="WorksheetFunction">WorksheetFunction</button><button type="button" class="tag badge text-bg-secondary" data-tag="数値">数値</button><button type="button" class="tag badge text-bg-secondary" data-tag="可変長引数">可変長引数</button></div></th>
                     <td rowspan="9" data-merge>ワークシート関数の呼び出し</td>
                     <td><pre><code class="language-vba">Sum(variant Arg1, ...)</code></pre></td>
                     <td>引数の値を合計して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Arg1</code></td><td><code>variant</code></td><td>合計する数値またはRange(最大30個)</td></tr><tr><td><code>戻り値</code></td><td><code>float</code></td><td>合計</td></tr></table></td>
@@ -1871,42 +2277,42 @@ End Sub</code></pre></td>
 
 s = WorksheetFunction.Sum(Range("A1:A10"))</code></pre></td>
                 </tr>
-                <tr data-tags="Excel オブジェクト操作|WorksheetFunction|数値|可変長引数|WorksheetFunction" data-group="g7">
+                <tr data-tags="Excel オブジェクト操作|WorksheetFunction|数値|可変長引数|WorksheetFunction" data-group="g10">
                     <td><pre><code class="language-vba">Average(variant Arg1, ...)</code></pre></td>
                     <td>引数の値の平均を求めて戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Arg1</code></td><td><code>variant</code></td><td>平均する数値またはRange(最大30個)</td></tr><tr><td><code>戻り値</code></td><td><code>float</code></td><td>平均</td></tr></table></td>
                     <td><pre><code class="language-vba">Dim a As Double
 
 a = WorksheetFunction.Average(Range("A1:A10"))</code></pre></td>
                 </tr>
-                <tr data-tags="Excel オブジェクト操作|WorksheetFunction|数値|可変長引数|WorksheetFunction" data-group="g7">
+                <tr data-tags="Excel オブジェクト操作|WorksheetFunction|数値|可変長引数|WorksheetFunction" data-group="g10">
                     <td><pre><code class="language-vba">Max(variant Arg1, ...)</code></pre></td>
                     <td>引数の値の最大値を求めて戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Arg1</code></td><td><code>variant</code></td><td>対象の数値またはRange(最大30個)</td></tr><tr><td><code>戻り値</code></td><td><code>float</code></td><td>最大値</td></tr></table></td>
                     <td><pre><code class="language-vba">Dim m As Double
 
 m = WorksheetFunction.Max(Range("A1:A10"))</code></pre></td>
                 </tr>
-                <tr data-tags="Excel オブジェクト操作|WorksheetFunction|数値|可変長引数|WorksheetFunction" data-group="g7">
+                <tr data-tags="Excel オブジェクト操作|WorksheetFunction|数値|可変長引数|WorksheetFunction" data-group="g10">
                     <td><pre><code class="language-vba">Min(variant Arg1, ...)</code></pre></td>
                     <td>引数の値の最小値を求めて戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Arg1</code></td><td><code>variant</code></td><td>対象の数値またはRange(最大30個)</td></tr><tr><td><code>戻り値</code></td><td><code>float</code></td><td>最小値</td></tr></table></td>
                     <td><pre><code class="language-vba">Dim m As Double
 
 m = WorksheetFunction.Min(Range("A1:A10"))</code></pre></td>
                 </tr>
-                <tr data-tags="Excel オブジェクト操作|WorksheetFunction|数値|WorksheetFunction" data-group="g7">
+                <tr data-tags="Excel オブジェクト操作|WorksheetFunction|数値|WorksheetFunction" data-group="g10">
                     <td><pre><code class="language-vba">Round(float Arg1, int Arg2)</code></pre></td>
                     <td>数値Arg1をArg2桁で四捨五入して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Arg1</code></td><td><code>float</code></td><td>丸める数値</td></tr><tr><td><code>Arg2</code></td><td><code>int</code></td><td>丸める桁数(0=整数 / 正=小数点以下 / 負=整数部)</td></tr><tr><td><code>戻り値</code></td><td><code>float</code></td><td>四捨五入した数値</td></tr></table></td>
                     <td><pre><code class="language-vba">Dim n As Double
 
 n = WorksheetFunction.Round(2.5, 0)  ' 3</code></pre></td>
                 </tr>
-                <tr data-tags="Excel オブジェクト操作|WorksheetFunction|文字列|WorksheetFunction" data-group="g7">
+                <tr data-tags="Excel オブジェクト操作|WorksheetFunction|文字列|WorksheetFunction" data-group="g10">
                     <td><pre><code class="language-vba">Trim(string Arg1)</code></pre></td>
                     <td>文字列Arg1の前後の空白を除き、連続する空白を1つにして戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Arg1</code></td><td><code>string</code></td><td>対象の文字列</td></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>空白を整えた文字列</td></tr></table></td>
                     <td><pre><code class="language-vba">Dim s As String
 
 s = WorksheetFunction.Trim("a   b")  ' "a b"</code></pre></td>
                 </tr>
-                <tr data-tags="Excel オブジェクト操作|WorksheetFunction|省略可能な引数|WorksheetFunction" data-group="g7">
+                <tr data-tags="Excel オブジェクト操作|WorksheetFunction|省略可能な引数|WorksheetFunction" data-group="g10">
                     <td><pre><code class="language-vba">VLookup(variant Arg1, object Arg2, int Arg3, [bool Arg4])</code></pre></td>
                     <td>範囲Arg2の左端列からArg1を探して、同じ行のArg3列目の値を戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Arg1</code></td><td><code>variant</code></td><td>探す値(検索値)</td></tr><tr><td><code>Arg2</code></td><td><code>object</code></td><td>検索範囲のRange(左端の列でArg1を探す)</td></tr><tr><td><code>Arg3</code></td><td><code>int</code></td><td>戻り値を取り出す列の番号(検索範囲の左端=1)</td></tr><tr><td><code>Arg4</code></td><td><code>bool</code></td><td>False=完全一致 / True=近似一致(省略時はTrue)</td></tr><tr><td><code>戻り値</code></td><td><code>variant</code></td><td>見つかった行のArg3列の値</td></tr></table></td>
                     <td><pre><code class="language-vba">Dim k As String
@@ -1915,19 +2321,396 @@ k = "abc"
 
 v = WorksheetFunction.VLookup(k, Range("A:B"), 2, False)</code></pre></td>
                 </tr>
-                <tr data-tags="Excel オブジェクト操作|WorksheetFunction|WorksheetFunction" data-group="g7">
+                <tr data-tags="Excel オブジェクト操作|WorksheetFunction|WorksheetFunction" data-group="g10">
                     <td><pre><code class="language-vba">CountIf(object Arg1, variant Arg2)</code></pre></td>
                     <td>範囲Arg1のうち条件Arg2に一致するセルを数えて戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Arg1</code></td><td><code>object</code></td><td>数える範囲のRange</td></tr><tr><td><code>Arg2</code></td><td><code>variant</code></td><td>数える条件(値または >10 のような式)</td></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>条件に一致するセルの数</td></tr></table></td>
                     <td><pre><code class="language-vba">Dim n As Long
 
 n = WorksheetFunction.CountIf(Range("A:A"), "x")</code></pre></td>
                 </tr>
-                <tr data-tags="Excel オブジェクト操作|WorksheetFunction|数値|WorksheetFunction" data-group="g7">
+                <tr data-tags="Excel オブジェクト操作|WorksheetFunction|数値|WorksheetFunction" data-group="g10">
                     <td><pre><code class="language-vba">RandBetween(int Arg1, int Arg2)</code></pre></td>
                     <td>Arg1からArg2の範囲の整数乱数を生成して戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Arg1</code></td><td><code>int</code></td><td>乱数の最小値</td></tr><tr><td><code>Arg2</code></td><td><code>int</code></td><td>乱数の最大値</td></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>Arg1以上Arg2以下の整数</td></tr></table></td>
                     <td><pre><code class="language-vba">Dim n As Long
 
 n = WorksheetFunction.RandBetween(1, 6)</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|省略可能な引数|InternetExplorer.Application" data-group="g11">
+                    <th scope="row" class="name" rowspan="11" data-merge><pre><code class="language-vba">InternetExplorer.Application</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="Internet Explorer 操作">Internet Explorer 操作</button><button type="button" class="tag badge text-bg-secondary" data-tag="InternetExplorer.Application">InternetExplorer.Application</button><button type="button" class="tag badge text-bg-secondary" data-tag="省略可能な引数">省略可能な引数</button></div></th>
+                    <td rowspan="11" data-merge>Internet Explorerの操作オブジェクト(CreateObject(&quot;InternetExplorer.Application&quot;)で生成)<br>IE11はサポート終了(2022年6月15日)<br>Windows 10の一部は2023年2月14日のEdgeの更新で完全に無効化され、Windows 11にはIE11のアプリがない<br>環境によっては生成に失敗する・Edgeが開くため、既存のマクロを読み解く・移行するときの資料として載せている</td>
+                    <td><pre><code class="language-vba">Navigate(string URL, [int Flags], [string TargetFrameName], [variant PostData], [string Headers])</code></pre></td>
+                    <td>URLを開く(読み込みは待たないため、BusyとReadyStateで完了を確認する)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>URL</code></td><td><code>string</code></td><td>開くURL(またはファイルのパス)</td></tr><tr><td><code>Flags</code></td><td><code>int</code></td><td>動作の指定(navOpenInNewWindow=1 / navNoHistory=2 / navNoReadFromCache=4 / navNoWriteToCache=8 / 足し合わせて複数指定可)</td></tr><tr><td><code>TargetFrameName</code></td><td><code>string</code></td><td>表示先のフレーム名</td></tr><tr><td><code>PostData</code></td><td><code>variant</code></td><td>POSTで送るデータ(バイト配列)</td></tr><tr><td><code>Headers</code></td><td><code>string</code></td><td>追加するHTTPヘッダー</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Set ie = CreateObject("InternetExplorer.Application")
+
+ie.Visible = True
+ie.Navigate "https://www.example.com/"
+Do While ie.Busy Or ie.ReadyState &lt;&gt; 4  ' 読み込みが終わるまで待つ
+    DoEvents
+Loop
+
+MsgBox ie.LocationName  ' ページのタイトル
+ie.Quit
+Set ie = Nothing</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|プロパティ|InternetExplorer.Application" data-group="g11">
+                    <td><pre><code class="language-vba">Visible</code></pre></td>
+                    <td>IEのウィンドウを表示するか取得・設定する(プロパティ / 生成した直後は非表示)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>bool</code></td><td>表示していればTrue</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Set ie = CreateObject("InternetExplorer.Application")
+
+ie.Visible = True  ' ウィンドウを表示する</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|プロパティ|InternetExplorer.Application" data-group="g11">
+                    <td><pre><code class="language-vba">Busy</code></pre></td>
+                    <td>ページを読み込み中か取得する(読み取り専用のプロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>bool</code></td><td>読み込み中ならTrue</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Set ie = CreateObject("InternetExplorer.Application")
+ie.Navigate "https://www.example.com/"
+
+Do While ie.Busy  ' 読み込み中の間は待つ
+    DoEvents
+Loop
+ie.Quit</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|プロパティ|InternetExplorer.Application" data-group="g11">
+                    <td><pre><code class="language-vba">ReadyState</code></pre></td>
+                    <td>ページの読み込みの状態を取得する(読み取り専用のプロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>状態(READYSTATE_UNINITIALIZED=0 / READYSTATE_LOADING=1 / READYSTATE_LOADED=2 / READYSTATE_INTERACTIVE=3 / READYSTATE_COMPLETE=4)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Set ie = CreateObject("InternetExplorer.Application")
+ie.Navigate "https://www.example.com/"
+
+Do Until ie.ReadyState = 4  ' 4=READYSTATE_COMPLETE(読み込み完了)
+    DoEvents
+Loop
+ie.Quit</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|プロパティ|InternetExplorer.Application" data-group="g11">
+                    <td><pre><code class="language-vba">Document</code></pre></td>
+                    <td>表示しているページのDOM(HTMLDocument)を戻り値とする(読み取り専用のプロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>ページのHTMLDocument(読み込みが終わってから使う)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Dim doc As Object
+Set ie = CreateObject("InternetExplorer.Application")
+ie.Navigate "https://www.example.com/"
+Do While ie.Busy Or ie.ReadyState &lt;&gt; 4
+    DoEvents
+Loop
+
+Set doc = ie.Document
+Debug.Print doc.Title
+ie.Quit</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|プロパティ|InternetExplorer.Application" data-group="g11">
+                    <td><pre><code class="language-vba">LocationURL</code></pre></td>
+                    <td>表示しているページのURLを取得する(読み取り専用のプロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>URL</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Dim s As String
+Set ie = CreateObject("InternetExplorer.Application")
+ie.Navigate "https://www.example.com/"
+Do While ie.Busy Or ie.ReadyState &lt;&gt; 4
+    DoEvents
+Loop
+
+s = ie.LocationURL
+ie.Quit</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|プロパティ|InternetExplorer.Application" data-group="g11">
+                    <td><pre><code class="language-vba">LocationName</code></pre></td>
+                    <td>表示しているページのタイトルを取得する(読み取り専用のプロパティ / ファイルのときはファイル名)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>ページのタイトル</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Dim s As String
+Set ie = CreateObject("InternetExplorer.Application")
+ie.Navigate "https://www.example.com/"
+Do While ie.Busy Or ie.ReadyState &lt;&gt; 4
+    DoEvents
+Loop
+
+s = ie.LocationName
+ie.Quit</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|プロパティ|InternetExplorer.Application" data-group="g11">
+                    <td><pre><code class="language-vba">Silent</code></pre></td>
+                    <td>警告などのダイアログを表示しないか取得・設定する(プロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>bool</code></td><td>ダイアログを表示しないならTrue</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Set ie = CreateObject("InternetExplorer.Application")
+
+ie.Silent = True  ' ダイアログを出さない
+ie.Quit</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|InternetExplorer.Application" data-group="g11">
+                    <td><pre><code class="language-vba">Refresh()</code></pre></td>
+                    <td>表示しているページを再読み込みする</td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Set ie = CreateObject("InternetExplorer.Application")
+ie.Navigate "https://www.example.com/"
+Do While ie.Busy Or ie.ReadyState &lt;&gt; 4
+    DoEvents
+Loop
+
+ie.Refresh
+Do While ie.Busy Or ie.ReadyState &lt;&gt; 4
+    DoEvents
+Loop
+ie.Quit</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|InternetExplorer.Application" data-group="g11">
+                    <td><pre><code class="language-vba">GoBack()</code></pre></td>
+                    <td>1つ前のページへ戻る</td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Set ie = CreateObject("InternetExplorer.Application")
+ie.Navigate "https://www.example.com/"
+Do While ie.Busy Or ie.ReadyState &lt;&gt; 4
+    DoEvents
+Loop
+
+ie.Navigate "https://www.example.org/"
+Do While ie.Busy Or ie.ReadyState &lt;&gt; 4
+    DoEvents
+Loop
+ie.GoBack  ' https://www.example.com/ に戻る
+Do While ie.Busy Or ie.ReadyState &lt;&gt; 4
+    DoEvents
+Loop
+ie.Quit</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|InternetExplorer.Application" data-group="g11">
+                    <td><pre><code class="language-vba">Quit()</code></pre></td>
+                    <td>IEを終了する(Set ie = Nothing だけではプロセスが残ることがあるため、先に呼ぶ)</td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Set ie = CreateObject("InternetExplorer.Application")
+
+ie.Quit
+Set ie = Nothing</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|HTMLDocument|HTMLDocument" data-group="g12">
+                    <th scope="row" class="name" rowspan="7" data-merge><pre><code class="language-vba">HTMLDocument</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="Internet Explorer 操作">Internet Explorer 操作</button><button type="button" class="tag badge text-bg-secondary" data-tag="InternetExplorer.Application">InternetExplorer.Application</button><button type="button" class="tag badge text-bg-secondary" data-tag="HTMLDocument">HTMLDocument</button></div></th>
+                    <td rowspan="7" data-merge>ページのDOMオブジェクト(<code>ie.Document</code> で取得)</td>
+                    <td><pre><code class="language-vba">getElementById(string elementId)</code></pre></td>
+                    <td>idがelementIdの要素を戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>elementId</code></td><td><code>string</code></td><td>探す要素のid</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>最初に見つかった要素(IHTMLElement / なければNothing)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Dim el As Object
+Set ie = CreateObject("InternetExplorer.Application")
+ie.Navigate "https://www.example.com/"
+Do While ie.Busy Or ie.ReadyState &lt;&gt; 4
+    DoEvents
+Loop
+
+Set el = ie.Document.getElementById("main")
+If Not el Is Nothing Then Debug.Print el.innerText
+ie.Quit</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|HTMLDocument|HTMLDocument" data-group="g12">
+                    <td><pre><code class="language-vba">getElementsByTagName(string tagName)</code></pre></td>
+                    <td>タグ名がtagNameの要素すべてを戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>tagName</code></td><td><code>string</code></td><td>タグ名(例: a / div / input)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>見つかった要素の一覧(IHTMLElementCollection)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Dim links As Object
+Dim i As Long
+Set ie = CreateObject("InternetExplorer.Application")
+ie.Navigate "https://www.example.com/"
+Do While ie.Busy Or ie.ReadyState &lt;&gt; 4
+    DoEvents
+Loop
+
+Set links = ie.Document.getElementsByTagName("a")
+For i = 0 To links.Length - 1
+    Debug.Print links.Item(i).innerText  ' 添字は0始まり
+Next i
+ie.Quit</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|HTMLDocument|HTMLDocument" data-group="g12">
+                    <td><pre><code class="language-vba">getElementsByClassName(string classNames)</code></pre></td>
+                    <td>classがclassNamesの要素すべてを戻り値とする(IE9以上の標準モードのページで使える)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>classNames</code></td><td><code>string</code></td><td>クラス名(半角スペースで区切って複数指定するとすべてを持つ要素)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>見つかった要素の一覧(IHTMLElementCollection)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Dim items As Object
+Dim i As Long
+Set ie = CreateObject("InternetExplorer.Application")
+ie.Navigate "https://www.example.com/"
+Do While ie.Busy Or ie.ReadyState &lt;&gt; 4
+    DoEvents
+Loop
+
+Set items = ie.Document.getElementsByClassName("item")
+For i = 0 To items.Length - 1
+    Debug.Print items.Item(i).innerText
+Next i
+ie.Quit</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|HTMLDocument|HTMLDocument" data-group="g12">
+                    <td><pre><code class="language-vba">querySelector(string selectors)</code></pre></td>
+                    <td>CSSセレクタに最初に一致する要素を戻り値とする(IE8以上の標準モード = DOCTYPEのあるページで使える)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>selectors</code></td><td><code>string</code></td><td>CSSセレクタ(例: div.item &gt; a)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>最初に一致した要素(IHTMLElement / なければNothing)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Dim el As Object
+Set ie = CreateObject("InternetExplorer.Application")
+ie.Navigate "https://www.example.com/"
+Do While ie.Busy Or ie.ReadyState &lt;&gt; 4
+    DoEvents
+Loop
+
+Set el = ie.Document.querySelector("div.item &gt; a")
+If Not el Is Nothing Then Debug.Print el.innerText
+ie.Quit</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|HTMLDocument|HTMLDocument" data-group="g12">
+                    <td><pre><code class="language-vba">querySelectorAll(string selectors)</code></pre></td>
+                    <td>CSSセレクタに一致する要素すべてを戻り値とする(IE8以上の標準モード = DOCTYPEのあるページで使える)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>selectors</code></td><td><code>string</code></td><td>CSSセレクタ(例: div.item &gt; a)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>一致した要素の一覧(IHTMLDOMChildrenCollection / 添字は0始まり)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Dim items As Object
+Dim i As Long
+Set ie = CreateObject("InternetExplorer.Application")
+ie.Navigate "https://www.example.com/"
+Do While ie.Busy Or ie.ReadyState &lt;&gt; 4
+    DoEvents
+Loop
+
+Set items = ie.Document.querySelectorAll("div.item &gt; a")
+For i = 0 To items.Length - 1
+    Debug.Print items.Item(i).innerText
+Next i
+ie.Quit</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|HTMLDocument|プロパティ|HTMLDocument" data-group="g12">
+                    <td><pre><code class="language-vba">title</code></pre></td>
+                    <td>ページのタイトルを取得・設定する(プロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>ページのタイトル</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Dim s As String
+Set ie = CreateObject("InternetExplorer.Application")
+ie.Navigate "https://www.example.com/"
+Do While ie.Busy Or ie.ReadyState &lt;&gt; 4
+    DoEvents
+Loop
+
+s = ie.Document.title
+ie.Quit</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|HTMLDocument|プロパティ|HTMLDocument" data-group="g12">
+                    <td><pre><code class="language-vba">body</code></pre></td>
+                    <td>ページのbody要素を戻り値とする(読み取り専用のプロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>body要素(IHTMLElement)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Dim n As Long
+Set ie = CreateObject("InternetExplorer.Application")
+ie.Navigate "https://www.example.com/"
+Do While ie.Busy Or ie.ReadyState &lt;&gt; 4
+    DoEvents
+Loop
+
+n = Len(ie.Document.body.innerText)  ' ページ全体の文字数
+ie.Quit</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|HTMLDocument|IHTMLElement|プロパティ|IHTMLElement" data-group="g13">
+                    <th scope="row" class="name" rowspan="6" data-merge><pre><code class="language-vba">IHTMLElement</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="Internet Explorer 操作">Internet Explorer 操作</button><button type="button" class="tag badge text-bg-secondary" data-tag="InternetExplorer.Application">InternetExplorer.Application</button><button type="button" class="tag badge text-bg-secondary" data-tag="HTMLDocument">HTMLDocument</button><button type="button" class="tag badge text-bg-secondary" data-tag="IHTMLElement">IHTMLElement</button><button type="button" class="tag badge text-bg-secondary" data-tag="プロパティ">プロパティ</button></div></th>
+                    <td rowspan="6" data-merge>HTML要素のオブジェクト(<code>getElementById</code> などで取得)</td>
+                    <td><pre><code class="language-vba">innerText</code></pre></td>
+                    <td>要素の中の文字列(タグを除いたもの)を取得・設定する(プロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>要素の中の文字列</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Dim s As String
+Set ie = CreateObject("InternetExplorer.Application")
+ie.Navigate "https://www.example.com/"
+Do While ie.Busy Or ie.ReadyState &lt;&gt; 4
+    DoEvents
+Loop
+
+s = ie.Document.getElementById("main").innerText  ' id="main" の要素の文字列
+ie.Quit</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|HTMLDocument|IHTMLElement|プロパティ|IHTMLElement" data-group="g13">
+                    <td><pre><code class="language-vba">innerHTML</code></pre></td>
+                    <td>要素の中のHTMLを取得・設定する(プロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>要素の中のHTML(タグを含む)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Dim s As String
+Set ie = CreateObject("InternetExplorer.Application")
+ie.Navigate "https://www.example.com/"
+Do While ie.Busy Or ie.ReadyState &lt;&gt; 4
+    DoEvents
+Loop
+
+s = ie.Document.getElementById("main").innerHTML
+ie.Quit</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|HTMLDocument|IHTMLElement|プロパティ|IHTMLElement" data-group="g13">
+                    <td><pre><code class="language-vba">value</code></pre></td>
+                    <td>入力欄(input・textarea・select)の値を取得・設定する(プロパティ)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>string</code></td><td>入力欄の値</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Set ie = CreateObject("InternetExplorer.Application")
+ie.Navigate "https://www.example.com/"
+Do While ie.Busy Or ie.ReadyState &lt;&gt; 4
+    DoEvents
+Loop
+
+ie.Document.getElementById("q").value = "VBA"  ' 入力欄に文字を入れる
+ie.Quit</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|HTMLDocument|IHTMLElement|IHTMLElement" data-group="g13">
+                    <td><pre><code class="language-vba">getAttribute(string attributeName)</code></pre></td>
+                    <td>属性attributeNameの値を戻り値とする<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>attributeName</code></td><td><code>string</code></td><td>属性名(例: href / src / class)</td></tr><tr><td><code>戻り値</code></td><td><code>variant</code></td><td>属性の値(なければNull)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Dim s As String
+Set ie = CreateObject("InternetExplorer.Application")
+ie.Navigate "https://www.example.com/"
+Do While ie.Busy Or ie.ReadyState &lt;&gt; 4
+    DoEvents
+Loop
+
+s = ie.Document.getElementsByTagName("a").Item(0).getAttribute("href")  ' 最初のリンクの href
+ie.Quit</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|HTMLDocument|IHTMLElement|IHTMLElement" data-group="g13">
+                    <td><pre><code class="language-vba">setAttribute(string attributeName, variant value)</code></pre></td>
+                    <td>属性attributeNameの値をvalueに設定する<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>attributeName</code></td><td><code>string</code></td><td>属性名(例: value / class)</td></tr><tr><td><code>value</code></td><td><code>variant</code></td><td>設定する値</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Set ie = CreateObject("InternetExplorer.Application")
+ie.Navigate "https://www.example.com/"
+Do While ie.Busy Or ie.ReadyState &lt;&gt; 4
+    DoEvents
+Loop
+
+ie.Document.getElementById("q").setAttribute "value", "VBA"
+ie.Quit</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|HTMLDocument|IHTMLElement|IHTMLElement" data-group="g13">
+                    <td><pre><code class="language-vba">click()</code></pre></td>
+                    <td>要素をクリックする(リンクやボタンの操作)<br>ページが切り替わるときは、そのあと読み込みを待つ</td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Set ie = CreateObject("InternetExplorer.Application")
+ie.Navigate "https://www.example.com/"
+Do While ie.Busy Or ie.ReadyState &lt;&gt; 4
+    DoEvents
+Loop
+
+ie.Document.getElementById("submit").Click
+Do While ie.Busy Or ie.ReadyState &lt;&gt; 4
+    DoEvents
+Loop
+ie.Quit</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|HTMLDocument|IHTMLElementCollection|プロパティ|IHTMLElementCollection" data-group="g14">
+                    <th scope="row" class="name" rowspan="2" data-merge><pre><code class="language-vba">IHTMLElementCollection</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="Internet Explorer 操作">Internet Explorer 操作</button><button type="button" class="tag badge text-bg-secondary" data-tag="InternetExplorer.Application">InternetExplorer.Application</button><button type="button" class="tag badge text-bg-secondary" data-tag="HTMLDocument">HTMLDocument</button><button type="button" class="tag badge text-bg-secondary" data-tag="IHTMLElementCollection">IHTMLElementCollection</button><button type="button" class="tag badge text-bg-secondary" data-tag="プロパティ">プロパティ</button></div></th>
+                    <td rowspan="2" data-merge>要素の一覧のオブジェクト(<code>getElementsByTagName</code> などで取得)</td>
+                    <td><pre><code class="language-vba">Length</code></pre></td>
+                    <td>要素の数を取得する(読み取り専用のプロパティ / 添字は0～Length-1)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>戻り値</code></td><td><code>int</code></td><td>要素の数</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Dim n As Long
+Set ie = CreateObject("InternetExplorer.Application")
+ie.Navigate "https://www.example.com/"
+Do While ie.Busy Or ie.ReadyState &lt;&gt; 4
+    DoEvents
+Loop
+
+n = ie.Document.getElementsByTagName("a").Length  ' リンクの数
+ie.Quit</code></pre></td>
+                </tr>
+                <tr data-tags="Internet Explorer 操作|InternetExplorer.Application|HTMLDocument|IHTMLElementCollection|IHTMLElementCollection" data-group="g14">
+                    <td><pre><code class="language-vba">Item(variant Index)</code></pre></td>
+                    <td>Index番目の要素を戻り値とする(添字は0始まり)<br><table><tr><th>引数</th><th>型</th><th>説明</th></tr><tr><td><code>Index</code></td><td><code>variant</code></td><td>位置(0始まりの数値)、または要素のid・name(文字列)</td></tr><tr><td><code>戻り値</code></td><td><code>object</code></td><td>要素(IHTMLElement)</td></tr></table></td>
+                    <td><pre><code class="language-vba">Dim ie As Object
+Dim el As Object
+Set ie = CreateObject("InternetExplorer.Application")
+ie.Navigate "https://www.example.com/"
+Do While ie.Busy Or ie.ReadyState &lt;&gt; 4
+    DoEvents
+Loop
+
+Set el = ie.Document.getElementsByTagName("a").Item(0)  ' 最初のリンク
+ie.Quit</code></pre></td>
                 </tr>
                 <tr data-tags="その他|IIf">
                     <th scope="row" class="name"><pre><code class="language-vba">IIf(bool Expr, variant TruePart, variant FalsePart)</code></pre><div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="その他">その他</button></div></th>
@@ -2001,7 +2784,7 @@ Set xl = GetObject(, "Excel.Application")</code></pre></td>
 Dim ret As Long
 Set sh = CreateObject("WScript.Shell")
 
-ret = sh.Run("notepad.exe", 1, True)  ' メモ帳を閉じるまで待つ。ret は終了コード</code></pre></td>
+ret = sh.Run("notepad.exe", 1, True)  ' メモ帳を閉じるまで待つ(ret は終了コード)</code></pre></td>
                 </tr>
             </tbody>
         </table>

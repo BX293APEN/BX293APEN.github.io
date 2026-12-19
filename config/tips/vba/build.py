@@ -153,7 +153,7 @@ class TableMD2HTML:
     | 項目の並び | 記号 → アルファベット(大文字・小文字は区別しない)→ 日本語の順。複数の列を渡したときも、1つのリストボックスにまとめる |
     | 同じ文字列 | 1つの項目にまとめる(同じ文字列の行は、すべて絞り込みに残る) |
     | 行・タグとの関係 | 項目の文字列は、行の `data-tags` にだけ加わる(行のバッジ・上部のタグボタンには出さない) |
-    | 名前の重複 | 見出し・特徴のタグ名と同じ文字列、または `\|` を含む文字列はエラー。用語タグ(`Err` など)と同じ文字列は許可する(下の「用語タグとの関係」) |
+    | 名前の重複 | 特徴のタグ名と同じ文字列、または `\|` を含む文字列はエラー。見出し・用語タグ(`Err` など)と同じ文字列は許可する(選ぶと、そのタグで絞り込む。下の「用語タグとの関係」) |
     | 用語タグとの関係 | メソッドのある行は、項目にオブジェクト名(`Err` `Range` など。1列目の名前)を書く。選ぶと、そのオブジェクトの行(メソッド・プロパティ)がすべて残る。`If` `Dim` などメソッドのない行は、これまでどおり構文の名前を書く |
     | 列の条件 | 1列目と `タグ` 列は指定できない。同じ列を2回は渡せない |
     | 表ごとの違い | 渡した列は、表ごとにあってもなくてもよい(ない表の行は、その列が空として扱われ、項目に入らない)。並びも表ごとに自由 |
@@ -295,7 +295,7 @@ class TableMD2HTML:
         | `listbox` | `list[str]` または `None` | `None` | リストボックスに入れる列名のリスト。渡すと `set_listbox` を呼ぶ(`columns` も必要) |
         | `features` | `tuple[str, ...]` | `()` | `タグ` 列に書ける特徴タグ名。上部のボタン・行のタグは、この順に並ぶ |
         | `feature_check` | `dict` または `None` | `None` | 特徴タグの確認規則(`check_tags` を参照) |
-        | `clean_ng` | `str` または `None` | `None` | 残っていてはいけない文字列の正規表現(`check_clean` を参照)。`None` なら確認しない |
+        | `clean_ng` | `str` または `None` | `None` | 残っていてはいけない文字列の正規表現(`check_clean` を参照。注釈・まとめた表の行にも適用する)。`None` なら確認しない |
         """
         self.here = os.path.dirname(os.path.abspath(__file__))
         self.src = self._path(src) if src else self.find_src()
@@ -717,6 +717,12 @@ class TableMD2HTML:
         |---|---|---|
         | HTML | `str` | 変換後の文字列(空なら `""`) |
         """
+        if self.clean_ng:                                  # 注釈・まとめた表の行にも、表の行と同じ確認をする
+            for ln in lines:
+                m = self.clean_ng.search(ln)
+                if m:
+                    raise ValueError(
+                        f"{os.path.basename(self.src)} の注釈・まとめた表に、余分な情報 {m.group(0)!r} が残っています: {ln.strip()[:40]}")
         out, par, i, n = [], [], 0, len(lines)
 
         def flush():
@@ -1493,18 +1499,18 @@ class TableMD2HTML:
 
         | 例外 | 条件 |
         |---|---|
-        | `ValueError` | 項目が、見出し・特徴のタグ名と同じ、または `|` を含む |
+        | `ValueError` | 項目が、特徴のタグ名と同じ、または `|` を含む |
         """
         items = []
         for i in self.listbox_idx:
             text = self.plain(self.md_inline(cells[i]))
             if text in ("", "-"):
                 continue
-            if "|" in text or (text in self.path_of and text not in self.terms) or text in self.feature:
+            if "|" in text or text in self.feature:
                 raise ValueError(
                     f"{self.plain(self.md_inline(cells[0]))}({os.path.basename(self.src)} {no}行目): "
                     f"列 {self.columns[i]!r} の {text!r} は、リストボックスの項目にできません"
-                    f"(見出し・特徴のタグ名と同じ、または | を含む)")
+                    f"(特徴のタグ名と同じ、または | を含む)")
             if text not in items:
                 items.append(text)
         return items
@@ -1899,6 +1905,7 @@ if __name__ == "__main__":
     #
     # | 設定 | 内容 |
     # |---|---|
+    # | `clean_ng` | 残っていてはいけない文字列。句点(`。`)を禁止して、見つけたらエラーにする |
     # | `features` | `タグ` 列に書ける特徴タグ。上部のボタンと行のバッジは、この順に並ぶ |
     # | `feature_check` | 特徴タグが、他の列の内容と食い違っていないかの確認規則(食い違いは `WARN` で表示) |
     # | `get_column` | 表の列。`タグ` 列は表に出さず、バッジと上部のボタンになる。同じ列名(`説明`)が2つあってもよい |
@@ -1911,6 +1918,7 @@ if __name__ == "__main__":
     # | `ブロック構文` | `End ...` `Next` `Loop` `Wend` で閉じる構文 | `関数など` |
     # | `プロパティ` | メソッドではなくプロパティ | (確認なし。手で付ける) |
     conv = TableMD2HTML(
+        clean_ng="。",   # 句点は使わない(文の区切りは <br>・コード内のコメントは言い換え)。残っていたらエラー
         features=("省略可能な引数", "可変長引数", "ブロック構文", "プロパティ"),
         feature_check={
             "省略可能な引数": (("関数など", "メソッド"), r"[(,]\s*\["),
