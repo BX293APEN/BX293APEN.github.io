@@ -60,7 +60,7 @@
                 </button>
                 <button type="button" class="btn btn-sm btn-outline-primary" data-tag="仕訳あり">
                     仕訳あり 
-                    <span class="badge text-bg-light">128</span>
+                    <span class="badge text-bg-light">130</span>
                 </button>
                 <button type="button" class="btn btn-sm btn-outline-primary" data-tag="評価勘定">
                     評価勘定 
@@ -672,11 +672,11 @@
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><ul><li>建物</li><li>備品</li><li>車両運搬具</li><li>土地(減価償却しない)</li></ul></td>
                 </tr>
-                <tr data-tags="勘定科目|資産 (Assets)の勘定|取引の処理|固定資産">
-                    <th scope="row" class="name">建物<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="勘定科目">勘定科目</button><button type="button" class="tag badge text-bg-secondary" data-tag="資産 (Assets)の勘定">資産 (Assets)の勘定</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="固定資産">固定資産</button></div></th>
+                <tr data-tags="勘定科目|資産 (Assets)の勘定|取引の処理|固定資産|仕訳あり">
+                    <th scope="row" class="name">建物<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="勘定科目">勘定科目</button><button type="button" class="tag badge text-bg-secondary" data-tag="資産 (Assets)の勘定">資産 (Assets)の勘定</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="固定資産">固定資産</button><button type="button" class="tag badge text-bg-secondary" data-tag="仕訳あり">仕訳あり</button></div></th>
                     <td>店舗 事務所 倉庫など 事業に使う建造物</td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td>減価償却の対象</td>
+                    <td><ul><li>減価償却の対象</li><li>改良 改築 リフォームなどの工事費(資本的支出)も建物勘定で仕訳する</li><li>改良等の支出時: (借)建物 / (貸)当座預金等</li></ul></td>
                 </tr>
                 <tr data-tags="勘定科目|資産 (Assets)の勘定|取引の処理|固定資産">
                     <th scope="row" class="name">備品<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="勘定科目">勘定科目</button><button type="button" class="tag badge text-bg-secondary" data-tag="資産 (Assets)の勘定">資産 (Assets)の勘定</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="固定資産">固定資産</button></div></th>
@@ -1322,9 +1322,9 @@
                 </tr>
                 <tr data-tags="勘定科目|費用の勘定">
                     <th scope="row" class="name">修繕費<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="勘定科目">勘定科目</button><button type="button" class="tag badge text-bg-secondary" data-tag="費用の勘定">費用の勘定</button></div></th>
-                    <td>固定資産の現状維持のための支出</td>
+                    <td>固定資産を元の状態に戻すための支出 (現状維持のための支出)</td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><span class="text-body-tertiary">—</span></td>
+                    <td><ul><li>元に戻すだけなら修繕費(費用)</li><li>元々の価値より高めるなら改良(資本的支出)で、建物などの固定資産の勘定で仕訳する</li></ul></td>
                 </tr>
                 <tr data-tags="勘定科目|費用の勘定">
                     <th scope="row" class="name">雑費<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="勘定科目">勘定科目</button><button type="button" class="tag badge text-bg-secondary" data-tag="費用の勘定">費用の勘定</button></div></th>
@@ -2456,23 +2456,23 @@
                     <td><div class="boki-formula">\[\begin{flalign}& 帳簿価額 = 取得原価 - 減価償却累計額 &\end{flalign}\]</div></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="取引の処理|固定資産">
-                    <th scope="row" class="name">改良(かいりょう)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="固定資産">固定資産</button></div></th>
-                    <td>固定資産の価値を高めたり 耐用年数を延ばしたりすること</td>
+                <tr data-tags="取引の処理|固定資産|仕訳あり">
+                    <th scope="row" class="name">改良(かいりょう)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="固定資産">固定資産</button><button type="button" class="tag badge text-bg-secondary" data-tag="仕訳あり">仕訳あり</button></div></th>
+                    <td>固定資産を元々の価値より高めたり 耐用年数を延ばしたりすること</td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><ul><li>改良のための支出は資本的支出</li><li>現状維持のための修繕は収益的支出</li></ul></td>
+                    <td><ul><li>改築 リフォームを含む</li><li>改良のための支出は資本的支出で、建物などの固定資産の勘定で仕訳する (例: (借)建物 / (貸)当座預金等)</li><li>元に戻すだけの修繕は修繕費(収益的支出)</li></ul></td>
                 </tr>
                 <tr data-tags="取引の処理|固定資産">
                     <th scope="row" class="name">資本的支出<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="固定資産">固定資産</button></div></th>
-                    <td>固定資産の価値を高める支出 (改良のための支出)</td>
+                    <td>固定資産の価値を元々より高める支出 (改良 改築 リフォームのための支出)</td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td>固定資産の取得原価に加算</td>
+                    <td><ul><li>固定資産の取得原価に加算</li><li>建物の改良等なら建物勘定で仕訳する</li></ul></td>
                 </tr>
                 <tr data-tags="取引の処理|固定資産">
                     <th scope="row" class="name">収益的支出<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="固定資産">固定資産</button></div></th>
-                    <td>現状維持のための支出</td>
+                    <td>固定資産を元の状態に戻す 現状維持のための支出</td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td>修繕費(費用)</td>
+                    <td>修繕費(費用)で処理</td>
                 </tr>
                 <tr data-tags="取引の処理|固定資産|仕訳あり">
                     <th scope="row" class="name">固定資産の購入<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="固定資産">固定資産</button><button type="button" class="tag badge text-bg-secondary" data-tag="仕訳あり">仕訳あり</button></div></th>
