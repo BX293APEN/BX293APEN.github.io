@@ -968,13 +968,13 @@
                 </tr>
                 <tr data-tags="勘定科目|負債 (Liabilities)の勘定|取引の処理|税金と給料|仕訳あり">
                     <th scope="row" class="name">住民税預り金(じゅうみんぜいあずかりきん)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="勘定科目">勘定科目</button><button type="button" class="tag badge text-bg-secondary" data-tag="負債 (Liabilities)の勘定">負債 (Liabilities)の勘定</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="税金と給料">税金と給料</button><button type="button" class="tag badge text-bg-secondary" data-tag="仕訳あり">仕訳あり</button></div></th>
-                    <td>従業員の給料から源泉徴収した住民税を、地方自治体に後日納付する義務</td>
+                    <td>従業員の給料から特別徴収(天引き)した住民税を、地方自治体に後日納付する義務</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><ul><li>給料の支払い時: (借)給料 / (貸)住民税預り金 現金</li><li>納付時: (借)住民税預り金 / (貸)現金</li></ul></td>
                 </tr>
                 <tr data-tags="勘定科目|負債 (Liabilities)の勘定|取引の処理|税金と給料|仕訳あり">
                     <th scope="row" class="name">社会保険料預り金(しゃかいほけんりょうあずかりきん)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="勘定科目">勘定科目</button><button type="button" class="tag badge text-bg-secondary" data-tag="負債 (Liabilities)の勘定">負債 (Liabilities)の勘定</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="税金と給料">税金と給料</button><button type="button" class="tag badge text-bg-secondary" data-tag="仕訳あり">仕訳あり</button></div></th>
-                    <td>従業員の給料から源泉徴収した社会保険料を、年金事務所などに後日納付する義務</td>
+                    <td>従業員の給料から天引きした社会保険料を、年金事務所などに後日納付する義務</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><ul><li>給料の支払い時: (借)給料 / (貸)社会保険料預り金 現金</li><li>納付時(会社負担分と一緒に): (借)社会保険料預り金 法定福利費 / (貸)現金</li></ul></td>
                 </tr>
@@ -1387,8 +1387,8 @@
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
                 <tr data-tags="勘定科目|費用の勘定|取引の処理|税金と給料">
-                    <th scope="row" class="name">法人税等<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="勘定科目">勘定科目</button><button type="button" class="tag badge text-bg-secondary" data-tag="費用の勘定">費用の勘定</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="税金と給料">税金と給料</button></div></th>
-                    <td>法人税 住民税 事業税(利益に対して課される)</td>
+                    <th scope="row" class="name">法人税等<br>(法人税、住民税及び事業税)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="勘定科目">勘定科目</button><button type="button" class="tag badge text-bg-secondary" data-tag="費用の勘定">費用の勘定</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="税金と給料">税金と給料</button></div></th>
+                    <td>利益に対して課される 法人税 住民税 事業税</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
@@ -2638,9 +2638,9 @@
                 </tr>
                 <tr data-tags="取引の処理|税金と給料|仕訳あり">
                     <th scope="row" class="name">法人税等の中間申告<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="税金と給料">税金と給料</button><button type="button" class="tag badge text-bg-secondary" data-tag="仕訳あり">仕訳あり</button></div></th>
-                    <td>期中に概算で納付</td>
+                    <td><ul><li>事業年度の途中(開始から6か月を経過した日から2か月以内)に、半年分の法人税等を概算で申告して納付する制度</li><li>期末にまとめて納めるのではなく 納税を前倒しで分ける仕組み</li><li>概算の方法は 前年度の税額の2分の1を納める方法と 仮決算をして計算する方法がある</li></ul></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td>(借)仮払法人税等 / (貸)現金 当座預金</td>
+                    <td><ul><li>納付時: (借)仮払法人税等 / (貸)現金 当座預金</li><li>決算で確定した税額から 中間納付額を差し引いた分を未払法人税等とする</li></ul></td>
                 </tr>
                 <tr data-tags="取引の処理|税金と給料|仕訳あり">
                     <th scope="row" class="name">法人税等の確定<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="税金と給料">税金と給料</button><button type="button" class="tag badge text-bg-secondary" data-tag="仕訳あり">仕訳あり</button></div></th>
