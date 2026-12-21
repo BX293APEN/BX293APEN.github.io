@@ -135,7 +135,7 @@ class Tex2Math {
      * | 順 | 処理 | 理由 |
      * | --- | --- | --- |
      * | 1 | すでに MathJax が動いていれば何もしない | 二重読み込みを避けるため |
-     * | 2 | `window.MathJax` に「自動変換オフ」の設定を入れる | `tex.js` は読み込み直後にページ全体を変換してしまうため |
+     * | 2 | `window.MathJax` に「自動変換オフ」と「a11y 系の機能オフ」の設定を入れる | `tex.js` は読み込み直後にページ全体を変換してしまうため。a11y 系が有効だと `a11y/sre.js` などの追加ファイルが必要になり、`tex.js` だけを配置した環境で読み込みに失敗するため |
      * | 3 | `<script>` を `<body>` に追加して読み込む | - |
      * | 4 | MathJax の起動完了まで待つ | 起動前に変換を呼ぶと失敗するため |
      *
@@ -165,10 +165,20 @@ class Tex2Math {
             return Tex2Math.#loader;
         }
 
-        // ページ側で用意された MathJax の設定は残し、自動変換だけを無効にする
+        // ページ側で用意された MathJax の設定は残し、自動変換だけを無効にする。
+        // あわせて a11y 系の機能を既定で無効にする (有効だと `a11y/sre.js` などを別途読み込むため)。
+        // ページ側で `options` に指定があれば、そちらを優先する。
         window.MathJax = {
             ...existing,
             startup: { ...existing?.startup, typeset: false },
+            options: {
+                enableEnrichment: false,
+                enableSpeech:     false,
+                enableBraille:    false,
+                enableExplorer:   false,
+                enableComplexity: false,
+                ...existing?.options,
+            },
         };
 
         Tex2Math.#loader = new Promise(
