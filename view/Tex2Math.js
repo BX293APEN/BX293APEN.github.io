@@ -212,6 +212,11 @@ class Tex2Math {
  * | `src` | `string` | `Tex2Math.js` と同じ場所の `tex.js` | `tex.js` の場所 |
  * | `live` | `boolean` | `true` | `true` なら入力のたびに自動で変換する |
  * | `delay` | `number` | `300` | `live` のとき、入力が止まってから変換するまでの待ち時間 (ms) |
+ * | `save` | `boolean` | `true` | `true` なら数式を左クリックしたとき PNG として保存する |
+ * | `scale` | `number` | `2` | PNG の解像度の倍率。大きいほど高精細で、ファイルも大きくなる |
+ * | `background` | `string` | `"transparent"` | PNG の背景色 (CSS の色)。既定は透過 PNG。白背景にしたい場合は `"#ffffff"` を指定する |
+ * | `foreground` | `string` | `"#000000"` | PNG の文字色 (CSS の色)。画面上の表示色とは無関係に、PNG ではこの色になる |
+ * | `fileName` | `string` | `"formula"` | 保存するファイル名の先頭部分。実際は `formula-1.png` のように数式の順番が付く |
  *
  * ## 変換のタイミング
  *
@@ -232,6 +237,35 @@ class Tex2Math {
  * 上のどれにも当てはまらない部分は、ただの文字として表示される。
  * 改行は表示にも反映される (`white-space: pre-wrap`)。
  *
+ * ## PNG 保存 (`save: true` のとき)
+ *
+ * 表示された数式を **左クリック** すると、その数式だけを PNG として保存する。
+ * 数式にマウスを乗せるとカーソルが指の形になり、ツールチップが出る。
+ *
+ * | 項目 | 内容 |
+ * | --- | --- |
+ * | 保存範囲 | クリックした数式 1 つ (周囲に 8px の余白を付ける) |
+ * | 保存名 | `{fileName}-{表示先での数式の順番}.png` (例: `formula-2.png`) |
+ * | 文字列の選択中 | 選択範囲があるときはクリックしても保存しない |
+ *
+ * ### 変換の仕組み
+ *
+ * 出力形式が CHTML (HTML + CSS) なので、そのままでは画像にできない。次の順で PNG にする。
+ *
+ * | 順 | 処理 | 理由 |
+ * | --- | --- | --- |
+ * | 1 | クリックした `mjx-container` を複製する | 画面の表示を壊さないため |
+ * | 2 | MathJax の CSS を集め、使うフォントを `data:` URL に埋め込む | SVG 画像の中からは外部ファイルを読めないため。取得したフォントは再利用する |
+ * | 3 | SVG の `<foreignObject>` に HTML ごと入れる | HTML を画像として扱うため |
+ * | 4 | `<canvas>` に `scale` 倍で描いて PNG にする | 高精細にするため |
+ *
+ * ### 注意
+ *
+ * | 注意点 | 内容 |
+ * | --- | --- |
+ * | フォントの取得元 | `tex.js` と別のドメインにフォントがある場合は、CORS の許可が必要 |
+ * | Safari | `<foreignObject>` を描いた `<canvas>` が保存できないことがある。Chrome / Edge / Firefox で動作 |
+ *
  * ## メンバ変数
  *
  * | 名前 | 型 | 説明 |
@@ -240,6 +274,11 @@ class Tex2Math {
  * | `source` | `HTMLTextAreaElement` | Tex 文字列の入力欄 |
  * | `src` | `string` | `tex.js` の場所 |
  * | `delay` | `number` | `live` の待ち時間 (ms) |
+ * | `save` | `boolean` | クリックで PNG 保存するか |
+ * | `scale` | `number` | PNG の解像度の倍率 |
+ * | `background` | `string` | PNG の背景色 |
+ * | `foreground` | `string` | PNG の文字色 |
+ * | `fileName` | `string` | 保存するファイル名の先頭部分 |
  * | `ready` | `Promise<void>` | 最初の変換が完了すると解決される |
  *
  * ## メソッド
@@ -271,9 +310,11 @@ class TexText2Math {
      * | --- | --- | --- |
      * | `#queue` | `Promise<void>` | 変換の待ち行列。変換が重ならないよう、前の変換が終わってから次を始める |
      * | `#timer` | `number \| null` | `live` の待ち時間のタイマー ID |
+     * | `#fontCache` | `Map<string, Promise<string \| null>>` | フォントの URL ごとの `data:` URL。PNG 保存のたびに取得し直さないための入れ物。取得に失敗したものは `null` |
      */
     #queue = Promise.resolve();
     #timer = null;
+    #fontCache = new Map();
 
     constructor (
         {
@@ -281,7 +322,12 @@ class TexText2Math {
             texSource,
             src   = Tex2Math.default_src,
             live  = true,
-            delay = 300
+            delay = 300,
+            save       = true,
+            scale      = 2,
+            background = "transparent",
+            foreground = "#000000",
+            fileName   = "formula"
         } = {}
     ){
         this.place  = document.getElementById(texPlace);
@@ -291,6 +337,11 @@ class TexText2Math {
         }
         this.src   = src;
         this.delay = delay;
+        this.save       = save;
+        this.scale      = scale;
+        this.background = background;
+        this.foreground = foreground;
+        this.fileName   = fileName;
 
         // 入力欄の改行を表示にも反映する (指定済みなら上書きしない)
         this.place.style.whiteSpace = this.place.style.whiteSpace || "pre-wrap";
@@ -311,6 +362,11 @@ class TexText2Math {
                     this.#timer = setTimeout(() => this.draw(), this.delay);
                 }
             );
+        }
+
+        // 変換のたびに中身が作り直されるので、表示先で一括して受ける (イベント委譲)
+        if (save) {
+            this.place.addEventListener("click", (e) => this.#saveAsPng(e));
         }
 
         this.ready = this.draw();
@@ -336,6 +392,239 @@ class TexText2Math {
         mj.typesetClear([this.place]);              // 前回の変換結果の管理情報を捨てる
         this.place.textContent = this.source.value; // 元の Tex 文字列に戻してから変換する
         await mj.typesetPromise([this.place]);
+
+        // クリックで保存できることを見た目で伝える
+        if (this.save) {
+            for (const c of this.place.querySelectorAll("mjx-container")) {
+                c.style.cursor = "pointer";
+                c.title = "クリックで PNG 保存";
+            }
+        }
+    }
+
+    /**
+     * ## クリックされた数式を PNG として保存する
+     *
+     * 表示先の中の `mjx-container` がクリックされたときだけ動く。失敗してもコンソールに出すだけ。
+     *
+     * ### 引数
+     *
+     * | 引数 | 型 | 説明 |
+     * | --- | --- | --- |
+     * | `e` | `MouseEvent` | `click` イベント |
+     *
+     * ### 戻り値
+     *
+     * | 型 | 説明 |
+     * | --- | --- |
+     * | `Promise<void>` | 保存の操作を始めると解決される |
+     *
+     * @param {MouseEvent} e
+     * @returns {Promise<void>}
+     */
+    async #saveAsPng(e) {
+        // 文字列を選択しているときの操作は、保存の意図ではないので無視する
+        if (window.getSelection()?.isCollapsed === false) {
+            return;
+        }
+        const container = e.target.closest?.("mjx-container");
+        if (!container || !this.place.contains(container)) {
+            return;
+        }
+
+        try {
+            const blob  = await this.#toPng(container);
+            const index = [...this.place.querySelectorAll("mjx-container")].indexOf(container) + 1;
+
+            const a = document.createElement("a");
+            a.href     = URL.createObjectURL(blob);
+            a.download = `${this.fileName}-${index}.png`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        } catch (err) {
+            console.error("[TexText2Math] [Fail] PNG 保存", err);
+        }
+    }
+
+    /**
+     * ## 数式 1 つを PNG の `Blob` にする
+     *
+     * 数式を複製し、CSS とフォントを埋め込んだ SVG (`<foreignObject>`) にしてから `<canvas>` に描く。
+     *
+     * ### 引数
+     *
+     * | 引数 | 型 | 説明 |
+     * | --- | --- | --- |
+     * | `container` | `HTMLElement` | 変換済みの `mjx-container` |
+     *
+     * ### 戻り値
+     *
+     * | 型 | 説明 |
+     * | --- | --- |
+     * | `Promise<Blob>` | PNG 画像。生成に失敗すると reject される |
+     *
+     * @param {HTMLElement} container
+     * @returns {Promise<Blob>}
+     */
+    async #toPng(container) {
+        const pad  = 8;
+        const math = container.querySelector("mjx-math") ?? container; // ディスプレイ数式の左右の空きを除くため、中身の大きさを測る
+        const rect = math.getBoundingClientRect();
+        const w    = Math.ceil(rect.width)  + pad * 2;
+        const h    = Math.ceil(rect.height) + pad * 2;
+        const cs   = getComputedStyle(container);
+
+        const clone = container.cloneNode(true);
+        clone.removeAttribute("title");
+        clone.style.cssText = "margin:0;"; // ディスプレイ数式の上下の余白を除く
+
+        const css  = await this.#collectCss(container);
+        const html = new XMLSerializer().serializeToString(clone);
+        const svg  =
+            `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">` +
+            `<foreignObject x="0" y="0" width="${w}" height="${h}">` +
+            `<div xmlns="http://www.w3.org/1999/xhtml" style="display:flex;align-items:center;justify-content:center;` +
+            `box-sizing:border-box;width:${w}px;height:${h}px;white-space:nowrap;color:${this.foreground};font-size:${cs.fontSize};">` +
+            `<style><![CDATA[${css}]]></style>${html}` +
+            `</div></foreignObject></svg>`;
+
+        const img = new Image();
+        await new Promise((resolve, reject) => {
+            img.onload  = resolve;
+            img.onerror = () => reject(new Error("SVG 画像の読み込みに失敗しました"));
+            img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+        });
+
+        const canvas  = document.createElement("canvas");
+        canvas.width  = w * this.scale;
+        canvas.height = h * this.scale;
+        const ctx = canvas.getContext("2d");
+        if (this.background !== "transparent") {
+            ctx.fillStyle = this.background;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        return new Promise((resolve, reject) => {
+            canvas.toBlob(
+                (blob) => blob ? resolve(blob) : reject(new Error("PNG の生成に失敗しました")),
+                "image/png"
+            );
+        });
+    }
+
+    /**
+     * ## 数式の表示に必要な CSS を集める
+     *
+     * MathJax が作ったスタイルシートから、数式に関わる規則だけを取り出す。
+     * `@font-face` は、その数式で使っているフォントのものだけを取り出し、ファイルの中身を埋め込む。
+     *
+     * ### 引数
+     *
+     * | 引数 | 型 | 説明 |
+     * | --- | --- | --- |
+     * | `container` | `HTMLElement` | 使っているフォントを調べる数式 |
+     *
+     * ### 戻り値
+     *
+     * | 型 | 説明 |
+     * | --- | --- |
+     * | `Promise<string>` | 結合した CSS 文字列 |
+     *
+     * @param {HTMLElement} container
+     * @returns {Promise<string>}
+     */
+    async #collectCss(container) {
+        const unquote = (s) => s.trim().replace(/^["']|["']$/g, "").toLowerCase();
+
+        // 数式の中で実際に使われているフォント名を調べる
+        const families = new Set();
+        for (const el of [container, ...container.querySelectorAll("*")]) {
+            for (const f of getComputedStyle(el).fontFamily.split(",")) {
+                families.add(unquote(f));
+            }
+        }
+
+        const out = [];
+        for (const sheet of document.styleSheets) {
+            let rules;
+            try {
+                rules = sheet.cssRules;
+            } catch {
+                continue; // 別ドメインのスタイルシートは読めないので飛ばす
+            }
+            const base = sheet.href ?? document.baseURI;
+
+            for (const rule of rules) {
+                if (rule instanceof CSSFontFaceRule) {
+                    if (families.has(unquote(rule.style.getPropertyValue("font-family")))) {
+                        out.push(await this.#inlineFonts(rule.cssText, base));
+                    }
+                } else if (/mjx/i.test(rule.cssText)) {
+                    out.push(rule.cssText);
+                }
+            }
+        }
+        return out.join("\n");
+    }
+
+    /**
+     * ## `@font-face` のフォントファイルを `data:` URL に置き換える
+     *
+     * ### 引数
+     *
+     * | 引数 | 型 | 説明 |
+     * | --- | --- | --- |
+     * | `cssText` | `string` | `@font-face` の規則 |
+     * | `base` | `string` | 相対 URL を解決する基準の URL |
+     *
+     * ### 戻り値
+     *
+     * | 型 | 説明 |
+     * | --- | --- |
+     * | `Promise<string>` | フォントを埋め込んだ規則。取得に失敗したフォントは元の URL のまま残す |
+     *
+     * @param {string} cssText
+     * @param {string} base
+     * @returns {Promise<string>}
+     */
+    async #inlineFonts(cssText, base) {
+        const urls = new Set(
+            [...cssText.matchAll(/url\(\s*(["']?)(.*?)\1\s*\)/g)]
+                .map((m) => m[2])
+                .filter((u) => !u.startsWith("data:"))
+        );
+
+        let result = cssText;
+        await Promise.all(
+            [...urls].map(
+                async (u) => {
+                    const abs = new URL(u, base).href;
+                    if (!this.#fontCache.has(abs)) {
+                        this.#fontCache.set(
+                            abs,
+                            fetch(abs)
+                                .then((r) => r.blob())
+                                .then((blob) => new Promise((resolve, reject) => {
+                                    const reader = new FileReader();
+                                    reader.onload  = () => resolve(reader.result);
+                                    reader.onerror = reject;
+                                    reader.readAsDataURL(blob);
+                                }))
+                                .catch((err) => {
+                                    console.warn(`[TexText2Math] [Fail] フォント取得 ${abs}`, err);
+                                    return null;
+                                })
+                        );
+                    }
+                    const data = await this.#fontCache.get(abs);
+                    if (data) {
+                        result = result.split(u).join(data);
+                    }
+                }
+            )
+        );
+        return result;
     }
 }
 
