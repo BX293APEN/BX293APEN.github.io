@@ -135,9 +135,10 @@ class Tex2Math {
      * | 順 | 処理 | 理由 |
      * | --- | --- | --- |
      * | 1 | すでに MathJax が動いていれば何もしない | 二重読み込みを避けるため |
-     * | 2 | `window.MathJax` に「自動変換オフ」と「a11y 系の機能オフ」の設定を入れる | `tex.js` は読み込み直後にページ全体を変換してしまうため。a11y 系が有効だと `a11y/sre.js` などの追加ファイルが必要になり、`tex.js` だけを配置した環境で読み込みに失敗するため |
-     * | 3 | `<script>` を `<body>` に追加して読み込む | - |
-     * | 4 | MathJax の起動完了まで待つ | 起動前に変換を呼ぶと失敗するため |
+     * | 2 | `localStorage` に保存された MathJax のメニュー設定から、問題になる項目を取り除く | 保存設定は優先されるため、別ページで保存した設定 (`SVG` 出力など) で、置いていないファイルを読み込もうとするのを防ぐため |
+     * | 3 | `window.MathJax` に「自動変換オフ」と「a11y 系の機能オフ」の設定を入れる | `tex.js` は読み込み直後にページ全体を変換してしまうため。a11y 系が有効だと `a11y/sre.js` などの追加ファイルが必要になり、`tex.js` だけを配置した環境で読み込みに失敗するため |
+     * | 4 | `<script>` を `<body>` に追加して読み込む | - |
+     * | 5 | MathJax の起動完了まで待つ | 起動前に変換を呼ぶと失敗するため |
      *
      * ### 引数
      *
@@ -165,19 +166,28 @@ class Tex2Math {
             return Tex2Math.#loader;
         }
 
+        // 保存済みのメニュー設定は、コードでの設定より優先されてしまうので先に整える
+        Tex2Math.#clean_menu_storage();
+
         // ページ側で用意された MathJax の設定は残し、自動変換だけを無効にする。
         // あわせて a11y 系の機能を既定で無効にする (有効だと `a11y/sre.js` などを別途読み込むため)。
-        // ページ側で `options` に指定があれば、そちらを優先する。
+        // `enableSpeech` などは起動時にメニュー設定で上書きされるので、メニュー設定の側で指定する。
+        // ページ側で `options.menuOptions.settings` に指定があれば、そちらを優先する。
         window.MathJax = {
             ...existing,
             startup: { ...existing?.startup, typeset: false },
             options: {
-                enableEnrichment: false,
-                enableSpeech:     false,
-                enableBraille:    false,
-                enableExplorer:   false,
-                enableComplexity: false,
                 ...existing?.options,
+                menuOptions: {
+                    ...existing?.options?.menuOptions,
+                    settings: {
+                        enrich:      false,
+                        speech:      false,
+                        braille:     false,
+                        collapsible: false,
+                        ...existing?.options?.menuOptions?.settings,
+                    },
+                },
             },
         };
 
@@ -198,6 +208,50 @@ class Tex2Math {
         );
 
         return Tex2Math.#loader;
+    }
+
+    /**
+     * ## 保存済みの MathJax メニュー設定から、問題になる項目を取り除く
+     *
+     * MathJax は、右クリックメニューで変えた設定を `localStorage` に保存する。
+     * 保存された設定はコードでの指定より優先されるため、同じドメインの別ページで保存された設定が
+     * 影響して、置いていないファイルを読み込もうとして失敗することがある。
+     * そこで、次の項目だけを保存設定から取り除く。他の項目 (拡大率など) は残す。
+     *
+     * | 取り除く項目 | 取り除く理由 |
+     * | --- | --- |
+     * | `renderer` | `SVG` が保存されていると `output/svg.js` を読み込もうとするため |
+     * | `enrich` | `a11y/semantic-enrich.js` と `a11y/sre.js` を読み込むため |
+     * | `speech` | 同上 (音声読み上げ) |
+     * | `braille` | 同上 (点字) |
+     * | `collapsible` | 同上 (数式の折りたたみ) |
+     *
+     * 保存設定が壊れていて読めない場合は、保存設定ごと削除する。
+     * `localStorage` が使えない環境では何もしない。
+     */
+    static #clean_menu_storage() {
+        const key = "MathJax-Menu-Settings";
+        try {
+            const raw = localStorage.getItem(key);
+            if (!raw) {
+                return;
+            }
+            const stored = JSON.parse(raw);
+            for (const name of ["renderer", "enrich", "speech", "braille", "collapsible"]) {
+                delete stored[name];
+            }
+            if (Object.keys(stored).length) {
+                localStorage.setItem(key, JSON.stringify(stored));
+            } else {
+                localStorage.removeItem(key);
+            }
+        } catch {
+            try {
+                localStorage.removeItem(key);
+            } catch {
+                // localStorage が使えない環境では何もしない
+            }
+        }
     }
 }
 
