@@ -316,7 +316,7 @@ class Tex2Math {
  * | `scale` | `number` | `2` | PNG の解像度の倍率。大きいほど高精細で、ファイルも大きくなる |
  * | `background` | `string` | `"transparent"` | PNG の背景色 (CSS の色)。既定は透過 PNG。白背景にしたい場合は `"#ffffff"` を指定する |
  * | `foreground` | `string` | `"#000000"` | PNG の文字色 (CSS の色)。画面上の表示色とは無関係に、PNG ではこの色になる |
- * | `fileName` | `string` | `"formula"` | 保存するファイル名の先頭部分。実際は `formula-1.png` のように数式の順番が付く |
+ * | `fileName` | `string` | `"default"` | 保存するファイル名の先頭部分。`"default"` のときは日時 (`yyyymmddHHMMSS.png`)、それ以外は `{fileName}-1.png` のように数式の順番が付く |
  *
  * ## 変換のタイミング
  *
@@ -345,8 +345,28 @@ class Tex2Math {
  * | 項目 | 内容 |
  * | --- | --- |
  * | 保存範囲 | クリックした数式 1 つ (周囲に 8px の余白を付ける) |
- * | 保存名 | `{fileName}-{表示先での数式の順番}.png` (例: `formula-2.png`) |
+ * | 保存名 | `fileName` が `"default"` のとき `yyyymmddHHMMSS.png` (例: `20261221191930.png`)。それ以外は `{fileName}-{表示先での数式の順番}.png` (例: `equation-2.png`) |
  * | 文字列の選択中 | 選択範囲があるときはクリックしても保存しない |
+ *
+ * ### 保存名の決まり方
+ *
+ * | `fileName` | 保存名 | 例 |
+ * | --- | --- | --- |
+ * | `"default"` (既定) | クリックした時点のローカル日時 `yyyymmddHHMMSS.png` | `20261221191930.png` |
+ * | それ以外 | `{fileName}-{数式の順番}.png` | `equation-2.png` |
+ *
+ * 日時の各部分は次のとおり。すべて 0 埋めした固定桁で、ローカル時刻を使う。
+ *
+ * | 記号 | 意味 | 桁数 |
+ * | --- | --- | --- |
+ * | `yyyy` | 年 | 4 |
+ * | `mm` | 月 | 2 |
+ * | `dd` | 日 | 2 |
+ * | `HH` | 時 (24 時間表記) | 2 |
+ * | `MM` | 分 | 2 |
+ * | `SS` | 秒 | 2 |
+ *
+ * 同じ秒の間に複数の数式を保存すると、同名になる。その場合はブラウザが `(1)` などを付けて区別する。
  *
  * ### 変換の仕組み
  *
@@ -411,7 +431,9 @@ class TexText2Math {
      * | `#queue` | `Promise<void>` | 変換の待ち行列。変換が重ならないよう、前の変換が終わってから次を始める |
      * | `#timer` | `number \| null` | `live` の待ち時間のタイマー ID |
      * | `#fontCache` | `Map<string, Promise<string \| null>>` | フォントの URL ごとの `data:` URL。PNG 保存のたびに取得し直さないための入れ物。取得に失敗したものは `null` |
+     * | `#DEFAULT_FILE_NAME` | `string` (静的) | `fileName` がこの値のとき、保存名を日時 (`yyyymmddHHMMSS.png`) にする |
      */
+    static #DEFAULT_FILE_NAME = "default";
     #queue = Promise.resolve();
     #timer = null;
     #fontCache = new Map();
@@ -427,7 +449,7 @@ class TexText2Math {
             scale      = 2,
             background = "transparent",
             foreground = "#000000",
-            fileName   = "formula"
+            fileName   = "default"
         } = {}
     ){
         this.place  = document.getElementById(texPlace);
@@ -503,6 +525,44 @@ class TexText2Math {
     }
 
     /**
+     * ## 保存するファイル名を決める
+     *
+     * `fileName` が `"default"` のときは、呼ばれた時点のローカル日時から `yyyymmddHHMMSS.png` を作る。
+     * それ以外のときは `{fileName}-{index}.png` にする。
+     *
+     * ### 引数
+     *
+     * | 引数 | 型 | 説明 |
+     * | --- | --- | --- |
+     * | `index` | `number` | 表示先での数式の順番 (1 始まり)。`fileName` が `"default"` のときは使わない |
+     *
+     * ### 戻り値
+     *
+     * | 型 | 条件 | 例 |
+     * | --- | --- | --- |
+     * | `string` | `fileName` が `"default"` | `20261221191930.png` |
+     * | `string` | それ以外 | `equation-2.png` |
+     *
+     * @param {number} index
+     * @returns {string}
+     */
+    #buildFileName(index) {
+        if (this.fileName !== TexText2Math.#DEFAULT_FILE_NAME) {
+            return `${this.fileName}-${index}.png`;
+        }
+        const d  = new Date();
+        const p2 = (n) => String(n).padStart(2, "0");
+        const stamp =
+            d.getFullYear() +
+            p2(d.getMonth() + 1) +
+            p2(d.getDate()) +
+            p2(d.getHours()) +
+            p2(d.getMinutes()) +
+            p2(d.getSeconds());
+        return `${stamp}.png`;
+    }
+
+    /**
      * ## クリックされた数式を PNG として保存する
      *
      * 表示先の中の `mjx-container` がクリックされたときだけ動く。失敗してもコンソールに出すだけ。
@@ -538,7 +598,7 @@ class TexText2Math {
 
             const a = document.createElement("a");
             a.href     = URL.createObjectURL(blob);
-            a.download = `${this.fileName}-${index}.png`;
+            a.download = this.#buildFileName(index);
             a.click();
             setTimeout(() => URL.revokeObjectURL(a.href), 1000);
         } catch (err) {
