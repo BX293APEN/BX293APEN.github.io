@@ -29,8 +29,9 @@
 <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-success" data-tag="商品有高帳">商品有高帳 <span class="badge text-bg-light">17</span></button> <button type="button" class="btn btn-sm btn-outline-success" data-tag="売掛金元帳">売掛金元帳 <span class="badge text-bg-light">8</span></button> <button type="button" class="btn btn-sm btn-outline-success" data-tag="買掛金元帳">買掛金元帳 <span class="badge text-bg-light">7</span></button> <button type="button" class="btn btn-sm btn-outline-success" data-tag="固定資産台帳">固定資産台帳 <span class="badge text-bg-light">18</span></button></div></div></div></div></div></div>
                 </div>
                 <div class="pb-4">
-                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="記帳">記帳 <span class="badge text-bg-light">36</span></button>
-                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="証ひょう">証ひょう <span class="badge text-bg-light">8</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="勘定記入と記帳の訂正">勘定記入と記帳の訂正 <span class="badge text-bg-light">6</span></button></div><div><button type="button" class="btn btn-sm btn-outline-primary" data-tag="試算表 (T/B)">試算表 (T/B) <span class="badge text-bg-light">6</span></button>
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="記帳">記帳 <span class="badge text-bg-light">47</span></button>
+                    <div class="ps-3 pt-1"><div><button type="button" class="btn btn-sm btn-outline-primary" data-tag="証ひょう">証ひょう <span class="badge text-bg-light">19</span></button>
+<div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="取引先等から受け取る">取引先等から受け取る <span class="badge text-bg-light">10</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="取引先等へ渡した控え">取引先等へ渡した控え <span class="badge text-bg-light">5</span></button></div></div></div><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="勘定記入と記帳の訂正">勘定記入と記帳の訂正 <span class="badge text-bg-light">6</span></button></div><div><button type="button" class="btn btn-sm btn-outline-primary" data-tag="試算表 (T/B)">試算表 (T/B) <span class="badge text-bg-light">6</span></button>
 <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="残高試算表">残高試算表 <span class="badge text-bg-light">1</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="合計試算表">合計試算表 <span class="badge text-bg-light">1</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="合計残高試算表">合計残高試算表 <span class="badge text-bg-light">1</span></button></div></div></div><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="伝票会計">伝票会計 <span class="badge text-bg-light">16</span></button></div></div>
                 </div>
                 <div class="pb-4">
@@ -58,7 +59,7 @@
             <div>
                 <button type="button" class="btn btn-sm btn-outline-primary" data-tag="計算式あり">
                     計算式あり 
-                    <span class="badge text-bg-light">154</span>
+                    <span class="badge text-bg-light">157</span>
                 </button>
                 <button type="button" class="btn btn-sm btn-outline-primary" data-tag="仕訳あり">
                     仕訳あり 
@@ -1607,34 +1608,10 @@
                     <td><ul><li>請求書</li><li>納品書</li><li>領収書</li><li>預金通帳</li><li>証ひょうの内容から仕訳を起こす</li></ul></td>
                 </tr>
                 <tr data-tags="記帳|証ひょう">
-                    <th scope="row" class="name">注文書<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="証ひょう">証ひょう</button></div></th>
-                    <td>商品を注文するための書類</td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                    <td>注文だけでは取引にならない</td>
-                </tr>
-                <tr data-tags="記帳|証ひょう">
                     <th scope="row" class="name">見積書<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="証ひょう">証ひょう</button></div></th>
                     <td>代金の見積額を提示する書類</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td>取引の成立前の書類のため仕訳しない</td>
-                </tr>
-                <tr data-tags="記帳|証ひょう">
-                    <th scope="row" class="name">納品書<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="証ひょう">証ひょう</button></div></th>
-                    <td>商品を引き渡す際に添える書類</td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                    <td>仕入や売上を計上する根拠</td>
-                </tr>
-                <tr data-tags="記帳|証ひょう">
-                    <th scope="row" class="name">請求書<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="証ひょう">証ひょう</button></div></th>
-                    <td>代金の支払いを求める書類</td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                    <td>掛け取引の売掛金や買掛金の根拠</td>
-                </tr>
-                <tr data-tags="記帳|証ひょう">
-                    <th scope="row" class="name">領収書<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="証ひょう">証ひょう</button></div></th>
-                    <td>代金を受け取ったことの証明書</td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                    <td>現金の入出金の根拠</td>
                 </tr>
                 <tr data-tags="記帳|証ひょう">
                     <th scope="row" class="name">預金通帳や振込受付書<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="証ひょう">証ひょう</button></div></th>
@@ -1647,6 +1624,96 @@
                     <td>日付 取引先 金額 内容を読み取って仕訳する</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
+                </tr>
+                <tr data-tags="記帳|証ひょう|取引先等から受け取る">
+                    <th scope="row" class="name">納品書<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="証ひょう">証ひょう</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引先等から受け取る">取引先等から受け取る</button></div></th>
+                    <td>仕入先などから商品や物品と一緒に受け取る書類<br>仕入れた商品 購入した物品の<ul><li>名称</li><li>個数</li><li>単価</li><li>総数</li></ul>などを記載</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                    <td>仕入などを計上する根拠</td>
+                </tr>
+                <tr data-tags="記帳|証ひょう|取引先等から受け取る">
+                    <th scope="row" class="name">請求書<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="証ひょう">証ひょう</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引先等から受け取る">取引先等から受け取る</button></div></th>
+                    <td>代金の支払いを求められる書類</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                    <td>買掛金や未払金の根拠</td>
+                </tr>
+                <tr data-tags="記帳|証ひょう|取引先等から受け取る">
+                    <th scope="row" class="name">領収書<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="証ひょう">証ひょう</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引先等から受け取る">取引先等から受け取る</button></div></th>
+                    <td>代金を支払ったときに受け取る証明書</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                    <td>支払いの根拠</td>
+                </tr>
+                <tr data-tags="記帳|証ひょう|取引先等から受け取る">
+                    <th scope="row" class="name">注文(発注)書<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="証ひょう">証ひょう</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引先等から受け取る">取引先等から受け取る</button></div></th>
+                    <td>得意先から商品の注文を受ける書類</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                    <td>注文だけでは取引にならない</td>
+                </tr>
+                <tr data-tags="記帳|証ひょう|取引先等から受け取る">
+                    <th scope="row" class="name">商品受取(受領)書<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="証ひょう">証ひょう</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引先等から受け取る">取引先等から受け取る</button></div></th>
+                    <td>納品した相手が商品を受け取ったことを示す書類</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                    <td>引き渡しの確認に使う</td>
+                </tr>
+                <tr data-tags="記帳|証ひょう|取引先等から受け取る">
+                    <th scope="row" class="name">当座勘定照合表<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="証ひょう">証ひょう</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引先等から受け取る">取引先等から受け取る</button></div></th>
+                    <td>当座預金の入出金と残高を示す書類</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                    <td>取引銀行から受け取る</td>
+                </tr>
+                <tr data-tags="記帳|証ひょう|取引先等から受け取る">
+                    <th scope="row" class="name">入出金明細書<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="証ひょう">証ひょう</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引先等から受け取る">取引先等から受け取る</button></div></th>
+                    <td>預金の入出金の内容を示す書類</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                    <td>金融機関から受け取る 記帳の根拠</td>
+                </tr>
+                <tr data-tags="記帳|証ひょう|取引先等から受け取る">
+                    <th scope="row" class="name">法人税の領収証書<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="証ひょう">証ひょう</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引先等から受け取る">取引先等から受け取る</button></div></th>
+                    <td>法人税を納付したことを示す書類</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                    <td>納付書のうち 納付した会社の手元に残る部分</td>
+                </tr>
+                <tr data-tags="記帳|証ひょう|取引先等から受け取る">
+                    <th scope="row" class="name">消費税の領収証書<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="証ひょう">証ひょう</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引先等から受け取る">取引先等から受け取る</button></div></th>
+                    <td>消費税を納付したことを示す書類</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                    <td>納付書のうち 納付した会社の手元に残る部分</td>
+                </tr>
+                <tr data-tags="記帳|証ひょう|取引先等から受け取る">
+                    <th scope="row" class="name">出張旅費報告書<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="証ひょう">証ひょう</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引先等から受け取る">取引先等から受け取る</button></div></th>
+                    <td>出張でかかった交通費や宿泊費などを従業員から受け取る報告書</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                    <td>旅費交通費の記帳や 仮払金の精算の根拠</td>
+                </tr>
+                <tr data-tags="記帳|証ひょう|取引先等へ渡した控え">
+                    <th scope="row" class="name">注文(発注)書(控)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="証ひょう">証ひょう</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引先等へ渡した控え">取引先等へ渡した控え</button></div></th>
+                    <td>仕入先へ渡した注文書の控え</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                    <td>注文だけでは取引にならない</td>
+                </tr>
+                <tr data-tags="記帳|証ひょう|取引先等へ渡した控え">
+                    <th scope="row" class="name">商品受取(受領)書(控)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="証ひょう">証ひょう</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引先等へ渡した控え">取引先等へ渡した控え</button></div></th>
+                    <td>仕入先へ渡した受取書の控え</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                    <td>商品を受け取った記録</td>
+                </tr>
+                <tr data-tags="記帳|証ひょう|取引先等へ渡した控え">
+                    <th scope="row" class="name">納品書(控)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="証ひょう">証ひょう</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引先等へ渡した控え">取引先等へ渡した控え</button></div></th>
+                    <td>得意先へ渡した納品書の控え</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                    <td>売上を計上する根拠</td>
+                </tr>
+                <tr data-tags="記帳|証ひょう|取引先等へ渡した控え">
+                    <th scope="row" class="name">請求書(控)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="証ひょう">証ひょう</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引先等へ渡した控え">取引先等へ渡した控え</button></div></th>
+                    <td>得意先へ渡した請求書の控え</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                    <td>売掛金などの根拠</td>
+                </tr>
+                <tr data-tags="記帳|証ひょう|取引先等へ渡した控え">
+                    <th scope="row" class="name">領収書(控)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="証ひょう">証ひょう</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引先等へ渡した控え">取引先等へ渡した控え</button></div></th>
+                    <td>代金を受け取って渡した領収書の控え</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                    <td>入金の根拠</td>
                 </tr>
                 <tr data-tags="記帳|勘定記入と記帳の訂正">
                     <th scope="row" class="name">仕訳帳の記入<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="勘定記入と記帳の訂正">勘定記入と記帳の訂正</button></div></th>
@@ -1696,8 +1763,8 @@
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><ul><li>借方貸方に同額の誤りがある場合</li><li>仕訳そのものの漏れ</li><li>勘定科目の誤り</li></ul></td>
                 </tr>
-                <tr data-tags="記帳|試算表 (T/B)|残高試算表|表あり">
-                    <th scope="row" class="name">残高試算表<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="試算表 (T/B)">試算表 (T/B)</button><button type="button" class="tag badge text-bg-secondary" data-tag="残高試算表">残高試算表</button><button type="button" class="tag badge text-bg-secondary" data-tag="表あり">表あり</button></div></th>
+                <tr data-tags="記帳|試算表 (T/B)|残高試算表|計算式あり|表あり">
+                    <th scope="row" class="name">残高試算表<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="試算表 (T/B)">試算表 (T/B)</button><button type="button" class="tag badge text-bg-secondary" data-tag="残高試算表">残高試算表</button><button type="button" class="tag badge text-bg-secondary" data-tag="計算式あり">計算式あり</button><button type="button" class="tag badge text-bg-secondary" data-tag="表あり">表あり</button></div></th>
                     <td>勘定の借方残高または貸方残高を表示する試算表
 <div class="boki-nested"><table class="table table-bordered mb-5 text-nowrap">
 <caption class="caption-top fw-bold text-center">残高試算表</caption>
@@ -1713,8 +1780,8 @@
                     <td><span class="text-body-tertiary">—</span></td>
                     <td>借方残高の合計と貸方残高の合計が一致する</td>
                 </tr>
-                <tr data-tags="記帳|試算表 (T/B)|合計試算表|表あり">
-                    <th scope="row" class="name">合計試算表<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="試算表 (T/B)">試算表 (T/B)</button><button type="button" class="tag badge text-bg-secondary" data-tag="合計試算表">合計試算表</button><button type="button" class="tag badge text-bg-secondary" data-tag="表あり">表あり</button></div></th>
+                <tr data-tags="記帳|試算表 (T/B)|合計試算表|計算式あり|表あり">
+                    <th scope="row" class="name">合計試算表<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="試算表 (T/B)">試算表 (T/B)</button><button type="button" class="tag badge text-bg-secondary" data-tag="合計試算表">合計試算表</button><button type="button" class="tag badge text-bg-secondary" data-tag="計算式あり">計算式あり</button><button type="button" class="tag badge text-bg-secondary" data-tag="表あり">表あり</button></div></th>
                     <td>勘定の借方合計と貸方合計を表示する試算表
 <div class="boki-nested"><table class="table table-bordered mb-5 text-nowrap">
 <caption class="caption-top fw-bold text-center">合計試算表</caption>
@@ -1730,8 +1797,8 @@
                     <td><span class="text-body-tertiary">—</span></td>
                     <td>借方合計の総額と貸方合計の総額が一致する</td>
                 </tr>
-                <tr data-tags="記帳|試算表 (T/B)|合計残高試算表|表あり">
-                    <th scope="row" class="name">合計残高試算表<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="試算表 (T/B)">試算表 (T/B)</button><button type="button" class="tag badge text-bg-secondary" data-tag="合計残高試算表">合計残高試算表</button><button type="button" class="tag badge text-bg-secondary" data-tag="表あり">表あり</button></div></th>
+                <tr data-tags="記帳|試算表 (T/B)|合計残高試算表|計算式あり|表あり">
+                    <th scope="row" class="name">合計残高試算表<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="記帳">記帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="試算表 (T/B)">試算表 (T/B)</button><button type="button" class="tag badge text-bg-secondary" data-tag="合計残高試算表">合計残高試算表</button><button type="button" class="tag badge text-bg-secondary" data-tag="計算式あり">計算式あり</button><button type="button" class="tag badge text-bg-secondary" data-tag="表あり">表あり</button></div></th>
                     <td>勘定の合計と残高をどちらも表示する試算表
 <div class="boki-nested"><table class="table table-bordered mb-5 text-nowrap">
 <caption class="caption-top fw-bold text-center">合計残高試算表</caption>

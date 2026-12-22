@@ -232,7 +232,7 @@ class BookkeepingMD2HTML:
         #
         # | キー | 値 |
         # |---|---|
-        # | タグ名 | `(対象, 正規表現)`。対象は `formula`(計算式列が `-` でない行)、または `text`(用語・説明・備考にマッチする行) |
+        # | タグ名 | `(対象, 正規表現)`。対象は `formula`(計算式列が `-` でないか、表の中などに数式がある行)、または `text`(用語・説明・備考にマッチする行) |
         FEATURE_CHECK = {
             "計算式あり": ("formula", r""),
             "仕訳あり": ("text", r"\(借\)"),
@@ -546,7 +546,7 @@ if (typeof createTableSearch === 'undefined') {
         if m:
             raise ValueError(f"{self.plain(cells[0])}(bookkeeping.md {no}行目): 余分な情報 {m.group(0)!r} が残っています")
 
-    def check_tags(self, no, cells, feats):
+    def check_tags(self, no, cells, feats, full):
         """
         ## 特徴タグが、他の列の内容と食い違っていないか確認する
 
@@ -558,6 +558,7 @@ if (typeof createTableSearch === 'undefined') {
         | `no` | `int` | Markdown の行番号(警告用) |
         | `cells` | `list[str]` | 5セル |
         | `feats` | `list[str]` | `tags_of` が返した、その行の特徴タグ |
+        | `full` | `list[str]` | 断片を入れ込んだ後の5セル(表の中の数式の確認用) |
 
         | 戻り値 | 型 | 説明 |
         |---|---|---|
@@ -566,7 +567,7 @@ if (typeof createTableSearch === 'undefined') {
         text = self.plain(" ".join((cells[0], cells[1], cells[3])))
         warns = []
         for tag, (kind, rx) in self.feature_check.items():
-            expect = cells[2] not in ("-", "") if kind == "formula" else bool(re.search(rx, text))
+            expect = (cells[2] not in ("-", "") or "boki-formula" in " ".join(full[:4])) if kind == "formula" else bool(re.search(rx, text))
             if expect != (tag in feats):
                 warns.append(
                     f"{self.plain(cells[0])}(bookkeeping.md {no}行目): "
@@ -836,16 +837,18 @@ if (typeof createTableSearch === 'undefined') {
         rows = self.parse()
         tree = self.class_tree(self.heads)  # 表のない見出し・用語タグもタグにする
         tags, self.warnings = [], []
-        for no, c, path in rows:
+        # 断片の表の中にある数式も「計算式あり」の確認対象にする
+        nested = self.inject(rows)
+        for (no, c, path), (_, full, _) in zip(rows, nested):
             self.check_clean(no, c)
             cat, feat = self.tags_of(no, c, path)
-            self.warnings += self.check_tags(no, c, feat)
+            self.warnings += self.check_tags(no, c, feat, full)
             tags.append(cat + feat)
         count = {}
         for ts in tags:
             for t in ts:
                 count[t] = count.get(t, 0) + 1
-        rows = self.inject(rows)  # 検査(`check_clean` `check_tags`)のあとで入れ込む(断片は検査の対象外)
+        rows = nested
         body = [self.row_html(c, ts) for (_, c, _), ts in zip(rows, tags)]
         self.rows, self.count, self.tree = len(body), count, tree
         filters = (
