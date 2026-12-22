@@ -358,3 +358,43 @@
         <tr><td>発生(譲渡)手数料</td><td>-</td><td>要</td></tr>
     </tbody>
 </table>
+
+<!-- into: 残高試算表; col: 説明 -->
+<table class="table table-bordered mb-5 text-nowrap">
+<caption class="caption-top fw-bold text-center">残高試算表</caption>
+<thead class="text-center">
+<tr><th>借方</th><th>勘定科目</th><th>貸方</th></tr>
+</thead>
+<tbody>
+<tr><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \max(0,\,\sum_{勘定項目}(借方)-\sum_{勘定項目}(貸方)) &\end{flalign}\]</div></td><td class="align-middle">[勘定項目]</td><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \max(0,\,\sum_{勘定項目}(貸方)-\sum_{勘定項目}(借方)) &\end{flalign}\]</div></td></tr>
+<tr><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \max(0,\,\sum_{勘定項目}(借方)-\sum_{勘定項目}(貸方)) &\end{flalign}\]</div></td><td class="align-middle">[勘定項目]</td><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \max(0,\,\sum_{勘定項目}(貸方)-\sum_{勘定項目}(借方)) &\end{flalign}\]</div></td></tr>
+<tr><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \max(0,\,\sum_{勘定項目}(借方)-\sum_{勘定項目}(貸方)) &\end{flalign}\]</div></td><td class="align-middle">[勘定項目]</td><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \max(0,\,\sum_{勘定項目}(貸方)-\sum_{勘定項目}(借方)) &\end{flalign}\]</div></td></tr>
+</tbody>
+</table>
+
+<!-- into: 合計試算表; col: 説明 -->
+<table class="table table-bordered mb-5 text-nowrap">
+<caption class="caption-top fw-bold text-center">合計試算表</caption>
+<thead class="text-center">
+<tr><th>借方</th><th>勘定科目</th><th>貸方</th></tr>
+</thead>
+<tbody>
+<tr><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \sum_{勘定項目}(借方) &\end{flalign}\]</div></td><td class="align-middle">[勘定項目]</td><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \sum_{勘定項目}(貸方) &\end{flalign}\]</div></td></tr>
+<tr><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \sum_{勘定項目}(借方) &\end{flalign}\]</div></td><td class="align-middle">[勘定項目]</td><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \sum_{勘定項目}(貸方) &\end{flalign}\]</div></td></tr>
+<tr><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \sum_{勘定項目}(借方) &\end{flalign}\]</div></td><td class="align-middle">[勘定項目]</td><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \sum_{勘定項目}(貸方) &\end{flalign}\]</div></td></tr>
+</tbody>
+</table>
+
+<!-- into: 合計残高試算表; col: 説明 -->
+<table class="table table-bordered mb-5 text-nowrap">
+<caption class="caption-top fw-bold text-center">合計残高試算表</caption>
+<thead class="text-center">
+<tr><th colspan="2">借方</th><th rowspan="2">勘定科目</th><th colspan="2">貸方</th></tr>
+<tr><th>残高</th><th>合計</th><th>合計</th><th>残高</th></tr>
+</thead>
+<tbody>
+<tr><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \max(0,\,\sum_{勘定項目}(借方)-\sum_{勘定項目}(貸方)) &\end{flalign}\]</div></td><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \sum_{勘定項目}(借方) &\end{flalign}\]</div></td><td class="align-middle">[勘定項目]</td><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \sum_{勘定項目}(貸方) &\end{flalign}\]</div></td><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \max(0,\,\sum_{勘定項目}(貸方)-\sum_{勘定項目}(借方)) &\end{flalign}\]</div></td></tr>
+<tr><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \max(0,\,\sum_{勘定項目}(借方)-\sum_{勘定項目}(貸方)) &\end{flalign}\]</div></td><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \sum_{勘定項目}(借方) &\end{flalign}\]</div></td><td class="align-middle">[勘定項目]</td><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \sum_{勘定項目}(貸方) &\end{flalign}\]</div></td><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \max(0,\,\sum_{勘定項目}(貸方)-\sum_{勘定項目}(借方)) &\end{flalign}\]</div></td></tr>
+<tr><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \max(0,\,\sum_{勘定項目}(借方)-\sum_{勘定項目}(貸方)) &\end{flalign}\]</div></td><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \sum_{勘定項目}(借方) &\end{flalign}\]</div></td><td class="align-middle">[勘定項目]</td><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \sum_{勘定項目}(貸方) &\end{flalign}\]</div></td><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \max(0,\,\sum_{勘定項目}(貸方)-\sum_{勘定項目}(借方)) &\end{flalign}\]</div></td></tr>
+</tbody>
+</table>

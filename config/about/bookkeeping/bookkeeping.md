@@ -334,7 +334,7 @@
 
 | 用語 | 説明 | 計算式 | 備考 | タグ |
 |---|---|---|---|---|
-| 試算表(T/B) | <ul><li>元帳記入の正確性を検証するための表</li><li>勘定記録</li></ul> | - | 貸借平均の原理に基づく | - |
+| 試算表(T/B) | <ul><li>元帳記入の正確性を検証するための表</li><li>勘定記録</li><li>総勘定元帳の全ての勘定の合計や残高を集計した一覧表</li><li>総勘定元帳の一覧表としての役割<ul><li>総勘定元帳の全ての勘定科目</li><li>勘定科目ごとの合計や残高などの金額</li></ul></li></ul> | - | 貸借平均の原理に基づく | - |
 | 貸借平均の原理(たいしゃくへいきんのげんり) | 借方と貸方の合計は必ず一致するという原理 | <div class="boki-formula">\[\begin{flalign}& \sum 借方 = \sum 貸方 &\end{flalign}\]</div> | 試算表の根拠 | 計算式あり |
 | 試算表で発見できない誤り | 次のような誤りは試算表では見つからない | - | <ul><li>借方貸方に同額の誤りがある場合</li><li>仕訳そのものの漏れ</li><li>勘定科目の誤り</li></ul> | - |
 
@@ -342,19 +342,19 @@
 
 | 用語 | 説明 | 計算式 | 備考 | タグ |
 |---|---|---|---|---|
-| 残高試算表 | 各勘定の残高を一覧にした表 | - | 借方残高の合計と貸方残高の合計が一致する | - |
+| 残高試算表 | 勘定の借方残高または貸方残高を表示する試算表 | - | 借方残高の合計と貸方残高の合計が一致する | 表あり |
 
 #### 合計試算表
 
 | 用語 | 説明 | 計算式 | 備考 | タグ |
 |---|---|---|---|---|
-| 合計試算表 | 各勘定の借方合計と貸方合計を一覧にした表 | - | 借方合計の総額と貸方合計の総額が一致する | - |
+| 合計試算表 | 勘定の借方合計と貸方合計を表示する試算表 | - | 借方合計の総額と貸方合計の総額が一致する | 表あり |
 
 #### 合計残高試算表
 
 | 用語 | 説明 | 計算式 | 備考 | タグ |
 |---|---|---|---|---|
-| 合計残高試算表 | 合計と残高の両方を一覧にした表 | - | 合計欄と残高欄のどちらも 貸借が一致する | - |
+| 合計残高試算表 | 勘定の合計と残高をどちらも表示する試算表 | - | 合計欄と残高欄のどちらも 貸借が一致する | 表あり |
 
 ### 伝票会計
 
@@ -693,9 +693,53 @@
 |---|---|---|---|---|
 | 株主資本等変動計算書 | 純資産の変動を示す財務諸表 | - | - | - |
 
-## 企業会計
+## 企業
 
-### 安全性分析 (短期と長期の支払能力)
+### 株式会社
+
+| 用語 | 説明 | 計算式 | 備考 | タグ |
+|---|---|---|---|---|
+| 株式会社 | 株式を発行して出資を集め 事業を行う会社 | - | <ul><li>出資者は株主</li><li>株主の責任は出資額が限度(間接有限責任)</li><li>経営は取締役が担う(所有と経営の分離)</li></ul> | - |
+| 株式 | 株式会社の出資者としての地位を細かく分けたもの | - | <ul><li>株主の主な権利: 議決権 剰余金の配当を受ける権利 残余財産の分配を受ける権利</li></ul> | - |
+| 単元株 | 議決権の行使などの単位となる株数 | - | <ul><li>国内の上場会社の株の売買単位は100株</li><li>1単元につき議決権1個</li><li>単元未満株では原則として株主総会の議決権がない 配当は持ち株数に応じて受け取れる</li></ul> | - |
+| 株主総会 | 株主で構成する 株式会社の最高意思決定機関 | - | <ul><li>取締役の選任や解任 剰余金の配当などを決議する</li><li>議決権を持つには 基準日に1単元以上を保有して株主名簿に載る必要がある</li><li>普通決議と特別決議などがある</li></ul> | - |
+| 配当金 | 会社が利益などの剰余金から株主へ分配するお金 | - | <ul><li>原則として株主総会で決議する (定款の定めにより取締役会で決議できる会社もある)</li><li>持ち株数に応じて支払われる</li><li>無配の会社もある</li></ul> | - |
+| 株主優待 | 会社が株主へ自社の商品や割引券などを贈る制度 | - | <ul><li>会社法上の義務ではなく 実施の有無や内容は会社ごとに異なる</li><li>100株(1単元)以上を条件とする例が多いが 株数や継続保有期間の条件は会社による</li><li>内容の変更や廃止もある</li></ul> | - |
+| 権利確定日 | 配当や株主優待などを受ける株主を確定する日 | - | <ul><li>株主名簿に載るには 権利確定日の2営業日前(権利付最終日)までに買う</li></ul> | - |
+
+### 投資
+
+| 用語 | 説明 | 計算式 | 備考 | タグ |
+|---|---|---|---|---|
+| 投資 | 将来の利益を期待して資金を投じること | - | 元本割れのおそれがある | - |
+| インカムゲイン | 資産を保有している間に得られる収益 | - | 配当金 利息など | - |
+| キャピタルゲイン | 資産の値上がりを売却して得る利益 | - | 値下がりして売ると損失(キャピタルロス) | - |
+
+#### 投資指標
+
+| 用語 | 説明 | 計算式 | 備考 | タグ |
+|---|---|---|---|---|
+| EPS(1株当たり利益) | 1株が稼ぐ利益 | <div class="boki-formula">\[\begin{flalign}& EPS = \dfrac{当期純利益}{発行済株式数} &\end{flalign}\]</div> | - | 計算式あり |
+| BPS(1株当たり純資産) | 1株当たりの解散価値 | <div class="boki-formula">\[\begin{flalign}& BPS = \dfrac{純資産}{発行済株式数} &\end{flalign}\]</div> | - | 計算式あり |
+| PER(株価収益率) | 利益に対する株価の割高 割安 | <div class="boki-formula">\[\begin{flalign}& PER = \dfrac{株価}{EPS} [倍] &\end{flalign}\]</div> | PERが低い: 利益に対し割安 | 計算式あり |
+| PBR(株価純資産倍率) | 純資産に対する株価の割高 割安 | <div class="boki-formula">\[\begin{flalign}& PBR = \dfrac{株価}{BPS} [倍] &\end{flalign}\]</div> | <ul><li>1倍が解散価値の目安</li><li>PBRが低い: 資産に対し割安</li></ul> | 計算式あり |
+| 配当利回り | 投資額に対する配当収入の割合 | <div class="boki-formula">\[\begin{flalign}& 配当利回り = \dfrac{1株当たり配当金}{株価} \times 100 &\end{flalign}\]</div> | - | 計算式あり |
+| 配当性向 | 利益のうち配当に回す割合 | <div class="boki-formula">\[\begin{flalign}& 配当性向 = \dfrac{配当金総額}{当期純利益} \times 100 &\end{flalign}\]</div> | - | 計算式あり |
+
+#### 不確実性下の意思決定基準
+
+| 用語 | 説明 | 計算式 | 備考 | タグ |
+|---|---|---|---|---|
+| マクシマックス基準 (Maximax criterion) | 各案の最大利得の中から最も大きいものを選ぶ | <div class="boki-formula">\[\begin{flalign}& \max_{i} \left( \max_{j} a_{ij} \right) &\end{flalign}\]</div> | <ul><li>別名: 楽観主義基準</li><li>強気 (best of best)</li><li>強気で楽観的な意思決定者向け</li></ul> | 計算式あり |
+| マクシミン基準 (Maximin criterion) | 各案の最小利得の中から最も大きいものを選ぶ | <div class="boki-formula">\[\begin{flalign}& \max_{i} \left( \min_{j} a_{ij} \right) &\end{flalign}\]</div> | <ul><li>別名: ワルドの基準 悲観主義基準</li><li>弱気 (best of worst)</li><li>最悪の事態を想定した安全志向の基準</li></ul> | 計算式あり |
+| ミニマックス リグレット基準 (Minimax regret criterion) | 各状況で選ばなかったことによる後悔 (機会損失) を求め その最大後悔が最も小さい案を選ぶ | <div class="boki-formula">\[\begin{flalign}& r_{ij} = \max_{k} a_{kj} - a_{ij} \\ & \min_{i} \left( \max_{j} r_{ij} \right) &\end{flalign}\]</div> | 別名: サベージの基準 | 計算式あり |
+| ハーヴィッツ基準 (Hurwicz criterion) | 楽観度αを用いて加重平均が最大の案を選ぶ (マクシマックスとマクシミンの折衷) | <div class="boki-formula">\[\begin{flalign}& 楽観度 = \alpha \quad (0 \le \alpha \le 1) &\end{flalign}\]</div><div class="boki-formula">\[\begin{flalign}& \alpha \times 最大利得 + (1-\alpha) \times 最小利得 &\end{flalign}\]</div> | 別名: 楽観係数基準 | 計算式あり |
+| ラプラス基準 (Laplace criterion) | 各状況が同じ確率で起こると仮定し 期待値が最大の案を選ぶ | <div class="boki-formula">\[\begin{flalign}& 期待値 = \dfrac{1}{n} \sum_{j=1}^{n} a_{ij} &\end{flalign}\]</div> | <ul><li>別名: 等確率基準</li><li>別名: 理由不十分の原則</li></ul> | 計算式あり |
+| 期待値基準 (Expected value criterion) | 各状況の発生確率が既知の場合に 期待利得が最大の案を選ぶ | <div class="boki-formula">\[\begin{flalign}& 期待利得 = \sum_{j} p_j \times a_{ij} &\end{flalign}\]</div> | - | 計算式あり |
+
+### 経営分析
+
+#### 安全性分析 (短期と長期の支払能力)
 
 | 用語 | 説明 | 計算式 | 備考 | タグ |
 |---|---|---|---|---|
@@ -706,7 +750,7 @@
 | 固定比率 | 固定資産を自己資本でまかなえているか | <div class="boki-formula">\[\begin{flalign}& 固定比率 = \dfrac{固定資産}{自己資本} \times 100 &\end{flalign}\]</div> | <ul><li>100%以下が望ましい</li><li>固定資産は長期保有前提のため 短期の流動負債ではなく自己資本でまかなうのが健全とされる</li></ul> | 計算式あり |
 | 固定長期適合率 | 固定資産を自己資本と固定負債でまかなえているか | <div class="boki-formula">\[\begin{flalign}& 固定長期適合率 = \dfrac{固定資産}{自己資本 + 固定負債} \times 100 &\end{flalign}\]</div> | <ul><li>100%以下が望ましい</li><li>固定資産は長期の資金でまかなうのが健全とされる</li></ul> | 計算式あり |
 
-### 収益性分析
+#### 収益性分析
 
 | 用語 | 説明 | 計算式 | 備考 | タグ |
 |---|---|---|---|---|
@@ -725,7 +769,7 @@
 | 売上高営業利益率 | 本業の稼ぐ力 | <div class="boki-formula">\[\begin{flalign}& 売上高営業利益率 = \dfrac{営業利益}{売上高} \times 100 &\end{flalign}\]</div> | - | 計算式あり |
 | 売上高経常利益率 | 財務活動込みの収益力 | <div class="boki-formula">\[\begin{flalign}& 売上高経常利益率 = \dfrac{経常利益}{売上高} \times 100 &\end{flalign}\]</div> | - | 計算式あり |
 
-### 効率性分析 (回転率)
+#### 効率性分析 (回転率)
 
 | 用語 | 説明 | 計算式 | 備考 | タグ |
 |---|---|---|---|---|
@@ -734,14 +778,14 @@
 | 売上債権回転率 | 債権回収の速さ | <div class="boki-formula">\[\begin{flalign}& 売上債権回転率 = \dfrac{売上高}{売上債権(売掛金等)} [回] &\end{flalign}\]</div> | - | 計算式あり |
 | 売上債権回転期間 | 回収にかかる日数 | <div class="boki-formula">\[\begin{flalign}& 売上債権回転期間 = \dfrac{売上債権}{売上高} \times 365 [日] &\end{flalign}\]</div> | - | 計算式あり |
 
-### 成長性分析
+#### 成長性分析
 
 | 用語 | 説明 | 計算式 | 備考 | タグ |
 |---|---|---|---|---|
 | 売上高成長率 | 売上の伸び率 | <div class="boki-formula">\[\begin{flalign}& 売上高成長率 = \dfrac{当期売上高 - 前期売上高}{前期売上高} \times 100 &\end{flalign}\]</div> | - | 計算式あり |
 | 経常利益成長率 | 経常利益の伸び率 | <div class="boki-formula">\[\begin{flalign}& 経常利益成長率 = \dfrac{当期経常利益 - 前期経常利益}{前期経常利益} \times 100 &\end{flalign}\]</div> | - | 計算式あり |
 
-### 損益分岐点分析 (CVP分析)
+#### 損益分岐点分析 (CVP分析)
 
 | 用語 | 説明 | 計算式 | 備考 | タグ |
 |---|---|---|---|---|
@@ -751,25 +795,3 @@
 | 損益分岐点売上高 | 利益がちょうど0になる売上高 | <div class="boki-formula">\[\begin{flalign}& 損益分岐点売上高 = \dfrac{固定費}{1 - 変動費率} = \dfrac{固定費}{限界利益率} &\end{flalign}\]</div> | 損益分岐点より下がると赤字 上がると黒字 | 計算式あり |
 | 安全余裕率 | 現在の売上高が損益分岐点をどれだけ上回っているか | <div class="boki-formula">\[\begin{flalign}& 安全余裕率 = \dfrac{売上高 - 損益分岐点売上高}{売上高} \times 100 &\end{flalign}\]</div> | 高いほど不況に強い | 計算式あり |
 | 目標利益達成売上高 | 目標利益を達成するために必要な売上高 | <div class="boki-formula">\[\begin{flalign}& 目標利益達成売上高 = \dfrac{固定費 + 目標利益}{限界利益率} &\end{flalign}\]</div> | - | 計算式あり |
-
-### 投資指標
-
-| 用語 | 説明 | 計算式 | 備考 | タグ |
-|---|---|---|---|---|
-| EPS(1株当たり利益) | 1株が稼ぐ利益 | <div class="boki-formula">\[\begin{flalign}& EPS = \dfrac{当期純利益}{発行済株式数} &\end{flalign}\]</div> | - | 計算式あり |
-| BPS(1株当たり純資産) | 1株当たりの解散価値 | <div class="boki-formula">\[\begin{flalign}& BPS = \dfrac{純資産}{発行済株式数} &\end{flalign}\]</div> | - | 計算式あり |
-| PER(株価収益率) | 利益に対する株価の割高 割安 | <div class="boki-formula">\[\begin{flalign}& PER = \dfrac{株価}{EPS} [倍] &\end{flalign}\]</div> | PERが低い: 利益に対し割安 | 計算式あり |
-| PBR(株価純資産倍率) | 純資産に対する株価の割高 割安 | <div class="boki-formula">\[\begin{flalign}& PBR = \dfrac{株価}{BPS} [倍] &\end{flalign}\]</div> | <ul><li>1倍が解散価値の目安</li><li>PBRが低い: 資産に対し割安</li></ul> | 計算式あり |
-| 配当利回り | 投資額に対する配当収入の割合 | <div class="boki-formula">\[\begin{flalign}& 配当利回り = \dfrac{1株当たり配当金}{株価} \times 100 &\end{flalign}\]</div> | - | 計算式あり |
-| 配当性向 | 利益のうち配当に回す割合 | <div class="boki-formula">\[\begin{flalign}& 配当性向 = \dfrac{配当金総額}{当期純利益} \times 100 &\end{flalign}\]</div> | - | 計算式あり |
-
-### 不確実性下の意思決定基準
-
-| 用語 | 説明 | 計算式 | 備考 | タグ |
-|---|---|---|---|---|
-| マクシマックス基準 (Maximax criterion) | 各案の最大利得の中から最も大きいものを選ぶ | <div class="boki-formula">\[\begin{flalign}& \max_{i} \left( \max_{j} a_{ij} \right) &\end{flalign}\]</div> | <ul><li>別名: 楽観主義基準</li><li>強気 (best of best)</li><li>強気で楽観的な意思決定者向け</li></ul> | 計算式あり |
-| マクシミン基準 (Maximin criterion) | 各案の最小利得の中から最も大きいものを選ぶ | <div class="boki-formula">\[\begin{flalign}& \max_{i} \left( \min_{j} a_{ij} \right) &\end{flalign}\]</div> | <ul><li>別名: ワルドの基準 悲観主義基準</li><li>弱気 (best of worst)</li><li>最悪の事態を想定した安全志向の基準</li></ul> | 計算式あり |
-| ミニマックス リグレット基準 (Minimax regret criterion) | 各状況で選ばなかったことによる後悔 (機会損失) を求め その最大後悔が最も小さい案を選ぶ | <div class="boki-formula">\[\begin{flalign}& r_{ij} = \max_{k} a_{kj} - a_{ij} \\ & \min_{i} \left( \max_{j} r_{ij} \right) &\end{flalign}\]</div> | 別名: サベージの基準 | 計算式あり |
-| ハーヴィッツ基準 (Hurwicz criterion) | 楽観度αを用いて加重平均が最大の案を選ぶ (マクシマックスとマクシミンの折衷) | <div class="boki-formula">\[\begin{flalign}& 楽観度 = \alpha \quad (0 \le \alpha \le 1) &\end{flalign}\]</div><div class="boki-formula">\[\begin{flalign}& \alpha \times 最大利得 + (1-\alpha) \times 最小利得 &\end{flalign}\]</div> | 別名: 楽観係数基準 | 計算式あり |
-| ラプラス基準 (Laplace criterion) | 各状況が同じ確率で起こると仮定し 期待値が最大の案を選ぶ | <div class="boki-formula">\[\begin{flalign}& 期待値 = \dfrac{1}{n} \sum_{j=1}^{n} a_{ij} &\end{flalign}\]</div> | <ul><li>別名: 等確率基準</li><li>別名: 理由不十分の原則</li></ul> | 計算式あり |
-| 期待値基準 (Expected value criterion) | 各状況の発生確率が既知の場合に 期待利得が最大の案を選ぶ | <div class="boki-formula">\[\begin{flalign}& 期待利得 = \sum_{j} p_j \times a_{ij} &\end{flalign}\]</div> | - | 計算式あり |
