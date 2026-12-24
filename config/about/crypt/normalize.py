@@ -61,6 +61,13 @@ class CryptMdNormalizer:
     # | 並列処理 | 暗号モード | `<b>並列処理</b><br>…` |
     NOTE_COLUMNS = ("オプション", "PFS", "並列処理")
 
+    # ## 備考を使わない行
+    #
+    # | 定数 | 型 | 説明 |
+    # |---|---|---|
+    # | `QKD_WORD` | `str` | 「分類」にこの語がある行は、オプション(方式の説明)と PFS を「仕組みの概要」に入れる |
+    QKD_WORD = "量子鍵配送"
+
     def __init__(self, src, out="crypt_normalized.md"):
         """
         ## 初期化
@@ -218,7 +225,11 @@ class CryptMdNormalizer:
                     notes.append(f"<b>{key}</b><br>{v}")
             else:
                 out[self.MAP[key]] = v
-        if notes:
+        if self.QKD_WORD in out[1]:
+            # 量子鍵配送の行は、備考を「仕組みの概要」に移して備考を `-` のままにする(`PFS` は末尾)
+            notes.sort(key=lambda n: n.startswith("<b>PFS</b>"))
+            out[6] = "<br>".join([out[6], *(n.removeprefix("<b>オプション</b><br>") for n in notes)])
+        elif notes:
             out[7] = "<br>".join(notes)
         return out
 
