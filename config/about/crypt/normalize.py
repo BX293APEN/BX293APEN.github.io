@@ -65,7 +65,7 @@ class CryptMdNormalizer:
     #
     # | 定数 | 型 | 説明 |
     # |---|---|---|
-    # | `QKD_WORD` | `str` | 「分類」にこの語がある行は、オプション(方式の説明)と PFS を「仕組みの概要」に入れる |
+    # | `QKD_WORD` | `str` | 「分類」にこの語がある行は、オプション(方式の説明)を「仕組みの概要」に入れる |
     QKD_WORD = "量子鍵配送"
 
     def __init__(self, src, out="crypt_normalized.md"):
@@ -226,10 +226,11 @@ class CryptMdNormalizer:
             else:
                 out[self.MAP[key]] = v
         if self.QKD_WORD in out[1]:
-            # 量子鍵配送の行は、備考を「仕組みの概要」に移して備考を `-` のままにする(`PFS` は末尾)
-            notes.sort(key=lambda n: n.startswith("<b>PFS</b>"))
-            out[6] = "<br>".join([out[6], *(n.removeprefix("<b>オプション</b><br>") for n in notes)])
-        elif notes:
+            # 量子鍵配送の行のオプションは方式の説明なので「仕組みの概要」に移す
+            head = "<b>オプション</b><br>"
+            out[6] = "<br>".join([out[6], *(n.removeprefix(head) for n in notes if n.startswith(head))])
+            notes = [n for n in notes if not n.startswith(head)]
+        if notes:
             out[7] = "<br>".join(notes)
         return out
 

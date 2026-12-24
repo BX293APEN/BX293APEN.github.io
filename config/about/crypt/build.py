@@ -309,7 +309,7 @@ __FRAGMENT__
             "qr": [self._qr_tag(cells)],
             "pfs": [],
         }
-        m = re.search(r"<b>PFS</b><br>([○✖])", cells[6] + "<br>" + cells[7])
+        m = re.search(r"<b>PFS</b><br>([○✖])", cells[7])
         if m:
             tags["pfs"].append(self.PFS_MARK[m.group(1)])
         return tags
@@ -397,7 +397,7 @@ __FRAGMENT__
             cells = [*cells[:7], note if cells[7] == "-" else f"{cells[7]}<br>{note}"]
         items = [] if cells[7] == "-" else re.split(r"<br>(?=<b>)", cells[7])     # 備考は `<b>項目</b>…` の並び
         items = [i for i in items if not i.startswith("<b>PFS</b>")]              # PFS はタグで表すので項目としては出さない
-        overview = cells[6].split("<br><b>PFS</b>")[0] + "".join(f'<div class="note">{i}</div>' for i in items)   # 項目の前に空行(余白)を入れて概要と区別する
+        overview = cells[6] + "".join(f'<div class="note">{i}</div>' for i in items)   # 項目の前に空行(余白)を入れて概要と区別する
         out = [
             f'        <tr data-tags="{esc(self.TAG_SEP.join(names))}">',
             f'            <th scope="row" class="name">{cells[0]}<div class="tags">{badges}</div></th>',
