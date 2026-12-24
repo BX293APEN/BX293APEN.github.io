@@ -24,21 +24,6 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from bs4.element import NavigableString, PreformattedString, Tag
 
-# ## 出力設定
-#
-# | 定数名 | 内容 |
-# |---|---|
-# | `DEFAULT_HTML` | 引数がないときの入力ファイル |
-# | `DEFAULT_CSV` | 引数がないときの出力ファイル |
-# | `PRIMARY_COL` | 基準列(同じ値の行を1レコードにまとめる) |
-# | `COLUMNS` | 出力する列と順番 |
-# | `ONE_LINE` | `True`=改行を`CHAR(10)`の数式にして1レコード1行 / `False`=セル内改行のまま |
-DEFAULT_HTML = "tls_source.html"
-DEFAULT_CSV = "tls.csv"
-PRIMARY_COL = "バージョン"
-COLUMNS = ["バージョン", "規格", "変更点", "暗号スイート", "利用可能暗号形式"]
-ONE_LINE = True
-
 # ## 定数定義
 #
 # | 定数名 | 値 | 内容 |
@@ -274,7 +259,7 @@ class HTML2CSV:
     | `_cols` | `list[int]` | 出力する列番号(0始まり) |
     """
 
-    def __init__(self, html, table=1, header_rows=None, merge="fill"):
+    def __init__(self, html, table=1, header_rows=None, merge="fill", ONE_LINE = True):
         """
         ## HTMLを読み込んで表を解析する
 
@@ -285,6 +270,8 @@ class HTML2CSV:
         | `header_rows` | `int` or `None` | 見出し行数(`None`は自動判定) |
         | `merge` | `str` | `fill`=全マスに同じ値 / `first`=左上のみ |
         """
+        self.ONE_LINE = ONE_LINE
+        
         tables = BeautifulSoup(html, "html.parser").find_all("table")
         if not 1 <= table <= len(tables):
             raise ValueError(f"表{table}がありません(表の数: {len(tables)})")
@@ -412,7 +399,7 @@ class HTML2CSV:
         with open(path, "w", encoding="utf-8-sig", newline="") as f:
             writer = csv.writer(f, quoting=csv.QUOTE_ALL, lineterminator="\r\n")
             writer.writerow([self.names[c] for c in self._cols])
-            if ONE_LINE:
+            if self.ONE_LINE:
                 writer.writerows([to_formula(v) for v in r] for r in records)
             else:
                 writer.writerows(records)
@@ -428,6 +415,21 @@ def main():
     | `sys.argv[1]` | 入力HTMLファイル | `DEFAULT_HTML` |
     | `sys.argv[2]` | 出力CSVファイル | `DEFAULT_CSV` |
     """
+    
+    # ## 出力設定
+    #
+    # | 定数名 | 内容 |
+    # |---|---|
+    # | `DEFAULT_HTML` | 引数がないときの入力ファイル |
+    # | `DEFAULT_CSV` | 引数がないときの出力ファイル |
+    # | `PRIMARY_COL` | 基準列(同じ値の行を1レコードにまとめる) |
+    # | `COLUMNS` | 出力する列と順番 |
+    # | `ONE_LINE` | `True`=改行を`CHAR(10)`の数式にして1レコード1行 / `False`=セル内改行のまま |
+    DEFAULT_HTML = "tls_source.html"
+    DEFAULT_CSV = "tls.csv"
+    PRIMARY_COL = "バージョン"
+    COLUMNS = ["バージョン", "規格", "変更点", "暗号スイート", "利用可能暗号形式"]
+    
     args = sys.argv[1:]
     src = args[0] if len(args) > 0 else DEFAULT_HTML
     dst = args[1] if len(args) > 1 else DEFAULT_CSV
