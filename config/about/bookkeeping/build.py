@@ -22,6 +22,8 @@ class BookkeepingMD2HTML:
     | `md_inline` | セル内に残った Markdown の強調(`**…**`)を `<strong>` にする |
     | `load_fragments` | `FS.html` などの断片ファイルを、差し込み指示コメントごとに分ける |
     | `inject` | 断片を、指示された行・列のセルにネストして入れ込む |
+    | `journal_table` | `(借)… / (貸)…` を含む1項目を、仕訳の表にする |
+    | `journalize` | セル内の仕訳をすべて表にする |
     | `row_html` | 1行分の `<tr>` を作る |
     | `group` | 上部のタグボタン群(特徴)を作る |
     | `class_group` | 上部の分類ボタン群を、木の形(入れ子・インデント)にして作る |
@@ -104,6 +106,14 @@ class BookkeepingMD2HTML:
     FRAG_COLS = {"説明": 1, "計算式": 2, "備考": 3}               # 差し込める列名 → `cells` の添字
     FRAG_AT = ("end", "start")                                  # 差し込む位置(既存の内容の後ろ・前)
     FRAG_CLASS = "boki-nested"                                  # 差し込む HTML を包む `<div>` のクラス名
+    # ## 仕訳の表の設定
+    #
+    # | 定数 | 内容 |
+    # |---|---|
+    # | `JOURNAL` | `(借)借方科目 / (貸)貸方科目` にマッチする正規表現 |
+    # | `CR_STOP` | 貸方科目の後ろに続く、科目ではない語 |
+    JOURNAL = re.compile(r"\(借\)\s*([^<]+?)\s*/\s*\(貸\)\s*([^<]+)")
+    CR_STOP = ("と", "経費にはしない", "返礼品はなく")
     CLASS_SEP = " > "               # 経路の表示用の区切り(エラーメッセージ用)
     # ## 見出しと用語タグの設定
     #
@@ -682,6 +692,81 @@ if (typeof createTableSearch === 'undefined') {
         self.nested = len(frags)
         return out
 
+    @classmethod
+    def journal_table(cls, text):
+        """
+        ## `(借)… / (貸)…` を含む1項目を、仕訳の表にする
+
+        | 引数 | 型 | 説明 |
+        |---|---|---|
+        | `text` | `str` | `<li>` の中身、またはセル全体 |
+
+        | 戻り値 | 型 | 説明 |
+        |---|---|---|
+        | HTML | `str` | 前の文 + 表 + 後ろの文。仕訳がなければ `text` のまま |
+
+        | 規則 | 内容 |
+        |---|---|
+        | 科目の区切り | 空白。複数の科目は行を分ける |
+        | 金額 | 科目の後ろの数字。なければ `[金額]` |
+        | 貸方の終わり | `(` で始まる語、`CR_STOP` の語、対応のない `)` |
+        """
+        m = cls.JOURNAL.search(text)
+        if not m:
+            return text
+
+        def pairs(tokens):
+            out = []
+            for tok in tokens:
+                if tok.isdigit() and out:
+                    out[-1][1] = tok
+                else:
+                    out.append([tok, "[金額]"])
+            return out
+
+        words, cr, i = m.group(2).split(), [], 0
+        while i < len(words) and not (words[i].startswith("(") or words[i] in cls.CR_STOP):
+            w = words[i]
+            i += 1
+            if w.count(")") > w.count("("):   # 文全体を囲む括弧の閉じ側
+                cr.append(w[:w.rindex(")")])
+                break
+            cr.append(w)
+        rest = " ".join(words[i:])
+        before = re.sub(r"[(（]\s*(例:)?\s*$", r" \1", text[:m.start()]).strip()
+        dr, cr = pairs(m.group(1).split()), pairs(cr)
+        rows = ""
+        for k in range(max(len(dr), len(cr))):
+            tds = ""
+            for side in (dr, cr):
+                name, amount = side[k] if k < len(side) else ("", "")
+                tds += f'<td>{name}</td><td class="text-end">{amount}</td>'
+            rows += f"<tr>{tds}</tr>"
+        table = (
+            '<div class="boki-nested boki-journal"><table class="table table-bordered">'
+            '<thead><tr><th colspan="2">借方</th><th colspan="2">貸方</th></tr>'
+            '<tr><th>勘定科目</th><th>金額</th><th>勘定科目</th><th>金額</th></tr></thead>'
+            f"<tbody>{rows}</tbody></table></div>"
+        )
+        return before + table + cls.journal_table(rest)
+
+    @classmethod
+    def journalize(cls, s):
+        """
+        ## セル内の仕訳を、すべて表にする
+
+        | 引数 | 型 | 説明 |
+        |---|---|---|
+        | `s` | `str` | セルの内容 |
+
+        | 戻り値 | 型 | 説明 |
+        |---|---|---|
+        | HTML | `str` | `<li>` があれば項目ごと、なければセル全体を `journal_table` に通したもの |
+        """
+        if "<li>" not in s:
+            return cls.journal_table(s)
+        return re.sub(r"<li>(.*?)</li>", lambda m: f"<li>{cls.journal_table(m.group(1))}</li>", s, flags=re.S)
+
     def row_html(self, cells, tags):
         """
         ## 1行分の `<tr>` を作る
@@ -702,7 +787,7 @@ if (typeof createTableSearch === 'undefined') {
         """
         esc = html.escape
         fix = lambda s: s if s not in ("-", "") else '<span class="text-body-tertiary">—</span>'
-        cell = lambda s: f"<td>{fix(self.md_inline(s))}</td>"
+        cell = lambda s: f"<td>{fix(self.journalize(self.md_inline(s)))}</td>"
         badges = "".join(
             f'<button type="button" class="tag badge text-bg-{"success" if t in self.terms else "secondary"}" data-tag="{esc(t)}">{esc(t)}</button>'
             for t in tags)

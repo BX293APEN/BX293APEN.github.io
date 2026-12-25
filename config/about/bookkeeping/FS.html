@@ -398,3 +398,41 @@
 <tr><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \max(0,\,\sum_{勘定項目}(借方)-\sum_{勘定項目}(貸方)) &\end{flalign}\]</div></td><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \sum_{勘定項目}(借方) &\end{flalign}\]</div></td><td class="align-middle">[勘定項目]</td><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \sum_{勘定項目}(貸方) &\end{flalign}\]</div></td><td class="align-middle"><div class="boki-formula">\[\begin{flalign}& \max(0,\,\sum_{勘定項目}(貸方)-\sum_{勘定項目}(借方)) &\end{flalign}\]</div></td></tr>
 </tbody>
 </table>
+
+<!-- into: 繰越商品(くりこししょうひん); col: 説明 -->
+<p class="mb-1"><b>期首商品棚卸高の振り替え</b></p>
+<p>繰越商品から仕入の借方に振り替えて 仕入勘定の残高を商品の総額にする</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">① 繰越商品</caption>
+    <thead><tr><th colspan="2">借方</th><th colspan="2">貸方</th></tr></thead>
+    <tbody>
+        <tr><td>前期繰越</td><td class="text-end">[金額]</td><td>仕入</td><td class="text-end">[金額]</td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">② 仕入</caption>
+    <thead><tr><th colspan="2">借方</th><th colspan="2">貸方</th></tr></thead>
+    <tbody>
+        <tr><td>当期商品仕入高</td><td class="text-end">[金額]</td><td></td><td class="text-end"></td></tr>
+        <tr><td>繰越商品</td><td class="text-end">[金額]</td><td></td><td class="text-end"></td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>期末商品棚卸高の振り替え</b></p>
+<p>仕入から繰越商品の借方に振り替え 商品の総額から売れ残った商品を差し引いて資産とする</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">③ 繰越商品</caption>
+    <thead><tr><th colspan="2">借方</th><th colspan="2">貸方</th></tr></thead>
+    <tbody>
+        <tr><td>前期繰越</td><td class="text-end">[金額]</td><td>仕入(期首商品)</td><td class="text-end">[金額]</td></tr>
+        <tr><td>仕入(期末商品)</td><td class="text-end">[金額]</td><td></td><td class="text-end"></td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">④ 仕入</caption>
+    <thead><tr><th colspan="2">借方</th><th colspan="2">貸方</th></tr></thead>
+    <tbody>
+        <tr><td>当期商品仕入高</td><td class="text-end">[金額]</td><td>繰越商品(期末商品)</td><td class="text-end">[金額]</td></tr>
+        <tr><td>繰越商品(期首商品)</td><td class="text-end">[金額]</td><td></td><td class="text-end"></td></tr>
+    </tbody>
+</table>
+<p class="small">④の借方と貸方の差額が売上原価になる</p>
