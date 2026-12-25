@@ -48,9 +48,9 @@
                 </div>
                 <div class="pb-4">
                     <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="企業">企業 <span class="badge text-bg-light">81</span></button>
-                    <div class="ps-3 pt-1"><div><button type="button" class="btn btn-sm btn-outline-primary" data-tag="株式会社">株式会社 <span class="badge text-bg-light">23</span></button>
-<div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="株式会社の純資産">株式会社の純資産 <span class="badge text-bg-light">11</span></button></div></div></div><div><button type="button" class="btn btn-sm btn-outline-primary" data-tag="会社の種類">会社の種類 <span class="badge text-bg-light">9</span></button>
-<div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-success" data-tag="有限責任">有限責任 <span class="badge text-bg-light">5</span></button> <button type="button" class="btn btn-sm btn-outline-success" data-tag="無限責任">無限責任 <span class="badge text-bg-light">3</span></button></div></div></div><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="個人事業">個人事業 <span class="badge text-bg-light">5</span></button></div><div><button type="button" class="btn btn-sm btn-outline-primary" data-tag="投資">投資 <span class="badge text-bg-light">15</span></button>
+                    <div class="ps-3 pt-1"><div><button type="button" class="btn btn-sm btn-outline-primary" data-tag="会社の種類">会社の種類 <span class="badge text-bg-light">10</span></button>
+<div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-success" data-tag="有限責任">有限責任 <span class="badge text-bg-light">6</span></button> <button type="button" class="btn btn-sm btn-outline-success" data-tag="無限責任">無限責任 <span class="badge text-bg-light">3</span></button></div></div></div><div><button type="button" class="btn btn-sm btn-outline-primary" data-tag="株式会社">株式会社 <span class="badge text-bg-light">23</span></button>
+<div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="株式会社の純資産">株式会社の純資産 <span class="badge text-bg-light">11</span></button></div></div></div><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="個人事業">個人事業 <span class="badge text-bg-light">5</span></button></div><div><button type="button" class="btn btn-sm btn-outline-primary" data-tag="投資">投資 <span class="badge text-bg-light">15</span></button>
 <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="投資指標">投資指標 <span class="badge text-bg-light">6</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="不確実性下の意思決定基準">不確実性下の意思決定基準 <span class="badge text-bg-light">6</span></button></div></div></div><div><button type="button" class="btn btn-sm btn-outline-primary" data-tag="経営分析">経営分析 <span class="badge text-bg-light">32</span></button>
 <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="安全性分析 (短期と長期の支払能力)">安全性分析 (短期と長期の支払能力) <span class="badge text-bg-light">6</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="収益性分析">収益性分析 <span class="badge text-bg-light">14</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="効率性分析 (回転率)">効率性分析 (回転率) <span class="badge text-bg-light">4</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="成長性分析">成長性分析 <span class="badge text-bg-light">2</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="損益分岐点分析 (CVP分析)">損益分岐点分析 (CVP分析) <span class="badge text-bg-light">6</span></button></div></div></div></div>
                 </div>
@@ -3391,8 +3391,56 @@
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="企業|株式会社">
-                    <th scope="row" class="name">株式会社<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="企業">企業</button><button type="button" class="tag badge text-bg-secondary" data-tag="株式会社">株式会社</button></div></th>
+                <tr data-tags="企業|会社の種類|有限責任">
+                    <th scope="row" class="name">有限責任<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="企業">企業</button><button type="button" class="tag badge text-bg-secondary" data-tag="会社の種類">会社の種類</button><button type="button" class="tag badge text-bg-success" data-tag="有限責任">有限責任</button></div></th>
+                    <td>出資者が出資額を限度に責任を負うこと</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                    <td><ul><li>間接有限責任: 出資を通じて負担し 債権者に直接返済する義務はない(株主 合同会社の社員)</li><li>直接有限責任: 未履行の出資額を限度に 債権者へ直接責任を負う(合資会社の有限責任社員)</li></ul></td>
+                </tr>
+                <tr data-tags="企業|会社の種類|無限責任">
+                    <th scope="row" class="name">無限責任<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="企業">企業</button><button type="button" class="tag badge text-bg-secondary" data-tag="会社の種類">会社の種類</button><button type="button" class="tag badge text-bg-success" data-tag="無限責任">無限責任</button></div></th>
+                    <td>会社の財産で債務を返せないとき 出資者が個人の財産からも限度なく返済する責任</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                    <td><ul><li>合名会社の社員と 合資会社の無限責任社員が負う</li><li>債権者に直接責任を負う</li></ul></td>
+                </tr>
+                <tr data-tags="企業|会社の種類">
+                    <th scope="row" class="name">持分会社<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="企業">企業</button><button type="button" class="tag badge text-bg-secondary" data-tag="会社の種類">会社の種類</button></div></th>
+                    <td>合名会社 合資会社 合同会社の総称</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                    <td><ul><li>出資者を「社員」と呼ぶ(従業員という意味ではない)</li><li>原則として社員が自ら業務を執行する</li><li>定款の公証人の認証は不要</li></ul></td>
+                </tr>
+                <tr data-tags="企業|会社の種類|無限責任">
+                    <th scope="row" class="name">合名会社<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="企業">企業</button><button type="button" class="tag badge text-bg-secondary" data-tag="会社の種類">会社の種類</button><button type="button" class="tag badge text-bg-success" data-tag="無限責任">無限責任</button></div></th>
+                    <td>無限責任社員だけで構成する会社</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                    <td><ul><li>社員は1人以上</li><li>家族や少人数の事業に向く</li></ul></td>
+                </tr>
+                <tr data-tags="企業|会社の種類|無限責任|有限責任">
+                    <th scope="row" class="name">合資会社<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="企業">企業</button><button type="button" class="tag badge text-bg-secondary" data-tag="会社の種類">会社の種類</button><button type="button" class="tag badge text-bg-success" data-tag="無限責任">無限責任</button><button type="button" class="tag badge text-bg-success" data-tag="有限責任">有限責任</button></div></th>
+                    <td>無限責任社員と有限責任社員で構成する会社</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                    <td><ul><li>それぞれ1人以上 合計2人以上</li></ul></td>
+                </tr>
+                <tr data-tags="企業|会社の種類|有限責任">
+                    <th scope="row" class="name">合同会社<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="企業">企業</button><button type="button" class="tag badge text-bg-secondary" data-tag="会社の種類">会社の種類</button><button type="button" class="tag badge text-bg-success" data-tag="有限責任">有限責任</button></div></th>
+                    <td>有限責任社員だけで構成する会社(LLC)</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                    <td><ul><li>社員は1人以上</li><li>利益の配分などを定款で柔軟に決められる</li><li>株式は発行しない</li></ul></td>
+                </tr>
+                <tr data-tags="企業|会社の種類|有限責任|株式会社">
+                    <th scope="row" class="name">有限会社<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="企業">企業</button><button type="button" class="tag badge text-bg-secondary" data-tag="会社の種類">会社の種類</button><button type="button" class="tag badge text-bg-success" data-tag="有限責任">有限責任</button><button type="button" class="tag badge text-bg-secondary" data-tag="株式会社">株式会社</button></div></th>
+                    <td>現在の会社法が施行される前に設立された有限責任の会社形態</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                    <td><ul><li>現在は新しく設立できない</li><li>既存の会社は「特例有限会社」として 法律上は株式会社の扱いで存続している</li></ul></td>
+                </tr>
+                <tr data-tags="企業|会社の種類">
+                    <th scope="row" class="name">合弁会社(ごうべんがいしゃ)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="企業">企業</button><button type="button" class="tag badge text-bg-secondary" data-tag="会社の種類">会社の種類</button></div></th>
+                    <td>複数の企業などが共同で出資して事業を行う会社(ジョイントベンチャー)</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                    <td><ul><li>会社法上の会社の種類ではない</li><li>実際の形は株式会社や合同会社などになる</li></ul></td>
+                </tr>
+                <tr data-tags="企業|株式会社|会社の種類|有限責任">
+                    <th scope="row" class="name">株式会社<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="企業">企業</button><button type="button" class="tag badge text-bg-secondary" data-tag="株式会社">株式会社</button><button type="button" class="tag badge text-bg-secondary" data-tag="会社の種類">会社の種類</button><button type="button" class="tag badge text-bg-success" data-tag="有限責任">有限責任</button></div></th>
                     <td>株式を発行して出資を集め 事業を行う会社</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><ul><li>出資者は株主</li><li>株主の責任は出資額が限度(間接有限責任)</li><li>経営は取締役が担う(所有と経営の分離)</li></ul></td>
@@ -3504,54 +3552,6 @@
                     <td>株式を発行して出資を受ける</td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><ul><li><div class="boki-nested boki-journal"><table class="table table-bordered"><thead><tr><th colspan="2">借方</th><th colspan="2">貸方</th></tr><tr><th>勘定科目</th><th>金額</th><th>勘定科目</th><th>金額</th></tr></thead><tbody><tr><td>当座預金</td><td class="text-end">[金額]</td><td>資本金</td><td class="text-end">[金額]</td></tr></tbody></table></div></li><li>原則は払込金額の全額を資本金とする(容認は2分の1以上)</li></ul></td>
-                </tr>
-                <tr data-tags="企業|会社の種類|有限責任">
-                    <th scope="row" class="name">有限責任<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="企業">企業</button><button type="button" class="tag badge text-bg-secondary" data-tag="会社の種類">会社の種類</button><button type="button" class="tag badge text-bg-success" data-tag="有限責任">有限責任</button></div></th>
-                    <td>出資者が出資額を限度に責任を負うこと</td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                    <td><ul><li>間接有限責任: 出資を通じて負担し 債権者に直接返済する義務はない(株主 合同会社の社員)</li><li>直接有限責任: 未履行の出資額を限度に 債権者へ直接責任を負う(合資会社の有限責任社員)</li></ul></td>
-                </tr>
-                <tr data-tags="企業|会社の種類|無限責任">
-                    <th scope="row" class="name">無限責任<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="企業">企業</button><button type="button" class="tag badge text-bg-secondary" data-tag="会社の種類">会社の種類</button><button type="button" class="tag badge text-bg-success" data-tag="無限責任">無限責任</button></div></th>
-                    <td>会社の財産で債務を返せないとき 出資者が個人の財産からも限度なく返済する責任</td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                    <td><ul><li>合名会社の社員と 合資会社の無限責任社員が負う</li><li>債権者に直接責任を負う</li></ul></td>
-                </tr>
-                <tr data-tags="企業|会社の種類">
-                    <th scope="row" class="name">持分会社<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="企業">企業</button><button type="button" class="tag badge text-bg-secondary" data-tag="会社の種類">会社の種類</button></div></th>
-                    <td>合名会社 合資会社 合同会社の総称</td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                    <td><ul><li>出資者を「社員」と呼ぶ(従業員という意味ではない)</li><li>原則として社員が自ら業務を執行する</li><li>定款の公証人の認証は不要</li></ul></td>
-                </tr>
-                <tr data-tags="企業|会社の種類|無限責任">
-                    <th scope="row" class="name">合名会社<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="企業">企業</button><button type="button" class="tag badge text-bg-secondary" data-tag="会社の種類">会社の種類</button><button type="button" class="tag badge text-bg-success" data-tag="無限責任">無限責任</button></div></th>
-                    <td>無限責任社員だけで構成する会社</td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                    <td><ul><li>社員は1人以上</li><li>家族や少人数の事業に向く</li></ul></td>
-                </tr>
-                <tr data-tags="企業|会社の種類|無限責任|有限責任">
-                    <th scope="row" class="name">合資会社<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="企業">企業</button><button type="button" class="tag badge text-bg-secondary" data-tag="会社の種類">会社の種類</button><button type="button" class="tag badge text-bg-success" data-tag="無限責任">無限責任</button><button type="button" class="tag badge text-bg-success" data-tag="有限責任">有限責任</button></div></th>
-                    <td>無限責任社員と有限責任社員で構成する会社</td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                    <td><ul><li>それぞれ1人以上 合計2人以上</li></ul></td>
-                </tr>
-                <tr data-tags="企業|会社の種類|有限責任">
-                    <th scope="row" class="name">合同会社<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="企業">企業</button><button type="button" class="tag badge text-bg-secondary" data-tag="会社の種類">会社の種類</button><button type="button" class="tag badge text-bg-success" data-tag="有限責任">有限責任</button></div></th>
-                    <td>有限責任社員だけで構成する会社(LLC)</td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                    <td><ul><li>社員は1人以上</li><li>利益の配分などを定款で柔軟に決められる</li><li>株式は発行しない</li></ul></td>
-                </tr>
-                <tr data-tags="企業|会社の種類|有限責任|株式会社">
-                    <th scope="row" class="name">有限会社<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="企業">企業</button><button type="button" class="tag badge text-bg-secondary" data-tag="会社の種類">会社の種類</button><button type="button" class="tag badge text-bg-success" data-tag="有限責任">有限責任</button><button type="button" class="tag badge text-bg-secondary" data-tag="株式会社">株式会社</button></div></th>
-                    <td>現在の会社法が施行される前に設立された有限責任の会社形態</td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                    <td><ul><li>現在は新しく設立できない</li><li>既存の会社は「特例有限会社」として 法律上は株式会社の扱いで存続している</li></ul></td>
-                </tr>
-                <tr data-tags="企業|会社の種類">
-                    <th scope="row" class="name">合弁会社(ごうべんがいしゃ)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="企業">企業</button><button type="button" class="tag badge text-bg-secondary" data-tag="会社の種類">会社の種類</button></div></th>
-                    <td>複数の企業などが共同で出資して事業を行う会社(ジョイントベンチャー)</td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                    <td><ul><li>会社法上の会社の種類ではない</li><li>実際の形は株式会社や合同会社などになる</li></ul></td>
                 </tr>
                 <tr data-tags="企業|個人事業|仕訳あり">
                     <th scope="row" class="name">追加元入れ<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="企業">企業</button><button type="button" class="tag badge text-bg-secondary" data-tag="個人事業">個人事業</button><button type="button" class="tag badge text-bg-secondary" data-tag="仕訳あり">仕訳あり</button></div></th>
