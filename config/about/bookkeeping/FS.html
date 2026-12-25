@@ -400,13 +400,16 @@
 </table>
 
 <!-- into: 繰越商品(くりこししょうひん); col: 説明 -->
+<p class="mb-1">Ⓐ 期首商品 : 前期繰越Ⓐ(繰越商品) → 仕入Ⓐ(繰越商品の貸方) → 繰越商品Ⓐ(仕入の借方)<br>
+Ⓑ 期末商品 : 繰越商品Ⓑ(仕入の貸方) → 仕入Ⓑ(繰越商品の借方) → 次期繰越Ⓑ(繰越商品の貸方)<br>
+Ⓒ 売上原価 : 仕入の残高 → 損益Ⓒ(仕入の貸方)</p>
 <p class="mb-1"><b>期首商品棚卸高の振り替え</b></p>
 <p>繰越商品から仕入の借方に振り替えて 仕入勘定の残高を商品の総額にする</p>
 <table class="table table-bordered">
     <caption class="caption-top fw-bold text-center">① 繰越商品</caption>
     <thead><tr><th colspan="2">借方</th><th colspan="2">貸方</th></tr></thead>
     <tbody>
-        <tr><td>前期繰越</td><td class="text-end">[金額]</td><td>仕入</td><td class="text-end">[金額]</td></tr>
+        <tr><td>前期繰越Ⓐ</td><td class="text-end">[金額]</td><td>仕入Ⓐ</td><td class="text-end">[金額]</td></tr>
     </tbody>
 </table>
 <table class="table table-bordered">
@@ -414,25 +417,57 @@
     <thead><tr><th colspan="2">借方</th><th colspan="2">貸方</th></tr></thead>
     <tbody>
         <tr><td>当期商品仕入高</td><td class="text-end">[金額]</td><td></td><td class="text-end"></td></tr>
-        <tr><td>繰越商品</td><td class="text-end">[金額]</td><td></td><td class="text-end"></td></tr>
+        <tr><td>繰越商品Ⓐ</td><td class="text-end">[金額]</td><td></td><td class="text-end"></td></tr>
     </tbody>
 </table>
 <p class="mb-1"><b>期末商品棚卸高の振り替え</b></p>
 <p>仕入から繰越商品の借方に振り替え 商品の総額から売れ残った商品を差し引いて資産とする</p>
 <table class="table table-bordered">
-    <caption class="caption-top fw-bold text-center">③ 繰越商品</caption>
+    <caption class="caption-top fw-bold text-center">③ 仕入</caption>
     <thead><tr><th colspan="2">借方</th><th colspan="2">貸方</th></tr></thead>
     <tbody>
-        <tr><td>前期繰越</td><td class="text-end">[金額]</td><td>仕入(期首商品)</td><td class="text-end">[金額]</td></tr>
-        <tr><td>仕入(期末商品)</td><td class="text-end">[金額]</td><td></td><td class="text-end"></td></tr>
+        <tr><td>当期商品仕入高</td><td class="text-end">[金額]</td><td>繰越商品Ⓑ</td><td class="text-end">[金額]</td></tr>
+        <tr><td>繰越商品Ⓐ</td><td class="text-end">[金額]</td><td>損益Ⓒ(売上原価)</td><td class="text-end">[金額]</td></tr>
     </tbody>
 </table>
 <table class="table table-bordered">
-    <caption class="caption-top fw-bold text-center">④ 仕入</caption>
+    <caption class="caption-top fw-bold text-center">④ 繰越商品</caption>
     <thead><tr><th colspan="2">借方</th><th colspan="2">貸方</th></tr></thead>
     <tbody>
-        <tr><td>当期商品仕入高</td><td class="text-end">[金額]</td><td>繰越商品(期末商品)</td><td class="text-end">[金額]</td></tr>
-        <tr><td>繰越商品(期首商品)</td><td class="text-end">[金額]</td><td></td><td class="text-end"></td></tr>
+        <tr><td>前期繰越Ⓐ</td><td class="text-end">[金額]</td><td>仕入Ⓐ</td><td class="text-end">[金額]</td></tr>
+        <tr><td>仕入Ⓑ</td><td class="text-end">[金額]</td><td>次期繰越Ⓑ(期末商品)</td><td class="text-end">[金額]</td></tr>
     </tbody>
 </table>
-<p class="small">④の借方と貸方の差額が売上原価になる</p>
+<p class="small">次期繰越Ⓑは 次の期の前期繰越Ⓐ(期首商品)になる</p>
+
+<!-- into: 仕入; col: 備考 -->
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold">
+        <div class="text-center">損益計算書</div>
+        <div class="row">
+            <div class="col text-start">[会社名]</div>
+            <div class="col text-center">[一定期間]</div>
+            <div class="col text-end">(単位 : 円)</div>
+        </div>
+    </caption>
+    <thead><tr><th>費用</th><th>金額</th><th>収益</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>売上原価</td><td class="text-end">[費用]</td><td></td><td></td></tr>
+    </tbody>
+</table>
+
+<!-- into: 売上; col: 備考 -->
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold">
+        <div class="text-center">損益計算書</div>
+        <div class="row">
+            <div class="col text-start">[会社名]</div>
+            <div class="col text-center">[一定期間]</div>
+            <div class="col text-end">(単位 : 円)</div>
+        </div>
+    </caption>
+    <thead><tr><th>費用</th><th>金額</th><th>収益</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>発送費</td><td class="text-end">[費用]</td><td>売上高</td><td class="text-end">[収益]</td></tr>
+    </tbody>
+</table>
