@@ -606,3 +606,51 @@
 </table>
 <p class="small">訂正仕訳では 誤った仕訳に取り消し線を引かない 元の記録を残したまま 訂正の仕訳を追加する</p>
 <p class="small">現金は正しいので 方法2では通信費を消耗品費へ振り替えるだけでよい</p>
+<p class="mb-1"><b>総勘定元帳への転記 : 方法1(逆仕訳と正しい仕訳)</b></p>
+<p>誤った転記(4/12)は残したまま 4月30日の2つの仕訳をそれぞれ転記する</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">現金</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>4/30</td><td>通信費</td><td class="text-end">5,000</td><td>4/12</td><td>通信費</td><td class="text-end">5,000</td></tr>
+        <tr><td></td><td></td><td class="text-end"></td><td>4/30</td><td>消耗品費</td><td class="text-end">5,000</td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">消耗品費</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>4/30</td><td>現金</td><td class="text-end">5,000</td><td></td><td></td><td class="text-end"></td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">通信費</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>4/12</td><td>現金</td><td class="text-end">5,000</td><td>4/30</td><td>現金</td><td class="text-end">5,000</td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>総勘定元帳への転記 : 方法2(差額だけを修正する仕訳)</b></p>
+<p>現金は変えず 消耗品費と通信費だけに転記する</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">現金</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td></td><td></td><td class="text-end"></td><td>4/12</td><td>通信費</td><td class="text-end">5,000</td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">消耗品費</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>4/30</td><td>通信費</td><td class="text-end">5,000</td><td></td><td></td><td class="text-end"></td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">通信費</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>4/12</td><td>現金</td><td class="text-end">5,000</td><td>4/30</td><td>消耗品費</td><td class="text-end">5,000</td></tr>
+    </tbody>
+</table>
+<p class="small">どちらの方法でも 残高は 通信費 0円 消耗品費 5,000円 現金は 5,000円の支出 になる</p>
