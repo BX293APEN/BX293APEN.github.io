@@ -746,21 +746,6 @@
         <tr><td>6/10</td><td>現金過不足</td><td class="text-end">3,000</td><td>現金</td><td class="text-end">3,000</td></tr>
     </tbody>
 </table>
-<p class="mb-1">総勘定元帳への転記</p>
-<table class="table table-bordered">
-    <caption class="caption-top fw-bold text-center">現金過不足</caption>
-    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
-    <tbody>
-        <tr><td>6/10</td><td>現金</td><td class="text-end">3,000</td><td></td><td></td><td class="text-end"></td></tr>
-    </tbody>
-</table>
-<table class="table table-bordered">
-    <caption class="caption-top fw-bold text-center">現金</caption>
-    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
-    <tbody>
-        <tr><td></td><td></td><td class="text-end"></td><td>6/10</td><td>現金過不足</td><td class="text-end">3,000</td></tr>
-    </tbody>
-</table>
 <p class="mb-1"><b>不足原因が判明した場合</b></p>
 <p>6月20日 不足の原因は 通信費 3,000円の記入漏れと判明した</p>
 <table class="table table-bordered">
@@ -770,19 +755,26 @@
         <tr><td>6/20</td><td>通信費</td><td class="text-end">3,000</td><td>現金過不足</td><td class="text-end">3,000</td></tr>
     </tbody>
 </table>
-<p class="mb-1">総勘定元帳への転記</p>
+<p class="mb-1">総勘定元帳への転記(発生から原因判明まで)</p>
 <table class="table table-bordered">
-    <caption class="caption-top fw-bold text-center">通信費</caption>
+    <caption class="caption-top fw-bold text-center">現金</caption>
     <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
     <tbody>
-        <tr><td>6/20</td><td>現金過不足</td><td class="text-end">3,000</td><td></td><td></td><td class="text-end"></td></tr>
+        <tr><td></td><td></td><td class="text-end"></td><td>6/10</td><td>現金過不足</td><td class="text-end">3,000</td></tr>
     </tbody>
 </table>
 <table class="table table-bordered">
     <caption class="caption-top fw-bold text-center">現金過不足</caption>
     <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
     <tbody>
-        <tr><td></td><td></td><td class="text-end"></td><td>6/20</td><td>通信費</td><td class="text-end">3,000</td></tr>
+        <tr><td>6/10</td><td>現金</td><td class="text-end">3,000</td><td>6/20</td><td>通信費</td><td class="text-end">3,000</td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">通信費</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>6/20</td><td>現金過不足</td><td class="text-end">3,000</td><td></td><td></td><td class="text-end"></td></tr>
     </tbody>
 </table>
 <p class="mb-1"><b>現金が余剰の場合</b></p>
@@ -794,7 +786,16 @@
         <tr><td>7/10</td><td>現金</td><td class="text-end">2,000</td><td>現金過不足</td><td class="text-end">2,000</td></tr>
     </tbody>
 </table>
-<p class="mb-1">総勘定元帳への転記</p>
+<p class="mb-1"><b>余剰原因が判明した場合</b></p>
+<p>7月20日 余剰の原因は 受取手数料 2,000円の記入漏れと判明した</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">仕訳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>7/20</td><td>現金過不足</td><td class="text-end">2,000</td><td>受取手数料</td><td class="text-end">2,000</td></tr>
+    </tbody>
+</table>
+<p class="mb-1">総勘定元帳への転記(発生から原因判明まで)</p>
 <table class="table table-bordered">
     <caption class="caption-top fw-bold text-center">現金</caption>
     <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
@@ -806,24 +807,7 @@
     <caption class="caption-top fw-bold text-center">現金過不足</caption>
     <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
     <tbody>
-        <tr><td></td><td></td><td class="text-end"></td><td>7/10</td><td>現金</td><td class="text-end">2,000</td></tr>
-    </tbody>
-</table>
-<p class="mb-1"><b>余剰原因が判明した場合</b></p>
-<p>7月20日 余剰の原因は 受取手数料 2,000円の記入漏れと判明した</p>
-<table class="table table-bordered">
-    <caption class="caption-top fw-bold text-center">仕訳</caption>
-    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
-    <tbody>
-        <tr><td>7/20</td><td>現金過不足</td><td class="text-end">2,000</td><td>受取手数料</td><td class="text-end">2,000</td></tr>
-    </tbody>
-</table>
-<p class="mb-1">総勘定元帳への転記</p>
-<table class="table table-bordered">
-    <caption class="caption-top fw-bold text-center">現金過不足</caption>
-    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
-    <tbody>
-        <tr><td>7/20</td><td>受取手数料</td><td class="text-end">2,000</td><td></td><td></td><td class="text-end"></td></tr>
+        <tr><td>7/20</td><td>受取手数料</td><td class="text-end">2,000</td><td>7/10</td><td>現金</td><td class="text-end">2,000</td></tr>
     </tbody>
 </table>
 <table class="table table-bordered">
@@ -833,3 +817,4 @@
         <tr><td></td><td></td><td class="text-end"></td><td>7/20</td><td>現金過不足</td><td class="text-end">2,000</td></tr>
     </tbody>
 </table>
+<p class="small">原因がすべて判明すると 現金過不足の残高は 0円になる</p>
