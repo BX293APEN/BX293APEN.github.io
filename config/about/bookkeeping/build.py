@@ -561,6 +561,11 @@ if (typeof createTableSearch === 'undefined') {
         ## 特徴タグが、他の列の内容と食い違っていないか確認する
 
         `self.feature_check` にある特徴タグだけが対象(`評価勘定` のように機械的に判断できないタグは対象外)。
+        | タグ | 内容があると判定する条件 |
+        |---|---|
+        | `計算式あり` | 計算式列が `-` でない または セル内に数式がある |
+        | `仕訳あり` | 用語・説明・備考に `(借)` がある または 断片に `借方科目` の見出しを持つ表がある |
+
         食い違っていてもエラーにはせず、警告の文字列を返す(`タグ` 列を正とするため)。
 
         | 引数 | 型 | 説明 |
@@ -577,7 +582,7 @@ if (typeof createTableSearch === 'undefined') {
         text = self.plain(" ".join((cells[0], cells[1], cells[3])))
         warns = []
         for tag, (kind, rx) in self.feature_check.items():
-            expect = (cells[2] not in ("-", "") or "boki-formula" in " ".join(full[:4])) if kind == "formula" else bool(re.search(rx, text))
+            expect = (cells[2] not in ("-", "") or "boki-formula" in " ".join(full[:4])) if kind == "formula" else bool(re.search(rx, text)) or (tag == "仕訳あり" and "<th>借方科目</th>" in " ".join(full[:4]))
             if expect != (tag in feats):
                 warns.append(
                     f"{self.plain(cells[0])}(bookkeeping.md {no}行目): "

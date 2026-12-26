@@ -533,3 +533,75 @@
         <tr><td>小売業</td><td class="text-end">5,000万円以下</td><td class="text-end">50人以下</td></tr>
     </tbody>
 </table>
+
+<!-- into: 取引の記録漏れ; col: 備考 -->
+<p><b>例</b> : 4月10日に商品 30,000円を掛けで仕入れたが記帳していなかった 4月25日に請求書と帳簿を照合して気づいた</p>
+<p class="mb-1">気づいた日に記入し 摘要に本来の取引日と理由を残す</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">仕訳帳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>4/25</td><td>仕入</td><td class="text-end">30,000</td><td>買掛金</td><td class="text-end">30,000</td></tr>
+    </tbody>
+</table>
+<p class="small">摘要 : 4月10日の掛け仕入の記入漏れ</p>
+<p class="mb-1">総勘定元帳へ転記する</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">仕入</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr></thead>
+    <tbody>
+        <tr><td>4/25</td><td>買掛金</td><td class="text-end">30,000</td><td></td><td></td><td class="text-end"></td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">買掛金</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr></thead>
+    <tbody>
+        <tr><td></td><td></td><td class="text-end"></td><td>4/25</td><td>仕入</td><td class="text-end">30,000</td></tr>
+    </tbody>
+</table>
+
+<!-- into: 取引の記録誤り; col: 備考 -->
+<p class="mb-1"><b>例1 : 記入中の書き間違い(取り消し線)</b></p>
+<p>消耗品 5,000円の現金購入を「通信費」と書いた / 切手代 6,500円を「5,600」と書いた</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">仕訳帳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>4/12</td><td><del style="text-decoration-style: double">通信費</del><br>消耗品費</td><td class="text-end">5,000</td><td>現金</td><td class="text-end">5,000</td></tr>
+        <tr><td>4/13</td><td>通信費</td><td class="text-end"><del style="text-decoration-style: double">5,600</del><br>6,500</td><td>現金</td><td class="text-end"><del style="text-decoration-style: double">5,600</del><br>6,500</td></tr>
+    </tbody>
+</table>
+<ul class="small"><li>誤りは二重線で消し 正しい内容を余白に書いて 訂正印を押す</li><li>元の文字が読めるように残す(塗りつぶし 修正液は使わない)</li><li>金額は誤った桁だけでなく 数字全体を消す</li></ul>
+<p class="mb-1"><b>例2 : 転記後に気づいた場合(訂正仕訳)</b></p>
+<p>4月12日の消耗品 5,000円の現金購入を「通信費」で仕訳・転記し 4月30日に気づいた</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">誤った仕訳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>4/12</td><td>通信費</td><td class="text-end">5,000</td><td>現金</td><td class="text-end">5,000</td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">正しい仕訳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>4/12</td><td>消耗品費</td><td class="text-end">5,000</td><td>現金</td><td class="text-end">5,000</td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">方法1 : 逆仕訳と正しい仕訳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>4/30</td><td>現金</td><td class="text-end">5,000</td><td>通信費</td><td class="text-end">5,000</td></tr>
+        <tr><td>4/30</td><td>消耗品費</td><td class="text-end">5,000</td><td>現金</td><td class="text-end">5,000</td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">方法2 : 差額だけを修正する仕訳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>4/30</td><td>消耗品費</td><td class="text-end">5,000</td><td>通信費</td><td class="text-end">5,000</td></tr>
+    </tbody>
+</table>
+<p class="small">現金は正しいので 方法2では通信費を消耗品費へ振り替えるだけでよい</p>
