@@ -654,3 +654,35 @@
     </tbody>
 </table>
 <p class="small">どちらの方法でも 残高は 通信費 0円 消耗品費 5,000円 現金は 5,000円の支出 になる</p>
+
+<!-- into: 精算表(W/S); col: 備考 -->
+<p><b>例</b> : 決算整理事項</p>
+<ul><li>期末商品棚卸高 40,000円(売上原価は仕入の行で計算)</li><li>売掛金の 2% を貸倒引当金とする(差額補充法)</li><li>備品の減価償却費 20,000円</li></ul>
+<div class="table-responsive">
+<table class="table table-bordered text-nowrap">
+    <caption class="caption-top fw-bold text-center">精算表</caption>
+    <thead class="text-center">
+        <tr><th rowspan="2">勘定科目</th><th colspan="2">残高試算表</th><th colspan="2">修正記入</th><th colspan="2">損益計算書</th><th colspan="2">貸借対照表</th></tr>
+        <tr><th>借方</th><th>貸方</th><th>借方</th><th>貸方</th><th>借方</th><th>貸方</th><th>借方</th><th>貸方</th></tr>
+    </thead>
+    <tbody>
+        <tr><th scope="row">現金</th><td class="text-end">80,000</td><td></td><td></td><td></td><td></td><td></td><td class="text-end">80,000</td><td></td></tr>
+        <tr><th scope="row">売掛金</th><td class="text-end">100,000</td><td></td><td></td><td></td><td></td><td></td><td class="text-end">100,000</td><td></td></tr>
+        <tr><th scope="row">繰越商品</th><td class="text-end">30,000</td><td></td><td class="text-end">40,000</td><td class="text-end">30,000</td><td></td><td></td><td class="text-end">40,000</td><td></td></tr>
+        <tr><th scope="row">備品</th><td class="text-end">120,000</td><td></td><td></td><td></td><td></td><td></td><td class="text-end">120,000</td><td></td></tr>
+        <tr><th scope="row">買掛金</th><td></td><td class="text-end">60,000</td><td></td><td></td><td></td><td></td><td></td><td class="text-end">60,000</td></tr>
+        <tr><th scope="row">貸倒引当金</th><td></td><td class="text-end">1,000</td><td></td><td class="text-end">1,000</td><td></td><td></td><td></td><td class="text-end">2,000</td></tr>
+        <tr><th scope="row">減価償却累計額</th><td></td><td class="text-end">40,000</td><td></td><td class="text-end">20,000</td><td></td><td></td><td></td><td class="text-end">60,000</td></tr>
+        <tr><th scope="row">資本金</th><td></td><td class="text-end">180,000</td><td></td><td></td><td></td><td></td><td></td><td class="text-end">180,000</td></tr>
+        <tr><th scope="row">売上</th><td></td><td class="text-end">400,000</td><td></td><td></td><td></td><td class="text-end">400,000</td><td></td><td></td></tr>
+        <tr><th scope="row">仕入</th><td class="text-end">250,000</td><td></td><td class="text-end">30,000</td><td class="text-end">40,000</td><td class="text-end">240,000</td><td></td><td></td><td></td></tr>
+        <tr><th scope="row">給料</th><td class="text-end">60,000</td><td></td><td></td><td></td><td class="text-end">60,000</td><td></td><td></td><td></td></tr>
+        <tr><th scope="row">支払家賃</th><td class="text-end">36,000</td><td></td><td></td><td></td><td class="text-end">36,000</td><td></td><td></td><td></td></tr>
+        <tr><th scope="row">消耗品費</th><td class="text-end">5,000</td><td></td><td></td><td></td><td class="text-end">5,000</td><td></td><td></td><td></td></tr>
+        <tr><th scope="row">貸倒引当金繰入</th><td></td><td></td><td class="text-end">1,000</td><td></td><td class="text-end">1,000</td><td></td><td></td><td></td></tr>
+        <tr><th scope="row">減価償却費</th><td></td><td></td><td class="text-end">20,000</td><td></td><td class="text-end">20,000</td><td></td><td></td><td></td></tr>
+        <tr><th scope="row">当期純利益</th><td></td><td></td><td></td><td></td><td class="text-end">38,000</td><td></td><td></td><td class="text-end">38,000</td></tr>
+        <tr><th scope="row">合計</th><td class="text-end">681,000</td><td class="text-end">681,000</td><td class="text-end">91,000</td><td class="text-end">91,000</td><td class="text-end">400,000</td><td class="text-end">400,000</td><td class="text-end">340,000</td><td class="text-end">340,000</td></tr>
+    </tbody>
+</table>
+</div>

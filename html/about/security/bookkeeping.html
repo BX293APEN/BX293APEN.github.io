@@ -40,7 +40,7 @@
                 </div>
                 <div class="pb-4">
                     <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="決算">決算 <span class="badge text-bg-light">52</span></button>
-                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="決算整理">決算整理 <span class="badge text-bg-light">30</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="決算手続き">決算手続き <span class="badge text-bg-light">22</span></button></div></div>
+                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="決算整理">決算整理 <span class="badge text-bg-light">30</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="決算手続き">決算手続き <span class="badge text-bg-light">22</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="精算表(W/S)">精算表(W/S) <span class="badge text-bg-light">3</span></button></div></div>
                 </div>
                 <div class="pb-4">
                     <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="財務諸表(F/S)">財務諸表(F/S) <span class="badge text-bg-light">52</span></button>
@@ -3188,12 +3188,6 @@
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><span class="text-body-tertiary">—</span></td>
                 </tr>
-                <tr data-tags="決算|決算手続き">
-                    <th scope="row" class="name">精算表(W/S)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="決算">決算</button><button type="button" class="tag badge text-bg-secondary" data-tag="決算手続き">決算手続き</button></div></th>
-                    <td>試算表から財務諸表までの流れを一覧にした表</td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                    <td>8桁精算表は試算表 修正記入 損益計算書 貸借対照表の4組で構成</td>
-                </tr>
                 <tr data-tags="決算|決算手続き|計算式あり">
                     <th scope="row" class="name">損益勘定<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="決算">決算</button><button type="button" class="tag badge text-bg-secondary" data-tag="決算手続き">決算手続き</button><button type="button" class="tag badge text-bg-secondary" data-tag="計算式あり">計算式あり</button></div></th>
                     <td>収益と費用を集計して当期純損益を計算する勘定</td>
@@ -3254,18 +3248,6 @@
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><ul><li>期首商品:<div class="boki-nested boki-journal"><table class="table table-bordered"><thead><tr><th colspan="2">借方</th><th colspan="2">貸方</th></tr><tr><th>勘定科目</th><th>金額</th><th>勘定科目</th><th>金額</th></tr></thead><tbody><tr><td>仕入</td><td class="text-end">[金額]</td><td>繰越商品</td><td class="text-end">[金額]</td></tr></tbody></table></div></li><li>期末商品:<div class="boki-nested boki-journal"><table class="table table-bordered"><thead><tr><th colspan="2">借方</th><th colspan="2">貸方</th></tr><tr><th>勘定科目</th><th>金額</th><th>勘定科目</th><th>金額</th></tr></thead><tbody><tr><td>繰越商品</td><td class="text-end">[金額]</td><td>仕入</td><td class="text-end">[金額]</td></tr></tbody></table></div></li></ul></td>
                 </tr>
-                <tr data-tags="決算|決算手続き|計算式あり">
-                    <th scope="row" class="name">精算表の作成手順<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="決算">決算</button><button type="button" class="tag badge text-bg-secondary" data-tag="決算手続き">決算手続き</button><button type="button" class="tag badge text-bg-secondary" data-tag="計算式あり">計算式あり</button></div></th>
-                    <td>試算表欄に修正記入を加えて損益計算書欄と貸借対照表欄へ移す</td>
-                    <td><div class="boki-formula">\[\begin{flalign}& 修正後残高 = 試算表の残高 \pm 修正記入 &\end{flalign}\]</div></td>
-                    <td><ul><li>損益計算書欄の貸借差額が当期純損益</li><li>貸借対照表欄の貸借差額も同額になる</li></ul></td>
-                </tr>
-                <tr data-tags="決算|決算手続き|計算式あり">
-                    <th scope="row" class="name">当期純利益の求め方(精算表)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="決算">決算</button><button type="button" class="tag badge text-bg-secondary" data-tag="決算手続き">決算手続き</button><button type="button" class="tag badge text-bg-secondary" data-tag="計算式あり">計算式あり</button></div></th>
-                    <td>損益計算書欄の貸方合計から借方合計を引く</td>
-                    <td><div class="boki-formula">\[\begin{flalign}& 当期純利益 = 損益計算書欄の貸方合計 - 損益計算書欄の借方合計 &\end{flalign}\]</div></td>
-                    <td><span class="text-body-tertiary">—</span></td>
-                </tr>
                 <tr data-tags="決算|決算手続き">
                     <th scope="row" class="name">決算整理後残高試算表<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="決算">決算</button><button type="button" class="tag badge text-bg-secondary" data-tag="決算手続き">決算手続き</button></div></th>
                     <td>決算整理仕訳を反映した後の残高試算表</td>
@@ -3318,6 +3300,54 @@
         </ol>
     </li>
 </ol></div></td>
+                </tr>
+                <tr data-tags="決算|精算表(W/S)|決算手続き">
+                    <th scope="row" class="name">精算表(W/S)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="決算">決算</button><button type="button" class="tag badge text-bg-secondary" data-tag="精算表(W/S)">精算表(W/S)</button><button type="button" class="tag badge text-bg-secondary" data-tag="決算手続き">決算手続き</button></div></th>
+                    <td>試算表から財務諸表までの流れを一覧にした表</td>
+                    <td><span class="text-body-tertiary">—</span></td>
+                    <td>8桁精算表は試算表 修正記入 損益計算書 貸借対照表の4組で構成
+<div class="boki-nested"><p><b>例</b> : 決算整理事項</p>
+<ul><li>期末商品棚卸高 40,000円(売上原価は仕入の行で計算)</li><li>売掛金の 2% を貸倒引当金とする(差額補充法)</li><li>備品の減価償却費 20,000円</li></ul>
+<div class="table-responsive">
+<table class="table table-bordered text-nowrap">
+    <caption class="caption-top fw-bold text-center">精算表</caption>
+    <thead class="text-center">
+        <tr><th rowspan="2">勘定科目</th><th colspan="2">残高試算表</th><th colspan="2">修正記入</th><th colspan="2">損益計算書</th><th colspan="2">貸借対照表</th></tr>
+        <tr><th>借方</th><th>貸方</th><th>借方</th><th>貸方</th><th>借方</th><th>貸方</th><th>借方</th><th>貸方</th></tr>
+    </thead>
+    <tbody>
+        <tr><th scope="row">現金</th><td class="text-end">80,000</td><td></td><td></td><td></td><td></td><td></td><td class="text-end">80,000</td><td></td></tr>
+        <tr><th scope="row">売掛金</th><td class="text-end">100,000</td><td></td><td></td><td></td><td></td><td></td><td class="text-end">100,000</td><td></td></tr>
+        <tr><th scope="row">繰越商品</th><td class="text-end">30,000</td><td></td><td class="text-end">40,000</td><td class="text-end">30,000</td><td></td><td></td><td class="text-end">40,000</td><td></td></tr>
+        <tr><th scope="row">備品</th><td class="text-end">120,000</td><td></td><td></td><td></td><td></td><td></td><td class="text-end">120,000</td><td></td></tr>
+        <tr><th scope="row">買掛金</th><td></td><td class="text-end">60,000</td><td></td><td></td><td></td><td></td><td></td><td class="text-end">60,000</td></tr>
+        <tr><th scope="row">貸倒引当金</th><td></td><td class="text-end">1,000</td><td></td><td class="text-end">1,000</td><td></td><td></td><td></td><td class="text-end">2,000</td></tr>
+        <tr><th scope="row">減価償却累計額</th><td></td><td class="text-end">40,000</td><td></td><td class="text-end">20,000</td><td></td><td></td><td></td><td class="text-end">60,000</td></tr>
+        <tr><th scope="row">資本金</th><td></td><td class="text-end">180,000</td><td></td><td></td><td></td><td></td><td></td><td class="text-end">180,000</td></tr>
+        <tr><th scope="row">売上</th><td></td><td class="text-end">400,000</td><td></td><td></td><td></td><td class="text-end">400,000</td><td></td><td></td></tr>
+        <tr><th scope="row">仕入</th><td class="text-end">250,000</td><td></td><td class="text-end">30,000</td><td class="text-end">40,000</td><td class="text-end">240,000</td><td></td><td></td><td></td></tr>
+        <tr><th scope="row">給料</th><td class="text-end">60,000</td><td></td><td></td><td></td><td class="text-end">60,000</td><td></td><td></td><td></td></tr>
+        <tr><th scope="row">支払家賃</th><td class="text-end">36,000</td><td></td><td></td><td></td><td class="text-end">36,000</td><td></td><td></td><td></td></tr>
+        <tr><th scope="row">消耗品費</th><td class="text-end">5,000</td><td></td><td></td><td></td><td class="text-end">5,000</td><td></td><td></td><td></td></tr>
+        <tr><th scope="row">貸倒引当金繰入</th><td></td><td></td><td class="text-end">1,000</td><td></td><td class="text-end">1,000</td><td></td><td></td><td></td></tr>
+        <tr><th scope="row">減価償却費</th><td></td><td></td><td class="text-end">20,000</td><td></td><td class="text-end">20,000</td><td></td><td></td><td></td></tr>
+        <tr><th scope="row">当期純利益</th><td></td><td></td><td></td><td></td><td class="text-end">38,000</td><td></td><td></td><td class="text-end">38,000</td></tr>
+        <tr><th scope="row">合計</th><td class="text-end">681,000</td><td class="text-end">681,000</td><td class="text-end">91,000</td><td class="text-end">91,000</td><td class="text-end">400,000</td><td class="text-end">400,000</td><td class="text-end">340,000</td><td class="text-end">340,000</td></tr>
+    </tbody>
+</table>
+</div></div></td>
+                </tr>
+                <tr data-tags="決算|精算表(W/S)|決算手続き|計算式あり">
+                    <th scope="row" class="name">精算表の作成手順<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="決算">決算</button><button type="button" class="tag badge text-bg-secondary" data-tag="精算表(W/S)">精算表(W/S)</button><button type="button" class="tag badge text-bg-secondary" data-tag="決算手続き">決算手続き</button><button type="button" class="tag badge text-bg-secondary" data-tag="計算式あり">計算式あり</button></div></th>
+                    <td>試算表欄に修正記入を加えて損益計算書欄と貸借対照表欄へ移す</td>
+                    <td><div class="boki-formula">\[\begin{flalign}& 修正後残高 = 試算表の残高 \pm 修正記入 &\end{flalign}\]</div></td>
+                    <td><ul><li>損益計算書欄の貸借差額が当期純損益</li><li>貸借対照表欄の貸借差額も同額になる</li></ul></td>
+                </tr>
+                <tr data-tags="決算|精算表(W/S)|決算手続き|計算式あり">
+                    <th scope="row" class="name">当期純利益の求め方(精算表)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="決算">決算</button><button type="button" class="tag badge text-bg-secondary" data-tag="精算表(W/S)">精算表(W/S)</button><button type="button" class="tag badge text-bg-secondary" data-tag="決算手続き">決算手続き</button><button type="button" class="tag badge text-bg-secondary" data-tag="計算式あり">計算式あり</button></div></th>
+                    <td>損益計算書欄の貸方合計から借方合計を引く</td>
+                    <td><div class="boki-formula">\[\begin{flalign}& 当期純利益 = 損益計算書欄の貸方合計 - 損益計算書欄の借方合計 &\end{flalign}\]</div></td>
+                    <td><span class="text-body-tertiary">—</span></td>
                 </tr>
                 <tr data-tags="財務諸表(F/S)">
                     <th scope="row" class="name">財務諸表(ざいむしょひょう)(F/S)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="財務諸表(F/S)">財務諸表(F/S)</button></div></th>
