@@ -688,7 +688,7 @@
 </div>
 
 <!-- into: 取引の記録誤り; col: 説明 -->
-<p class="mb-1"><b>例 : 売掛金の回収を売上として処理した場合(方法1)</b></p>
+<p class="mb-1"><b>例 : 売掛金の回収を売上として処理した場合(方法2)</b></p>
 <p>5月10日に売掛金 20,000円を現金で回収したが 「売上」で仕訳・転記し 5月25日に気づいた</p>
 <table class="table table-bordered">
     <caption class="caption-top fw-bold text-center">誤った仕訳</caption>
@@ -705,35 +705,33 @@
     </tbody>
 </table>
 <table class="table table-bordered">
-    <caption class="caption-top fw-bold text-center">方法1 : 逆仕訳と正しい仕訳</caption>
+    <caption class="caption-top fw-bold text-center">方法2 : 差額だけを修正する仕訳</caption>
     <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
     <tbody>
-        <tr><td>5/25</td><td>売上</td><td class="text-end">20,000</td><td>現金</td><td class="text-end">20,000</td></tr>
-        <tr><td>5/25</td><td>現金</td><td class="text-end">20,000</td><td>売掛金</td><td class="text-end">20,000</td></tr>
+        <tr><td>5/25</td><td>売上</td><td class="text-end">20,000</td><td>売掛金</td><td class="text-end">20,000</td></tr>
     </tbody>
 </table>
 <p class="mb-1"><b>総勘定元帳への転記</b></p>
-<p>誤った転記(5/10)は取り消し線を引かずに残し 5月25日の2つの仕訳を転記する</p>
+<p>誤った転記(5/10)は取り消し線を引かずに残し 5月25日の仕訳を転記する</p>
 <table class="table table-bordered">
     <caption class="caption-top fw-bold text-center">現金</caption>
     <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
     <tbody>
-        <tr><td>5/10</td><td>売上</td><td class="text-end">20,000</td><td>5/25</td><td>売上</td><td class="text-end">20,000</td></tr>
-        <tr><td>5/25</td><td>売掛金</td><td class="text-end">20,000</td><td></td><td></td><td class="text-end"></td></tr>
+        <tr><td>5/10</td><td>売上</td><td class="text-end">20,000</td><td></td><td></td><td class="text-end"></td></tr>
     </tbody>
 </table>
 <table class="table table-bordered">
     <caption class="caption-top fw-bold text-center">売上</caption>
     <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
     <tbody>
-        <tr><td>5/25</td><td>現金</td><td class="text-end">20,000</td><td>5/10</td><td>現金</td><td class="text-end">20,000</td></tr>
+        <tr><td>5/25</td><td>売掛金</td><td class="text-end">20,000</td><td>5/10</td><td>現金</td><td class="text-end">20,000</td></tr>
     </tbody>
 </table>
 <table class="table table-bordered">
     <caption class="caption-top fw-bold text-center">売掛金</caption>
     <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
     <tbody>
-        <tr><td></td><td></td><td class="text-end"></td><td>5/25</td><td>現金</td><td class="text-end">20,000</td></tr>
+        <tr><td></td><td></td><td class="text-end"></td><td>5/25</td><td>売上</td><td class="text-end">20,000</td></tr>
     </tbody>
 </table>
-<p class="small">訂正後は 売上の残高への影響が 0円になり 現金が 20,000円増えて売掛金が 20,000円減る</p>
+<p class="small">現金は正しいので転記しない 訂正後は 売上への影響が 0円になり 現金が 20,000円増えて売掛金が 20,000円減る</p>
