@@ -427,7 +427,7 @@
     <thead><tr><th colspan="2">借方</th><th colspan="2">貸方</th></tr></thead>
     <tbody>
         <tr><td>当期商品仕入高</td><td class="text-end">[金額]</td><td>繰越商品Ⓑ</td><td class="text-end">[金額]</td></tr>
-        <tr><td>繰越商品Ⓐ</td><td class="text-end">[金額]</td><td>損益Ⓒ(売上原価)</td><td class="text-end">[金額]</td></tr>
+        <tr><td>繰越商品Ⓐ</td><td class="text-end">[金額]</td><td>損益Ⓒ(<b>売上原価</b>)</td><td class="text-end">[金額]</td></tr>
     </tbody>
 </table>
 <table class="table table-bordered">
@@ -436,6 +436,57 @@
     <tbody>
         <tr><td>前期繰越Ⓐ</td><td class="text-end">[金額]</td><td>仕入Ⓐ</td><td class="text-end">[金額]</td></tr>
         <tr><td>仕入Ⓑ</td><td class="text-end">[金額]</td><td>次期繰越Ⓑ(期末商品)</td><td class="text-end">[金額]</td></tr>
+    </tbody>
+</table>
+<p class="small">次期繰越Ⓑは 次の期の前期繰越Ⓐ(期首商品)になる</p>
+
+<!-- into: 繰越商品(くりこししょうひん); col: 備考 -->
+<p class="mb-1"><b>売上原価を売上原価勘定で計算する方法</b></p>
+<p class="mb-1">Ⓐ 期首商品 : 前期繰越Ⓐ(繰越商品) → 売上原価Ⓐ(繰越商品の貸方) → 繰越商品Ⓐ(売上原価の借方)<br>
+Ⓓ 当期仕入 : 仕入の残高 → 売上原価Ⓓ(仕入の貸方) → 仕入Ⓓ(売上原価の借方)<br>
+Ⓑ 期末商品 : 繰越商品Ⓑ(売上原価の貸方) → 売上原価Ⓑ(繰越商品の借方) → 次期繰越Ⓑ(繰越商品の貸方)<br>
+Ⓒ 売上原価 : 売上原価の残高 → 損益Ⓒ(売上原価の貸方)</p>
+<p class="mb-1"><b>期首商品棚卸高の振り替え</b></p>
+<p>繰越商品から売上原価の借方に振り替える</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">① 繰越商品</caption>
+    <thead><tr><th colspan="2">借方</th><th colspan="2">貸方</th></tr></thead>
+    <tbody>
+        <tr><td>前期繰越Ⓐ</td><td class="text-end">[金額]</td><td>売上原価Ⓐ</td><td class="text-end">[金額]</td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">② 売上原価</caption>
+    <thead><tr><th colspan="2">借方</th><th colspan="2">貸方</th></tr></thead>
+    <tbody>
+        <tr><td>繰越商品Ⓐ</td><td class="text-end">[金額]</td><td></td><td class="text-end"></td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>当期商品仕入高の振り替え</b></p>
+<p>仕入から売上原価の借方に振り替えて 売上原価勘定の残高を商品の総額にする</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">③ 仕入</caption>
+    <thead><tr><th colspan="2">借方</th><th colspan="2">貸方</th></tr></thead>
+    <tbody>
+        <tr><td>当期商品仕入高</td><td class="text-end">[金額]</td><td>売上原価Ⓓ</td><td class="text-end">[金額]</td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>期末商品棚卸高の振り替え</b></p>
+<p>売上原価から繰越商品の借方に振り替え 商品の総額から売れ残った商品を差し引いて資産とする</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">④ 売上原価</caption>
+    <thead><tr><th colspan="2">借方</th><th colspan="2">貸方</th></tr></thead>
+    <tbody>
+        <tr><td>繰越商品Ⓐ</td><td class="text-end">[金額]</td><td>繰越商品Ⓑ</td><td class="text-end">[金額]</td></tr>
+        <tr><td>仕入Ⓓ</td><td class="text-end">[金額]</td><td>損益Ⓒ(<b>売上原価</b>)</td><td class="text-end">[金額]</td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">⑤ 繰越商品</caption>
+    <thead><tr><th colspan="2">借方</th><th colspan="2">貸方</th></tr></thead>
+    <tbody>
+        <tr><td>前期繰越Ⓐ</td><td class="text-end">[金額]</td><td>売上原価Ⓐ</td><td class="text-end">[金額]</td></tr>
+        <tr><td>売上原価Ⓑ</td><td class="text-end">[金額]</td><td>次期繰越Ⓑ(期末商品)</td><td class="text-end">[金額]</td></tr>
     </tbody>
 </table>
 <p class="small">次期繰越Ⓑは 次の期の前期繰越Ⓐ(期首商品)になる</p>
