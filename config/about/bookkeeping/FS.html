@@ -852,3 +852,110 @@
     </tbody>
 </table>
 <p class="small">原因の判明分と雑損 雑益への振り替えで 現金過不足の残高は 0円になる</p>
+
+<!-- into: 固定資産売却益; col: 備考 -->
+<div class="boki-nested">
+<p class="mb-1"><b>例 : 期中の売却益(会計期間 4/1〜3/31)</b></p>
+<p>備品(取得原価 500,000円 期首の減価償却累計額 200,000円 年間減価償却費 100,000円)を 9月30日に 280,000円で売却し 代金は後日受け取る</p>
+<p>当期の減価償却費 = 100,000 × 6か月 ÷ 12 = 50,000円 / 帳簿価額 = 500,000 - 200,000 - 50,000 = 250,000円 / 売却益 = 30,000円</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">仕訳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>9/30</td><td>減価償却累計額</td><td class="text-end">200,000</td><td>備品</td><td class="text-end">500,000</td></tr>
+        <tr><td></td><td>減価償却費</td><td class="text-end">50,000</td><td>固定資産売却益</td><td class="text-end">30,000</td></tr>
+        <tr><td></td><td>未収入金</td><td class="text-end">280,000</td><td></td><td class="text-end"></td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>総勘定元帳への転記</b></p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">備品</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td></td><td></td><td class="text-end"></td><td>9/30</td><td>諸口</td><td class="text-end">500,000</td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">減価償却累計額</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>9/30</td><td>諸口</td><td class="text-end">200,000</td><td></td><td></td><td class="text-end"></td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">減価償却費</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>9/30</td><td>諸口</td><td class="text-end">50,000</td><td></td><td></td><td class="text-end"></td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">未収入金</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>9/30</td><td>諸口</td><td class="text-end">280,000</td><td></td><td></td><td class="text-end"></td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">固定資産売却益</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td></td><td></td><td class="text-end"></td><td>9/30</td><td>諸口</td><td class="text-end">30,000</td></tr>
+    </tbody>
+</table>
+<p class="small">相手科目が2つ以上ある場合は「諸口」と書く 期首の売却では減価償却費の計上と転記はない</p>
+</div>
+
+<!-- into: 固定資産売却損; col: 備考 -->
+<div class="boki-nested">
+<p class="mb-1"><b>例 : 期中の売却損(会計期間 4/1〜3/31)</b></p>
+<p>備品(取得原価 500,000円 期首の減価償却累計額 200,000円 年間減価償却費 100,000円)を 9月30日に 230,000円で売却し 代金は後日受け取る</p>
+<p>当期の減価償却費 = 100,000 × 6か月 ÷ 12 = 50,000円 / 帳簿価額 = 500,000 - 200,000 - 50,000 = 250,000円 / 売却損 = 20,000円</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">仕訳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>9/30</td><td>減価償却累計額</td><td class="text-end">200,000</td><td>備品</td><td class="text-end">500,000</td></tr>
+        <tr><td></td><td>減価償却費</td><td class="text-end">50,000</td><td></td><td class="text-end"></td></tr>
+        <tr><td></td><td>未収入金</td><td class="text-end">230,000</td><td></td><td class="text-end"></td></tr>
+        <tr><td></td><td>固定資産売却損</td><td class="text-end">20,000</td><td></td><td class="text-end"></td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>総勘定元帳への転記</b></p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">備品</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td></td><td></td><td class="text-end"></td><td>9/30</td><td>諸口</td><td class="text-end">500,000</td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">減価償却累計額</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>9/30</td><td>備品</td><td class="text-end">200,000</td><td></td><td></td><td class="text-end"></td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">減価償却費</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>9/30</td><td>備品</td><td class="text-end">50,000</td><td></td><td></td><td class="text-end"></td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">未収入金</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>9/30</td><td>備品</td><td class="text-end">230,000</td><td></td><td></td><td class="text-end"></td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">固定資産売却損</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>貸方科目</th><th>金額</th><th>日付</th><th>借方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>9/30</td><td>備品</td><td class="text-end">20,000</td><td></td><td></td><td class="text-end"></td></tr>
+    </tbody>
+</table>
+<p class="small">相手科目が2つ以上ある場合は「諸口」と書く 期首の売却では減価償却費の計上と転記はない</p>
+</div>
