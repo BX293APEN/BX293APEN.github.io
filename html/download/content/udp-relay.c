@@ -49,7 +49,7 @@
  * | イベントループ | `asyncio` | `poll()` / `WSAPoll()` |
  * | TCP 接続 (client) | 非同期 `open_connection` | ブロッキング `connect()` (相手はループバックなので即時) |
  * | 接続前のキュー | `asyncio.Queue` (`QUEUE_SIZE`) | 不要 (接続完了後に送信) |
- * | 送信バッファ上限 | `get_write_buffer_size()` | 自前の送信バッファ長 |
+ * | 送信バッファ上限 | `get_write_buffer_size()` | フレームキュー (バイト数・個数・滞留時間) |
  */
 
 #ifndef _WIN32
@@ -126,7 +126,11 @@ typedef int sock_t;
  *
  * | 名前 | 値 | 意味 |
  * | --- | --- | --- |
- * | `MAX_WRITE_BUFFER` | `256 * 1024` | **送信バッファ上限**: 超えたら UDP らしく古いパケットを諦める (遅延の蓄積を防ぐ) |
+ * | `MAX_WRITE_BUFFER` | `256 * 1024` | **送信キューのバイト数上限**: 超える場合は古いフレームから破棄する |
+ * | `QUEUE_LEN` | `1024` | 送信キューに入るフレーム数の上限 |
+ * | `MAX_QUEUE_AGE` | `0.05` | 未送信フレームの寿命 (秒) |
+ * | `TCP_SNDBUF` | `64 * 1024` | TCP 送信バッファの要求サイズ (破棄できない滞留を減らす) |
+ * | `UDP_RCVBUF` | `4 * 1024 * 1024` | UDP 受信バッファの要求サイズ (バースト対策) |
  * | `IDLE_TIMEOUT` | `30.0` | **アイドルタイムアウト (秒)**: どちらの向きにも通信が無い client セッションを片付ける (Moonlight 終了後に残った古いセッションが再接続を邪魔しないようにする) |
  * | `MAX_PAYLOAD` | `65535` | 1フレームのペイロード最大長 (2バイト長の上限) |
  * | `IN_CAP` | `2 * (2 + MAX_PAYLOAD)` | TCP 受信バッファ容量 (未完フレームが残っても必ず空きが出る大きさ) |
@@ -136,6 +140,10 @@ typedef int sock_t;
  * | `DRAIN_LIMIT` | `64` | 1回のイベントで連続処理する最大データグラム数 |
  */
 #define MAX_WRITE_BUFFER (256 * 1024)
+#define QUEUE_LEN 1024
+#define MAX_QUEUE_AGE 0.05
+#define TCP_SNDBUF (64 * 1024)
+#define UDP_RCVBUF (4 * 1024 * 1024)
 #define IDLE_TIMEOUT 30.0
 #define MAX_PAYLOAD 65535
 #define IN_CAP (2 * (2 + MAX_PAYLOAD))
@@ -172,6 +180,23 @@ typedef struct {
 } Listener;
 
 /**
+ * ## `UDPPacket` (struct)
+ *
+ * 送信待ちの1フレーム。
+ *
+ * | メンバ | 型 | 意味 |
+ * | --- | --- | --- |
+ * | `size` | `size_t` | `data` の長さ (サイズタグ 2 byte を含む) |
+ * | `queued` | `double` | キューに積んだ時刻 (秒) |
+ * | `data` | `uint8_t[]` | サイズタグ + UDP データ (可変長) |
+ */
+typedef struct {
+    size_t size;
+    double queued;
+    uint8_t data[];
+} UDPPacket;
+
+/**
  * ## `Session` (struct)
  *
  * 中継セッション1本分 (TCP 接続1本に対応)。
@@ -186,10 +211,11 @@ typedef struct {
  * | `peer_len` | `socklen_t` | `peer` の有効長 |
  * | `in` | `uint8_t[IN_CAP]` | TCP 受信バッファ (未完フレームを含む) |
  * | `in_len` | `size_t` | `in` の有効バイト数 |
- * | `out` | `uint8_t *` | TCP 送信バッファ (動的確保) |
- * | `out_len` | `size_t` | `out` の書き込み済み末尾 |
- * | `out_off` | `size_t` | `out` の送信済み位置 (未送信は `out_off`〜`out_len`) |
- * | `out_cap` | `size_t` | `out` の確保容量 |
+ * | `q` | `UDPPacket *[QUEUE_LEN]` | 送信キュー (リングバッファ) |
+ * | `q_head` | `size_t` | 最古フレームの位置 |
+ * | `q_count` | `size_t` | キュー内のフレーム数 |
+ * | `q_bytes` | `size_t` | キュー内の `size` の合計 |
+ * | `sent` | `size_t` | 最古フレームの送信済みバイト数 |
  * | `last` | `double` | 最後に通信があった時刻 (秒) |
  * | `dead` | `int` | 非 0 なら破棄予定 |
  */
@@ -202,10 +228,11 @@ typedef struct Session {
     socklen_t peer_len;
     uint8_t in[IN_CAP];
     size_t in_len;
-    uint8_t *out;
-    size_t out_len;
-    size_t out_off;
-    size_t out_cap;
+    UDPPacket *q[QUEUE_LEN];
+    size_t q_head;
+    size_t q_count;
+    size_t q_bytes;
+    size_t sent;
     double last;
     int dead;
 } Session;
@@ -392,6 +419,24 @@ static void udp_ignore_connreset(sock_t s)
 }
 
 /**
+ * ## `set_bufsize`
+ *
+ * ソケットのカーネルバッファサイズを要求する (OS が調整・制限する場合がある)。
+ *
+ * | 引数 | 型 | 意味 |
+ * | --- | --- | --- |
+ * | `s` | `sock_t` | 対象ソケット |
+ * | `opt` | `int` | `SO_SNDBUF` または `SO_RCVBUF` |
+ * | `size` | `int` | 要求サイズ (byte) |
+ *
+ * **戻り値**: なし
+ */
+static void set_bufsize(sock_t s, int opt, int size)
+{
+    setsockopt(s, SOL_SOCKET, opt, (const char *)&size, sizeof size);
+}
+
+/**
  * ## `addr_equal`
  *
  * 2つのソケットアドレス (アドレス + ポート) が同じか比較する。
@@ -450,6 +495,7 @@ static Session *session_new(Listener *lst, sock_t tcp)
     s->udp = INVALID_SOCK;
     s->last = now_sec();
     set_nodelay(tcp);
+    set_bufsize(tcp, SO_SNDBUF, TCP_SNDBUF);
     set_nonblock(tcp);
     s->next = g_sessions;
     g_sessions = s;
@@ -475,16 +521,50 @@ static void session_reap(void)
         *pp = s->next;
         sock_close(s->tcp);
         if (s->udp != INVALID_SOCK) sock_close(s->udp);
-        free(s->out);
+        while (s->q_count > 0) {
+            free(s->q[s->q_head]);
+            s->q_head = (s->q_head + 1) % QUEUE_LEN;
+            s->q_count--;
+        }
         free(s);
     }
 }
 
 /**
+ * ## `drop_oldest`
+ *
+ * **未送信**の最古フレームを1つ、丸ごと破棄する。
+ * 先頭が送信途中の場合は、TCP の区切りを保つために残し、2番目を破棄する。
+ *
+ * | 引数 | 型 | 意味 |
+ * | --- | --- | --- |
+ * | `s` | `Session *` | 対象セッション |
+ *
+ * | 戻り値 | 意味 |
+ * | --- | --- |
+ * | `1` | 破棄した |
+ * | `0` | 破棄できるフレームが無い |
+ */
+static int drop_oldest(Session *s)
+{
+    size_t skip = s->sent > 0 ? 1 : 0;
+    size_t i;
+
+    if (s->q_count <= skip) return 0;
+    i = (s->q_head + skip) % QUEUE_LEN;
+    s->q_bytes -= s->q[i]->size;
+    free(s->q[i]);
+    if (skip) s->q[i] = s->q[s->q_head]; /* 送信途中のフレームを1つ後ろへ詰める */
+    s->q_head = (s->q_head + 1) % QUEUE_LEN;
+    s->q_count--;
+    return 1;
+}
+
+/**
  * ## `flush_out`
  *
- * 送信バッファの未送信分を TCP へ書けるだけ書く。
- * 送れなかった分は残し、`poll()` で `POLLOUT` を待つ。
+ * キューの古い順に TCP へ書けるだけ書く。
+ * 送信を始める前に寿命切れになったフレームは破棄する。
  *
  * | 引数 | 型 | 意味 |
  * | --- | --- | --- |
@@ -494,25 +574,37 @@ static void session_reap(void)
  */
 static void flush_out(Session *s)
 {
-    while (s->out_off < s->out_len) {
-        int n = (int)send(s->tcp, (const char *)s->out + s->out_off,
-                          (int)(s->out_len - s->out_off), 0);
+    while (s->q_count > 0) {
+        UDPPacket *p = s->q[s->q_head];
+        int n;
+
+        if (s->sent == 0 && now_sec() - p->queued > MAX_QUEUE_AGE) {
+            drop_oldest(s);
+            continue;
+        }
+        n = (int)send(s->tcp, (const char *)p->data + s->sent, (int)(p->size - s->sent), 0);
         if (n < 0) {
             int e = sock_errno();
             if (e == E_INTR) continue;
             if (e != E_WOULDBLOCK) s->dead = 1;
             return;
         }
-        s->out_off += (size_t)n;
+        s->sent += (size_t)n;
+        if (s->sent == p->size) {
+            s->q_bytes -= p->size;
+            free(p);
+            s->q_head = (s->q_head + 1) % QUEUE_LEN;
+            s->q_count--;
+            s->sent = 0;
+        }
     }
-    s->out_off = s->out_len = 0;
 }
 
 /**
  * ## `send_frame`
  *
- * フレーム (2バイト長 + ペイロード) を TCP の送信バッファへ積んで送る。
- * バッファが溢れていれば**そのパケットを破棄**する。
+ * フレーム (2バイト長 + ペイロード) をキューに積んで送る。
+ * 上限を超える場合は、新しいフレームが入るまで**古いフレームを破棄**する。
  *
  * | 引数 | 型 | 意味 |
  * | --- | --- | --- |
@@ -524,30 +616,23 @@ static void flush_out(Session *s)
  */
 static void send_frame(Session *s, const uint8_t *data, size_t len)
 {
-    size_t pending = s->out_len - s->out_off;
-    size_t need;
+    UDPPacket *p;
 
-    if (s->dead || len > MAX_PAYLOAD || pending > MAX_WRITE_BUFFER) return;
-    need = pending + 2 + len;
+    if (s->dead || len > MAX_PAYLOAD) return;
+    p = (UDPPacket *)malloc(sizeof *p + 2 + len);
+    if (!p) return;
+    p->size = 2 + len;
+    p->queued = now_sec();
+    p->data[0] = (uint8_t)(len >> 8);
+    p->data[1] = (uint8_t)(len & 0xff);
+    memcpy(p->data + 2, data, len);
 
-    if (s->out_off > 0 && s->out_len + 2 + len > s->out_cap) {
-        memmove(s->out, s->out + s->out_off, pending);
-        s->out_len = pending;
-        s->out_off = 0;
+    while (s->q_count == QUEUE_LEN || s->q_bytes + p->size > MAX_WRITE_BUFFER) {
+        if (!drop_oldest(s)) break;
     }
-    if (s->out_len + 2 + len > s->out_cap) {
-        size_t cap = s->out_cap ? s->out_cap : 4096;
-        uint8_t *p;
-        while (cap < need) cap *= 2;
-        p = (uint8_t *)realloc(s->out, cap);
-        if (!p) return;
-        s->out = p;
-        s->out_cap = cap;
-    }
-    s->out[s->out_len++] = (uint8_t)(len >> 8);
-    s->out[s->out_len++] = (uint8_t)(len & 0xff);
-    memcpy(s->out + s->out_len, data, len);
-    s->out_len += len;
+    s->q[(s->q_head + s->q_count) % QUEUE_LEN] = p;
+    s->q_count++;
+    s->q_bytes += p->size;
     flush_out(s);
 }
 
@@ -679,6 +764,7 @@ static void on_host_accept(Listener *l)
         return;
     }
     udp_ignore_connreset(udp);
+    set_bufsize(udp, SO_RCVBUF, UDP_RCVBUF);
     set_nonblock(udp);
     s = session_new(l, tcp);
     if (!s) {
@@ -855,6 +941,7 @@ static int add_client_listener(int port, int offset, int v6)
         return 0;
     }
     udp_ignore_connreset(s);
+    set_bufsize(s, SO_RCVBUF, UDP_RCVBUF);
     set_nonblock(s);
     l->fd = s;
     l->udp_port = port;
@@ -902,7 +989,7 @@ static void event_loop(void)
         }
         for (s = g_sessions; s; s = s->next) {
             pf[n].fd = s->tcp;
-            pf[n].events = POLLIN | (s->out_off < s->out_len ? POLLOUT : 0);
+            pf[n].events = POLLIN | (s->q_count > 0 ? POLLOUT : 0);
             pf[n].revents = 0;
             tags[n].kind = PK_TCP;
             tags[n].lst = NULL;
