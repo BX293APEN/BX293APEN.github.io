@@ -1184,3 +1184,183 @@
         <tr><td>6/1</td><td>売掛金</td><td class="text-end">100,000</td><td class="border-start border-2"></td><td></td><td class="text-end"></td></tr>
     </tbody>
 </table>
+
+<!-- into: 当座借越(とうざかりこし); col: 説明 -->
+<!--
+## 当座借越の例
+
+| 項目 | 内容 |
+|---|---|
+| 会計期間 | 1月1日から12月31日 |
+| 借越前の当座預金残高 | 30,000円 |
+| 小切手の振出 | 50,000円 |
+| 借越残高 | 20,000円 |
+-->
+<p>例: 当座預金残高 30,000円のときに 12月20日 買掛金 50,000円を小切手で支払い 決算日(12月31日)を迎えた</p>
+<p class="mb-1"><b>① 期中の仕訳</b></p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">仕訳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>12/20</td><td>買掛金</td><td class="text-end">50,000</td><td>当座預金</td><td class="text-end">50,000</td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>② 決算整理仕訳</b></p>
+<p>当座預金の貸方残高 20,000円を 負債の当座借越へ振り替える</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">仕訳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>12/31</td><td>当座預金</td><td class="text-end">20,000</td><td>当座借越</td><td class="text-end">20,000</td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>③ 決算整理の転記と締切り</b></p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">当座預金</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>12/1</td><td>前月繰越</td><td class="text-end">30,000</td><td>12/20</td><td>買掛金</td><td class="text-end">50,000</td></tr>
+        <tr><td>12/31</td><td>当座借越</td><td class="text-end">20,000</td><td></td><td></td><td class="text-end"></td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">当座借越</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>12/31</td><td class="text-danger">次期繰越</td><td class="text-end">20,000</td><td>12/31</td><td>当座預金</td><td class="text-end">20,000</td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>④ 再振替仕訳(翌期首)</b></p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">仕訳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>1/1</td><td>当座借越</td><td class="text-end">20,000</td><td>当座預金</td><td class="text-end">20,000</td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>⑤ 再振替の転記</b></p>
+<p>当座借越は前期繰越が貸方にあり 再振替で借方に記入して残高を0にする</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">当座借越</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>1/1</td><td>当座預金</td><td class="text-end">20,000</td><td>1/1</td><td>前期繰越</td><td class="text-end">20,000</td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">当座預金</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td></td><td></td><td class="text-end"></td><td>1/1</td><td>当座借越</td><td class="text-end">20,000</td></tr>
+    </tbody>
+</table>
+<p class="small">当座借越の代わりに借入金(短期借入金)を使う場合も流れは同じ 貸借対照表では短期借入金として表示する</p>
+
+<!-- into: 保険料; col: 説明 -->
+<!--
+## 保険料の例
+
+| 項目 | 内容 |
+|---|---|
+| 会計期間 | 1月1日から12月31日 |
+| 支払日 | 8月1日 |
+| 保険期間 | 8月1日から翌年7月31日 |
+| 保険料 | 1年分 12,000円(月 1,000円) |
+| 当期分 | 5か月 5,000円 |
+| 前払分 | 7か月 7,000円 |
+| 途中解約 | 翌年4月30日 |
+-->
+<p>例: 8月1日に向こう1年分の保険料 12,000円を普通預金から支払った(決算日は12月31日)</p>
+<p class="mb-1"><b>① 支払時の仕訳</b></p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">仕訳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>8/1</td><td>保険料</td><td class="text-end">12,000</td><td>普通預金</td><td class="text-end">12,000</td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>② 決算整理仕訳</b></p>
+<p>翌期分(1月から7月の7か月)を前払保険料へ振り替える 12,000円 × 7か月 ÷ 12か月 = 7,000円</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">仕訳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>12/31</td><td>前払保険料</td><td class="text-end">7,000</td><td>保険料</td><td class="text-end">7,000</td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>③ 決算振替仕訳</b></p>
+<p>当期分 5,000円を損益勘定へ振り替える</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">仕訳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>12/31</td><td>損益</td><td class="text-end">5,000</td><td>保険料</td><td class="text-end">5,000</td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>④ 決算の転記と締切り</b></p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">保険料</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>8/1</td><td>普通預金</td><td class="text-end">12,000</td><td>12/31</td><td>前払保険料</td><td class="text-end">7,000</td></tr>
+        <tr><td></td><td></td><td class="text-end"></td><td>12/31</td><td>損益</td><td class="text-end">5,000</td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">前払保険料</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>12/31</td><td>保険料</td><td class="text-end">7,000</td><td>12/31</td><td class="text-danger">次期繰越</td><td class="text-end">7,000</td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>⑤ 再振替仕訳(翌期首)</b></p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">仕訳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>1/1</td><td>保険料</td><td class="text-end">7,000</td><td>前払保険料</td><td class="text-end">7,000</td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>⑥ 再振替の転記</b></p>
+<p>前払保険料は前期繰越が借方にあり 再振替で貸方に記入して残高を0にする</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">前払保険料</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>1/1</td><td>前期繰越</td><td class="text-end">7,000</td><td>1/1</td><td>保険料</td><td class="text-end">7,000</td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">保険料</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>1/1</td><td>前払保険料</td><td class="text-end">7,000</td><td></td><td></td><td class="text-end"></td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>途中解約した場合</b></p>
+<p>翌年4月30日に解約し 未経過の3か月分(5月から7月) 3,000円が普通預金に返金された</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">仕訳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>4/30</td><td>普通預金</td><td class="text-end">3,000</td><td>保険料</td><td class="text-end">3,000</td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">保険料</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>1/1</td><td>前払保険料</td><td class="text-end">7,000</td><td>4/30</td><td>普通預金</td><td class="text-end">3,000</td></tr>
+    </tbody>
+</table>
+<ul>
+    <li>残高 4,000円(1月から4月分)が当期の費用になる</li>
+    <li>返金額は契約で決まり 月割にならないことがある 少ない場合の差額は保険料に残る</li>
+    <li>再振替をしていない場合は 返金分を前払保険料の貸方に記入し 残りの前払保険料を保険料へ振り替える</li>
+</ul>
+<p class="mb-1"><b>その他の調整</b></p>
+<ul>
+    <li>支払時に前払保険料(資産)で処理した場合は 決算で経過分を保険料へ振り替える</li>
+    <li>個人事業で家事用の分が含まれる場合は その分を保険料から引出金(または事業主貸)へ振り替える</li>
+    <li>決算日の翌日から1年を超える分は 長期前払費用にする</li>
+</ul>

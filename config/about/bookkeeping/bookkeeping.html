@@ -39,8 +39,8 @@
                     <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="商品売買(三分法)">商品売買(三分法) <span class="badge text-bg-light">49</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="現金と預金">現金と預金 <span class="badge text-bg-light">29</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="債権と債務">債権と債務 <span class="badge text-bg-light">28</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="貸倒れと貸倒引当金">貸倒れと貸倒引当金 <span class="badge text-bg-light">8</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="有価証券">有価証券 <span class="badge text-bg-light">14</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="固定資産">固定資産 <span class="badge text-bg-light">46</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="税金・保険料・寄附金">税金・保険料・寄附金 <span class="badge text-bg-light">35</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="給料">給料 <span class="badge text-bg-light">15</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="外貨建取引">外貨建取引 <span class="badge text-bg-light">3</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="漏れ・誤り">漏れ・誤り <span class="badge text-bg-light">2</span></button></div></div>
                 </div>
                 <div class="pb-4">
-                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="決算">決算 <span class="badge text-bg-light">64</span></button>
-                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="決算整理">決算整理 <span class="badge text-bg-light">43</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="決算手続き">決算手続き <span class="badge text-bg-light">21</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="精算表(W/S)">精算表(W/S) <span class="badge text-bg-light">3</span></button></div></div>
+                    <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="決算">決算 <span class="badge text-bg-light">65</span></button>
+                    <div class="ps-3 pt-1"><div class="d-flex flex-wrap gap-1 pb-1"><button type="button" class="btn btn-sm btn-outline-primary" data-tag="決算整理">決算整理 <span class="badge text-bg-light">44</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="決算手続き">決算手続き <span class="badge text-bg-light">21</span></button> <button type="button" class="btn btn-sm btn-outline-primary" data-tag="精算表(W/S)">精算表(W/S) <span class="badge text-bg-light">3</span></button></div></div>
                 </div>
                 <div class="pb-4">
                     <button type="button" class="btn btn-sm btn-outline-primary fw-bold" data-tag="財務諸表(F/S)">財務諸表(F/S) <span class="badge text-bg-light">52</span></button>
@@ -65,7 +65,7 @@
                 </button>
                 <button type="button" class="btn btn-sm btn-outline-primary" data-tag="仕訳あり">
                     仕訳あり 
-                    <span class="badge text-bg-light">167</span>
+                    <span class="badge text-bg-light">168</span>
                 </button>
                 <button type="button" class="btn btn-sm btn-outline-primary" data-tag="評価勘定">
                     評価勘定 
@@ -919,7 +919,7 @@
                     <th scope="row" class="name">前払保険料(まえばらいほけんりょう)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="勘定科目">勘定科目</button><button type="button" class="tag badge text-bg-secondary" data-tag="資産 (Assets)の勘定">資産 (Assets)の勘定</button><button type="button" class="tag badge text-bg-secondary" data-tag="決算">決算</button><button type="button" class="tag badge text-bg-secondary" data-tag="決算整理">決算整理</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="税金・保険料・寄附金">税金・保険料・寄附金</button><button type="button" class="tag badge text-bg-secondary" data-tag="計算式あり">計算式あり</button><button type="button" class="tag badge text-bg-secondary" data-tag="仕訳あり">仕訳あり</button></div></th>
                     <td>支払った保険料のうち翌期分<br>保険料の前払い: 向こう1年分などを支払い 期末までの経過分だけ費用にする</td>
                     <td><div class="boki-formula">\[\begin{flalign}& 前払保険料 = 保険料 \times \dfrac{未経過月数}{保険期間の月数} &\end{flalign}\]</div></td>
-                    <td><ul><li>決算整理:<div class="boki-nested boki-journal"><table class="table table-bordered"><thead><tr><th colspan="2">借方</th><th colspan="2">貸方</th></tr><tr><th>勘定科目</th><th>金額</th><th>勘定科目</th><th>金額</th></tr></thead><tbody><tr><td>前払保険料</td><td class="text-end">[金額]</td><td>保険料</td><td class="text-end">[金額]</td></tr></tbody></table></div></li><li>翌期首の再振替:<div class="boki-nested boki-journal"><table class="table table-bordered"><thead><tr><th colspan="2">借方</th><th colspan="2">貸方</th></tr><tr><th>勘定科目</th><th>金額</th><th>勘定科目</th><th>金額</th></tr></thead><tbody><tr><td>保険料</td><td class="text-end">[金額]</td><td>前払保険料</td><td class="text-end">[金額]</td></tr></tbody></table></div></li></ul></td>
+                    <td><ul><li>決算整理:<div class="boki-nested boki-journal"><table class="table table-bordered"><thead><tr><th colspan="2">借方</th><th colspan="2">貸方</th></tr><tr><th>勘定科目</th><th>金額</th><th>勘定科目</th><th>金額</th></tr></thead><tbody><tr><td>前払保険料</td><td class="text-end">[金額]</td><td>保険料</td><td class="text-end">[金額]</td></tr></tbody></table></div></li><li>翌期首の再振替:<div class="boki-nested boki-journal"><table class="table table-bordered"><thead><tr><th colspan="2">借方</th><th colspan="2">貸方</th></tr><tr><th>勘定科目</th><th>金額</th><th>勘定科目</th><th>金額</th></tr></thead><tbody><tr><td>保険料</td><td class="text-end">[金額]</td><td>前払保険料</td><td class="text-end">[金額]</td></tr></tbody></table></div></li><li>転記と途中解約の例は「保険料」を参照</li></ul></td>
                 </tr>
                 <tr data-tags="勘定科目|資産 (Assets)の勘定|決算|決算整理|仕訳あり">
                     <th scope="row" class="name">前払地代(まえばらいちだい)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="勘定科目">勘定科目</button><button type="button" class="tag badge text-bg-secondary" data-tag="資産 (Assets)の勘定">資産 (Assets)の勘定</button><button type="button" class="tag badge text-bg-secondary" data-tag="決算">決算</button><button type="button" class="tag badge text-bg-secondary" data-tag="決算整理">決算整理</button><button type="button" class="tag badge text-bg-secondary" data-tag="仕訳あり">仕訳あり</button></div></th>
@@ -1241,7 +1241,76 @@
                 </tr>
                 <tr data-tags="勘定科目|負債 (Liabilities)の勘定|取引の処理|現金と預金|補助簿|補助記入帳|当座預金出納帳|決算|決算整理|計算式あり|仕訳あり">
                     <th scope="row" class="name">当座借越(とうざかりこし)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="勘定科目">勘定科目</button><button type="button" class="tag badge text-bg-secondary" data-tag="負債 (Liabilities)の勘定">負債 (Liabilities)の勘定</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="現金と預金">現金と預金</button><button type="button" class="tag badge text-bg-secondary" data-tag="補助簿">補助簿</button><button type="button" class="tag badge text-bg-secondary" data-tag="補助記入帳">補助記入帳</button><button type="button" class="tag badge text-bg-success" data-tag="当座預金出納帳">当座預金出納帳</button><button type="button" class="tag badge text-bg-secondary" data-tag="決算">決算</button><button type="button" class="tag badge text-bg-secondary" data-tag="決算整理">決算整理</button><button type="button" class="tag badge text-bg-secondary" data-tag="計算式あり">計算式あり</button><button type="button" class="tag badge text-bg-secondary" data-tag="仕訳あり">仕訳あり</button></div></th>
-                    <td>当座預金残高を超えて小切手を振り出した場合の金融機関からの借り入れ額<br>当座借越の期中処理: 借越分も当座預金の貸方に記入して残高がマイナスになる<br>当座借越の決算整理: 借越残高を負債の勘定に振り替える<br>当座借越の振替: 借越残高を借入金等に振り替え</td>
+                    <td>当座預金残高を超えて小切手を振り出した場合の金融機関からの借り入れ額<br>当座借越の期中処理: 借越分も当座預金の貸方に記入して残高がマイナスになる<br>当座借越の決算整理: 借越残高を負債の勘定に振り替える<br>当座借越の振替: 借越残高を借入金等に振り替え
+<div class="boki-nested"><!--
+## 当座借越の例
+
+| 項目 | 内容 |
+|---|---|
+| 会計期間 | 1月1日から12月31日 |
+| 借越前の当座預金残高 | 30,000円 |
+| 小切手の振出 | 50,000円 |
+| 借越残高 | 20,000円 |
+-->
+<p>例: 当座預金残高 30,000円のときに 12月20日 買掛金 50,000円を小切手で支払い 決算日(12月31日)を迎えた</p>
+<p class="mb-1"><b>① 期中の仕訳</b></p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">仕訳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>12/20</td><td>買掛金</td><td class="text-end">50,000</td><td>当座預金</td><td class="text-end">50,000</td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>② 決算整理仕訳</b></p>
+<p>当座預金の貸方残高 20,000円を 負債の当座借越へ振り替える</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">仕訳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>12/31</td><td>当座預金</td><td class="text-end">20,000</td><td>当座借越</td><td class="text-end">20,000</td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>③ 決算整理の転記と締切り</b></p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">当座預金</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>12/1</td><td>前月繰越</td><td class="text-end">30,000</td><td>12/20</td><td>買掛金</td><td class="text-end">50,000</td></tr>
+        <tr><td>12/31</td><td>当座借越</td><td class="text-end">20,000</td><td></td><td></td><td class="text-end"></td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">当座借越</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>12/31</td><td class="text-danger">次期繰越</td><td class="text-end">20,000</td><td>12/31</td><td>当座預金</td><td class="text-end">20,000</td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>④ 再振替仕訳(翌期首)</b></p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">仕訳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>1/1</td><td>当座借越</td><td class="text-end">20,000</td><td>当座預金</td><td class="text-end">20,000</td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>⑤ 再振替の転記</b></p>
+<p>当座借越は前期繰越が貸方にあり 再振替で借方に記入して残高を0にする</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">当座借越</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>1/1</td><td>当座預金</td><td class="text-end">20,000</td><td>1/1</td><td>前期繰越</td><td class="text-end">20,000</td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">当座預金</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td></td><td></td><td class="text-end"></td><td>1/1</td><td>当座借越</td><td class="text-end">20,000</td></tr>
+    </tbody>
+</table>
+<p class="small">当座借越の代わりに借入金(短期借入金)を使う場合も流れは同じ 貸借対照表では短期借入金として表示する</p></div></td>
                     <td><div class="boki-formula">\[\begin{flalign}& 当座借越 = 小切手振出額 - 当座預金残高 &\end{flalign}\]</div></td>
                     <td><ul><li>負債として扱う</li><li>当座預金と借越を一括処理する方法あり</li><li>決算整理で当座預金から振り替えて計上</li><li>期中は当座借越勘定を使わない処理が基本</li><li><div class="boki-nested boki-journal"><table class="table table-bordered"><thead><tr><th colspan="2">借方</th><th colspan="2">貸方</th></tr><tr><th>勘定科目</th><th>金額</th><th>勘定科目</th><th>金額</th></tr></thead><tbody><tr><td>当座預金</td><td class="text-end">[金額]</td><td>当座借越</td><td class="text-end">[金額]</td></tr></tbody></table></div></li><li>貸借対照表の表示用</li></ul></td>
                 </tr>
@@ -1722,11 +1791,118 @@
                     <td><span class="text-body-tertiary">—</span></td>
                     <td>地代の場合は支払地代</td>
                 </tr>
-                <tr data-tags="勘定科目|費用の勘定|取引の処理|税金・保険料・寄附金">
-                    <th scope="row" class="name">保険料<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="勘定科目">勘定科目</button><button type="button" class="tag badge text-bg-secondary" data-tag="費用の勘定">費用の勘定</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="税金・保険料・寄附金">税金・保険料・寄附金</button></div></th>
-                    <td>損害保険料</td>
+                <tr data-tags="勘定科目|費用の勘定|取引の処理|税金・保険料・寄附金|決算|決算整理|仕訳あり">
+                    <th scope="row" class="name">保険料<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="勘定科目">勘定科目</button><button type="button" class="tag badge text-bg-secondary" data-tag="費用の勘定">費用の勘定</button><button type="button" class="tag badge text-bg-secondary" data-tag="取引の処理">取引の処理</button><button type="button" class="tag badge text-bg-secondary" data-tag="税金・保険料・寄附金">税金・保険料・寄附金</button><button type="button" class="tag badge text-bg-secondary" data-tag="決算">決算</button><button type="button" class="tag badge text-bg-secondary" data-tag="決算整理">決算整理</button><button type="button" class="tag badge text-bg-secondary" data-tag="仕訳あり">仕訳あり</button></div></th>
+                    <td>損害保険料<br>決算整理: 翌期分を前払保険料へ振り替える<br>再振替: 翌期首に保険料へ戻す
+<div class="boki-nested"><!--
+## 保険料の例
+
+| 項目 | 内容 |
+|---|---|
+| 会計期間 | 1月1日から12月31日 |
+| 支払日 | 8月1日 |
+| 保険期間 | 8月1日から翌年7月31日 |
+| 保険料 | 1年分 12,000円(月 1,000円) |
+| 当期分 | 5か月 5,000円 |
+| 前払分 | 7か月 7,000円 |
+| 途中解約 | 翌年4月30日 |
+-->
+<p>例: 8月1日に向こう1年分の保険料 12,000円を普通預金から支払った(決算日は12月31日)</p>
+<p class="mb-1"><b>① 支払時の仕訳</b></p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">仕訳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>8/1</td><td>保険料</td><td class="text-end">12,000</td><td>普通預金</td><td class="text-end">12,000</td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>② 決算整理仕訳</b></p>
+<p>翌期分(1月から7月の7か月)を前払保険料へ振り替える 12,000円 × 7か月 ÷ 12か月 = 7,000円</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">仕訳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>12/31</td><td>前払保険料</td><td class="text-end">7,000</td><td>保険料</td><td class="text-end">7,000</td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>③ 決算振替仕訳</b></p>
+<p>当期分 5,000円を損益勘定へ振り替える</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">仕訳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>12/31</td><td>損益</td><td class="text-end">5,000</td><td>保険料</td><td class="text-end">5,000</td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>④ 決算の転記と締切り</b></p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">保険料</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>8/1</td><td>普通預金</td><td class="text-end">12,000</td><td>12/31</td><td>前払保険料</td><td class="text-end">7,000</td></tr>
+        <tr><td></td><td></td><td class="text-end"></td><td>12/31</td><td>損益</td><td class="text-end">5,000</td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">前払保険料</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>12/31</td><td>保険料</td><td class="text-end">7,000</td><td>12/31</td><td class="text-danger">次期繰越</td><td class="text-end">7,000</td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>⑤ 再振替仕訳(翌期首)</b></p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">仕訳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>1/1</td><td>保険料</td><td class="text-end">7,000</td><td>前払保険料</td><td class="text-end">7,000</td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>⑥ 再振替の転記</b></p>
+<p>前払保険料は前期繰越が借方にあり 再振替で貸方に記入して残高を0にする</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">前払保険料</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>1/1</td><td>前期繰越</td><td class="text-end">7,000</td><td>1/1</td><td>保険料</td><td class="text-end">7,000</td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">保険料</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>1/1</td><td>前払保険料</td><td class="text-end">7,000</td><td></td><td></td><td class="text-end"></td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>途中解約した場合</b></p>
+<p>翌年4月30日に解約し 未経過の3か月分(5月から7月) 3,000円が普通預金に返金された</p>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">仕訳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>4/30</td><td>普通預金</td><td class="text-end">3,000</td><td>保険料</td><td class="text-end">3,000</td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <caption class="caption-top fw-bold text-center">保険料</caption>
+    <thead><tr><th colspan="3">借方</th><th colspan="3">貸方</th></tr><tr><th>日付</th><th>相手科目</th><th>金額</th><th>日付</th><th>相手科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>1/1</td><td>前払保険料</td><td class="text-end">7,000</td><td>4/30</td><td>普通預金</td><td class="text-end">3,000</td></tr>
+    </tbody>
+</table>
+<ul>
+    <li>残高 4,000円(1月から4月分)が当期の費用になる</li>
+    <li>返金額は契約で決まり 月割にならないことがある 少ない場合の差額は保険料に残る</li>
+    <li>再振替をしていない場合は 返金分を前払保険料の貸方に記入し 残りの前払保険料を保険料へ振り替える</li>
+</ul>
+<p class="mb-1"><b>その他の調整</b></p>
+<ul>
+    <li>支払時に前払保険料(資産)で処理した場合は 決算で経過分を保険料へ振り替える</li>
+    <li>個人事業で家事用の分が含まれる場合は その分を保険料から引出金(または事業主貸)へ振り替える</li>
+    <li>決算日の翌日から1年を超える分は 長期前払費用にする</li>
+</ul></div></td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td><span class="text-body-tertiary">—</span></td>
+                    <td><ul><li>費用の勘定</li><li>途中解約の返金は保険料を減らす</li></ul></td>
                 </tr>
                 <tr data-tags="勘定科目|費用の勘定">
                     <th scope="row" class="name">諸会費(しょかいひ)<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="勘定科目">勘定科目</button><button type="button" class="tag badge text-bg-secondary" data-tag="費用の勘定">費用の勘定</button></div></th>
@@ -3772,7 +3948,7 @@
                     <th scope="row" class="name">再振替仕訳<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="決算">決算</button><button type="button" class="tag badge text-bg-secondary" data-tag="決算整理">決算整理</button></div></th>
                     <td>翌期首に経過勘定の決算整理仕訳を元に戻す仕訳</td>
                     <td><span class="text-body-tertiary">—</span></td>
-                    <td>反対仕訳となる</td>
+                    <td><ul><li>反対仕訳となる</li><li>資産と負債の勘定は 前期繰越を引き継いでから再振替で残高を0にする</li></ul></td>
                 </tr>
                 <tr data-tags="決算|決算整理">
                     <th scope="row" class="name">仮払金と仮受金の整理<div class="tags"><button type="button" class="tag badge text-bg-secondary" data-tag="決算">決算</button><button type="button" class="tag badge text-bg-secondary" data-tag="決算整理">決算整理</button></div></th>
