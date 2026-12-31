@@ -12,6 +12,7 @@ class BookkeepingMD2HTML:
     |---|---|
     | `__init__` | パスの解決・テンプレートの読み込み |
     | `plain` | HTML タグを除いた検索用の文字列にする |
+    | `title_attr` | 分類タグの `title` 属性の文字列を作る |
     | `split_cells` | 表の1行を、セルのリストに分ける(`\\\\|` は区切りにしない) |
     | `parse` | Markdown を、見出し(大分類・分類・小分類…)つきの行データに変換する |
     | `mark_term` | 用語セルの先頭の印(`#`)を外し、その用語をタグ(用語タグ)として登録する |
@@ -41,6 +42,7 @@ class BookkeepingMD2HTML:
     | `## 大分類` | 大分類の見出し | 分類タグ(大分類)になる |
     | `### 分類` | 分類の見出し(省略可。省略したときは大分類だけが分類になる) | 分類タグになる |
     | `#### 小分類` | 分類の下の見出し。`######` まで同じ書き方で深くできる。1つ上の階層の見出しを飛ばすとエラー | 分類タグになる(木の中で、1つ上の分類の下に入る) |
+    | `- title:説明` | 見出しのすぐ下の行に書く(間の空行は可。全角の `：` も可) | その分類タグのボタンとバッジに `title` 属性が付く(マウスを乗せると表示) |
     | `#用語` | 表の `用語` 列の先頭に `#` を付けた行(例: `#現金出納帳`) | その用語が、見出しと同じようにタグ(用語タグ)になる |
     | 表 | `用語 \\| 説明 \\| 計算式 \\| 備考 \\| タグ` の5列。見出し行・区切り行は読み飛ばす | 1つの表にまとめる |
     | `# …` | 表記ルールなど、表のない説明 | 変換しない(表を置くとエラー) |
@@ -124,6 +126,12 @@ class BookkeepingMD2HTML:
     # | `TERM_END` | 正規表現 | 用語タグ名の終わり。印の次から、最初の `<br>` または `(` `（` の前までが名前 |
     # | `TERM_UP_TOP` | `False` | `タグ` 列に用語タグを書いた行に、その用語の大分類も付けるか。`False` なら付けない(`帳簿` を選んだとき、勘定科目などの行が混ざらないため)。`True` なら付く |
     HEAD = re.compile(r"(#{1,6})\s+(.+?)\s*$")
+    # ## 見出しの説明の行
+    #
+    # | 定数 | 内容 |
+    # |---|---|
+    # | `TITLE` | 見出しの `title` 属性を指定する行(`- title:説明`)にマッチする正規表現。1番目のグループが説明 |
+    TITLE = re.compile(r"-\s*title\s*[:：]\s*(.*?)\s*$")
     TERM_MARK = "#"
     TERM_END = re.compile(r"<br\s*/?>|[(（]")
     TERM_UP_TOP = False
@@ -166,6 +174,7 @@ class BookkeepingMD2HTML:
         self.rows = 0
         self.heads = []       # 見出しと用語タグの経路(表のない見出しも含む)の出現順のリスト(`parse` が設定)
         self.head_names = set()   # 見出しの名前(用語タグを除く)(`parse` が設定)
+        self.titles = {}      # 見出しの名前 → `title` 属性の説明(`parse` が設定)
         self.terms = {}       # 用語タグ名 → 宣言した行番号(`parse` が設定)
         self.own = {}         # 用語タグを宣言した行の行番号 → 用語タグ名(`parse` が設定)
         self.path_of = {}     # タグ名(見出し・用語タグ) → 大分類からの経路(`class_tree` が設定)
@@ -355,6 +364,7 @@ if (typeof createTableSearch === 'undefined') {
         |---|---|---|
         | `self.heads` | `list[list[str]]` | 見出しと用語タグの経路。表の有無にかかわらず、出現順に並べる。用語タグの経路は、末尾が用語名 |
         | `self.head_names` | `set[str]` | 見出しの名前(用語タグを除く)。見出しと用語タグの同名を調べるのに使う |
+        | `self.titles` | `dict[str, str]` | 見出しの名前 → `- title:` で指定した説明 |
         | `self.terms` | `dict[str, int]` | 用語タグの名前 → 宣言した Markdown の行番号 |
         | `self.own` | `dict[int, str]` | 用語タグを宣言した行の、Markdown の行番号 → その用語タグの名前 |
 
@@ -362,10 +372,13 @@ if (typeof createTableSearch === 'undefined') {
         |---|---|
         | `ValueError` | `##` より前、または `#` の下に表がある |
         | `ValueError` | 1つ上の階層の見出しがない(`###` なしの `####` など) |
+        | `ValueError` | `- title:` が見出しのすぐ下にない、説明が空、同じ見出しに違う説明がある |
         | `AssertionError` | 表の列数が5でない |
         """
         rows, stack = [], []   # stack = いまの見出しの経路
         self.heads, self.head_names, self.terms, self.own = [], set(), {}, {}
+        self.titles = {}
+        head = None             # 直前の見出し(`- title:` を受け付ける間だけ設定)
         with open(self.src, encoding="utf-8") as f:
             lines = f.read().splitlines()
         for no, ln in enumerate(lines, 1):
@@ -373,7 +386,7 @@ if (typeof createTableSearch === 'undefined') {
             if m:
                 depth, title = len(m.group(1)), m.group(2)
                 if depth == 1:
-                    stack = []
+                    stack, head = [], None
                     continue
                 if len(stack) < depth - 2:
                     raise ValueError(
@@ -381,7 +394,20 @@ if (typeof createTableSearch === 'undefined') {
                 stack = stack[:depth - 2] + [title]
                 self.heads.append(list(stack))      # 表がなくても、見出しをタグにする
                 self.head_names.add(title)
+                head = title
                 continue
+            if not ln.strip():
+                continue
+            t = self.TITLE.match(ln)
+            if t and stack:             # `#` の下(表記ルール)に書いた例は、対象外
+                text = t.group(1)
+                if head is None or not text:
+                    raise ValueError(f"{no}行目: `- title:説明` は、見出しのすぐ下に、説明を付けて1回だけ書いてください")
+                if self.titles.setdefault(head, text) != text:
+                    raise ValueError(f"{no}行目: 見出し「{head}」に、違う title が指定されています")
+                head = None
+                continue
+            head = None
             if ln.startswith("|") and not re.match(r"\|\s*-{3}", ln) and self.split_cells(ln)[2:4] != ["計算式", "備考"]:
                 if not stack:
                     raise ValueError(f"{no}行目: 表が大分類(##)の外にあります")
@@ -772,6 +798,21 @@ if (typeof createTableSearch === 'undefined') {
             return cls.journal_table(s)
         return re.sub(r"<li>(.*?)</li>", lambda m: f"<li>{cls.journal_table(m.group(1))}</li>", s, flags=re.S)
 
+    def title_attr(self, name):
+        """
+        ## 分類タグの `title` 属性を作る
+
+        | 引数 | 型 | 説明 |
+        |---|---|---|
+        | `name` | `str` | タグ名 |
+
+        | 戻り値 | 型 | 説明 |
+        |---|---|---|
+        | 属性 | `str` | ` title="説明"`(先頭に空白)。説明のないタグは空文字列 |
+        """
+        text = self.titles.get(name)
+        return f' title="{html.escape(text)}"' if text else ""
+
     def row_html(self, cells, tags):
         """
         ## 1行分の `<tr>` を作る
@@ -794,7 +835,7 @@ if (typeof createTableSearch === 'undefined') {
         fix = lambda s: s if s not in ("-", "") else '<span class="text-body-tertiary">—</span>'
         cell = lambda s: f"<td>{fix(self.journalize(self.md_inline(s)))}</td>"
         badges = "".join(
-            f'<button type="button" class="tag badge text-bg-{"success" if t in self.terms else "secondary"}" data-tag="{esc(t)}">{esc(t)}</button>'
+            f'<button type="button" class="tag badge text-bg-{"success" if t in self.terms else "secondary"}" data-tag="{esc(t)}"{self.title_attr(t)}>{esc(t)}</button>'
             for t in tags)
         return (
             f"""\
@@ -871,7 +912,7 @@ if (typeof createTableSearch === 'undefined') {
         def btn(t, top=False):
             kind = "success" if t in self.terms else "primary"
             return (
-                f'<button type="button" class="btn btn-sm btn-outline-{kind}{" fw-bold" if top else ""}" data-tag="{esc(t)}">'
+                f'<button type="button" class="btn btn-sm btn-outline-{kind}{" fw-bold" if top else ""}" data-tag="{esc(t)}"{self.title_attr(t)}>'
                 f'{esc(t)} <span class="badge text-bg-light">{count.get(t, 0)}</span></button>'
             )
 
