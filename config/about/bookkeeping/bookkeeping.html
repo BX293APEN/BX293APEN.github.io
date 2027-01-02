@@ -3180,6 +3180,62 @@
         <tr><td>4/20</td><td>借入金</td><td class="text-end">100,000</td><td>普通預金</td><td class="text-end">100,000</td></tr>
         <tr><td>4/25</td><td>普通預金</td><td class="text-end">40,000</td><td>売掛金</td><td class="text-end">40,000</td></tr>
     </tbody>
+</table></div>
+<div class="boki-nested"><!--
+## 一部現金取引の例
+
+| 項目 | 金額 |
+|---|---|
+| 仕入の総額 | 50,000円 |
+| 現金払い | 30,000円 |
+| 掛け | 20,000円 |
+-->
+<p class="mb-1"><b>一部現金取引: 商品 50,000円を仕入れ 30,000円は現金で支払い 残りは掛けとした</b></p>
+<p class="mb-1"><b>① 分割法の場合</b></p>
+<table class="table table-bordered text-nowrap">
+    <caption class="caption-top fw-bold text-center">出金伝票</caption>
+    <thead><tr><th>科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>仕入</td><td class="text-end">30,000</td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered text-nowrap">
+    <caption class="caption-top fw-bold text-center">振替伝票</caption>
+    <thead><tr><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>仕入</td><td class="text-end">20,000</td><td>買掛金</td><td class="text-end">20,000</td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered text-nowrap">
+    <caption class="caption-top fw-bold text-center">仕訳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>4/28</td><td>仕入</td><td class="text-end">30,000</td><td>現金</td><td class="text-end">30,000</td></tr>
+        <tr><td>4/28</td><td>仕入</td><td class="text-end">20,000</td><td>買掛金</td><td class="text-end">20,000</td></tr>
+    </tbody>
+</table>
+<p class="mb-1"><b>② 擬制法の場合</b></p>
+<table class="table table-bordered text-nowrap">
+    <caption class="caption-top fw-bold text-center">振替伝票</caption>
+    <thead><tr><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>仕入</td><td class="text-end">50,000</td><td>買掛金</td><td class="text-end">50,000</td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered text-nowrap">
+    <caption class="caption-top fw-bold text-center">出金伝票</caption>
+    <thead><tr><th>科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>買掛金</td><td class="text-end">30,000</td></tr>
+    </tbody>
+</table>
+<table class="table table-bordered text-nowrap">
+    <caption class="caption-top fw-bold text-center">仕訳</caption>
+    <thead><tr><th>日付</th><th>借方科目</th><th>金額</th><th>貸方科目</th><th>金額</th></tr></thead>
+    <tbody>
+        <tr><td>4/28</td><td>仕入</td><td class="text-end">50,000</td><td>買掛金</td><td class="text-end">50,000</td></tr>
+        <tr><td>4/28</td><td>買掛金</td><td class="text-end">30,000</td><td>現金</td><td class="text-end">30,000</td></tr>
+    </tbody>
 </table></div></td>
                     <td><span class="text-body-tertiary">—</span></td>
                     <td><ul><li>借方と貸方の両方を記入</li><li>現金が関係しない取引</li></ul></td>
